@@ -227,7 +227,7 @@ We prefer a small, high-quality implementation over a large collection of unfini
 This repository currently contains the first building blocks:
 
 - [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init` and `validate`).
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `validate` and `tokens`).
 - [`examples/`](examples): example Design DNA files.
 
 ### Install the skill into a project
@@ -257,6 +257,18 @@ node packages/designdna/dist/cli.js validate path/to/design-dna.md
 
 Add `--strict` to treat warnings (low contrast, no explored alternatives, missing rationale) as errors.
 
+### Generate design tokens
+
+```bash
+node packages/designdna/dist/cli.js tokens design-dna.md --format css -o src/design-dna.css
+```
+
+| Format | Output |
+|---|---|
+| `css` (default) | `:root` custom properties: `--color-*` (palette and roles), `--font-*`, `--text-*` (modular scale), `--space-*`, `--radius-base`, `--duration-base` |
+| `tailwind` | A Tailwind CSS v4 `@theme` block, so utilities like `bg-accent`, `font-display`, `text-2xl` and `p-3` follow the DNA. Numbered spacing utilities map to the DNA spacing scale steps. |
+| `json` | [Design Tokens Community Group](https://www.designtokens.org/) JSON, with role colors as aliases |
+
 ### Develop
 
 ```bash
@@ -282,7 +294,7 @@ pnpm test
 - [ ] Generate color systems.
 - [ ] Define layout and spacing principles.
 - [ ] Generate component guidelines.
-- [ ] Generate structured design tokens.
+- [x] Generate structured design tokens.
 - [ ] Support existing design systems.
 
 ### Phase 3 — Universal Integration
