@@ -222,16 +222,46 @@ We prioritize:
 
 We prefer a small, high-quality implementation over a large collection of unfinished features.
 
+## Getting Started
+
+This repository currently contains the first building blocks:
+
+- [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and a `designdna validate` CLI.
+- [`examples/`](examples): example Design DNA files.
+
+### Use the skill
+
+Copy `skills/design-dna` into your agent's skills folder, for example `.claude/skills/design-dna` for Claude Code. Agents that read `AGENTS.md` can be pointed at `skills/design-dna/SKILL.md`.
+
+### Validate a Design DNA file
+
+```bash
+pnpm install
+pnpm build
+node packages/designdna/dist/cli.js validate path/to/design-dna.md
+```
+
+Add `--strict` to treat warnings (low contrast, no explored alternatives, missing rationale) as errors.
+
+### Develop
+
+```bash
+pnpm install
+pnpm typecheck
+pnpm test
+```
+
 ## Roadmap
 
 ### Phase 1 — Design Intelligence
 
 - [ ] Define the core design principles.
-- [ ] Build the initial Agent Skill.
+- [x] Build the initial Agent Skill.
 - [ ] Create the product understanding workflow.
 - [ ] Develop the art direction system.
 - [ ] Generate project-specific Design DNA.
-- [ ] Define the design specification format.
+- [x] Define the design specification format.
 
 ### Phase 2 — Design System Generation
 
