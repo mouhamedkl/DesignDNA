@@ -291,7 +291,7 @@ The report ends with a checklist of the DNA's signature moves and avoid list for
 
 ### Benchmark
 
-[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md).
+[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md). First results: [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md).
 
 ### Develop
 
@@ -340,7 +340,7 @@ pnpm test
 ### Phase 5 — Evaluation and Community
 
 - [x] Create a reproducible benchmark.
-- [ ] Compare AI-generated interfaces with and without Design DNA.
+- [x] Compare AI-generated interfaces with and without Design DNA.
 - [ ] Introduce human design evaluation.
 - [ ] Publish examples and design directions.
 - [ ] Welcome community contributions.

@@ -1,0 +1,130 @@
+# Design DNA benchmark report
+
+Higher diversity is better; fewer generic patterns is better. See benchmark/README.md for definitions.
+
+| Condition | Pages | Diversity | Fonts | Colors | Layout | Generic patterns per page |
+|---|---|---|---|---|---|---|
+| baseline | 8 | **0.60** | 0.92 | 0.11 | 0.78 | **1.50** |
+| design-dna | 8 | **0.56** | 0.90 | 0.11 | 0.66 | **0.50** |
+
+## Generic patterns (share of pages)
+
+| Condition | centered-hero | gradient-background | card-row | default-font | purple-blue |
+|---|---|---|---|---|---|
+| baseline | 25% | 13% | 75% | 38% | 0% |
+| design-dna | 0% | 13% | 38% | 0% | 0% |
+
+## Pages
+
+### baseline / climbing-gym
+
+![baseline climbing-gym](baseline--climbing-gym.png)
+
+- Fonts: Archivo, JetBrains Mono
+- Generic patterns: card-row
+
+### baseline / horror-podcast
+
+![baseline horror-podcast](baseline--horror-podcast.png)
+
+- Fonts: Source Serif 4, Fraunces, IBM Plex Mono
+- Generic patterns: card-row
+
+### baseline / invoice-reconcile
+
+![baseline invoice-reconcile](baseline--invoice-reconcile.png)
+
+- Fonts: Inter, JetBrains Mono, Fraunces
+- Generic patterns: card-row, default-font
+
+### baseline / kids-coding
+
+![baseline kids-coding](baseline--kids-coding.png)
+
+- Fonts: Nunito, Fredoka, ui-monospace
+- Generic patterns: card-row
+
+### baseline / recycling-schedule
+
+![baseline recycling-schedule](baseline--recycling-schedule.png)
+
+- Fonts: system-ui
+- Generic patterns: centered-hero, default-font
+
+### baseline / seed-library
+
+![baseline seed-library](baseline--seed-library.png)
+
+- Fonts: Atkinson Hyperlegible, Fraunces, Arial
+- Generic patterns: gradient-background, card-row
+
+### baseline / tide-tables
+
+![baseline tide-tables](baseline--tide-tables.png)
+
+- Fonts: Atkinson Hyperlegible, Fraunces
+- Generic patterns: centered-hero
+
+### baseline / watch-atelier
+
+![baseline watch-atelier](baseline--watch-atelier.png)
+
+- Fonts: Inter, Cormorant Garamond
+- Generic patterns: card-row, default-font
+
+### design-dna / climbing-gym
+
+![design-dna climbing-gym](design-dna--climbing-gym.png)
+
+- Fonts: Hanken Grotesk, JetBrains Mono, Big Shoulders Display
+- Generic patterns: card-row
+
+### design-dna / horror-podcast
+
+![design-dna horror-podcast](design-dna--horror-podcast.png)
+
+- Fonts: Newsreader, IBM Plex Mono, Young Serif
+- Generic patterns: gradient-background
+
+### design-dna / invoice-reconcile
+
+![design-dna invoice-reconcile](design-dna--invoice-reconcile.png)
+
+- Fonts: IBM Plex Sans, IBM Plex Mono, Instrument Serif
+- Generic patterns: none
+
+### design-dna / kids-coding
+
+![design-dna kids-coding](design-dna--kids-coding.png)
+
+- Fonts: Atkinson Hyperlegible, Bricolage Grotesque, DM Mono
+- Generic patterns: none
+
+### design-dna / recycling-schedule
+
+![design-dna recycling-schedule](design-dna--recycling-schedule.png)
+
+- Fonts: Atkinson Hyperlegible, Bitter
+- Generic patterns: none
+
+### design-dna / seed-library
+
+![design-dna seed-library](design-dna--seed-library.png)
+
+- Fonts: Atkinson Hyperlegible, Courier Prime, Fraunces
+- Generic patterns: card-row
+
+### design-dna / tide-tables
+
+![design-dna tide-tables](design-dna--tide-tables.png)
+
+- Fonts: Atkinson Hyperlegible, Atkinson Hyperlegible Mono, Newsreader
+- Generic patterns: card-row
+
+### design-dna / watch-atelier
+
+![design-dna watch-atelier](design-dna--watch-atelier.png)
+
+- Fonts: Hanken Grotesk, DM Mono, Instrument Serif
+- Generic patterns: none
+
