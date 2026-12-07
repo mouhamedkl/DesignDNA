@@ -1,0 +1,67 @@
+# design-dna.md format (version 1)
+
+A Design DNA file is Markdown with YAML frontmatter. The frontmatter is validated by
+`designdna validate`; the body explains the reasoning in prose.
+
+```yaml
+---
+version: 1
+product:
+  name: string
+  summary: string                 # one sentence
+  audience: [string]              # at least 1
+  personality: [string]           # 2 to 5 specific traits
+direction:
+  name: string
+  concept: string
+  references: [string]            # optional, non-website inspiration
+  explored:                       # recommended: the directions that lost
+    - { name: string, reason: string }
+typography:
+  display: { family, fallback?, weights?: [int], usage? }
+  body:    { family, fallback?, weights?: [int], usage? }
+  mono:    { ... }                # optional
+  scale:   { base: px (10-24), ratio: 1.05-2 }
+color:
+  mode: light | dark | both
+  palette:                        # kebab-case names
+    name: { value: "#rrggbb", role?: string }
+  roles:                          # each must name a palette entry
+    background: name
+    surface: name
+    text: name
+    muted: name
+    accent: name
+    # extra roles allowed
+layout:
+  grid: string
+  density: compact | balanced | airy
+  radius: string                  # optional, e.g. "0" or "6px"
+  spacing: { base: number, scale: [number] }   # optional
+motion: { style: string, durationMs?: number } # optional
+signatures: [string]              # at least 1 concrete, recognisable move
+avoid: [string]                   # at least 1 generic pattern to stay away from
+---
+```
+
+## Body
+
+Must contain a `## Rationale` section that ties the choices to the product and its users.
+Anything else (page-by-page notes, component guidance, examples) is welcome.
+
+## Checks
+
+Errors (the file fails):
+
+- Missing or malformed frontmatter, missing required fields, wrong types.
+- Colors that are not hex values.
+- A color role that names a palette entry that does not exist.
+
+Warnings (fail only with `--strict`):
+
+- `text` on `background` or `surface` below 4.5:1 contrast; `muted` or `accent` on
+  `background` below 3:1.
+- No `direction.explored` entries.
+- No `## Rationale` section.
+
+See [`examples/bakery.design-dna.md`](../../../examples/bakery.design-dna.md) for a full example.
