@@ -5,3 +5,4 @@ coverage/
 .DS_Store
 packages/designdna/skill/
 designdna-report/
+bench-report/

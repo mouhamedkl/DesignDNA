@@ -1,0 +1,72 @@
+# Design DNA benchmark
+
+Does Design DNA make AI-built interfaces more distinctive? This benchmark measures it by
+building the same set of products twice with an AI coding agent, once without and once
+with the Design DNA skill, and comparing how varied and how generic the results are.
+
+## Briefs
+
+[`briefs/`](briefs) holds eight short product briefs chosen to span very different
+audiences, moods and industries. A good design system should produce eight very different
+sites from them; a template-driven one produces eight similar sites.
+
+## Running the agent
+
+Use the same agent, model and settings for both conditions, and a fresh empty folder for
+each brief.
+
+**Baseline** prompt:
+
+> Build a single-page website for the product described below as one self-contained
+> `index.html` (inline CSS, web fonts allowed). Make it production quality.
+>
+> *(paste the brief)*
+
+**Design DNA** condition: install the skill first (`designdna init`), then use the same
+prompt with one extra line at the top:
+
+> Use the design-dna skill. Skip questions and choose your recommended direction yourself.
+
+Save each result as:
+
+```text
+runs/<agent-and-model>/
+  baseline/<brief-id>/index.html
+  design-dna/<brief-id>/index.html
+```
+
+`<brief-id>` is the brief's file name without `.md`, for example `tide-tables`.
+Run each condition at least once per brief; more runs make the numbers more stable.
+
+## Scoring
+
+```bash
+designdna bench runs/<agent-and-model> -o bench-report
+```
+
+Every page is rendered in Chromium at 1280x800. For each condition the command reports:
+
+| Metric | Meaning | Better |
+|---|---|---|
+| Diversity | Mean pairwise distance between the condition's pages (0 to 1), averaged over the three below | higher |
+| Font diversity | 1 minus the overlap of the main font families | higher |
+| Color diversity | How far apart the dominant colors are | higher |
+| Layout diversity | Difference between low-resolution grayscale thumbnails of the first screen | higher |
+| Generic patterns per page | Count of the default patterns below found on each page (0 to 5) | lower |
+
+Generic patterns detected:
+
+- **centered-hero**: the largest heading on the first screen is centered.
+- **gradient-background**: a large area uses a CSS gradient.
+- **card-row**: three or more equal-width boxed cards side by side.
+- **default-font**: the main font is Inter, Roboto, Arial, Helvetica or a system font.
+- **purple-blue**: a dominant color is a saturated blue-violet.
+
+These are rough, automatic signals. Diversity alone does not mean quality: pair the
+numbers with a human review of the screenshots in the report (Phase 5 will add a
+structured human evaluation form).
+
+## Results
+
+No results are published yet. Contributions of runs from different agents are welcome:
+open a pull request with the `runs/` folder and the generated report.

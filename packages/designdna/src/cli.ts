@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
 import { inspectPage } from "./inspect.js";
+import { isDirectory, runBench } from "./bench.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
 import { agents, initSkill, isAgent, type Agent } from "./init.js";
 
@@ -15,6 +16,7 @@ Usage:
   designdna init [dir]            Install the Design DNA skill into a project (default: .)
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
   designdna inspect <url>         Check a rendered page against design-dna.md with Playwright
+  designdna bench <runs-dir>      Score how diverse and generic benchmark pages are (see benchmark/)
   designdna tokens [file]         Generate design tokens from a Design DNA file (default: design-dna.md)
 
 Options:
@@ -23,7 +25,7 @@ Options:
   --strict        validate: treat warnings as errors
   --format <f>    tokens: css, tailwind or json (default: css)
   -o, --out <p>   tokens: write to a file instead of stdout
-                  inspect: report folder (default: designdna-report)
+                  inspect, bench: report folder (default: designdna-report, bench-report)
   --dna <file>    inspect: Design DNA file (default: design-dna.md)
   --width <px>    inspect: viewport width (repeatable, default: 375 and 1280)
   -h, --help    Show this help
@@ -66,6 +68,20 @@ export async function run(
   }
   if (command === "init") {
     return runInit(files, values.agent, values.force, out, err);
+  }
+  if (command === "bench") {
+    const [dir, ...rest] = files;
+    if (!dir || rest.length || !(await isDirectory(dir))) {
+      err.write("bench takes one runs folder containing one subfolder per condition\n");
+      return 1;
+    }
+    const result = await runBench({ runsDir: dir, outDir: values.out ?? "bench-report" });
+    out.write("condition        pages  diversity  generic/page\n");
+    for (const s of result.scores) {
+      out.write(`${s.condition.padEnd(16)} ${String(s.pages).padStart(5)}  ${s.diversity.toFixed(2).padStart(9)}  ${s.genericPerPage.toFixed(2).padStart(12)}\n`);
+    }
+    out.write(`\nReport: ${result.report}\n`);
+    return 0;
   }
   if (command === "inspect") {
     return runInspect(files, values.dna, values.width, values.out, values.strict, out, err);

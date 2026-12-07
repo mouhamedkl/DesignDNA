@@ -227,7 +227,7 @@ We prefer a small, high-quality implementation over a large collection of unfini
 This repository currently contains the first building blocks:
 
 - [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `validate`, `tokens` and `inspect`).
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `validate`, `tokens`, `inspect` and `bench`).
 - [`examples/`](examples): example Design DNA files.
 
 ### Install the skill into a project
@@ -289,6 +289,10 @@ Opens the page in Chromium at 375px and 1280px (change with `--width`), saves fu
 
 The report ends with a checklist of the DNA's signature moves and avoid list for a human (or the agent) to review against the screenshots. The command exits with 1 when there are errors, or warnings with `--strict`.
 
+### Benchmark
+
+[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md).
+
 ### Develop
 
 ```bash
@@ -335,7 +339,7 @@ pnpm test
 
 ### Phase 5 — Evaluation and Community
 
-- [ ] Create a reproducible benchmark.
+- [x] Create a reproducible benchmark.
 - [ ] Compare AI-generated interfaces with and without Design DNA.
 - [ ] Introduce human design evaluation.
 - [ ] Publish examples and design directions.

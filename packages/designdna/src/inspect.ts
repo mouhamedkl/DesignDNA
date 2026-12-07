@@ -27,17 +27,17 @@ export interface InspectResult {
   report?: string;
 }
 
-interface Browserish {
+export interface Browserish {
   newPage(opts: { viewport: { width: number; height: number } }): Promise<{
     goto(url: string, opts: { waitUntil: "networkidle" }): Promise<unknown>;
-    evaluate<R, A>(fn: (arg: A) => R, arg: A): Promise<R>;
-    screenshot(opts: { path: string; fullPage: boolean }): Promise<unknown>;
+    evaluate<R, A>(fn: (arg: A) => R | Promise<R>, arg: A): Promise<R>;
+    screenshot(opts: { path?: string; fullPage: boolean }): Promise<Uint8Array>;
     close(): Promise<void>;
   }>;
   close(): Promise<void>;
 }
 
-async function launch(): Promise<Browserish> {
+export async function launchBrowser(): Promise<Browserish> {
   let mod: { chromium: { launch(): Promise<Browserish> } };
   try {
     mod = (await import("playwright")) as unknown as typeof mod;
@@ -54,7 +54,7 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
   const families = dnaFamilies(options.dna);
   if (options.outDir) await mkdir(options.outDir, { recursive: true });
 
-  const browser = await launch();
+  const browser = await launchBrowser();
   const viewports: ViewportResult[] = [];
   try {
     for (const width of widths) {
