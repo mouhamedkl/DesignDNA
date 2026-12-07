@@ -72,9 +72,11 @@ every error. Treat warnings as things to fix unless you can say why they do not 
 
 ## Step 6: Implement from the DNA
 
-- Turn the DNA into tokens first (CSS custom properties or the theme file the stack
-  already uses), then build components from those tokens. No raw hex values or
-  font names in components.
+- Turn the DNA into tokens first, then build components from those tokens. No raw hex
+  values or font names in components. If the `designdna` CLI is available, generate them:
+  `npx designdna tokens --format css -o src/design-dna.css` (plain CSS variables),
+  `--format tailwind` (a Tailwind v4 `@theme` block) or `--format json` (DTCG tokens).
+  Otherwise write the equivalent into the theme file the stack already uses.
 - Apply the signature moves on the pages where users will notice them, not everywhere.
   Consistency without repetition: sections should share a language, not a template.
 - Before reaching for a pattern listed in `avoid`, stop and find the product-specific

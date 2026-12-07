@@ -1,9 +1,10 @@
 #!/usr/bin/env node
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
+import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
 import { agents, initSkill, isAgent, type Agent } from "./init.js";
 
 const VERSION = "0.1.0";
@@ -12,11 +13,14 @@ const HELP = `designdna ${VERSION}
 Usage:
   designdna init [dir]            Install the Design DNA skill into a project (default: .)
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
+  designdna tokens [file]         Generate design tokens from a Design DNA file (default: design-dna.md)
 
 Options:
   --agent <name>  init: claude, codex, cursor, gemini or all (repeatable, default: all)
   --force         init: overwrite an existing skill folder
   --strict        validate: treat warnings as errors
+  --format <f>    tokens: css, tailwind or json (default: css)
+  -o, --out <p>   tokens: write to a file instead of stdout
   -h, --help    Show this help
   -v, --version Show the version
 `;
@@ -37,6 +41,8 @@ export async function run(
       strict: { type: "boolean", default: false },
       agent: { type: "string", multiple: true },
       force: { type: "boolean", default: false },
+      format: { type: "string", default: "css" },
+      out: { type: "string", short: "o" },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
     },
@@ -53,6 +59,9 @@ export async function run(
   }
   if (command === "init") {
     return runInit(files, values.agent, values.force, out, err);
+  }
+  if (command === "tokens") {
+    return runTokens(files, values.format, values.out, out, err);
   }
   if (command !== "validate") {
     err.write(`Unknown command "${command}"\n\n${HELP}`);
@@ -79,6 +88,45 @@ export async function run(
     for (const w of result.warnings) out.write(`  warning ${w.path}: ${w.message}\n`);
   }
   return failed ? 1 : 0;
+}
+
+async function runTokens(
+  files: string[],
+  format: string,
+  outFile: string | undefined,
+  out: Output,
+  err: Output,
+): Promise<number> {
+  if (files.length > 1) {
+    err.write("tokens takes one Design DNA file\n");
+    return 1;
+  }
+  if (!tokenFormats.includes(format as TokenFormat)) {
+    err.write(`Unknown format "${format}". Use one of: ${tokenFormats.join(", ")}\n`);
+    return 1;
+  }
+  const file = files[0] ?? "design-dna.md";
+  let source: string;
+  try {
+    source = await readFile(file, "utf8");
+  } catch {
+    err.write(`✗ ${file}: cannot read file\n`);
+    return 1;
+  }
+  const result = validateDesignDna(source);
+  if (!result.ok || !result.dna) {
+    err.write(`✗ ${file} is not valid, run designdna validate first\n`);
+    for (const e of result.errors) err.write(`  error   ${e.path}: ${e.message}\n`);
+    return 1;
+  }
+  const output = generateTokens(result.dna, format as TokenFormat);
+  if (outFile) {
+    await writeFile(outFile, output);
+    out.write(`✓ wrote ${outFile}\n`);
+  } else {
+    out.write(output);
+  }
+  return 0;
 }
 
 function runInit(
