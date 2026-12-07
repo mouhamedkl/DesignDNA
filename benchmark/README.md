@@ -71,9 +71,11 @@ structured human evaluation form).
 | Run | Agent | Generic patterns per page (baseline → DNA) | Diversity (baseline → DNA) |
 |---|---|---|---|
 | [Run 1](runs/claude-sonnet-5.5/RESULTS.md) | Claude Sonnet 5.5, 8 briefs × 1 | 1.50 → 0.50 | 0.60 → 0.56 |
+| [Run 1b](runs/claude-sonnet-5.5/RESULTS.md#run-1b-an-anti-convergence-skill-change-v2-and-why-it-was-reverted) | Same, experimental skill v2 (not merged) | 1.50 → 0.88 | 0.60 → 0.45 |
 
 Run 1 shows far fewer generic defaults with Design DNA, but no gain in diversity because the
-DNA pages converged on a warm-paper house style. See its write-up for details.
+DNA pages converged on a warm-paper house style. Run 1b tried to fix that in the skill and
+converged on a dark condensed style instead. See the write-up for details.
 
 Contributions of runs from different agents are welcome: open a pull request with the
 `runs/` folder and the generated report.

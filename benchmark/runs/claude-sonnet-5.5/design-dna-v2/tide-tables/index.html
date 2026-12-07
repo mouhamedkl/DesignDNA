@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: safe launch windows for small boats</title>
+<meta name="description" content="Free tide and weather launch windows for small open boats on rocky coasts. Today's safe windows, a 7-day outlook, and your home harbour saved. No ads.">
+<meta name="theme-color" content="#08161d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2308161d'/%3E%3Cpath d='M2 20q7-8 14 0t14 0' fill='none' stroke='%23ffb35c' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep-water:#08161d; --harbour:#10272f; --harbour-hi:#17353f;
+  --foam:#eef4f1; --fog:#9db5b8; --first-light:#ffb35c;
+  --go:#6fdc9a; --stay-in:#ff7d68; --maybe:#f0d36a;
+  --line:#25424b;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:104px;
+  --r:4px; --tap:56px; --dur:600ms;
+  --t-sm:.875rem; --t-base:1.125rem; --t-lg:1.4rem; --t-xl:1.75rem; --t-2xl:2.19rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--deep-water);color:var(--foam);font:400 var(--t-base)/1.55 var(--font-body);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,p{margin:0}
+a{color:var(--first-light);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--first-light);outline-offset:3px}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-80px;background:var(--first-light);color:#1a1000;padding:12px 16px;z-index:9;font-weight:700}
+.skip:focus{top:8px}
+.disp{font-family:var(--font-display);font-weight:700;letter-spacing:.005em;line-height:.95}
+
+/* horizon band */
+.horizon{position:relative;isolation:isolate;border-bottom:1px solid var(--line);
+  background:
+   radial-gradient(120% 90% at 78% 118%, rgba(255,179,92,.55) 0, rgba(255,140,70,.22) 30%, transparent 62%),
+   linear-gradient(180deg,#08161d 0%,#0b1f28 70%,#12303a 100%)}
+.horizon::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--first-light) 70%,transparent);opacity:.8}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.mark{display:flex;align-items:center;gap:10px;color:var(--foam);text-decoration:none;font:700 1.9rem/1 var(--font-display)}
+.mark svg{width:34px;height:34px}
+nav.main{display:flex;gap:4px}
+nav.main a{display:inline-flex;align-items:center;min-height:48px;padding:0 14px;color:var(--foam);text-decoration:none;font-weight:700}
+nav.main a:hover{color:var(--first-light)}
+@media(max-width:620px){nav.main a:not(.keep){display:none}}
+
+/* hero */
+.hero{display:grid;gap:var(--s5);padding:var(--s5) 0 var(--s6)}
+.hero h1{font-size:clamp(3.4rem,13vw,8.2rem);text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--first-light)}
+.lede{font-size:var(--t-lg);max-width:34ch;color:var(--foam);margin-top:var(--s3)}
+.lede small{display:block;font-size:var(--t-base);color:var(--fog);margin-top:var(--s2)}
+@media(min-width:960px){
+  .hero{grid-template-columns:repeat(12,1fr);column-gap:24px;align-items:end;padding:var(--s6) 0 var(--s7)}
+  .hero .intro{grid-column:1 / span 6}
+  .hero .board{grid-column:7 / span 6}
+}
+
+/* board */
+.board,.panel{background:var(--harbour);border:1px solid var(--line);border-radius:var(--r)}
+.board{padding:var(--s3);box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+@media(min-width:480px){.board{padding:var(--s4)}}
+.board-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;color:var(--fog)}
+.board-head strong{color:var(--foam);font:700 var(--t-xl)/1.1 var(--font-display)}
+.verdict{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:var(--s3) 0 var(--s2)}
+.verdict .big{font:700 clamp(3.6rem,15vw,6.2rem)/.9 var(--font-display);font-variant-numeric:tabular-nums}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:99px;font-weight:700;border:2px solid currentColor}
+.pill::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.pill.go{color:var(--go)}.pill.maybe{color:var(--maybe)}.pill.no{color:var(--stay-in)}
+.sub{color:var(--fog);margin-bottom:var(--s3)}
+.sub b{color:var(--foam)}
+
+/* strip */
+.strip{position:relative;margin-top:var(--s3)}
+.strip svg.tide{display:block;width:100%;height:84px;overflow:visible}
+.cells{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;margin-top:4px}
+.cell{height:44px;border-radius:2px;position:relative;background:#1d3a44}
+.cell.go{background:var(--go)}
+.cell.maybe{background:repeating-linear-gradient(135deg,var(--maybe) 0 4px,#8a7a2c 4px 7px)}
+.cell.no{background:#2a3a40}
+.cell.no::after{content:"";position:absolute;left:30%;right:30%;top:50%;height:2px;background:var(--stay-in)}
+.cell.low{box-shadow:inset 0 -6px 0 rgba(8,22,29,.55)}
+.axis{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;color:var(--fog);font-size:var(--t-sm);margin-top:6px;font-variant-numeric:tabular-nums}
+.axis span{overflow:visible;white-space:nowrap}
+.axis span:not(.l){visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:var(--s3);color:var(--fog);font-size:var(--t-sm)}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:2px;vertical-align:-3px;margin-right:6px}
+.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:var(--s4);border-radius:var(--r);overflow:hidden}
+.facts div{background:var(--harbour);padding:12px 14px}
+.facts dt{color:var(--fog);font-size:var(--t-sm)}
+.facts dd{margin:0;font:700 1.9rem/1.1 var(--font-display);font-variant-numeric:tabular-nums}
+.facts dd span{font:400 var(--t-sm) var(--font-body);color:var(--fog)}
+@media(min-width:480px){.facts{grid-template-columns:repeat(4,1fr)}}
+
+/* harbour chooser */
+.chooser{border:0;padding:0;margin:var(--s4) 0 0}
+.chooser legend{padding:0;margin-bottom:var(--s2);color:var(--fog)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:var(--tap);padding:0 18px;border:2px solid var(--line);border-radius:var(--r);font-weight:700;background:transparent}
+.chip input:checked+span{background:var(--foam);color:#08161d;border-color:var(--foam)}
+.chip input:focus-visible+span{outline:3px solid var(--first-light);outline-offset:3px}
+.save{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:var(--s3)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:var(--tap);padding:0 24px;border-radius:var(--r);border:2px solid var(--first-light);background:var(--first-light);color:#1a1000;font:700 var(--t-base) var(--font-body);cursor:pointer;text-decoration:none}
+.btn:hover{background:#ffc47d;border-color:#ffc47d}
+.btn.ghost{background:transparent;color:var(--first-light)}
+.btn.ghost:hover{background:rgba(255,179,92,.12)}
+.btn[aria-pressed="true"]{background:transparent;color:var(--go);border-color:var(--go)}
+.status{color:var(--fog);min-height:1.5em}
+
+/* sections */
+section{padding:var(--s6) 0}
+@media(min-width:960px){section{padding:var(--s7) 0}}
+.sec-head{display:grid;gap:var(--s3);margin-bottom:var(--s5)}
+.sec-head h2{font-size:clamp(2.8rem,8vw,5rem)}
+.sec-head p{color:var(--fog);max-width:46ch}
+@media(min-width:960px){.sec-head{grid-template-columns:5fr 4fr;align-items:end}}
+
+/* week */
+.week{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.day{display:grid;grid-template-columns:76px 1fr;gap:6px 16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
+.day .d{font:700 2rem/1 var(--font-display)}
+.day .d small{display:block;font:400 var(--t-sm) var(--font-body);color:var(--fog);margin-top:2px}
+.day .bar .cells{margin:0}
+.day .bar .cell{height:30px}
+.day .txt{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.day .win{font:700 1.5rem/1 var(--font-display);font-variant-numeric:tabular-nums}
+.day .why{color:var(--fog);font-size:var(--t-sm)}
+.day.today .d{color:var(--first-light)}
+@media(min-width:900px){
+  .day{grid-template-columns:110px 1fr 340px;padding:14px 0}
+  .day .txt{grid-column:3;grid-row:1;flex-direction:column;align-items:flex-start;gap:4px}
+}
+.axis.week-axis{margin:0 0 8px}
+@media(min-width:900px){.axis.week-axis{margin-left:126px;margin-right:356px}}
+@media(max-width:899px){.axis.week-axis{margin-left:92px}}
+
+/* home harbour */
+.home{background:var(--harbour);border-block:1px solid var(--line)}
+.home .grid{display:grid;gap:var(--s5)}
+@media(min-width:960px){.home .grid{grid-template-columns:5fr 4fr;gap:var(--s6);align-items:start}}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:var(--s3)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start;font-size:var(--t-lg);line-height:1.35}
+.steps li::before{content:counter(s);font:700 3.4rem/.9 var(--font-display);color:var(--first-light)}
+.steps li span{display:block;color:var(--fog);font-size:var(--t-base);margin-top:4px}
+.homecard{border:2px solid var(--first-light);border-radius:var(--r);padding:var(--s4);background:var(--deep-water)}
+.homecard .name{font:700 3rem/1 var(--font-display);margin:6px 0 var(--s3)}
+.homecard p{color:var(--fog)}
+
+/* about */
+.about{display:grid;gap:var(--s5)}
+@media(min-width:960px){.about{grid-template-columns:repeat(12,1fr);column-gap:24px}.about .a1{grid-column:1 / span 7}.about .a2{grid-column:9 / span 4}}
+.about h2{font-size:clamp(2.8rem,8vw,5rem);margin-bottom:var(--s4)}
+.about p+p{margin-top:var(--s3)}
+.about .a1 p{max-width:52ch;font-size:var(--t-lg);line-height:1.5}
+.ledgerless{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.ledgerless li{padding:14px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.ledgerless li:last-child{border-bottom:1px solid var(--line)}
+.ledgerless b{font:700 1.5rem/1 var(--font-display);color:var(--first-light);white-space:nowrap}
+.donate{margin-top:var(--s4);display:grid;gap:12px}
+
+footer{border-top:1px solid var(--line);padding:var(--s5) 0 var(--s6);color:var(--fog)}
+footer .wrap{display:grid;gap:var(--s3)}
+footer strong{color:var(--foam)}
+.warn{max-width:70ch}
+
+[data-fill]{transition:opacity var(--dur) ease}
+@media(prefers-reduced-motion:no-preference){
+  .cell{animation:rise var(--dur) ease both;animation-delay:calc(var(--i,0) * 22ms)}
+  @keyframes rise{from{opacity:0;transform:scaleY(.2);transform-origin:bottom}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to today's windows</a>
+
+<div class="horizon">
+  <div class="wrap">
+    <header class="top">
+      <a class="mark" href="#top" aria-label="Tidewell home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 12q7-8 14 0t14 0" fill="none" stroke="#ffb35c" stroke-width="3"/><path d="M2 22q7-8 14 0t14 0" fill="none" stroke="#eef4f1" stroke-width="3"/></svg>
+        Tidewell
+      </a>
+      <nav class="main" aria-label="Main">
+        <a href="#today" class="keep">Today</a>
+        <a href="#week">7 days</a>
+        <a href="#home">Home harbour</a>
+        <a href="#about">Who we are</a>
+      </nav>
+    </header>
+
+    <div class="hero" id="top">
+      <div class="intro">
+        <h1 class="disp">Launch<br>or <em>stay in?</em></h1>
+        <p class="lede">The tide, the wind and the swell, boiled down to the hours you can safely put a small boat in.
+          <small>Free. No ads. Built by two retired fishers.</small></p>
+      </div>
+
+      <main class="board" id="today" aria-labelledby="board-title">
+        <div class="board-head">
+          <strong id="board-title"><span data-harbour>Porthgarrow</span></strong>
+          <span data-date></span>
+        </div>
+        <div class="verdict" aria-live="polite">
+          <span class="big" data-big>--</span>
+          <span class="pill" data-pill>Loading</span>
+        </div>
+        <p class="sub" data-sub>Working out today's windows.</p>
+
+        <div class="strip">
+          <svg class="tide" viewBox="0 0 180 60" preserveAspectRatio="none" role="img" aria-label="Tide height through the day">
+            <path data-tide-fill d="" fill="rgba(255,179,92,.14)"/>
+            <path data-tide-line d="" fill="none" stroke="#ffb35c" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
+            <line data-minline x1="0" x2="180" y1="40" y2="40" stroke="#9db5b8" stroke-width="1" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="cells" data-cells></div>
+          <div class="axis" data-axis aria-hidden="true"></div>
+        </div>
+        <div class="legend">
+          <span><i style="background:var(--go)"></i>Go</span>
+          <span><i style="background:repeating-linear-gradient(135deg,var(--maybe) 0 4px,#8a7a2c 4px 7px)"></i>Marginal</span>
+          <span><i style="background:#2a3a40;border-bottom:2px solid var(--stay-in)"></i>Stay in</span>
+          <span>Amber line: tide height. Dashed: lowest your slip works.</span>
+        </div>
+
+        <dl class="facts">
+          <div><dt>Wind now</dt><dd data-f-wind>--</dd></div>
+          <div><dt>Swell</dt><dd data-f-swell>--</dd></div>
+          <div><dt>High water</dt><dd data-f-hw>--</dd></div>
+          <div><dt>Low water</dt><dd data-f-lw>--</dd></div>
+        </dl>
+
+        <fieldset class="chooser">
+          <legend>Harbour</legend>
+          <div class="chips" data-chips></div>
+        </fieldset>
+        <div class="save">
+          <button type="button" class="btn" data-save aria-pressed="false">Save as my home harbour</button>
+          <span class="status" role="status" data-status></span>
+        </div>
+      </main>
+    </div>
+  </div>
+</div>
+
+<section id="week" aria-labelledby="week-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="disp" id="week-h">The next seven days</h2>
+      <p>Each bar runs 04:00 to 22:00. Look for the longest run of green, and for days where the wind builds after lunch: be home before it does.</p>
+    </div>
+    <div class="axis week-axis" data-axis2 aria-hidden="true"></div>
+    <ol class="week" data-week></ol>
+  </div>
+</section>
+
+<section class="home" id="home" aria-labelledby="home-h">
+  <div class="wrap grid">
+    <div>
+      <div class="sec-head" style="display:block;margin-bottom:var(--s5)">
+        <h2 class="disp" id="home-h">Open it. It already knows.</h2>
+      </div>
+      <ol class="steps">
+        <li><div>Pick your harbour above.<span>Slip height and exposure are built in for each one.</span></div></li>
+        <li><div>Press save.<span>It stays on your phone. No account, no email, nothing sent anywhere.</span></div></li>
+        <li><div>Check before dawn.<span>Your harbour loads first, with today's answer at the top.</span></div></li>
+      </ol>
+    </div>
+    <div class="homecard" aria-live="polite">
+      <p>Your home harbour</p>
+      <div class="name disp" data-home-name>Not saved yet</div>
+      <p data-home-note>Choose a harbour and press save. Tidewell will open on it every time.</p>
+      <div class="donate"><a class="btn ghost" href="#today" data-gototop>Choose a harbour</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="about-h">
+  <div class="wrap about">
+    <div class="a1">
+      <h2 class="disp" id="about-h">Made by people who got it wrong first.</h2>
+      <p>We fished small open boats off rocky shores for forty years. We have turned back at the slip, and we have not turned back when we should have.</p>
+      <p>Tidewell is the page we wished we had at five in the morning: one answer, no scrolling past adverts, readable with a cold thumb. We keep it free and ad-free, and the servers are paid for by people who use it.</p>
+    </div>
+    <div class="a2">
+      <ul class="ledgerless">
+        <li><span>Adverts</span><b>None</b></li>
+        <li><span>Sign-up needed</span><b>None</b></li>
+        <li><span>Cost to you</span><b>Free</b></li>
+        <li><span>Paid for by</span><b>Donations</b></li>
+      </ul>
+      <div class="donate">
+        <a class="btn" href="#donate-note" id="donate">Chip in for the servers</a>
+        <p id="donate-note" style="color:var(--fog);font-size:var(--t-sm)">Any amount helps. If you cannot, use it anyway; that is the point of it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="warn"><strong>Use your own judgement.</strong> Tidewell is a planning aid, not a safety guarantee. Sea state changes faster than any forecast. Tell someone ashore where you are going, wear a lifejacket, and check the official marine forecast and local notices before you launch. The figures shown on this page are example data.</p>
+    <p>Tidewell, made by two retired fishers. Free, ad-free, donation-funded.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var H0=4, N=18; // hours 04:00 to 22:00
+  var harbours=[
+    {id:"porthgarrow",name:"Porthgarrow",phase:2.1,range:2.2,min:1.4,exp:1.0},
+    {id:"skerrick",name:"Skerrick Cove",phase:4.4,range:1.8,min:1.1,exp:0.8},
+    {id:"gullhaven",name:"Gull Haven",phase:7.0,range:2.6,min:1.7,exp:1.15},
+    {id:"carrow",name:"Carrow Stairs",phase:9.5,range:2.0,min:1.2,exp:0.9}
+  ];
+  var days=[{w0:6,w1:14,sw:.8},{w0:5,w1:11,sw:.7},{w0:9,w1:19,sw:1.4},{w0:14,w1:24,sw:2.1},{w0:11,w1:17,sw:1.6},{w0:6,w1:12,sw:.9},{w0:4,w1:9,sw:.6}];
+  var KEY="tidewell.home";
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var cur=null,home=null;
+  try{home=localStorage.getItem(KEY)}catch(e){}
+  if(!harbours.some(function(h){return h.id===home}))home=null;
+  cur=home||harbours[0].id;
+
+  function pad(n){return (n<10?"0":"")+n}
+  function hh(h){var x=Math.floor(h),m=Math.round((h-x)*60);if(m===60){x++;m=0}return pad(x%24)+":"+pad(m)}
+  function height(hr,di,hb){return 2.6+hb.range/2*Math.sin(2*Math.PI*(hr-hb.phase-di*0.83)/12.42)}
+  function smooth(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}
+  function state(di,hr,hb){
+    var d=days[di],ex=hb.exp;
+    var w=(d.w0+(d.w1-d.w0)*smooth((hr+.5-8)/9))*ex, sw=d.sw*ex;
+    var ht=height(hr+.5,di,hb);
+    var s="go";
+    if(w>19||sw>1.6)s="no";else if(w>15||sw>1.2)s="maybe";
+    if(ht<hb.min-0.4)s="no";else if(ht<hb.min&&s==="go")s="maybe";
+    return {s:s,w:w,sw:sw,ht:ht,low:ht<hb.min};
+  }
+  function day(di,hb){
+    var cells=[];for(var i=0;i<N;i++)cells.push(state(di,H0+i,hb));
+    // best run of go
+    var best=null,run=null;
+    cells.forEach(function(c,i){
+      if(c.s==="go"){ if(!run)run={a:i,b:i}; else run.b=i; if(!best||run.b-run.a>best.b-best.a)best={a:run.a,b:run.b}; }
+      else run=null;
+    });
+    var reason="";
+    var d=days[di];
+    if(!best){
+      var anyMaybe=cells.some(function(c){return c.s==="maybe"});
+      reason=(d.sw*hb.exp>1.6)?"Swell too big for an open boat":(d.w1*hb.exp>19?"Wind too strong":"Conditions not clean");
+      if(anyMaybe) reason="Marginal only. "+reason;
+    }
+    var vs=best?"go":(cells.some(function(c){return c.s==="maybe"})?"maybe":"no");
+    var wmax=Math.round(Math.max.apply(null,cells.map(function(c){return c.w})));
+    var wmin=Math.round(Math.min.apply(null,cells.map(function(c){return c.w})));
+    return {cells:cells,best:best,vs:vs,reason:reason,wmin:wmin,wmax:wmax,sw:d.sw*hb.exp};
+  }
+  function mkCells(cells){
+    return cells.map(function(c,i){
+      var lbl={go:"go",maybe:"marginal",no:"stay in"}[c.s];
+      return '<div class="cell '+c.s+(c.low?' low':'')+'" style="--i:'+i+'" title="'+hh(H0+i)+' '+lbl+'" role="img" aria-label="'+hh(H0+i)+', '+lbl+'"></div>';
+    }).join("");
+  }
+  function axisHtml(){
+    var s="";for(var i=0;i<N;i++){var h=H0+i;s+='<span'+(h%3===1?' class="l"':'')+'>'+(h%3===1?pad(h):"")+'</span>'}
+    return s;
+  }
+  function dateStr(di){
+    var d=new Date();d.setDate(d.getDate()+di);
+    return {long:d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"}),
+            wd:di===0?"Today":d.toLocaleDateString("en-GB",{weekday:"short"}),
+            dm:d.toLocaleDateString("en-GB",{day:"numeric",month:"short"})};
+  }
+  function extremes(hb){
+    var hw=null,lw=null;
+    for(var t=H0-2;t<H0+N+8;t+=0.05){
+      var h=height(t,0,hb),hp=height(t-.05,0,hb),hn=height(t+.05,0,hb);
+      if(t>=4&&h>hp&&h>=hn&&!hw)hw=t;
+      if(t>=4&&h<hp&&h<=hn&&!lw)lw=t;
+    }
+    return {hw:hw,lw:lw};
+  }
+
+  function render(){
+    var hb=harbours.filter(function(h){return h.id===cur})[0];
+    var d0=day(0,hb),dt=dateStr(0);
+    $("[data-harbour]").textContent=hb.name;
+    $("[data-date]").textContent=dt.long;
+    var pill=$("[data-pill]"),big=$("[data-big]"),sub=$("[data-sub]");
+    pill.className="pill "+d0.vs;
+    if(d0.best){
+      var a=H0+d0.best.a,b=H0+d0.best.b+1;
+      big.textContent=hh(a)+"–"+hh(b);
+      pill.textContent="Go";
+      var after=d0.cells[d0.best.b+1];
+      sub.innerHTML="Best window. "+(after?"<b>Be ashore by "+hh(b)+"</b> as conditions turn.":"Holds to the end of the day.")+" Wind "+d0.wmin+" to "+d0.wmax+" kn.";
+    }else if(d0.vs==="maybe"){
+      big.textContent="Marginal";pill.textContent="Think twice";
+      sub.textContent="No clean window today. Only for sheltered water and experienced crews.";
+    }else{
+      big.textContent="Stay in";pill.textContent="No go";
+      sub.textContent=d0.reason+". Not today.";
+    }
+    $("[data-cells]").innerHTML=mkCells(d0.cells);
+    $("[data-axis]").innerHTML=axisHtml();
+    // tide path
+    var pts=[],fill="M0 60 ";
+    for(var i=0;i<=N*4;i++){
+      var hr=H0+i/4,ht=height(hr,0,hb);
+      var x=i/4*10,y=60-(ht/5)*60;
+      pts.push((i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1));
+      fill+="L"+x.toFixed(1)+" "+y.toFixed(1)+" ";
+    }
+    $("[data-tide-line]").setAttribute("d",pts.join(" "));
+    $("[data-tide-fill]").setAttribute("d",fill+"L180 60 Z");
+    var ml=60-(hb.min/5)*60;
+    $("[data-minline]").setAttribute("y1",ml);$("[data-minline]").setAttribute("y2",ml);
+    var nowH=Math.min(Math.max(new Date().getHours(),H0),H0+N-1);
+    var c=d0.cells[nowH-H0];
+    $("[data-f-wind]").innerHTML=Math.round(c.w)+' <span>kn</span>';
+    $("[data-f-swell]").innerHTML=d0.sw.toFixed(1)+' <span>m</span>';
+    var ex=extremes(hb);
+    $("[data-f-hw]").textContent=ex.hw?hh(ex.hw):"--";
+    $("[data-f-lw]").textContent=ex.lw?hh(ex.lw):"--";
+
+    // week
+    $("[data-axis2]").innerHTML=axisHtml();
+    var out="";
+    for(var di=0;di<7;di++){
+      var dd=day(di,hb),ds=dateStr(di);
+      var word=dd.best?hh(H0+dd.best.a)+"–"+hh(H0+dd.best.b+1):(dd.vs==="maybe"?"Marginal":"Stay in");
+      var pl={go:"Go",maybe:"Think twice",no:"No go"}[dd.vs];
+      var why=dd.best?("Wind "+dd.wmin+"–"+dd.wmax+" kn, swell "+dd.sw.toFixed(1)+" m"):dd.reason;
+      out+='<li class="day'+(di===0?' today':'')+'"><div class="d">'+ds.wd+'<small>'+ds.dm+'</small></div>'+
+        '<div class="bar"><div class="cells">'+mkCells(dd.cells)+'</div></div>'+
+        '<div class="txt"><span class="win">'+word+'</span><span class="pill '+dd.vs+'">'+pl+'</span><span class="why">'+why+'</span></div></li>';
+    }
+    $("[data-week]").innerHTML=out;
+
+    // chips
+    $("[data-chips]").innerHTML=harbours.map(function(h){
+      return '<label class="chip"><input type="radio" name="harbour" value="'+h.id+'"'+(h.id===cur?' checked':'')+'><span>'+h.name+(h.id===home?' ★':'')+'</span></label>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="harbour"]'),function(inp){
+      inp.addEventListener("change",function(){cur=inp.value;$("[data-status]").textContent="";render();var r=document.querySelector('input[name="harbour"]:checked');if(r)r.focus()});
+    });
+    var btn=$("[data-save]"),isHome=cur===home;
+    btn.setAttribute("aria-pressed",isHome?"true":"false");
+    btn.textContent=isHome?"Saved as home harbour":"Save as my home harbour";
+    var hn=harbours.filter(function(h){return h.id===home})[0];
+    $("[data-home-name]").textContent=hn?hn.name:"Not saved yet";
+    $("[data-home-note]").textContent=hn?"Tidewell opens on "+hn.name+" every time, on this phone.":"Choose a harbour and press save. Tidewell will open on it every time.";
+  }
+  $("[data-save]").addEventListener("click",function(){
+    var st=$("[data-status]");
+    if(home===cur){
+      home=null;try{localStorage.removeItem(KEY)}catch(e){}
+      st.textContent="Removed.";
+    }else{
+      home=cur;
+      try{localStorage.setItem(KEY,home);st.textContent="Saved on this phone."}catch(e){st.textContent="Could not save. Private browsing may block it."}
+    }
+    render();
+  });
+  $("[data-gototop]").addEventListener("click",function(e){e.preventDefault();document.getElementById("today").scrollIntoView();var r=document.querySelector('input[name="harbour"]:checked');if(r)r.focus()});
+  render();
+})();
+</script>
+<noscript><p style="padding:16px;text-align:center;color:#ffb35c">Tidewell needs JavaScript to show today's windows.</p></noscript>
+</body>
+</html>

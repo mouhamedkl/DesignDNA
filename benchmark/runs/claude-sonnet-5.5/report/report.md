@@ -6,6 +6,7 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 |---|---|---|---|---|---|---|
 | baseline | 8 | **0.60** | 0.92 | 0.11 | 0.78 | **1.50** |
 | design-dna | 8 | **0.56** | 0.90 | 0.11 | 0.66 | **0.50** |
+| design-dna-v2 | 8 | **0.45** | 0.88 | 0.13 | 0.34 | **0.88** |
 
 ## Generic patterns (share of pages)
 
@@ -13,6 +14,7 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 |---|---|---|---|---|---|
 | baseline | 25% | 13% | 75% | 38% | 0% |
 | design-dna | 0% | 13% | 38% | 0% | 0% |
+| design-dna-v2 | 13% | 38% | 38% | 0% | 0% |
 
 ## Pages
 
@@ -127,4 +129,60 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 
 - Fonts: Hanken Grotesk, DM Mono, Instrument Serif
 - Generic patterns: none
+
+### design-dna-v2 / climbing-gym
+
+![design-dna-v2 climbing-gym](design-dna-v2--climbing-gym.png)
+
+- Fonts: Barlow, Big Shoulders Display, JetBrains Mono
+- Generic patterns: none
+
+### design-dna-v2 / horror-podcast
+
+![design-dna-v2 horror-podcast](design-dna-v2--horror-podcast.png)
+
+- Fonts: Hanken Grotesk, Big Shoulders Display, IBM Plex Mono
+- Generic patterns: gradient-background
+
+### design-dna-v2 / invoice-reconcile
+
+![design-dna-v2 invoice-reconcile](design-dna-v2--invoice-reconcile.png)
+
+- Fonts: Public Sans, Barlow Condensed, IBM Plex Mono
+- Generic patterns: none
+
+### design-dna-v2 / kids-coding
+
+![design-dna-v2 kids-coding](design-dna-v2--kids-coding.png)
+
+- Fonts: Lexend, Bricolage Grotesque
+- Generic patterns: card-row
+
+### design-dna-v2 / recycling-schedule
+
+![design-dna-v2 recycling-schedule](design-dna-v2--recycling-schedule.png)
+
+- Fonts: Atkinson Hyperlegible, Barlow Condensed
+- Generic patterns: centered-hero, card-row
+
+### design-dna-v2 / seed-library
+
+![design-dna-v2 seed-library](design-dna-v2--seed-library.png)
+
+- Fonts: Atkinson Hyperlegible, Bricolage Grotesque
+- Generic patterns: card-row
+
+### design-dna-v2 / tide-tables
+
+![design-dna-v2 tide-tables](design-dna-v2--tide-tables.png)
+
+- Fonts: Atkinson Hyperlegible, Barlow Condensed
+- Generic patterns: gradient-background
+
+### design-dna-v2 / watch-atelier
+
+![design-dna-v2 watch-atelier](design-dna-v2--watch-atelier.png)
+
+- Fonts: Hanken Grotesk, Archivo, IBM Plex Mono
+- Generic patterns: gradient-background
 

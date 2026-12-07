@@ -3,10 +3,10 @@
     {
       "condition": "baseline",
       "pages": 8,
-      "diversity": 0.6017693110486159,
+      "diversity": 0.601771937099036,
       "fontDiversity": 0.9166666666666667,
       "colorDiversity": 0.10501797341195393,
-      "layoutDiversity": 0.783623293067227,
+      "layoutDiversity": 0.7836311712184875,
       "genericPerPage": 1.5,
       "patternRates": {
         "centered-hero": 0.25,
@@ -19,14 +19,30 @@
     {
       "condition": "design-dna",
       "pages": 8,
-      "diversity": 0.5594404715511221,
+      "diversity": 0.559521005893894,
       "fontDiversity": 0.9047619047619051,
-      "colorDiversity": 0.11167400568978052,
-      "layoutDiversity": 0.6618855042016808,
+      "colorDiversity": 0.11167401207944065,
+      "layoutDiversity": 0.6621271008403361,
       "genericPerPage": 0.5,
       "patternRates": {
         "centered-hero": 0,
         "gradient-background": 0.125,
+        "card-row": 0.375,
+        "default-font": 0,
+        "purple-blue": 0
+      }
+    },
+    {
+      "condition": "design-dna-v2",
+      "pages": 8,
+      "diversity": 0.45069711411443936,
+      "fontDiversity": 0.880952380952381,
+      "colorDiversity": 0.13342625130690347,
+      "layoutDiversity": 0.33771271008403364,
+      "genericPerPage": 0.875,
+      "patternRates": {
+        "centered-hero": 0.125,
+        "gradient-background": 0.375,
         "card-row": 0.375,
         "default-font": 0,
         "purple-blue": 0
@@ -676,7 +692,7 @@
               218,
               201
             ],
-            "weight": 0.41907951679092087
+            "weight": 0.41907897781551295
           },
           {
             "rgb": [
@@ -684,7 +700,7 @@
               20,
               15
             ],
-            "weight": 0.34869243542834577
+            "weight": 0.3486919839785234
           },
           {
             "rgb": [
@@ -692,7 +708,7 @@
               234,
               224
             ],
-            "weight": 0.12936745125096957
+            "weight": 0.12936728375977402
           },
           {
             "rgb": [
@@ -700,7 +716,7 @@
               50,
               14
             ],
-            "weight": 0.03565542723367931
+            "weight": 0.03565551409215915
           },
           {
             "rgb": [
@@ -708,7 +724,7 @@
               236,
               220
             ],
-            "weight": 0.01645564149940793
+            "weight": 0.016455620194396187
           },
           {
             "rgb": [
@@ -716,7 +732,7 @@
               255,
               255
             ],
-            "weight": 0.01159955836828535
+            "weight": 0.01159954335041277
           }
         ],
         "patterns": {
@@ -756,7 +772,7 @@
               14,
               11
             ],
-            "weight": 0.30348094543566373
+            "weight": 0.30348095060355923
           },
           {
             "rgb": [
@@ -764,7 +780,7 @@
               227,
               208
             ],
-            "weight": 0.15315729557469093
+            "weight": 0.15315729818276538
           },
           {
             "rgb": [
@@ -772,7 +788,7 @@
               18,
               13
             ],
-            "weight": 0.1376287581462175
+            "weight": 0.13762876048986064
           },
           {
             "rgb": [
@@ -780,7 +796,7 @@
               25,
               19
             ],
-            "weight": 0.12097744645335812
+            "weight": 0.12097744851345055
           },
           {
             "rgb": [
@@ -788,7 +804,7 @@
               26,
               23
             ],
-            "weight": 0.05772746097733074
+            "weight": 0.05772746196035616
           },
           {
             "rgb": [
@@ -796,7 +812,7 @@
               163,
               143
             ],
-            "weight": 0.057520472736021795
+            "weight": 0.05752047371552248
           }
         ],
         "patterns": {
@@ -1277,6 +1293,627 @@
       },
       "patterns": [],
       "screenshot": "design-dna--watch-atelier.png"
+    },
+    {
+      "condition": "design-dna-v2",
+      "brief": "climbing-gym",
+      "file": "design-dna-v2/climbing-gym/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Barlow",
+            "weight": 0.7917598211434047
+          },
+          {
+            "family": "Big Shoulders Display",
+            "weight": 0.2072820185244331
+          },
+          {
+            "family": "JetBrains Mono",
+            "weight": 0.0009581603321622484
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              243,
+              240,
+              232
+            ],
+            "weight": 0.39159187889049335
+          },
+          {
+            "rgb": [
+              15,
+              24,
+              41
+            ],
+            "weight": 0.28234587906284014
+          },
+          {
+            "rgb": [
+              25,
+              36,
+              64
+            ],
+            "weight": 0.239833076140081
+          },
+          {
+            "rgb": [
+              169,
+              179,
+              201
+            ],
+            "weight": 0.036531255236548786
+          },
+          {
+            "rgb": [
+              255,
+              210,
+              63
+            ],
+            "weight": 0.010261795371379423
+          },
+          {
+            "rgb": [
+              255,
+              91,
+              31
+            ],
+            "weight": 0.007772239690619981
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": false
+        }
+      },
+      "patterns": [],
+      "screenshot": "design-dna-v2--climbing-gym.png"
+    },
+    {
+      "condition": "design-dna-v2",
+      "brief": "horror-podcast",
+      "file": "design-dna-v2/horror-podcast/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Hanken Grotesk",
+            "weight": 0.8142635658914729
+          },
+          {
+            "family": "Big Shoulders Display",
+            "weight": 0.18325581395348836
+          },
+          {
+            "family": "IBM Plex Mono",
+            "weight": 0.00248062015503876
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              20,
+              29,
+              26
+            ],
+            "weight": 0.3081463230024101
+          },
+          {
+            "rgb": [
+              11,
+              17,
+              15
+            ],
+            "weight": 0.25342252643186225
+          },
+          {
+            "rgb": [
+              233,
+              229,
+              216
+            ],
+            "weight": 0.2090773166429999
+          },
+          {
+            "rgb": [
+              151,
+              168,
+              159
+            ],
+            "weight": 0.13764063233266333
+          },
+          {
+            "rgb": [
+              255,
+              161,
+              61
+            ],
+            "weight": 0.08872386647799964
+          },
+          {
+            "rgb": [
+              21,
+              13,
+              2
+            ],
+            "weight": 0.0019021744285940073
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": true,
+          "cardRow": false
+        }
+      },
+      "patterns": [
+        "gradient-background"
+      ],
+      "screenshot": "design-dna-v2--horror-podcast.png"
+    },
+    {
+      "condition": "design-dna-v2",
+      "brief": "invoice-reconcile",
+      "file": "design-dna-v2/invoice-reconcile/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Public Sans",
+            "weight": 0.76001001001001
+          },
+          {
+            "family": "Barlow Condensed",
+            "weight": 0.1831831831831832
+          },
+          {
+            "family": "IBM Plex Mono",
+            "weight": 0.05680680680680681
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              24,
+              33,
+              28
+            ],
+            "weight": 0.3200170766118451
+          },
+          {
+            "rgb": [
+              255,
+              184,
+              28
+            ],
+            "weight": 0.23622594137463876
+          },
+          {
+            "rgb": [
+              15,
+              21,
+              18
+            ],
+            "weight": 0.21998474653508682
+          },
+          {
+            "rgb": [
+              238,
+              242,
+              236
+            ],
+            "weight": 0.12021211431579869
+          },
+          {
+            "rgb": [
+              163,
+              176,
+              166
+            ],
+            "weight": 0.05204057654346722
+          },
+          {
+            "rgb": [
+              42,
+              54,
+              47
+            ],
+            "weight": 0.03034469315446869
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": false
+        }
+      },
+      "patterns": [],
+      "screenshot": "design-dna-v2--invoice-reconcile.png"
+    },
+    {
+      "condition": "design-dna-v2",
+      "brief": "kids-coding",
+      "file": "design-dna-v2/kids-coding/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Lexend",
+            "weight": 0.9055834378920954
+          },
+          {
+            "family": "Bricolage Grotesque",
+            "weight": 0.09441656210790464
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              19,
+              83,
+              80
+            ],
+            "weight": 0.5053178325668163
+          },
+          {
+            "rgb": [
+              11,
+              56,
+              55
+            ],
+            "weight": 0.26200512228816797
+          },
+          {
+            "rgb": [
+              251,
+              247,
+              238
+            ],
+            "weight": 0.10117659716443718
+          },
+          {
+            "rgb": [
+              189,
+              219,
+              212
+            ],
+            "weight": 0.10004406647638081
+          },
+          {
+            "rgb": [
+              255,
+              210,
+              63
+            ],
+            "weight": 0.030384994665508425
+          },
+          {
+            "rgb": [
+              255,
+              122,
+              102
+            ],
+            "weight": 0.0005356934193447097
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": true
+        }
+      },
+      "patterns": [
+        "card-row"
+      ],
+      "screenshot": "design-dna-v2--kids-coding.png"
+    },
+    {
+      "condition": "design-dna-v2",
+      "brief": "recycling-schedule",
+      "file": "design-dna-v2/recycling-schedule/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Atkinson Hyperlegible",
+            "weight": 0.7707567964731815
+          },
+          {
+            "family": "Barlow Condensed",
+            "weight": 0.2292432035268185
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              25,
+              43,
+              62
+            ],
+            "weight": 0.5802640675423419
+          },
+          {
+            "rgb": [
+              15,
+              28,
+              42
+            ],
+            "weight": 0.16916976463136818
+          },
+          {
+            "rgb": [
+              245,
+              243,
+              236
+            ],
+            "weight": 0.126191393812274
+          },
+          {
+            "rgb": [
+              180,
+              194,
+              208
+            ],
+            "weight": 0.05977531566437408
+          },
+          {
+            "rgb": [
+              255,
+              210,
+              63
+            ],
+            "weight": 0.0239384390956222
+          },
+          {
+            "rgb": [
+              76,
+              196,
+              122
+            ],
+            "weight": 0.014766073743093305
+          }
+        ],
+        "patterns": {
+          "centeredHero": true,
+          "gradientBackground": false,
+          "cardRow": true
+        }
+      },
+      "patterns": [
+        "centered-hero",
+        "card-row"
+      ],
+      "screenshot": "design-dna-v2--recycling-schedule.png"
+    },
+    {
+      "condition": "design-dna-v2",
+      "brief": "seed-library",
+      "file": "design-dna-v2/seed-library/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Atkinson Hyperlegible",
+            "weight": 0.849645390070922
+          },
+          {
+            "family": "Bricolage Grotesque",
+            "weight": 0.150354609929078
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              42,
+              34,
+              27
+            ],
+            "weight": 0.23732091001627142
+          },
+          {
+            "rgb": [
+              185,
+              224,
+              76
+            ],
+            "weight": 0.2250522760486766
+          },
+          {
+            "rgb": [
+              75,
+              31,
+              78
+            ],
+            "weight": 0.1670166237886027
+          },
+          {
+            "rgb": [
+              242,
+              236,
+              224
+            ],
+            "weight": 0.16453240456843982
+          },
+          {
+            "rgb": [
+              28,
+              23,
+              19
+            ],
+            "weight": 0.14128404961498686
+          },
+          {
+            "rgb": [
+              201,
+              187,
+              166
+            ],
+            "weight": 0.018012006190788063
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": true
+        }
+      },
+      "patterns": [
+        "card-row"
+      ],
+      "screenshot": "design-dna-v2--seed-library.png"
+    },
+    {
+      "condition": "design-dna-v2",
+      "brief": "tide-tables",
+      "file": "design-dna-v2/tide-tables/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Atkinson Hyperlegible",
+            "weight": 0.8858603066439523
+          },
+          {
+            "family": "Barlow Condensed",
+            "weight": 0.1141396933560477
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              16,
+              39,
+              47
+            ],
+            "weight": 0.34234060727570575
+          },
+          {
+            "rgb": [
+              8,
+              22,
+              29
+            ],
+            "weight": 0.2202555973556831
+          },
+          {
+            "rgb": [
+              238,
+              244,
+              241
+            ],
+            "weight": 0.16038481018381787
+          },
+          {
+            "rgb": [
+              255,
+              179,
+              92
+            ],
+            "weight": 0.07981811956550468
+          },
+          {
+            "rgb": [
+              157,
+              181,
+              184
+            ],
+            "weight": 0.049253595230783424
+          },
+          {
+            "rgb": [
+              11,
+              31,
+              40
+            ],
+            "weight": 0.0455010063731422
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": true,
+          "cardRow": false
+        }
+      },
+      "patterns": [
+        "gradient-background"
+      ],
+      "screenshot": "design-dna-v2--tide-tables.png"
+    },
+    {
+      "condition": "design-dna-v2",
+      "brief": "watch-atelier",
+      "file": "design-dna-v2/watch-atelier/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Hanken Grotesk",
+            "weight": 0.817955629276384
+          },
+          {
+            "family": "Archivo",
+            "weight": 0.15011403690648972
+          },
+          {
+            "family": "IBM Plex Mono",
+            "weight": 0.03193033381712627
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              21,
+              31,
+              28
+            ],
+            "weight": 0.4147580476769804
+          },
+          {
+            "rgb": [
+              12,
+              18,
+              16
+            ],
+            "weight": 0.2512170455956535
+          },
+          {
+            "rgb": [
+              232,
+              235,
+              226
+            ],
+            "weight": 0.15005753209302433
+          },
+          {
+            "rgb": [
+              152,
+              167,
+              159
+            ],
+            "weight": 0.07047781309626686
+          },
+          {
+            "rgb": [
+              34,
+              48,
+              43
+            ],
+            "weight": 0.04320267158451076
+          },
+          {
+            "rgb": [
+              10,
+              15,
+              13
+            ],
+            "weight": 0.04320267158451076
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": true,
+          "cardRow": false
+        }
+      },
+      "patterns": [
+        "gradient-background"
+      ],
+      "screenshot": "design-dna-v2--watch-atelier.png"
     }
   ]
 }

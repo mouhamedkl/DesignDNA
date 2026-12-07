@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally | Invoice reconciliation for accounting firms</title>
+<meta name="description" content="Tally matches bank transactions to invoices across hundreds of client books and flags only the mismatches. Fast, auditable, built for firms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --panel-black:#0f1512; --panel-raised:#18211c; --panel-line:#2a362f;
+  --signal-white:#eef2ec; --gray-sage:#a3b0a6;
+  --amber:#ffb81c; --cleared:#5ad18a; --flag:#ff6a4d;
+  --font-display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --font-body:"Public Sans",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:104px;
+  --radius:2px; --flip:260ms;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--panel-black);color:var(--signal-white);font:400 17px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;background:var(--amber);color:var(--panel-black);padding:8px 16px;z-index:10}
+.skip:focus{left:8px;top:8px}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:.95;letter-spacing:-.005em}
+h1{font-size:clamp(3.4rem,9vw,7.2rem)}
+h2{font-size:clamp(2.4rem,5.4vw,4.2rem)}
+h3{font-size:1.6rem;line-height:1.05}
+.mono{font-family:var(--font-mono)}
+.muted{color:var(--gray-sage)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 1rem/1 var(--font-body);padding:16px 24px;border-radius:var(--radius);text-decoration:none;border:2px solid var(--amber);background:var(--amber);color:var(--panel-black);cursor:pointer;min-height:52px;transition:transform .15s,background .15s}
+.btn:hover{background:#ffc94d;border-color:#ffc94d}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--signal-white);border-color:var(--panel-line)}
+.btn.ghost:hover{border-color:var(--signal-white);background:transparent}
+
+/* header */
+header.top{border-bottom:1px solid var(--panel-line);position:sticky;top:0;background:rgba(15,21,18,.94);backdrop-filter:blur(6px);z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{font-family:var(--font-display);font-weight:700;font-size:2rem;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:.01em}
+.logo i{display:grid;grid-template-columns:repeat(4,5px);gap:3px;align-items:end;height:22px}
+.logo i b{display:block;background:var(--amber);width:5px}
+.logo i b:nth-child(1){height:22px}.logo i b:nth-child(2){height:22px}.logo i b:nth-child(3){height:22px}.logo i b:nth-child(4){height:22px;transform:none;position:relative}
+.logo i b:nth-child(4){background:linear-gradient(135deg,transparent 46%,var(--panel-black) 46% 54%,transparent 54%),var(--amber)}
+nav ul{display:flex;gap:32px;list-style:none;padding:0}
+nav a{text-decoration:none;color:var(--gray-sage);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--signal-white)}
+.top .btn{padding:10px 18px;min-height:44px;font-size:.95rem}
+
+/* hero */
+.hero{padding:var(--s6) 0 var(--s5)}
+.hero-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5);align-items:end}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{font-size:1.25rem;max-width:34ch;color:var(--signal-white)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s4)}
+.hero .note{margin-top:var(--s3);font-size:.9rem}
+
+/* board */
+.board{margin-top:var(--s6);background:var(--panel-raised);border:1px solid var(--panel-line);border-radius:var(--radius)}
+.board-head{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;padding:14px 20px;border-bottom:2px solid var(--amber)}
+.board-head h2{font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;line-height:1}
+.counts{display:flex;gap:24px;font-family:var(--font-mono);font-size:.9rem}
+.counts b{font-weight:500}
+.c-ok{color:var(--cleared)}.c-bad{color:var(--flag)}.c-wait{color:var(--amber)}
+table{width:100%;border-collapse:collapse}
+.board th{font:600 .8rem/1 var(--font-body);color:var(--gray-sage);text-align:left;padding:12px 20px;letter-spacing:.06em;text-transform:uppercase}
+.board td{padding:14px 20px;border-top:1px solid var(--panel-line);font-size:1rem;vertical-align:middle}
+.board td.num,.board th.num{text-align:right}
+.board td.num{font-family:var(--font-mono);font-size:.95rem}
+.client{font-family:var(--font-display);font-weight:600;font-size:1.4rem;line-height:1;letter-spacing:.02em}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-display);font-weight:700;font-size:1.25rem;letter-spacing:.08em;min-width:152px;padding:6px 12px;background:#0b100d;border-radius:var(--radius);border-left:6px solid var(--amber);color:var(--amber);perspective:300px}
+.status span{display:inline-block;transform-origin:50% 100%}
+.status[data-s="ok"]{border-color:var(--cleared);color:var(--cleared)}
+.status[data-s="bad"]{border-color:var(--flag);color:var(--flag)}
+.status.flip span{animation:flip var(--flip) ease-in}
+@keyframes flip{0%{transform:rotateX(0)}50%{transform:rotateX(-90deg);opacity:.2}51%{transform:rotateX(90deg)}100%{transform:rotateX(0)}}
+.board-foot{padding:12px 20px;border-top:1px solid var(--panel-line);font-size:.9rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* speed */
+section{padding:var(--s7) 0}
+.sec-head{display:grid;grid-template-columns:5fr 7fr;gap:var(--s5);align-items:end;margin-bottom:var(--s6)}
+.sec-head p{max-width:52ch}
+.platforms{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--amber)}
+.plat{padding:var(--s4) var(--s4) var(--s4) 0;border-right:1px solid var(--panel-line)}
+.plat+.plat{padding-left:var(--s4)}
+.plat:last-child{border-right:0}
+.fig{font-family:var(--font-display);font-weight:700;font-size:clamp(5rem,12vw,9.5rem);line-height:.85;color:var(--amber);letter-spacing:-.02em}
+.fig small{font-size:.35em;letter-spacing:0;margin-left:6px;color:var(--signal-white)}
+.plat h3{margin:var(--s3) 0 var(--s2)}
+.plat p{color:var(--gray-sage);max-width:30ch}
+.fine{margin-top:var(--s4);font-size:.85rem;color:var(--gray-sage)}
+
+/* diff */
+.split{display:grid;grid-template-columns:5fr 7fr;gap:var(--s6);align-items:start}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;padding:var(--s3) 0;border-top:1px solid var(--panel-line)}
+.steps li::before{content:counter(s);font-family:var(--font-display);font-weight:700;font-size:2.4rem;line-height:1;color:var(--amber)}
+.steps h3{margin-bottom:6px}
+.steps p{color:var(--gray-sage)}
+.case{background:var(--panel-raised);border:1px solid var(--panel-line);border-radius:var(--radius)}
+.case-top{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--panel-line);font-size:.9rem;flex-wrap:wrap;gap:8px}
+.case-top .tag{font-family:var(--font-display);font-weight:700;letter-spacing:.08em;font-size:1.1rem;color:var(--flag)}
+.pair{padding:20px;font-family:var(--font-mono);font-size:.95rem;display:grid;gap:10px}
+.line{display:grid;grid-template-columns:84px 1fr auto;gap:12px;padding:12px 14px;background:#0b100d;border-radius:var(--radius);align-items:baseline}
+.line .k{font-family:var(--font-body);font-size:.8rem;color:var(--gray-sage);text-transform:uppercase;letter-spacing:.06em}
+.line .v{overflow-wrap:anywhere}
+.d{color:var(--flag);background:rgba(255,106,77,.14);font-weight:500;padding:0 2px;border-bottom:2px solid var(--flag)}
+.why{padding:0 20px 20px;display:grid;gap:12px}
+.why p{font-size:.95rem}
+.why strong{color:var(--signal-white)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.acts button{font:600 .9rem var(--font-body);padding:10px 16px;border-radius:var(--radius);border:1px solid var(--panel-line);background:transparent;color:var(--signal-white);cursor:pointer;min-height:44px}
+.acts button:hover{border-color:var(--signal-white)}
+.acts button.primary{background:var(--cleared);border-color:var(--cleared);color:var(--panel-black)}
+kbd{font-family:var(--font-mono);font-size:.8rem;border:1px solid var(--gray-sage);border-bottom-width:3px;border-radius:3px;padding:1px 6px;margin-left:6px;color:inherit}
+.result{min-height:1.5em;color:var(--cleared);font-size:.95rem}
+
+/* bookkeeper */
+.keys{background:var(--panel-raised);border-block:1px solid var(--panel-line)}
+.keys-grid{display:grid;grid-template-columns:7fr 5fr;gap:var(--s6);align-items:center}
+.keylist{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--panel-line);border:1px solid var(--panel-line)}
+.keylist div{background:var(--panel-black);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.keylist kbd{align-self:flex-start;margin:0;font-size:1rem;padding:4px 12px}
+.keylist span{color:var(--gray-sage);font-size:.95rem}
+
+/* trust */
+.trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s5) var(--s6)}
+.t{display:grid;grid-template-columns:12px 1fr;gap:20px}
+.t::before{content:"";background:var(--cleared);border-radius:1px}
+.t h3{margin-bottom:8px}
+.t p{color:var(--gray-sage);max-width:46ch}
+.quote{margin-top:var(--s6);border-top:1px solid var(--panel-line);padding-top:var(--s5);display:grid;grid-template-columns:5fr 7fr;gap:var(--s5)}
+blockquote{font-family:var(--font-display);font-weight:600;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.05}
+.quote cite{font-style:normal;color:var(--gray-sage);font-size:.95rem;display:block;margin-top:var(--s3)}
+
+/* demo */
+.demo{background:var(--amber);color:var(--panel-black)}
+.demo-grid{display:grid;grid-template-columns:6fr 6fr;gap:var(--s6);align-items:start}
+.demo h2{color:var(--panel-black)}
+.demo p{font-size:1.1rem;max-width:40ch;margin-top:var(--s3)}
+.demo ul{margin-top:var(--s4);padding-left:20px;display:grid;gap:6px;font-weight:500}
+form{background:var(--panel-black);color:var(--signal-white);padding:var(--s4);border-radius:var(--radius);display:grid;gap:var(--s3)}
+fieldset{border:0;padding:0;display:grid;gap:8px}
+legend,label{font-weight:600;font-size:.9rem}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot input{position:absolute;opacity:0;pointer-events:none}
+.slot span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;border:1px solid var(--panel-line);border-radius:var(--radius);cursor:pointer;font-family:var(--font-mono);font-size:.9rem;padding:8px;text-align:center}
+.slot span b{font-family:var(--font-display);font-size:1.3rem;letter-spacing:.04em;font-weight:700}
+.slot input:checked+span{background:var(--amber);color:var(--panel-black);border-color:var(--amber)}
+.slot input:focus-visible+span{outline:3px solid var(--amber);outline-offset:3px}
+.slot span:hover{border-color:var(--signal-white)}
+.slot input:checked+span:hover{border-color:var(--amber)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.f{display:grid;gap:6px}
+input[type=text],input[type=email],select{font:400 1rem var(--font-body);color:var(--signal-white);background:var(--panel-raised);border:1px solid var(--gray-sage);border-radius:var(--radius);padding:12px;min-height:48px;width:100%}
+form .btn{width:100%;justify-content:center}
+.confirm{display:none;font-weight:600;color:var(--cleared);padding:12px;border:1px solid var(--cleared);border-radius:var(--radius)}
+.confirm.show{display:block}
+.hint{font-size:.85rem;color:var(--gray-sage)}
+
+footer{padding:var(--s5) 0;font-size:.9rem;color:var(--gray-sage)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{margin-left:20px}
+
+@media (max-width:900px){
+  .hero-grid,.sec-head,.split,.keys-grid,.quote,.demo-grid{grid-template-columns:1fr}
+  .platforms{grid-template-columns:1fr}
+  .plat,.plat+.plat{padding:var(--s4) 0;border-right:0;border-bottom:1px solid var(--panel-line)}
+  .trust-grid{grid-template-columns:1fr}
+  nav{display:none}
+  section{padding:var(--s6) 0}
+  .col-vol,.col-last{display:none}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 32px)}
+  .board th,.board td{padding:12px}
+  .col-bank{display:none}
+  .status{min-width:0;font-size:1.05rem}
+  .slots{grid-template-columns:repeat(2,1fr)}
+  .fields,.keylist{grid-template-columns:1fr}
+  .line{grid-template-columns:1fr}
+  .counts{gap:14px;font-size:.8rem}
+  footer a{margin:0 16px 0 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .status.flip span{animation:none}
+  .btn{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Tally home"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>Tally</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#speed">Speed</a></li>
+      <li><a href="#matching">How it matches</a></li>
+      <li><a href="#daily">Daily work</a></li>
+      <li><a href="#trust">Trust</a></li>
+    </ul></nav>
+    <a class="btn" href="#demo">Book a demo</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1>400 clients. <em>Only the ones that need you.</em></h1>
+      <div>
+        <p class="lead">Tally matches every bank transaction to its invoice, across every client book, and puts only the mismatches in front of your bookkeepers.</p>
+        <div class="cta">
+          <a class="btn" href="#demo">Book a 30-minute demo</a>
+          <a class="btn ghost" href="#matching">See a mismatch caught</a>
+        </div>
+        <p class="note muted">Connects to your clients' existing bank feeds and ledgers. Nothing is posted without a bookkeeper's approval.</p>
+      </div>
+    </div>
+
+    <div class="board" role="region" aria-label="Example firm status board">
+      <div class="board-head">
+        <h2>Month-end board, 31 Oct</h2>
+        <div class="counts" aria-live="polite">
+          <span class="c-ok"><b id="n-ok">0</b> on time</span>
+          <span class="c-bad"><b id="n-bad">0</b> to check</span>
+          <span class="c-wait"><b id="n-wait">0</b> matching</span>
+        </div>
+      </div>
+      <table>
+        <caption class="sr" style="position:absolute;left:-999px">Sample clients with reconciliation status</caption>
+        <thead><tr><th scope="col">Client</th><th scope="col" class="col-bank">Bank feed</th><th scope="col" class="num col-vol">Transactions</th><th scope="col" class="num col-last">Open items</th><th scope="col">Status</th></tr></thead>
+        <tbody id="rows">
+          <tr data-s="ok"><td class="client">Harbour Street Bakery</td><td class="col-bank muted">Monzo Business</td><td class="num col-vol">312</td><td class="num col-last">0</td><td><div class="status" data-s="ok"><span>ON TIME</span></div></td></tr>
+          <tr data-s="bad"><td class="client">Okafor &amp; Daughters Plumbing</td><td class="col-bank muted">Barclays</td><td class="num col-vol">487</td><td class="num col-last">3</td><td><div class="status" data-s="bad"><span>CHECK 3</span></div></td></tr>
+          <tr data-s="ok"><td class="client">Lumen Physio Clinic</td><td class="col-bank muted">Starling</td><td class="num col-vol">204</td><td class="num col-last">0</td><td><div class="status" data-s="ok"><span>ON TIME</span></div></td></tr>
+          <tr data-s="ok"><td class="client">Pemberton Print Co.</td><td class="col-bank muted">NatWest</td><td class="num col-vol">731</td><td class="num col-last">0</td><td><div class="status" data-s="ok"><span>ON TIME</span></div></td></tr>
+          <tr data-s="bad"><td class="client">Verde Landscaping Ltd</td><td class="col-bank muted">HSBC</td><td class="num col-vol">268</td><td class="num col-last">1</td><td><div class="status" data-s="bad"><span>CHECK 1</span></div></td></tr>
+          <tr data-s="ok"><td class="client">Tideway Dental</td><td class="col-bank muted">Lloyds</td><td class="num col-vol">559</td><td class="num col-last">0</td><td><div class="status" data-s="ok"><span>ON TIME</span></div></td></tr>
+          <tr data-s="wait"><td class="client">Marlowe Interiors</td><td class="col-bank muted">Revolut Business</td><td class="num col-vol">143</td><td class="num col-last">&ndash;</td><td><div class="status" data-s="wait"><span>MATCHING</span></div></td></tr>
+        </tbody>
+      </table>
+      <div class="board-foot muted"><span>Illustrative data. Sorted so exceptions rise to the top in the product.</span><span class="mono">Last sync 06:02</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="speed">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Built to be the fastest thing in the room.</h2>
+      <p class="muted">Your bookkeepers open Tally hundreds of times a week. Every screen is designed for the person who has done this for six hours already: no spinners between actions, no hunting for the exception.</p>
+    </div>
+    <div class="platforms">
+      <div class="plat"><div class="fig">94<small>%</small></div><h3>Matched with no touch</h3><p>Typical auto-match rate on a client with clean invoice references.</p></div>
+      <div class="plat"><div class="fig">8<small>sec</small></div><h3>To reconcile a month</h3><p>Median engine run for a client with 500 transactions.</p></div>
+      <div class="plat"><div class="fig">1<small>click</small></div><h3>From flag to decision</h3><p>Every mismatch shows its evidence inline. Approve, split, or reject.</p></div>
+    </div>
+    <p class="fine">Figures are typical results from pilot firms and vary with data quality.</p>
+  </div>
+</section>
+
+<section id="matching" style="padding-top:0">
+  <div class="wrap split">
+    <div>
+      <h2>A mismatch, explained in two lines.</h2>
+      <ol class="steps" style="margin-top:var(--s5)">
+        <li><div><h3>Match</h3><p>Amount, date window, payer name, and reference are scored together, not one rule at a time.</p></div></li>
+        <li><div><h3>Flag</h3><p>Anything below your firm's confidence threshold is held, with the exact characters that differ marked.</p></div></li>
+        <li><div><h3>Decide</h3><p>A bookkeeper confirms. The decision and the reason are written to the audit log.</p></div></li>
+      </ol>
+    </div>
+    <div class="case" aria-labelledby="case-t">
+      <div class="case-top"><span id="case-t">Okafor &amp; Daughters Plumbing, item 1 of 3</span><span class="tag" id="tag">CHECK</span></div>
+      <div class="pair">
+        <div class="line"><span class="k">Bank</span><span class="v">14 Oct, FPS IN, OKAFOR PLMBG, <span class="d">INV-4821</span></span><span>&pound;1,<span class="d">180</span>.00</span></div>
+        <div class="line"><span class="k">Invoice</span><span class="v">12 Sep, Kestrel Housing, <span class="d">INV-4812</span></span><span>&pound;1,<span class="d">240</span>.00</span></div>
+      </div>
+      <div class="why">
+        <p><strong>Why held:</strong> amount is &pound;60.00 short and the reference differs by one digit. A part-payment of INV-4812 is the likely cause; INV-4821 is a different, unpaid invoice for &pound;1,180.00.</p>
+        <div class="acts">
+          <button class="primary" data-r="Matched to INV-4821 and logged. Next item loaded.">Match to INV-4821 <kbd>Y</kbd></button>
+          <button data-r="Recorded as part-payment of INV-4812, &pound;60.00 left open.">Part-pay INV-4812 <kbd>P</kbd></button>
+          <button data-r="Skipped. Item stays on the board.">Skip <kbd>S</kbd></button>
+        </div>
+        <div class="result" id="result" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="keys" id="daily">
+  <div class="wrap keys-grid">
+    <div>
+      <h2>Made for the person who lives in it.</h2>
+      <p class="muted" style="margin-top:var(--s3);max-width:46ch">Keyboard-first from the inbox to the export. Dense tables, steady layouts, and a dark theme that is easy on the eyes at 4pm on the last day of the month.</p>
+      <p style="margin-top:var(--s3);max-width:46ch">Bookkeepers clear a queue without touching the mouse. Partners see the same board, filtered to their clients.</p>
+    </div>
+    <div class="keylist">
+      <div><kbd>J / K</kbd><span>Next and previous exception</span></div>
+      <div><kbd>Y</kbd><span>Accept the suggested match</span></div>
+      <div><kbd>P</kbd><span>Record as part-payment</span></div>
+      <div><kbd>/</kbd><span>Search any client or reference</span></div>
+      <div><kbd>Z</kbd><span>Undo the last decision</span></div>
+      <div><kbd>G B</kbd><span>Jump to the firm board</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust">
+  <div class="wrap">
+    <div class="sec-head"><h2>Every number can be traced back.</h2><p class="muted">Partners carry the liability for client books. Tally is built so that you can always show what was matched, by whom, and why.</p></div>
+    <div class="trust-grid">
+      <div class="t"><div><h3>Full audit trail</h3><p>Every match, flag, and override is logged with user, time, and reason. Export it for any client in one step.</p></div></div>
+      <div class="t"><div><h3>Read-only by default</h3><p>Bank connections are read-only. Tally never moves money, and nothing posts to a ledger until a person approves.</p></div></div>
+      <div class="t"><div><h3>Client data kept apart</h3><p>Each client book is isolated and encrypted. Roles control which bookkeepers can see which clients.</p></div></div>
+      <div class="t"><div><h3>Reversible decisions</h3><p>Any match can be undone with its history intact, so a mistake at month-end is a two-second fix, not an incident.</p></div></div>
+    </div>
+    <div class="quote">
+      <blockquote>Stop asking whether reconciliation is done. Ask only what is left.</blockquote>
+      <p class="muted" style="align-self:end;max-width:46ch">That is the whole design brief: a board where finished work disappears and exceptions stay, so a partner can read the state of the firm in one look.</p>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="wrap demo-grid">
+    <div>
+      <h2>See your own messiest client reconciled.</h2>
+      <p>Bring one client's bank export and invoices. We will run it live in a 30-minute call, with no slides.</p>
+      <ul><li>Set up with your existing ledger</li><li>Pilot on five clients before you commit</li><li>Onboarding handled by us</li></ul>
+    </div>
+    <form id="form" aria-labelledby="ft">
+      <h3 id="ft">Pick a departure</h3>
+      <fieldset>
+        <legend>Demo time (your local time)</legend>
+        <div class="slots">
+          <label class="slot"><input type="radio" name="slot" value="Tue 09:30" checked><span><b>09:30</b>Tue 8 Dec</span></label>
+          <label class="slot"><input type="radio" name="slot" value="Tue 14:00"><span><b>14:00</b>Tue 8 Dec</span></label>
+          <label class="slot"><input type="radio" name="slot" value="Wed 11:00"><span><b>11:00</b>Wed 9 Dec</span></label>
+          <label class="slot"><input type="radio" name="slot" value="Wed 15:30"><span><b>15:30</b>Wed 9 Dec</span></label>
+          <label class="slot"><input type="radio" name="slot" value="Thu 10:00"><span><b>10:00</b>Thu 10 Dec</span></label>
+          <label class="slot"><input type="radio" name="slot" value="Thu 16:00"><span><b>16:00</b>Thu 10 Dec</span></label>
+        </div>
+      </fieldset>
+      <div class="fields">
+        <div class="f"><label for="name">Name</label><input id="name" type="text" autocomplete="name" required></div>
+        <div class="f"><label for="email">Work email</label><input id="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="firm">Firm</label><input id="firm" type="text" autocomplete="organization" required></div>
+        <div class="f"><label for="size">Clients you manage</label>
+          <select id="size"><option>Under 100</option><option selected>100 to 300</option><option>300 to 800</option><option>800+</option></select></div>
+      </div>
+      <button class="btn" type="submit">Book this demo</button>
+      <div class="confirm" id="confirm" role="status"></div>
+      <p class="hint">We use your details only to arrange the demo.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Tally Software Ltd.</span>
+    <span><a href="#trust">Security</a><a href="#demo">Contact</a><a href="#top">Back to top</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rows=[].slice.call(document.querySelectorAll('#rows tr'));
+  var nOk=document.getElementById('n-ok'),nBad=document.getElementById('n-bad'),nWait=document.getElementById('n-wait');
+  function count(){
+    var ok=0,bad=0,wait=0;
+    rows.forEach(function(r){var s=r.querySelector('.status').dataset.s;if(s==='ok')ok++;else if(s==='bad')bad++;else wait++;});
+    nOk.textContent=ok;nBad.textContent=bad;nWait.textContent=wait;
+  }
+  count();
+  function setStatus(r,s,text){
+    var el=r.querySelector('.status'),sp=el.querySelector('span');
+    if(reduce){el.dataset.s=s;sp.textContent=text;count();return;}
+    el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');
+    setTimeout(function(){el.dataset.s=s;sp.textContent=text;count();},130);
+  }
+  if(!reduce){
+    // start in MATCHING, then resolve like a board updating
+    var finals=rows.map(function(r){var el=r.querySelector('.status');return {s:el.dataset.s,t:el.textContent.trim()};});
+    rows.forEach(function(r){var el=r.querySelector('.status');el.dataset.s='wait';el.querySelector('span').textContent='MATCHING';});
+    count();
+    rows.forEach(function(r,i){
+      if(finals[i].s==='wait')return;
+      setTimeout(function(){setStatus(r,finals[i].s,finals[i].t);},500+i*420);
+    });
+  }
+  // Mismatch demo
+  var res=document.getElementById('result'),tag=document.getElementById('tag');
+  var btns=[].slice.call(document.querySelectorAll('.acts button'));
+  function act(b){res.textContent=b.dataset.r;if(b.classList.contains('primary')||/Recorded/.test(b.dataset.r)){tag.textContent='RESOLVED';tag.style.color='var(--cleared)';}}
+  btns.forEach(function(b){b.addEventListener('click',function(){act(b)});});
+  document.addEventListener('keydown',function(e){
+    if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)||e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key.toLowerCase(),map={y:0,p:1,s:2};
+    if(k in map){act(btns[map[k]]);}
+  });
+  // Form
+  document.getElementById('form').addEventListener('submit',function(e){
+    e.preventDefault();
+    var f=e.target,slot=f.querySelector('input[name=slot]:checked').parentNode.textContent;
+    var c=document.getElementById('confirm');
+    c.textContent='Booked: '+slot.replace(/(\d\d:\d\d)/,'$1 ')+'. A calendar invite is on its way to '+f.email.value+'.';
+    c.classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>
