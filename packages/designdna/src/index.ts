@@ -7,3 +7,14 @@ export {
   type Issue,
   type ValidationResult,
 } from "./validate.js";
+export {
+  initSkill,
+  findSkillSource,
+  agentSkillDirs,
+  agents,
+  isAgent,
+  SKILL_NAME,
+  type Agent,
+  type InitOptions,
+  type InitResult,
+} from "./init.js";

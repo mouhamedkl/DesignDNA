@@ -4,15 +4,19 @@ import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
+import { agents, initSkill, isAgent, type Agent } from "./init.js";
 
 const VERSION = "0.1.0";
 const HELP = `designdna ${VERSION}
 
 Usage:
+  designdna init [dir]            Install the Design DNA skill into a project (default: .)
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
 
 Options:
-  --strict      Treat warnings as errors
+  --agent <name>  init: claude, codex, cursor, gemini or all (repeatable, default: all)
+  --force         init: overwrite an existing skill folder
+  --strict        validate: treat warnings as errors
   -h, --help    Show this help
   -v, --version Show the version
 `;
@@ -31,6 +35,8 @@ export async function run(
     allowPositionals: true,
     options: {
       strict: { type: "boolean", default: false },
+      agent: { type: "string", multiple: true },
+      force: { type: "boolean", default: false },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
     },
@@ -44,6 +50,9 @@ export async function run(
   if (values.help || !command) {
     out.write(HELP);
     return command || values.help ? 0 : 1;
+  }
+  if (command === "init") {
+    return runInit(files, values.agent, values.force, out, err);
   }
   if (command !== "validate") {
     err.write(`Unknown command "${command}"\n\n${HELP}`);
@@ -70,6 +79,39 @@ export async function run(
     for (const w of result.warnings) out.write(`  warning ${w.path}: ${w.message}\n`);
   }
   return failed ? 1 : 0;
+}
+
+function runInit(
+  dirs: string[],
+  agentFlags: string[] | undefined,
+  force: boolean,
+  out: Output,
+  err: Output,
+): number {
+  if (dirs.length > 1) {
+    err.write("init takes at most one project directory\n");
+    return 1;
+  }
+  const requested = (agentFlags ?? ["all"]).flatMap((a) => a.split(",")).map((a) => a.trim().toLowerCase());
+  const selected: Agent[] = [];
+  for (const name of requested) {
+    if (name === "all") selected.push(...agents);
+    else if (isAgent(name)) selected.push(name);
+    else {
+      err.write(`Unknown agent "${name}". Use one of: ${agents.join(", ")}, all\n`);
+      return 1;
+    }
+  }
+
+  const result = initSkill({ projectDir: dirs[0] ?? ".", agents: selected, force });
+  for (const path of result.installed) out.write(`✓ installed ${path}\n`);
+  for (const path of result.skipped) out.write(`- skipped ${path} (already exists, use --force to overwrite)\n`);
+  if (result.installed.length) {
+    out.write(
+      "\nNext: ask your agent to design or redesign the UI. It will create design-dna.md first.\n",
+    );
+  }
+  return 0;
 }
 
 function isMain(): boolean {
