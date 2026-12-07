@@ -1,0 +1,300 @@
+# Design DNA
+
+<p align="center">
+  <strong>Give every AI-built product its own visual identity.</strong>
+</p>
+
+<p align="center">
+  A universal design intelligence toolkit for AI coding agents.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/status-early%20development-orange" />
+  <img src="https://img.shields.io/badge/license-MIT-green" />
+  <img src="https://img.shields.io/badge/focus-Design%20Intelligence-purple" />
+</p>
+
+---
+
+## The Vision
+
+AI has made building websites faster than ever.
+
+But something is happening to the web: more websites are starting to look the same.
+
+Different products. Different companies. Different audiences.
+
+Yet the same layouts, the same hero sections, the same card grids, the same gradients, and the same visual patterns.
+
+AI coding agents are becoming incredibly good at writing frontend code, but they often lack a strong understanding of product identity, visual direction, and intentional design decisions.
+
+**Design DNA aims to change that.**
+
+It is an open-source design intelligence toolkit that helps AI coding agents create distinctive, coherent, and product-specific user interfaces.
+
+Our goal is simple:
+
+**Make AI-generated interfaces more creative, intentional, and visually diverse.**
+
+## The Problem
+
+Most AI-generated interfaces rely heavily on familiar design patterns.
+
+This often results in:
+
+- Generic SaaS layouts.
+- Repetitive hero sections.
+- Predictable card-based interfaces.
+- Overused gradients and visual effects.
+- Weak typography decisions.
+- Little distinction between different product identities.
+- Inconsistent design decisions across pages.
+
+The issue is not that these patterns are inherently bad.
+
+The issue is that they are often selected without understanding why they are appropriate for a particular product.
+
+We believe every product deserves a visual language that reflects its purpose, audience, and personality.
+
+## What Is Design DNA?
+
+Design DNA is a design intelligence layer that works alongside AI coding agents.
+
+Before implementation, it helps the agent understand the product and establish a deliberate visual identity.
+
+Instead of immediately generating components, it encourages a structured design process:
+
+1. Understand the product.
+2. Analyze its users and context.
+3. Explore different art directions.
+4. Establish a distinctive visual identity.
+5. Define a coherent design system.
+6. Guide frontend implementation.
+7. Validate the actual browser output.
+
+The result should not simply be a beautiful website.
+
+It should be a website that looks and feels like its own product.
+
+## Core Principles
+
+### 1. Product Before Pixels
+
+Understand the product before deciding how it should look.
+
+Design decisions must reflect the product's purpose, audience, industry, and user experience.
+
+### 2. Distinctiveness Over Templates
+
+Different products should not automatically inherit the same visual language.
+
+Explore meaningful differences in composition, typography, layout, visual hierarchy, and interaction.
+
+### 3. Art Direction Matters
+
+Design is more than choosing colors and components.
+
+It involves visual storytelling, composition, hierarchy, rhythm, proportion, and personality.
+
+### 4. Consistency Without Repetition
+
+A product should have a recognizable identity across its pages without making every section look identical.
+
+### 5. Quality Over Speed
+
+A distinctive and well-executed interface is more valuable than a generic interface generated in seconds.
+
+### 6. Validate Real Interfaces
+
+Design quality must be evaluated through actual browser output, not just generated code.
+
+### 7. Accessibility Is Part of Design
+
+Good visual design must remain usable, readable, responsive, and accessible.
+
+## The Design DNA Workflow
+
+```text
+       EXISTING PROJECT
+              |
+              v
+      PROJECT DISCOVERY
+              |
+              v
+      PRODUCT UNDERSTANDING
+              |
+              v
+       ART DIRECTION
+              |
+              v
+    VISUAL IDENTITY DEFINITION
+              |
+              v
+       DESIGN DNA SYSTEM
+              |
+              v
+     AI AGENT IMPLEMENTATION
+              |
+              v
+       VISUAL VALIDATION
+              |
+              v
+     DISTINCTIVE USER INTERFACE
+```
+
+## Planned Capabilities
+
+Design DNA is being developed around the following capabilities.
+
+| Capability | Purpose |
+|---|---|
+| Product Intelligence | Understand product context and users |
+| Project Analysis | Understand existing frontend architecture |
+| Art Direction | Explore meaningfully different design approaches |
+| Visual Identity | Establish a unique product identity |
+| Design System Generation | Define typography, colors, layouts, and components |
+| Design Tokens | Generate structured and reusable design tokens |
+| Agent Integration | Work across different AI coding environments |
+| Visual QA | Inspect real browser output and identify design issues |
+| Design Consistency | Preserve design decisions across the project |
+
+These capabilities represent the project vision and roadmap, not a claim that they are already implemented.
+
+## Universal AI Agent Support
+
+Design DNA aims to work across the AI coding ecosystem.
+
+Target integrations include:
+
+- OpenAI Codex
+- Claude Code
+- Cursor
+- Gemini CLI
+- Other compatible AI coding agents
+
+The project will prioritize open standards and reusable instructions rather than depending on a single AI provider.
+
+The core design principles should remain portable across agents.
+
+## Technology Direction
+
+The initial development direction includes:
+
+- TypeScript
+- Node.js
+- Agent Skills Standard
+- Playwright
+- Zod
+- pnpm
+- Vitest
+- GitHub Actions
+
+Technology choices may evolve during development.
+
+The project should remain lightweight, modular, and easy to integrate into existing frontend workflows.
+
+## Non-Goals
+
+Design DNA is not intended to be:
+
+- Another component library.
+- Another collection of generic UI prompts.
+- A website builder.
+- A replacement for professional designers.
+- A tool that blindly prohibits popular design patterns.
+- A framework-specific design system.
+
+It should enhance the design capabilities of existing AI coding agents.
+
+## Development Philosophy
+
+Design DNA will be developed incrementally.
+
+We prioritize:
+
+1. A genuinely useful core design workflow.
+2. Strong art direction principles.
+3. Meaningful visual differences between generated interfaces.
+4. Compatibility with multiple AI agents.
+5. Measurable design quality.
+6. Real-world testing.
+7. Community-driven improvement.
+
+We prefer a small, high-quality implementation over a large collection of unfinished features.
+
+## Roadmap
+
+### Phase 1 — Design Intelligence
+
+- [ ] Define the core design principles.
+- [ ] Build the initial Agent Skill.
+- [ ] Create the product understanding workflow.
+- [ ] Develop the art direction system.
+- [ ] Generate project-specific Design DNA.
+- [ ] Define the design specification format.
+
+### Phase 2 — Design System Generation
+
+- [ ] Generate typography systems.
+- [ ] Generate color systems.
+- [ ] Define layout and spacing principles.
+- [ ] Generate component guidelines.
+- [ ] Generate structured design tokens.
+- [ ] Support existing design systems.
+
+### Phase 3 — Universal Integration
+
+- [ ] Codex support.
+- [ ] Claude Code support.
+- [ ] Cursor support.
+- [ ] Gemini CLI support.
+- [ ] Additional agent integrations.
+
+### Phase 4 — Visual Quality Assurance
+
+- [ ] Browser-based inspection.
+- [ ] Responsive validation.
+- [ ] Visual consistency checks.
+- [ ] Design quality reports.
+- [ ] Before-and-after comparisons.
+
+### Phase 5 — Evaluation and Community
+
+- [ ] Create a reproducible benchmark.
+- [ ] Compare AI-generated interfaces with and without Design DNA.
+- [ ] Introduce human design evaluation.
+- [ ] Publish examples and design directions.
+- [ ] Welcome community contributions.
+
+## Contributing
+
+Design DNA is intended to be an open-source project built with the community.
+
+We welcome contributions from:
+
+- Frontend developers.
+- UI/UX designers.
+- Product designers.
+- AI agent developers.
+- Design system engineers.
+- Open-source contributors.
+
+Ideas, discussions, issues, and pull requests are welcome.
+
+## License
+
+MIT License.
+
+See [LICENSE](LICENSE) for details.
+
+---
+
+## Our Belief
+
+AI should make the web more diverse, not more repetitive.
+
+It should help developers explore better ideas, discover new visual directions, and build products with genuine personality.
+
+We do not want every website to look like it was generated by the same machine.
+
+**Every product deserves its own Design DNA.**
