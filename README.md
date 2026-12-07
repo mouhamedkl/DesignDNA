@@ -305,18 +305,18 @@ pnpm test
 
 ### Phase 1 — Design Intelligence
 
-- [ ] Define the core design principles.
+- [x] Define the core design principles.
 - [x] Build the initial Agent Skill.
-- [ ] Create the product understanding workflow.
-- [ ] Develop the art direction system.
-- [ ] Generate project-specific Design DNA.
+- [x] Create the product understanding workflow.
+- [x] Develop the art direction system.
+- [x] Generate project-specific Design DNA.
 - [x] Define the design specification format.
 
 ### Phase 2 — Design System Generation
 
-- [ ] Generate typography systems.
-- [ ] Generate color systems.
-- [ ] Define layout and spacing principles.
+- [x] Generate typography systems.
+- [x] Generate color systems.
+- [x] Define layout and spacing principles.
 - [ ] Generate component guidelines.
 - [x] Generate structured design tokens.
 - [ ] Support existing design systems.
@@ -324,7 +324,7 @@ pnpm test
 ### Phase 3 — Universal Integration
 
 - [ ] Codex support.
-- [ ] Claude Code support.
+- [x] Claude Code support.
 - [ ] Cursor support.
 - [ ] Gemini CLI support.
 - [ ] Additional agent integrations.
@@ -335,15 +335,15 @@ pnpm test
 - [x] Responsive validation.
 - [ ] Visual consistency checks.
 - [x] Design quality reports.
-- [ ] Before-and-after comparisons.
+- [x] Before-and-after comparisons.
 
 ### Phase 5 — Evaluation and Community
 
 - [x] Create a reproducible benchmark.
 - [x] Compare AI-generated interfaces with and without Design DNA.
 - [ ] Introduce human design evaluation.
-- [ ] Publish examples and design directions.
-- [ ] Welcome community contributions.
+- [x] Publish examples and design directions.
+- [x] Welcome community contributions.
 
 ## Contributing
 
@@ -358,7 +358,7 @@ We welcome contributions from:
 - Design system engineers.
 - Open-source contributors.
 
-Ideas, discussions, issues, and pull requests are welcome.
+Ideas, discussions, issues, and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
