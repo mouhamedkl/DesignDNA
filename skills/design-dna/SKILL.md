@@ -36,9 +36,31 @@ in one short message:
 
 ## Step 3: Explore three art directions
 
-Propose **three directions that differ on at least three axes** from
-[references/art-direction.md](references/art-direction.md). Three variations of one idea
-do not count. For each direction give:
+### 3a. Compute the seed
+
+Agents left to their own taste converge on the same few looks. The seed gives every product
+a different starting point. Take the product name, keep only the letters, and add up their
+positions in the alphabet (a=1, b=2, ... z=26; treat accented letters as their base letter).
+Call the total **S**. For example "Crux Yard" is 3+18+21+24+25+1+18+4 = 114.
+
+- Concept source = **S mod 7**, from "Where good concepts come from" in
+  [references/art-direction.md](references/art-direction.md).
+- Ground = **S mod 3**, and display type category = **S mod 5**, from "Grounds and type
+  categories" in the same file.
+
+Record the seed in `direction.seed` of `design-dna.md`. If the `designdna` CLI is
+available, `npx designdna seed "<product name>"` computes it for you. Do not recompute it to
+get a result you prefer.
+
+### 3b. Three directions
+
+- **Direction 1 (seeded)** must use the seeded concept source, ground and type category.
+  Make it as good and as specific to this product as you can, not a token effort.
+- **Directions 2 and 3** are free, but each must differ from direction 1 in ground and in
+  concept source, and from each other in at least one of the two.
+
+All three must also differ on at least three axes from the art-direction reference. For each
+direction give:
 
 - A short evocative name and a one-paragraph concept rooted in the product's world
   (its materials, rituals, history, or users), not in other websites.
@@ -50,7 +72,10 @@ At least one direction should feel slightly uncomfortable to you. Safe is the fa
 
 ## Step 4: Choose with the user
 
-Present the three directions briefly and recommend one. If the user is not available,
+Present the three directions briefly and recommend one. **Recommend the seeded direction**
+unless it would clearly hurt the product: it fails accessibility for the audience, it
+contradicts a fixed brand decision from Step 1, or it misreads what the product is. If you
+recommend another, state that reason in one sentence. If the user is not available,
 pick the recommendation and say so. Keep the losing directions: they go into
 `direction.explored` with the reason each lost.
 

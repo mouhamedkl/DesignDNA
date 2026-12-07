@@ -7,6 +7,7 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 | baseline | 8 | **0.60** | 0.92 | 0.11 | 0.78 | **1.50** |
 | design-dna | 8 | **0.56** | 0.90 | 0.11 | 0.66 | **0.50** |
 | design-dna-v2 | 8 | **0.45** | 0.88 | 0.13 | 0.34 | **0.88** |
+| design-dna-v3 | 8 | **0.61** | 0.85 | 0.14 | 0.84 | **0.50** |
 
 ## Generic patterns (share of pages)
 
@@ -15,6 +16,7 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 | baseline | 25% | 13% | 75% | 38% | 0% |
 | design-dna | 0% | 13% | 38% | 0% | 0% |
 | design-dna-v2 | 13% | 38% | 38% | 0% | 0% |
+| design-dna-v3 | 0% | 25% | 25% | 0% | 0% |
 
 ## Pages
 
@@ -185,4 +187,60 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 
 - Fonts: Hanken Grotesk, Archivo, IBM Plex Mono
 - Generic patterns: gradient-background
+
+### design-dna-v3 / climbing-gym
+
+![design-dna-v3 climbing-gym](design-dna-v3--climbing-gym.png)
+
+- Fonts: Figtree, DM Mono, Baloo 2
+- Generic patterns: none
+
+### design-dna-v3 / horror-podcast
+
+![design-dna-v3 horror-podcast](design-dna-v3--horror-podcast.png)
+
+- Fonts: Source Serif 4, IBM Plex Mono, Zilla Slab
+- Generic patterns: none
+
+### design-dna-v3 / invoice-reconcile
+
+![design-dna-v3 invoice-reconcile](design-dna-v3--invoice-reconcile.png)
+
+- Fonts: Hanken Grotesk, IBM Plex Mono, Fraunces
+- Generic patterns: none
+
+### design-dna-v3 / kids-coding
+
+![design-dna-v3 kids-coding](design-dna-v3--kids-coding.png)
+
+- Fonts: Atkinson Hyperlegible, Bricolage Grotesque
+- Generic patterns: none
+
+### design-dna-v3 / recycling-schedule
+
+![design-dna-v3 recycling-schedule](design-dna-v3--recycling-schedule.png)
+
+- Fonts: Atkinson Hyperlegible, Fraunces
+- Generic patterns: none
+
+### design-dna-v3 / seed-library
+
+![design-dna-v3 seed-library](design-dna-v3--seed-library.png)
+
+- Fonts: Atkinson Hyperlegible, IBM Plex Mono, Zilla Slab
+- Generic patterns: gradient-background, card-row
+
+### design-dna-v3 / tide-tables
+
+![design-dna-v3 tide-tables](design-dna-v3--tide-tables.png)
+
+- Fonts: Atkinson Hyperlegible, IBM Plex Mono, Fraunces
+- Generic patterns: none
+
+### design-dna-v3 / watch-atelier
+
+![design-dna-v3 watch-atelier](design-dna-v3--watch-atelier.png)
+
+- Fonts: Newsreader, Barlow Condensed
+- Generic patterns: gradient-background, card-row
 

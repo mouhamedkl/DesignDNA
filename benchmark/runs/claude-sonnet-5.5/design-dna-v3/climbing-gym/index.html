@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux Yard | Bouldering in the old rail depot</title>
+<meta name="description" content="Bouldering gym in a converted rail depot. Day passes, memberships, live capacity, new problems by grade, comps and beginner nights.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=DM+Mono:wght@400;500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --timetable:#f3efe4; --ticket:#fffdf7; --signal-ink:#1c1b18; --ink-soft:#55524a;
+  --signal-red:#d12b10; --platform-yellow:#ffc61a; --tape-green:#17744f; --tape-blue:#2a50c8;
+  --rule:rgba(28,27,24,.9);
+  --font-display:"Baloo 2","Arial Rounded MT Bold",system-ui,sans-serif;
+  --font-body:"Figtree",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:104px;
+  --radius:4px; --dur:360ms;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--timetable);color:var(--signal-ink);font:400 1.0625rem/1.55 var(--font-body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tape-blue);outline-offset:3px;border-radius:2px}
+.wrap{width:min(1200px,100% - 2*var(--s4));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--signal-ink);color:#fff;padding:8px 14px;z-index:99}
+.skip:focus{left:8px}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:.95;letter-spacing:-.01em}
+.mono{font-family:var(--font-mono)}
+.label{font:500 .8125rem/1 var(--font-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:700 1rem/1 var(--font-body);padding:16px 24px;border-radius:999px;border:2px solid var(--signal-ink);text-decoration:none;background:var(--signal-red);color:#fff;border-color:var(--signal-red);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--signal-ink);border-color:var(--signal-ink)}
+.btn.dark{background:var(--signal-ink);border-color:var(--signal-ink)}
+
+/* header: platform sign */
+header.top{border-bottom:3px solid var(--signal-ink);background:var(--timetable);position:sticky;top:0;z-index:20}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:800 1.5rem/1 var(--font-display)}
+.brand .sign{background:var(--signal-ink);color:var(--platform-yellow);padding:6px 10px 4px;border-radius:var(--radius);position:relative}
+.brand .sign::after{content:"";position:absolute;inset:3px;border:1px solid rgba(255,198,26,.5);border-radius:2px}
+nav ul{display:flex;gap:var(--s4);list-style:none;padding:0}
+nav a{font-weight:600;text-decoration:none;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--signal-red)}
+.top .btn{padding:10px 18px;font-size:.9rem}
+
+/* hero */
+.hero{padding-block:var(--s6) var(--s5)}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:var(--s5);align-items:end}
+.hero h1{font-size:clamp(3.4rem,9.5vw,8rem);text-transform:none}
+.hero h1 em{font-style:normal;background:var(--platform-yellow);padding:0 .12em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p.lede{font-size:1.25rem;max-width:34ch;margin-block:var(--s4)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:var(--s3)}
+.hero .meta{margin-top:var(--s5);display:flex;gap:var(--s4);flex-wrap:wrap}
+
+/* board */
+.board{background:var(--signal-ink);color:#f7f3e8;border-radius:var(--radius);padding:var(--s4);box-shadow:8px 8px 0 var(--platform-yellow)}
+.board-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);border-bottom:1px dashed rgba(247,243,232,.45);padding-bottom:var(--s3);color:#e9e3d2}
+.board-head .label{color:#e9e3d2}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:10px;height:10px;border-radius:50%;background:#ff5a3c;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.flap-row{display:flex;align-items:flex-end;gap:var(--s4);padding-block:var(--s4);flex-wrap:wrap}
+.flaps{display:flex;gap:6px}
+.flap{position:relative;width:clamp(52px,9vw,78px);height:clamp(78px,13vw,112px);background:#2c2a26;border-radius:6px;display:grid;place-items:center;font:500 clamp(3rem,7vw,5.2rem)/1 var(--font-mono);color:var(--platform-yellow);overflow:hidden}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:#0d0c0b;box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.flap.flip span{animation:flip var(--dur) ease-out}
+@keyframes flip{0%{transform:scaleY(.05);opacity:.3}100%{transform:scaleY(1);opacity:1}}
+.of{font:400 1rem/1.3 var(--font-mono);color:#e9e3d2;max-width:14ch}
+.status{display:inline-block;margin-top:var(--s2);padding:4px 10px;border-radius:999px;font:500 .8125rem/1.2 var(--font-mono);text-transform:uppercase;letter-spacing:.08em;background:var(--platform-yellow);color:var(--signal-ink)}
+.zones{list-style:none;padding:0;display:grid;gap:12px;border-top:1px dashed rgba(247,243,232,.45);padding-top:var(--s3)}
+.zones li{display:grid;grid-template-columns:8.5rem 1fr 3.2rem;gap:12px;align-items:center;font:400 .875rem/1.2 var(--font-mono)}
+.zones .bar{height:12px;background:#3a3732;border-radius:99px;overflow:hidden}
+.zones .bar b{display:block;height:100%;background:var(--platform-yellow);border-radius:99px;transition:width .8s}
+.zones .bar b.hot{background:#ff6a4d}
+.zones .pct{text-align:right}
+
+/* forecast */
+.forecast{margin-top:var(--s4);border-top:1px dashed rgba(247,243,232,.45);padding-top:var(--s3)}
+.hours{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;align-items:end;height:64px;margin-top:12px}
+.hours span{display:block;background:#4a463f;border-radius:2px 2px 0 0;min-height:4px}
+.hours span.now{background:var(--platform-yellow)}
+.hour-lab{display:flex;justify-content:space-between;font:400 .75rem/1 var(--font-mono);color:#d9d3c3;margin-top:6px}
+
+/* sections */
+section{padding-block:var(--s7) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);flex-wrap:wrap;border-top:3px solid var(--signal-ink);padding-top:var(--s3);margin-bottom:var(--s5)}
+.sec-head h2{font-size:clamp(2.4rem,5.5vw,4.4rem)}
+.sec-head p{max-width:38ch;color:var(--ink-soft)}
+
+/* problems */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--s4)}
+.filters button{font:600 .95rem/1 var(--font-body);padding:10px 16px;border-radius:999px;border:2px solid var(--signal-ink);background:transparent;color:var(--signal-ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--signal-ink);color:#fff}
+.tt{width:100%;border-collapse:collapse;background:var(--ticket)}
+.tt caption{text-align:left;padding:0 0 12px}
+.tt th{font:500 .75rem/1 var(--font-mono);text-transform:uppercase;letter-spacing:.1em;text-align:left;padding:12px 16px;color:var(--ink-soft);border-bottom:2px solid var(--signal-ink)}
+.tt td{padding:14px 16px;border-bottom:1px solid rgba(28,27,24,.25);vertical-align:middle}
+.tt tr:hover td{background:#fff7dc}
+.tt .name{font:700 1.25rem/1.1 var(--font-display)}
+.tt .when{font-family:var(--font-mono);font-size:.875rem;color:var(--ink-soft)}
+.chip{display:inline-block;min-width:3.6rem;text-align:center;font:800 1.15rem/1 var(--font-display);padding:8px 12px 5px;border-radius:999px;color:#fff}
+.g-y{background:var(--platform-yellow);color:var(--signal-ink)} .g-g{background:var(--tape-green)} .g-b{background:var(--tape-blue)} .g-r{background:var(--signal-red)} .g-k{background:var(--signal-ink)}
+.new{display:inline-block;font:500 .7rem/1 var(--font-mono);background:var(--signal-ink);color:var(--platform-yellow);padding:3px 6px;border-radius:3px;margin-left:8px;vertical-align:middle;letter-spacing:.08em}
+.tt tr[hidden]{display:none}
+
+/* tickets */
+.tickets{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:var(--s4);align-items:stretch}
+.ticket{background:var(--ticket);border:2px solid var(--signal-ink);border-radius:var(--radius);display:flex;flex-direction:column;position:relative;
+  -webkit-mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 12px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket .top-half{padding:var(--s4);flex:1}
+.ticket .tear{border-top:2px dashed var(--signal-ink);margin:0 14px}
+.ticket .bot{padding:var(--s4)}
+.ticket h3{font-size:2.2rem;margin-block:var(--s2)}
+.ticket .price{font:800 3.6rem/1 var(--font-display)}
+.ticket .price small{font:500 .9rem var(--font-mono);color:var(--ink-soft)}
+.ticket ul{padding:0;list-style:none;margin-top:var(--s3);display:grid;gap:8px}
+.ticket li{padding-left:24px;position:relative}
+.ticket li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:6px;border-left:3px solid var(--tape-green);border-bottom:3px solid var(--tape-green);transform:rotate(-45deg) translateY(-3px)}
+.ticket.pick{background:var(--platform-yellow)}
+.ticket.pick .label,.ticket.pick .price small{color:var(--signal-ink)}
+.ticket .btn{width:100%;justify-content:center}
+.fine{margin-top:var(--s4);color:var(--ink-soft);font-size:.95rem}
+
+/* events */
+.dep{list-style:none;padding:0;border-top:2px solid var(--signal-ink)}
+.dep li{display:grid;grid-template-columns:7rem 1fr auto auto;gap:var(--s4);align-items:center;padding:20px 0;border-bottom:1px solid rgba(28,27,24,.35)}
+.dep .t{font:500 1.6rem/1 var(--font-mono)}
+.dep .d{display:block;font:500 .8rem/1.2 var(--font-mono);color:var(--ink-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.dep h3{font-size:1.9rem;margin-bottom:4px}
+.dep p{color:var(--ink-soft);max-width:52ch;font-size:.98rem}
+.plat{font:500 .85rem/1 var(--font-mono);border:2px solid var(--signal-ink);border-radius:var(--radius);padding:8px 10px;text-align:center;min-width:4.6rem}
+.plat b{display:block;font:800 1.5rem/1 var(--font-display);margin-top:2px}
+.st{font:500 .8rem/1 var(--font-mono);text-transform:uppercase;letter-spacing:.08em;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.st.go{background:var(--tape-green);color:#fff}.st.few{background:var(--platform-yellow)}.st.out{background:var(--signal-ink);color:#fff}
+
+/* first timers */
+.first{display:grid;grid-template-columns:5fr 7fr;gap:var(--s5);align-items:start}
+.first ol{list-style:none;padding:0;counter-reset:s;display:grid;gap:var(--s4)}
+.first li{counter-increment:s;display:grid;grid-template-columns:3.4rem 1fr;gap:var(--s3);padding-bottom:var(--s4);border-bottom:1px solid rgba(28,27,24,.35)}
+.first li::before{content:counter(s);font:800 2.4rem/1 var(--font-display);background:var(--signal-ink);color:var(--platform-yellow);width:3.2rem;height:3.2rem;display:grid;place-items:center;border-radius:50%;padding-top:4px}
+.first h3{font-size:1.5rem;margin-bottom:4px}
+.first p{color:var(--ink-soft)}
+.first .big{font-size:clamp(2.4rem,5vw,4rem)}
+.first .lede{margin-block:var(--s3);max-width:30ch}
+
+/* footer */
+footer{margin-top:var(--s7);background:var(--signal-ink);color:#f7f3e8;padding-block:var(--s6) var(--s5)}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--s5)}
+footer h2{font-size:clamp(2.6rem,6vw,5rem);color:var(--platform-yellow);margin-bottom:var(--s3)}
+footer .label{color:#d9d3c3;margin-bottom:12px;display:block}
+footer dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-family:var(--font-mono);font-size:.95rem}
+footer dd{margin:0}
+footer a{text-underline-offset:3px}
+.legal{margin-top:var(--s6);padding-top:var(--s3);border-top:1px dashed rgba(247,243,232,.4);font:400 .85rem var(--font-mono);color:#d9d3c3;display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+
+/* tracks decoration */
+.track{height:14px;margin-top:var(--s6);background:repeating-linear-gradient(90deg,var(--signal-ink) 0 6px,transparent 6px 28px) bottom/100% 14px no-repeat;border-top:3px solid var(--signal-ink);border-bottom:3px solid var(--signal-ink);opacity:.9}
+
+@media (max-width:960px){
+  nav ul{display:none}
+  .hero-grid,.first,.foot{grid-template-columns:1fr}
+  .tickets{grid-template-columns:1fr;max-width:520px}
+  .dep li{grid-template-columns:5.5rem 1fr;row-gap:12px}
+  .dep .plat,.dep .st{grid-column:2;justify-self:start}
+  .dep .plat{display:none}
+  section{padding-top:var(--s6)}
+}
+@media (max-width:640px){
+  .tt thead{display:none}
+  .tt,.tt tbody,.tt tr,.tt td{display:block}
+  .tt tr{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;padding:14px 16px;border-bottom:1px solid rgba(28,27,24,.25)}
+  .tt td{padding:0;border:0}
+  .tt td.c-grade{grid-row:span 3;align-self:center}
+  .tt td.c-wall,.tt td.c-setter{font-size:.9rem;color:var(--ink-soft)}
+  .zones li{grid-template-columns:6.4rem 1fr 2.8rem}
+  .hero h1{font-size:3.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Crux Yard home"><span class="sign">CRUX YARD</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#now">Busy now</a></li>
+        <li><a href="#problems">New problems</a></li>
+        <li><a href="#passes">Passes</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#first">First time</a></li>
+      </ul>
+    </nav>
+    <a class="btn" href="#passes">Buy a pass</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label">Bouldering / Old Goods Depot, Platform 0</p>
+      <h1>All aboard the <em>crux.</em></h1>
+      <p class="lede">Eight hundred square metres of bouldering under the original iron roof. Fresh problems every week, and no ropes to book.</p>
+      <div class="ctas">
+        <a class="btn" href="#passes">Get a day pass</a>
+        <a class="btn ghost" href="#problems">See this week's sets</a>
+      </div>
+      <div class="meta">
+        <div><span class="label">Open today</span><br><strong id="hours-today">06:30 to 22:30</strong></div>
+        <div><span class="label">Shoe hire</span><br><strong>from 3.50</strong></div>
+      </div>
+    </div>
+
+    <div class="board" id="now" role="region" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title" class="label">Capacity board</h2>
+        <span class="label live"><i aria-hidden="true"></i><span id="updated">Live</span></span>
+      </div>
+      <div class="flap-row">
+        <div class="flaps" id="flaps" aria-hidden="true">
+          <div class="flap"><span>0</span></div><div class="flap"><span>0</span></div><div class="flap"><span>0</span></div>
+        </div>
+        <div class="of"><span id="of-text">climbers inside of 140 spaces</span><br><span class="status" id="status">Checking</span></div>
+      </div>
+      <p class="sr" style="position:absolute;left:-999px" aria-live="polite" id="sr-count"></p>
+      <ul class="zones" id="zones"></ul>
+      <div class="forecast">
+        <span class="label" style="color:#e9e3d2">Today, hour by hour</span>
+        <div class="hours" id="hours" aria-hidden="true"></div>
+        <div class="hour-lab"><span>07</span><span>11</span><span>15</span><span>19</span><span>21</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="problems" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="p-h">Fresh off the<br>setting trolley</h2>
+      <p>Everything stripped and reset this week. Tape colour is grade, same as on the wall.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by grade">
+      <button aria-pressed="true" data-f="all">All</button>
+      <button aria-pressed="false" data-f="y">V0 to V1</button>
+      <button aria-pressed="false" data-f="g">V2 to V3</button>
+      <button aria-pressed="false" data-f="b">V4 to V5</button>
+      <button aria-pressed="false" data-f="r">V6 to V7</button>
+      <button aria-pressed="false" data-f="k">V8+</button>
+    </div>
+    <table class="tt">
+      <caption class="label">Newly set problems, updated every Tuesday</caption>
+      <thead><tr><th scope="col">Grade</th><th scope="col">Problem</th><th scope="col">Wall</th><th scope="col">Setter</th><th scope="col">Set</th></tr></thead>
+      <tbody>
+        <tr data-g="y"><td class="c-grade"><span class="chip g-y">V0</span></td><td><span class="name">Ticket Inspector</span><span class="new">NEW</span></td><td class="c-wall">Slab Siding</td><td class="c-setter">Ines</td><td class="when">Tue</td></tr>
+        <tr data-g="y"><td class="c-grade"><span class="chip g-y">V1</span></td><td><span class="name">Left Luggage</span></td><td class="c-wall">Slab Siding</td><td class="c-setter">Ines</td><td class="when">Tue</td></tr>
+        <tr data-g="g"><td class="c-grade"><span class="chip g-g">V2</span></td><td><span class="name">Buffer Stop</span><span class="new">NEW</span></td><td class="c-wall">The Cutting</td><td class="c-setter">Theo</td><td class="when">Tue</td></tr>
+        <tr data-g="g"><td class="c-grade"><span class="chip g-g">V3</span></td><td><span class="name">Points Failure</span></td><td class="c-wall">The Cutting</td><td class="c-setter">Marcus</td><td class="when">Wed</td></tr>
+        <tr data-g="b"><td class="c-grade"><span class="chip g-b">V4</span></td><td><span class="name">Night Mail</span><span class="new">NEW</span></td><td class="c-wall">Goods Cave</td><td class="c-setter">Dara</td><td class="when">Wed</td></tr>
+        <tr data-g="b"><td class="c-grade"><span class="chip g-b">V5</span></td><td><span class="name">Signal Box Mantel</span></td><td class="c-wall">Goods Cave</td><td class="c-setter">Dara</td><td class="when">Wed</td></tr>
+        <tr data-g="r"><td class="c-grade"><span class="chip g-r">V6</span></td><td><span class="name">Overrun</span><span class="new">NEW</span></td><td class="c-wall">Turntable</td><td class="c-setter">Theo</td><td class="when">Thu</td></tr>
+        <tr data-g="r"><td class="c-grade"><span class="chip g-r">V7</span></td><td><span class="name">Third Rail</span></td><td class="c-wall">Turntable</td><td class="c-setter">Marcus</td><td class="when">Thu</td></tr>
+        <tr data-g="k"><td class="c-grade"><span class="chip g-k">V9</span></td><td><span class="name">Last Service</span><span class="new">NEW</span></td><td class="c-wall">Roundhouse Roof</td><td class="c-setter">Ines</td><td class="when">Fri</td></tr>
+      </tbody>
+    </table>
+    <p class="fine" id="empty" hidden>Nothing at that grade this week.</p>
+  </div>
+</section>
+
+<section id="passes" aria-labelledby="pa-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="pa-h">Pick your ticket</h2>
+      <p>Prices in pounds. Every pass includes the full gym, chalk, and the stretch yard.</p>
+    </div>
+    <div class="tickets">
+      <article class="ticket">
+        <div class="top-half">
+          <span class="label">Single</span>
+          <h3>Day pass</h3>
+          <p class="price">&pound;13 <small>/ visit</small></p>
+          <ul><li>All walls, all day</li><li>Under 18s &pound;9</li><li>Book online or just turn up</li></ul>
+        </div>
+        <div class="tear"></div>
+        <div class="bot"><a class="btn dark" href="#">Buy day pass</a></div>
+      </article>
+      <article class="ticket pick">
+        <div class="top-half">
+          <span class="label">Most regulars</span>
+          <h3>Season ticket</h3>
+          <p class="price">&pound;49 <small>/ month</small></p>
+          <ul><li>Unlimited visits, 06:30 to close</li><li>Two free guest passes a month</li><li>Early entry to comps</li><li>Pause for up to 2 months a year</li></ul>
+        </div>
+        <div class="tear"></div>
+        <div class="bot"><a class="btn dark" href="#">Join as a member</a></div>
+      </article>
+      <article class="ticket">
+        <div class="top-half">
+          <span class="label">Off-peak</span>
+          <h3>Daytime rover</h3>
+          <p class="price">&pound;36 <small>/ month</small></p>
+          <ul><li>Unlimited, Mon to Fri before 16:00</li><li>Weekends at day pass price less 30%</li><li>Students and 16 to 18 welcome</li></ul>
+        </div>
+        <div class="tear"></div>
+        <div class="bot"><a class="btn dark" href="#">Join off-peak</a></div>
+      </article>
+    </div>
+    <p class="fine">No joining fee. Cancel any time with 30 days' notice. Student ID needed for the rover.</p>
+  </div>
+</section>
+
+<section id="events" aria-labelledby="e-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="e-h">Departures</h2>
+      <p>Comps, nights and clinics. Spaces are limited, status updates as they fill.</p>
+    </div>
+    <ul class="dep">
+      <li>
+        <div class="t"><span class="d">Fri 12 Dec</span>19:00</div>
+        <div><h3>Beginner Night</h3><p>Shoes, chalk and a coach on the mats. A two-hour guided session for people who have never climbed. Come in whatever you are wearing.</p></div>
+        <div class="plat">PLAT<b>1</b></div><span class="st go">Boarding</span>
+      </li>
+      <li>
+        <div class="t"><span class="d">Sat 20 Dec</span>11:00</div>
+        <div><h3>Winter Send-Off Comp</h3><p>Flash format across 40 problems, five categories from Open to Juniors. Prizes, pizza and a DJ on the loading dock.</p></div>
+        <div class="plat">PLAT<b>2</b></div><span class="st few">Few spots</span>
+      </li>
+      <li>
+        <div class="t"><span class="d">Wed 7 Jan</span>18:30</div>
+        <div><h3>Project Club: V4 to V6</h3><p>Weekly clinic for climbers stuck on the same problem. Heel hooks, tension and how to rest.</p></div>
+        <div class="plat">PLAT<b>3</b></div><span class="st go">Boarding</span>
+      </li>
+      <li>
+        <div class="t"><span class="d">Sat 17 Jan</span>10:00</div>
+        <div><h3>Roundhouse Lock-In</h3><p>Overnight, 20:00 to 06:00. Climb until you cannot, sleep in the loft.</p></div>
+        <div class="plat">PLAT<b>4</b></div><span class="st out">Sold out</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="first" aria-labelledby="f-h">
+  <div class="wrap first">
+    <div>
+      <p class="label">First time?</p>
+      <h2 id="f-h" class="big">You do not need to be strong.</h2>
+      <p class="lede">Most of our regulars started on a Beginner Night. Nobody is watching you, they are watching the wall.</p>
+      <a class="btn ghost" href="#events">See Beginner Night</a>
+    </div>
+    <ol>
+      <li><div><h3>Arrive ten minutes early</h3><p>Sign the waiver on your phone before you get here, or at the desk. Bring a friend for a discounted pair of passes.</p></div></li>
+      <li><div><h3>Hire shoes, borrow chalk</h3><p>Shoes are 3.50. Chalk is free in the yard. Wear anything you can stretch in.</p></div></li>
+      <li><div><h3>Start on the yellow tape</h3><p>V0 and V1 are the yellow problems on the Slab Siding. A staff member will run you through falling safely.</p></div></li>
+    </ol>
+  </div>
+  <div class="wrap"><div class="track" aria-hidden="true"></div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <h2>See you on the platform.</h2>
+      <a class="btn" href="#passes">Buy a pass</a>
+    </div>
+    <div>
+      <span class="label">Find us</span>
+      <p>Crux Yard<br>The Old Goods Depot<br>Sidings Lane<br>Railway Quarter, 4 minutes from the station</p>
+    </div>
+    <div>
+      <span class="label">Hours</span>
+      <dl>
+        <dt>Mon to Fri</dt><dd>06:30 to 22:30</dd>
+        <dt>Sat</dt><dd>09:00 to 20:00</dd>
+        <dt>Sun</dt><dd>09:00 to 20:00</dd>
+      </dl>
+      <p style="margin-top:16px"><a href="mailto:hello@cruxyard.example">hello@cruxyard.example</a></p>
+    </div>
+  </div>
+  <div class="wrap legal"><span>&copy; 2026 Crux Yard</span><span>Climbing is dangerous. Climb within your limits.</span></div>
+</footer>
+
+<script>
+(function(){
+  var CAP=140;
+  var zones=[["Goods Cave",.34],["Slab Siding",.22],["The Cutting",.18],["Turntable",.16],["Kilter Board",.10]];
+  var zoneCaps={"Goods Cave":40,"Slab Siding":30,"The Cutting":28,"Turntable":24,"Kilter Board":18};
+  // typical weekday curve by hour, 6..22
+  var curve=[.12,.22,.18,.2,.3,.35,.3,.26,.3,.42,.62,.85,.95,.8,.55,.35,.12];
+  var weekend=[0,0,.4,.65,.8,.75,.7,.6,.55,.5,.5,.45,.4,.3,.2,.1,0];
+  var now=new Date(), day=now.getDay(), isWE=day===0||day===6;
+  function hourLevel(h,m){
+    var c=isWE?weekend:curve, i=Math.floor(h)-6; if(i<0||i>=c.length) return 0;
+    var a=c[i], b=c[Math.min(i+1,c.length-1)]; return a+(b-a)*(m/60);
+  }
+  var base=hourLevel(now.getHours(),now.getMinutes());
+  var count=Math.round(CAP*base);
+  var el=document.getElementById("flaps").children;
+  function setFlaps(n){
+    var s=String(n); while(s.length<3)s="0"+s;
+    for(var i=0;i<3;i++){
+      var sp=el[i].firstElementChild;
+      if(sp.textContent!==s[i]){sp.textContent=s[i];el[i].classList.remove("flip");void el[i].offsetWidth;el[i].classList.add("flip");}
+    }
+  }
+  function label(n){
+    var p=n/CAP;
+    if(p<.01) return "Closed or empty";
+    if(p<.4) return "Quiet, plenty of room";
+    if(p<.7) return "Steady, easy to find a wall";
+    if(p<.9) return "Busy, expect a queue";
+    return "Packed, wait for a space";
+  }
+  function paint(){
+    setFlaps(count);
+    document.getElementById("status").textContent=label(count);
+    document.getElementById("sr-count").textContent=count+" climbers inside, "+label(count);
+    var ul=document.getElementById("zones"); ul.innerHTML="";
+    var left=count;
+    zones.forEach(function(z,idx){
+      var n=idx===zones.length-1?left:Math.round(count*z[1]/1.0); left-=n; if(left<0)left=0;
+      var cap=zoneCaps[z[0]], pct=Math.min(100,Math.round(n/cap*100));
+      var li=document.createElement("li");
+      li.innerHTML='<span>'+z[0]+'</span><span class="bar" role="img" aria-label="'+z[0]+' '+pct+' percent full"><b class="'+(pct>85?'hot':'')+'" style="width:'+pct+'%"></b></span><span class="pct">'+pct+'%</span>';
+      ul.appendChild(li);
+    });
+    var t=new Date(); document.getElementById("updated").textContent="Live "+("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2);
+  }
+  // hours chart
+  var hc=document.getElementById("hours");
+  for(var h=7;h<=21;h++){
+    var s=document.createElement("span"); s.style.height=Math.max(6,hourLevel(h,0)*100)+"%";
+    if(h===now.getHours()) s.className="now"; hc.appendChild(s);
+  }
+  // hours today
+  var hrs=isWE?"09:00 to 20:00":"06:30 to 22:30"; document.getElementById("hours-today").textContent=hrs;
+  paint();
+  // gentle live drift
+  setInterval(function(){
+    var d=Math.round((Math.random()*4)-2); count=Math.max(0,Math.min(CAP,count+d)); paint();
+  },9000);
+
+  // filters
+  var btns=document.querySelectorAll(".filters button"), rows=document.querySelectorAll(".tt tbody tr");
+  btns.forEach(function(b){b.addEventListener("click",function(){
+    btns.forEach(function(x){x.setAttribute("aria-pressed",x===b)});
+    var f=b.dataset.f, shown=0;
+    rows.forEach(function(r){var ok=f==="all"||r.dataset.g===f; r.hidden=!ok; if(ok)shown++;});
+    document.getElementById("empty").hidden=shown>0;
+  });});
+})();
+</script>
+</body>
+</html>

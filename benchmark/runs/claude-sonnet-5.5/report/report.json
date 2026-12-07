@@ -3,10 +3,10 @@
     {
       "condition": "baseline",
       "pages": 8,
-      "diversity": 0.601771937099036,
+      "diversity": 0.6017677791858708,
       "fontDiversity": 0.9166666666666667,
       "colorDiversity": 0.10501797341195393,
-      "layoutDiversity": 0.7836311712184875,
+      "layoutDiversity": 0.7836186974789917,
       "genericPerPage": 1.5,
       "patternRates": {
         "centered-hero": 0.25,
@@ -19,10 +19,10 @@
     {
       "condition": "design-dna",
       "pages": 8,
-      "diversity": 0.559521005893894,
+      "diversity": 0.5594562299813202,
       "fontDiversity": 0.9047619047619051,
-      "colorDiversity": 0.11167401207944065,
-      "layoutDiversity": 0.6621271008403361,
+      "colorDiversity": 0.11167401207281179,
+      "layoutDiversity": 0.6619327731092437,
       "genericPerPage": 0.5,
       "patternRates": {
         "centered-hero": 0,
@@ -35,15 +35,31 @@
     {
       "condition": "design-dna-v2",
       "pages": 8,
-      "diversity": 0.45069711411443936,
+      "diversity": 0.45083431296215304,
       "fontDiversity": 0.880952380952381,
-      "colorDiversity": 0.13342625130690347,
-      "layoutDiversity": 0.33771271008403364,
+      "colorDiversity": 0.13341964932063274,
+      "layoutDiversity": 0.3381309086134454,
       "genericPerPage": 0.875,
       "patternRates": {
         "centered-hero": 0.125,
         "gradient-background": 0.375,
         "card-row": 0.375,
+        "default-font": 0,
+        "purple-blue": 0
+      }
+    },
+    {
+      "condition": "design-dna-v3",
+      "pages": 8,
+      "diversity": 0.608929173406216,
+      "fontDiversity": 0.8452380952380955,
+      "colorDiversity": 0.1393875289721493,
+      "layoutDiversity": 0.8421618960084034,
+      "genericPerPage": 0.5,
+      "patternRates": {
+        "centered-hero": 0,
+        "gradient-background": 0.25,
+        "card-row": 0.25,
         "default-font": 0,
         "purple-blue": 0
       }
@@ -692,7 +708,7 @@
               218,
               201
             ],
-            "weight": 0.41907897781551295
+            "weight": 0.41908085510844223
           },
           {
             "rgb": [
@@ -700,7 +716,7 @@
               20,
               15
             ],
-            "weight": 0.3486919839785234
+            "weight": 0.34869354996648866
           },
           {
             "rgb": [
@@ -708,7 +724,7 @@
               234,
               224
             ],
-            "weight": 0.12936728375977402
+            "weight": 0.12936786475279588
           },
           {
             "rgb": [
@@ -716,7 +732,7 @@
               50,
               14
             ],
-            "weight": 0.03565551409215915
+            "weight": 0.03565567422232711
           },
           {
             "rgb": [
@@ -724,7 +740,7 @@
               236,
               220
             ],
-            "weight": 0.016455620194396187
+            "weight": 0.016455694097165307
           },
           {
             "rgb": [
@@ -732,7 +748,7 @@
               255,
               255
             ],
-            "weight": 0.01159954335041277
+            "weight": 0.011599595444369969
           }
         ],
         "patterns": {
@@ -772,7 +788,7 @@
               14,
               11
             ],
-            "weight": 0.30348095060355923
+            "weight": 0.3034809406040813
           },
           {
             "rgb": [
@@ -780,7 +796,7 @@
               227,
               208
             ],
-            "weight": 0.15315729818276538
+            "weight": 0.15315729313634313
           },
           {
             "rgb": [
@@ -788,7 +804,7 @@
               18,
               13
             ],
-            "weight": 0.13762876048986064
+            "weight": 0.1376287559550925
           },
           {
             "rgb": [
@@ -796,7 +812,7 @@
               25,
               19
             ],
-            "weight": 0.12097744851345055
+            "weight": 0.1209774445273311
           },
           {
             "rgb": [
@@ -804,7 +820,7 @@
               26,
               23
             ],
-            "weight": 0.05772746196035616
+            "weight": 0.05772746005827803
           },
           {
             "rgb": [
@@ -812,7 +828,7 @@
               163,
               143
             ],
-            "weight": 0.05752047371552248
+            "weight": 0.05752047182026446
           }
         ],
         "patterns": {
@@ -1460,15 +1476,15 @@
         "fonts": [
           {
             "family": "Public Sans",
-            "weight": 0.76001001001001
+            "weight": 0.7602002503128911
           },
           {
             "family": "Barlow Condensed",
-            "weight": 0.1831831831831832
+            "weight": 0.1829787234042553
           },
           {
             "family": "IBM Plex Mono",
-            "weight": 0.05680680680680681
+            "weight": 0.056821026282853564
           }
         ],
         "colors": [
@@ -1478,7 +1494,7 @@
               33,
               28
             ],
-            "weight": 0.3200170766118451
+            "weight": 0.32002853199880366
           },
           {
             "rgb": [
@@ -1486,7 +1502,7 @@
               184,
               28
             ],
-            "weight": 0.23622594137463876
+            "weight": 0.23594802796751033
           },
           {
             "rgb": [
@@ -1494,7 +1510,7 @@
               21,
               18
             ],
-            "weight": 0.21998474653508682
+            "weight": 0.21999262114735196
           },
           {
             "rgb": [
@@ -1502,7 +1518,7 @@
               242,
               236
             ],
-            "weight": 0.12021211431579869
+            "weight": 0.12021641744956009
           },
           {
             "rgb": [
@@ -1510,7 +1526,7 @@
               176,
               166
             ],
-            "weight": 0.05204057654346722
+            "weight": 0.05204243939700042
           },
           {
             "rgb": [
@@ -1518,7 +1534,7 @@
               54,
               47
             ],
-            "weight": 0.03034469315446869
+            "weight": 0.03034577937838494
           }
         ],
         "patterns": {
@@ -1705,7 +1721,7 @@
               34,
               27
             ],
-            "weight": 0.23732091001627142
+            "weight": 0.23724263599210615
           },
           {
             "rgb": [
@@ -1713,7 +1729,7 @@
               224,
               76
             ],
-            "weight": 0.2250522760486766
+            "weight": 0.22497804850887548
           },
           {
             "rgb": [
@@ -1721,7 +1737,7 @@
               31,
               78
             ],
-            "weight": 0.1670166237886027
+            "weight": 0.16696153777344488
           },
           {
             "rgb": [
@@ -1729,7 +1745,7 @@
               236,
               224
             ],
-            "weight": 0.16453240456843982
+            "weight": 0.1644781379072751
           },
           {
             "rgb": [
@@ -1737,7 +1753,7 @@
               23,
               19
             ],
-            "weight": 0.14128404961498686
+            "weight": 0.14123745080869976
           },
           {
             "rgb": [
@@ -1745,7 +1761,7 @@
               187,
               166
             ],
-            "weight": 0.018012006190788063
+            "weight": 0.01800606540702929
           }
         ],
         "patterns": {
@@ -1781,7 +1797,7 @@
               39,
               47
             ],
-            "weight": 0.34234060727570575
+            "weight": 0.34211228414397477
           },
           {
             "rgb": [
@@ -1789,7 +1805,7 @@
               22,
               29
             ],
-            "weight": 0.2202555973556831
+            "weight": 0.22010869848741935
           },
           {
             "rgb": [
@@ -1797,7 +1813,7 @@
               244,
               241
             ],
-            "weight": 0.16038481018381787
+            "weight": 0.16027784197331355
           },
           {
             "rgb": [
@@ -1805,7 +1821,7 @@
               179,
               92
             ],
-            "weight": 0.07981811956550468
+            "weight": 0.0797648850889607
           },
           {
             "rgb": [
@@ -1813,7 +1829,7 @@
               181,
               184
             ],
-            "weight": 0.049253595230783424
+            "weight": 0.0492207456801514
           },
           {
             "rgb": [
@@ -1821,7 +1837,7 @@
               31,
               40
             ],
-            "weight": 0.0455010063731422
+            "weight": 0.045470659601385556
           }
         ],
         "patterns": {
@@ -1914,6 +1930,624 @@
         "gradient-background"
       ],
       "screenshot": "design-dna-v2--watch-atelier.png"
+    },
+    {
+      "condition": "design-dna-v3",
+      "brief": "climbing-gym",
+      "file": "design-dna-v3/climbing-gym/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Figtree",
+            "weight": 0.6502415458937199
+          },
+          {
+            "family": "DM Mono",
+            "weight": 0.2032206119162641
+          },
+          {
+            "family": "Baloo 2",
+            "weight": 0.14653784219001612
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              28,
+              27,
+              24
+            ],
+            "weight": 0.3915103891787875
+          },
+          {
+            "rgb": [
+              255,
+              253,
+              247
+            ],
+            "weight": 0.2757526118788446
+          },
+          {
+            "rgb": [
+              243,
+              239,
+              228
+            ],
+            "weight": 0.15727217510294914
+          },
+          {
+            "rgb": [
+              255,
+              198,
+              26
+            ],
+            "weight": 0.08876179231951745
+          },
+          {
+            "rgb": [
+              85,
+              82,
+              74
+            ],
+            "weight": 0.04514189694225903
+          },
+          {
+            "rgb": [
+              247,
+              243,
+              232
+            ],
+            "weight": 0.00870146615667372
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": false
+        }
+      },
+      "patterns": [],
+      "screenshot": "design-dna-v3--climbing-gym.png"
+    },
+    {
+      "condition": "design-dna-v3",
+      "brief": "horror-podcast",
+      "file": "design-dna-v3/horror-podcast/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Source Serif 4",
+            "weight": 0.6693399136335595
+          },
+          {
+            "family": "IBM Plex Mono",
+            "weight": 0.18661320172732881
+          },
+          {
+            "family": "Zilla Slab",
+            "weight": 0.14404688463911167
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              4,
+              51,
+              45
+            ],
+            "weight": 0.4711237888361144
+          },
+          {
+            "rgb": [
+              6,
+              72,
+              63
+            ],
+            "weight": 0.206969825669318
+          },
+          {
+            "rgb": [
+              234,
+              244,
+              238
+            ],
+            "weight": 0.14129449105668984
+          },
+          {
+            "rgb": [
+              169,
+              207,
+              194
+            ],
+            "weight": 0.09978741244207676
+          },
+          {
+            "rgb": [
+              243,
+              195,
+              90
+            ],
+            "weight": 0.0430074469085693
+          },
+          {
+            "rgb": [
+              27,
+              27,
+              24
+            ],
+            "weight": 0.02182046900548903
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": false
+        }
+      },
+      "patterns": [],
+      "screenshot": "design-dna-v3--horror-podcast.png"
+    },
+    {
+      "condition": "design-dna-v3",
+      "brief": "invoice-reconcile",
+      "file": "design-dna-v3/invoice-reconcile/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Hanken Grotesk",
+            "weight": 0.7270543008169149
+          },
+          {
+            "family": "IBM Plex Mono",
+            "weight": 0.1561749159058145
+          },
+          {
+            "family": "Fraunces",
+            "weight": 0.11677078327727054
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              30,
+              26,
+              20
+            ],
+            "weight": 0.5193900807751629
+          },
+          {
+            "rgb": [
+              20,
+              17,
+              13
+            ],
+            "weight": 0.20737649759921492
+          },
+          {
+            "rgb": [
+              236,
+              227,
+              208
+            ],
+            "weight": 0.10349616858810318
+          },
+          {
+            "rgb": [
+              168,
+              159,
+              139
+            ],
+            "weight": 0.0719617265190391
+          },
+          {
+            "rgb": [
+              214,
+              164,
+              73
+            ],
+            "weight": 0.03432616204608719
+          },
+          {
+            "rgb": [
+              42,
+              36,
+              27
+            ],
+            "weight": 0.030888016372920303
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": false
+        }
+      },
+      "patterns": [],
+      "screenshot": "design-dna-v3--invoice-reconcile.png"
+    },
+    {
+      "condition": "design-dna-v3",
+      "brief": "kids-coding",
+      "file": "design-dna-v3/kids-coding/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Atkinson Hyperlegible",
+            "weight": 0.8444233956902676
+          },
+          {
+            "family": "Bricolage Grotesque",
+            "weight": 0.1555766043097324
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              28,
+              27,
+              46
+            ],
+            "weight": 0.25872668845937175
+          },
+          {
+            "rgb": [
+              247,
+              242,
+              231
+            ],
+            "weight": 0.2549548559927614
+          },
+          {
+            "rgb": [
+              255,
+              253,
+              248
+            ],
+            "weight": 0.25262002198659517
+          },
+          {
+            "rgb": [
+              36,
+              71,
+              214
+            ],
+            "weight": 0.1629022037421547
+          },
+          {
+            "rgb": [
+              255,
+              255,
+              255
+            ],
+            "weight": 0.04766262489786855
+          },
+          {
+            "rgb": [
+              74,
+              73,
+              96
+            ],
+            "weight": 0.009463380217963387
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": false
+        }
+      },
+      "patterns": [],
+      "screenshot": "design-dna-v3--kids-coding.png"
+    },
+    {
+      "condition": "design-dna-v3",
+      "brief": "recycling-schedule",
+      "file": "design-dna-v3/recycling-schedule/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Atkinson Hyperlegible",
+            "weight": 0.9453815261044177
+          },
+          {
+            "family": "Fraunces",
+            "weight": 0.05461847389558233
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              30,
+              47,
+              38
+            ],
+            "weight": 0.4499097340333429
+          },
+          {
+            "rgb": [
+              244,
+              237,
+              218
+            ],
+            "weight": 0.3037962377941357
+          },
+          {
+            "rgb": [
+              20,
+              32,
+              26
+            ],
+            "weight": 0.13929535768133225
+          },
+          {
+            "rgb": [
+              188,
+              202,
+              184
+            ],
+            "weight": 0.07307518258244688
+          },
+          {
+            "rgb": [
+              255,
+              255,
+              255
+            ],
+            "weight": 0.013245453509597712
+          },
+          {
+            "rgb": [
+              242,
+              182,
+              50
+            ],
+            "weight": 0.011746236553445722
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": false
+        }
+      },
+      "patterns": [],
+      "screenshot": "design-dna-v3--recycling-schedule.png"
+    },
+    {
+      "condition": "design-dna-v3",
+      "brief": "seed-library",
+      "file": "design-dna-v3/seed-library/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Atkinson Hyperlegible",
+            "weight": 0.6333450456781448
+          },
+          {
+            "family": "IBM Plex Mono",
+            "weight": 0.22206605762473647
+          },
+          {
+            "family": "Zilla Slab",
+            "weight": 0.14458889669711877
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              251,
+              243,
+              220
+            ],
+            "weight": 0.4652406403629886
+          },
+          {
+            "rgb": [
+              30,
+              42,
+              20
+            ],
+            "weight": 0.22736321410474855
+          },
+          {
+            "rgb": [
+              242,
+              178,
+              48
+            ],
+            "weight": 0.18036740307276955
+          },
+          {
+            "rgb": [
+              43,
+              74,
+              34
+            ],
+            "weight": 0.12300817945044933
+          },
+          {
+            "rgb": [
+              168,
+              42,
+              22
+            ],
+            "weight": 0.003915938692823413
+          },
+          {
+            "rgb": [
+              63,
+              53,
+              16
+            ],
+            "weight": 0.00010462431622047285
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": true,
+          "cardRow": true
+        }
+      },
+      "patterns": [
+        "gradient-background",
+        "card-row"
+      ],
+      "screenshot": "design-dna-v3--seed-library.png"
+    },
+    {
+      "condition": "design-dna-v3",
+      "brief": "tide-tables",
+      "file": "design-dna-v3/tide-tables/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Atkinson Hyperlegible",
+            "weight": 0.6848646249445184
+          },
+          {
+            "family": "IBM Plex Mono",
+            "weight": 0.243231247225921
+          },
+          {
+            "family": "Fraunces",
+            "weight": 0.07190412782956059
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              251,
+              248,
+              239
+            ],
+            "weight": 0.4001082180098752
+          },
+          {
+            "rgb": [
+              20,
+              34,
+              44
+            ],
+            "weight": 0.29377858128139955
+          },
+          {
+            "rgb": [
+              243,
+              238,
+              225
+            ],
+            "weight": 0.21145979106069704
+          },
+          {
+            "rgb": [
+              79,
+              92,
+              102
+            ],
+            "weight": 0.04597406447064933
+          },
+          {
+            "rgb": [
+              179,
+              54,
+              29
+            ],
+            "weight": 0.019623483402691787
+          },
+          {
+            "rgb": [
+              239,
+              231,
+              208
+            ],
+            "weight": 0.016467972240637656
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": false,
+          "cardRow": false
+        }
+      },
+      "patterns": [],
+      "screenshot": "design-dna-v3--tide-tables.png"
+    },
+    {
+      "condition": "design-dna-v3",
+      "brief": "watch-atelier",
+      "file": "design-dna-v3/watch-atelier/index.html",
+      "fingerprint": {
+        "fonts": [
+          {
+            "family": "Newsreader",
+            "weight": 0.7385330369771671
+          },
+          {
+            "family": "Barlow Condensed",
+            "weight": 0.2614669630228329
+          }
+        ],
+        "colors": [
+          {
+            "rgb": [
+              8,
+              63,
+              49
+            ],
+            "weight": 0.5415958829377179
+          },
+          {
+            "rgb": [
+              244,
+              236,
+              217
+            ],
+            "weight": 0.19886438374364107
+          },
+          {
+            "rgb": [
+              255,
+              255,
+              255
+            ],
+            "weight": 0.08551953780239745
+          },
+          {
+            "rgb": [
+              13,
+              92,
+              70
+            ],
+            "weight": 0.06410826320754599
+          },
+          {
+            "rgb": [
+              185,
+              212,
+              197
+            ],
+            "weight": 0.06190738537431289
+          },
+          {
+            "rgb": [
+              230,
+              182,
+              85
+            ],
+            "weight": 0.039488802465513194
+          }
+        ],
+        "patterns": {
+          "centeredHero": false,
+          "gradientBackground": true,
+          "cardRow": true
+        }
+      },
+      "patterns": [
+        "gradient-background",
+        "card-row"
+      ],
+      "screenshot": "design-dna-v3--watch-atelier.png"
     }
   ]
 }

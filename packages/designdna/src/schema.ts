@@ -36,6 +36,14 @@ export const designDnaSchema = z
       name: nonEmpty,
       concept: nonEmpty,
       references: z.array(nonEmpty).optional(),
+      seed: z
+        .object({
+          total: z.number().int().nonnegative(),
+          source: nonEmpty,
+          ground: nonEmpty,
+          type: nonEmpty,
+        })
+        .optional(),
       explored: z
         .array(z.object({ name: nonEmpty, reason: nonEmpty }))
         .min(1, "Record at least one alternative direction you explored and why it lost")

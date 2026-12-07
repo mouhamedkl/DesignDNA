@@ -1,7 +1,8 @@
 # Run 1: Claude Sonnet 5.5, 2026-12-08
 
-This folder holds two Design DNA conditions against the same baseline: `design-dna` (skill v1,
-the skill as merged) and `design-dna-v2` (an experimental skill change, see Run 1b below).
+This folder holds three Design DNA conditions against the same baseline: `design-dna` (skill v1),
+`design-dna-v2` (an experimental change that was dropped, Run 1b) and `design-dna-v3` (the
+seeded skill, Run 1c).
 
 **Agent:** Claude Sonnet 5.5 as a Claude Code subagent. Each site was built by a fresh agent
 with no shared context, in an empty folder, using the prompts in
@@ -18,13 +19,15 @@ meaningful result.
 |---|---|---|---|---|---|---|
 | baseline | 8 | 0.60 | 0.92 | 0.11 | 0.78 | 1.50 |
 | design-dna | 8 | 0.56 | 0.90 | 0.11 | 0.66 | **0.50** |
-| design-dna-v2 | 8 | 0.45 | see report | | | 0.88 |
+| design-dna-v2 | 8 | 0.45 | 0.88 | 0.13 | 0.34 | 0.88 |
+| design-dna-v3 | 8 | **0.61** | 0.85 | 0.14 | **0.84** | **0.50** |
 
 | Condition | centered-hero | gradient-background | card-row | default-font | purple-blue |
 |---|---|---|---|---|---|
 | baseline | 25% | 13% | 75% | 38% | 0% |
 | design-dna | 0% | 13% | 38% | 0% | 0% |
 | design-dna-v2 | 13% | 38% | 38% | 0% | 0% |
+| design-dna-v3 | 0% | 25% | 25% | 0% | 0% |
 
 Full report with per-page fonts and screenshots: [report/report.md](report/report.md).
 
@@ -83,7 +86,44 @@ a yellow or lime accent, and 4 of 8 directions are a "departures board". Diversi
 new template. Swapping one list of defaults for another moves the cluster instead of
 spreading it. The v2 change is not merged; the skill stays at v1.
 
-**Idea for v3:** give each project a different starting point that does not depend on the
+**Idea that became v3:** give each project a different starting point that does not depend on the
 model's taste, for example a choice derived from the product name (a "seed") that assigns
 the concept source and the ground (light, dark, saturated) for the first direction, while
 keeping the free choice among the three directions.
+
+## Run 1c: seeded starting point (skill v3)
+
+The skill now computes a **seed** from the product name (sum of the letters' alphabet
+positions). The seed picks the concept source, the ground (light, dark or color field) and
+the display type category for the first of the three directions. That direction must be
+recommended unless it clearly hurts the product. Directions 2 and 3 stay free but must
+differ from it. Eight fresh agents rebuilt the Design DNA condition.
+
+| Brief | Seed | Picks | Direction | Ground |
+|---|---|---|---|---|
+| tide-tables | 90 | printed artifacts, light, serif | Pocket Tide Table | `#f3eee1` |
+| seed-library | 158 | nature and light, color field, slab | Late Light Catalogue | `#f2b230` |
+| invoice-reconcile | 70 | materials, dark, serif | Split Stick | `#14110d` |
+| horror-podcast | 263 | nature and light, color field, slab | Skywave | `#06483f` |
+| kids-coding | 96 | place and culture, light, grotesk | Noticeboard | `#f7f2e7` |
+| watch-atelier | 137 | nature and light, color field, condensed | North Light | `#0d5c46` |
+| recycling-schedule | 55 | printed artifacts, dark, serif | Lid Stamp and Hang Tag | `#14201a` |
+| climbing-gym | 114 | motion and machines, light, rounded | Platform Board | `#f3efe4` |
+
+All 8 agents computed the seed correctly and followed the seeded direction. All 8 DNA files
+pass validation.
+
+![Design DNA v3](report/sheet-design-dna-v3.png)
+*Skill v3, first screen at 1280px.*
+
+**Result:** diversity **0.61** (best of all conditions, from 0.56 with v1), layout diversity
+**0.84** (from 0.66), and generic patterns stay at **0.50** per page. Grounds now spread across
+light (3), dark (2) and saturated color fields (3: mustard, deep teal, enamel green).
+
+**Still converging:** all three "light" grounds are cream (`#f3eee1` to `#f7f2e7`), not
+white or a pale tint, and Fraunces appears three times. With one run per brief the gain over
+the baseline (0.60) is within noise; the gain over v1 is clearer in the screenshots than in
+the number.
+
+**Next:** define "light" as white or a cool or colored pale tint and say cream needs a reason;
+run each brief at least three times; try other agents.

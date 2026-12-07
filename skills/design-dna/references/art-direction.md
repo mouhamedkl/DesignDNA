@@ -20,13 +20,36 @@ Two directions that share most positions are the same direction.
 
 ## Where good concepts come from
 
-Start from the product's own world, not from other websites:
+Start from the product's own world, not from other websites. The seed in SKILL.md Step 3
+picks one of these seven sources for the first direction; use different ones for the others.
 
-- **Materials**: what would the product be made of if it were a physical object?
-- **Rituals**: when and how do people use it? A morning check, a monthly report, a game night.
-- **Artifacts of the domain**: receipts, maps, lab notebooks, ticket stubs, scoreboards,
-  sewing patterns, shipping labels.
-- **Place and culture**: where are the users, and what visual traditions do they share?
+0. **Materials**: what would the product be made of if it were a physical object?
+1. **Rituals and time of use**: when and how do people use it? Before dawn, at a desk all
+   day, once a year, at a game night. The light and mood of that moment.
+2. **Motion and machines**: dials, gauges, scoreboards, signage, instrument panels, vehicles.
+3. **Sound and screen**: album covers, broadcast graphics, film titles, game interfaces.
+4. **Nature and light**: the sky, seasons, terrain, water, plants, weather.
+5. **Place and culture**: where are the users, and what visual traditions do they share?
+   Street signage, local posters, regional craft, national design history.
+6. **Printed artifacts of the domain**: receipts, maps, lab notebooks, tickets, labels.
+
+## Grounds and type categories
+
+The seed also picks these for the first direction.
+
+| # | Ground (main page background) |
+|---|---|
+| 0 | Light: white or a pale tint |
+| 1 | Dark: near-black or a deep shade |
+| 2 | Color field: a strong, saturated hue as the main background |
+
+| # | Display type category |
+|---|---|
+| 0 | Serif (old-style, transitional, modern or wedge) |
+| 1 | Grotesk or neo-grotesk sans |
+| 2 | Condensed or compressed display sans |
+| 3 | Slab serif or monospace |
+| 4 | Rounded, humanist or expressive display face |
 
 ## Common defaults to question
 
