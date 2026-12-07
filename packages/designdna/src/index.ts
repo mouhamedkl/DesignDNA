@@ -41,8 +41,25 @@ export {
 } from "./analyze.js";
 export {
   inspectPage,
+  launchBrowser,
   renderReport,
   type InspectOptions,
   type InspectResult,
   type ViewportResult,
 } from "./inspect.js";
+export { fingerprintInPage, thumbnailInPage, type StyleFingerprint } from "./fingerprint.js";
+export {
+  runBench,
+  scoreCondition,
+  detectPatterns,
+  fontDistance,
+  colorSetDistance,
+  thumbnailDistance,
+  renderBenchReport,
+  patternNames,
+  type PatternName,
+  type PageResult,
+  type ConditionScore,
+  type BenchOptions,
+  type BenchResult,
+} from "./bench.js";
