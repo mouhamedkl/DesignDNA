@@ -2,6 +2,28 @@
   "name": "designdna",
   "version": "0.1.0",
   "description": "Design DNA format, schema and CLI for AI coding agents.",
+  "keywords": [
+    "design",
+    "design-system",
+    "ai",
+    "agent-skills",
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "design-tokens",
+    "playwright",
+    "visual-qa"
+  ],
+  "homepage": "https://github.com/mouhamedkl/DesignDNA#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mouhamedkl/DesignDNA.git",
+    "directory": "packages/designdna"
+  },
+  "bugs": {
+    "url": "https://github.com/mouhamedkl/DesignDNA/issues"
+  },
   "license": "MIT",
   "type": "module",
   "main": "dist/index.js",
@@ -17,12 +39,15 @@
   },
   "files": [
     "dist",
-    "skill"
+    "skill",
+    "README.md",
+    "LICENSE"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json && node scripts/copy-skill.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "prepack": "pnpm build"
   },
   "dependencies": {
     "yaml": "^2.9.1",
@@ -41,5 +66,12 @@
     "playwright": {
       "optional": true
     }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

@@ -1,0 +1,47 @@
+# designdna
+
+Give every AI-built product its own visual identity.
+
+`designdna` is the command-line tool of [Design DNA](https://github.com/mouhamedkl/DesignDNA),
+an open-source design intelligence toolkit for AI coding agents (Claude Code, Codex, Cursor,
+Gemini CLI). It installs the Design DNA skill into your project, validates the `design-dna.md`
+your agent writes, turns it into design tokens, and checks the rendered page against it.
+
+## Quick start
+
+```bash
+npx designdna init          # install the skill for Claude Code, Codex, Cursor and Gemini CLI
+```
+
+Then ask your agent to design or redesign your UI. It will explore three art directions and
+write a `design-dna.md` before writing any UI code.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `designdna init [dir]` | Copy the skill to `.claude/skills` and `.agents/skills` (`--agent`, `--force`) |
+| `designdna seed "<name>"` | Show the seeded starting point for the first art direction |
+| `designdna validate [files]` | Check `design-dna.md` (errors, WCAG contrast and rationale warnings, `--strict`) |
+| `designdna tokens [file]` | Generate tokens: `--format css` (default), `tailwind` (v4 `@theme`) or `json` (DTCG), `-o` to write a file |
+| `designdna inspect <url>` | Render the page with Playwright at 375px and 1280px and check fonts, palette, contrast, overflow and text size against the DNA |
+| `designdna bench <runs-dir>` | Score a set of pages for visual diversity and generic patterns |
+
+`inspect` and `bench` need Playwright:
+
+```bash
+npm i -D playwright && npx playwright install chromium
+```
+
+## Library
+
+```ts
+import { validateDesignDna, generateTokens } from "designdna";
+
+const { ok, dna, errors, warnings } = validateDesignDna(source);
+if (ok) console.log(generateTokens(dna!, "css"));
+```
+
+## License
+
+MIT
