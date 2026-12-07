@@ -1,0 +1,35 @@
+import { existsSync, mkdtempSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { describe, expect, it } from "vitest";
+import { inspectPage, validateDesignDna } from "../src/index.js";
+
+const dna = validateDesignDna(
+  readFileSync(fileURLToPath(new URL("../../../examples/bakery.design-dna.md", import.meta.url)), "utf8"),
+).dna!;
+const fixture = (name: string) => pathToFileURL(fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url))).href;
+
+describe("inspectPage (real browser)", () => {
+  it("reports off-DNA problems on a generic page and writes screenshots", async () => {
+    const outDir = mkdtempSync(join(tmpdir(), "dna-inspect-"));
+    const result = await inspectPage({ url: fixture("off-dna.html"), dna, widths: [375], outDir });
+    const rules = result.viewports[0]!.findings.map((f) => f.rule);
+    expect(rules).toEqual(
+      expect.arrayContaining(["overflow", "contrast", "off-dna-font", "off-palette", "tiny-text"]),
+    );
+    expect(result.errors).toBeGreaterThan(0);
+    expect(existsSync(join(outDir, "screenshot-375.png"))).toBe(true);
+    const report = readFileSync(join(outDir, "report.md"), "utf8");
+    expect(report).toContain("## 375px");
+    expect(report).toContain("Not present: Purple-to-blue gradients.");
+  }, 60_000);
+
+  it("finds no layout, contrast or palette issues on a page that follows the DNA", async () => {
+    const result = await inspectPage({ url: fixture("on-dna.html"), dna, widths: [375, 1280] });
+    for (const v of result.viewports) {
+      // Fraunces is not installed on test machines, so only missing-font may appear.
+      expect(v.findings.filter((f) => f.rule !== "missing-font")).toEqual([]);
+    }
+  }, 60_000);
+});

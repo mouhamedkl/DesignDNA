@@ -4,6 +4,7 @@ import { realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
+import { inspectPage } from "./inspect.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
 import { agents, initSkill, isAgent, type Agent } from "./init.js";
 
@@ -13,6 +14,7 @@ const HELP = `designdna ${VERSION}
 Usage:
   designdna init [dir]            Install the Design DNA skill into a project (default: .)
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
+  designdna inspect <url>         Check a rendered page against design-dna.md with Playwright
   designdna tokens [file]         Generate design tokens from a Design DNA file (default: design-dna.md)
 
 Options:
@@ -21,6 +23,9 @@ Options:
   --strict        validate: treat warnings as errors
   --format <f>    tokens: css, tailwind or json (default: css)
   -o, --out <p>   tokens: write to a file instead of stdout
+                  inspect: report folder (default: designdna-report)
+  --dna <file>    inspect: Design DNA file (default: design-dna.md)
+  --width <px>    inspect: viewport width (repeatable, default: 375 and 1280)
   -h, --help    Show this help
   -v, --version Show the version
 `;
@@ -43,6 +48,8 @@ export async function run(
       force: { type: "boolean", default: false },
       format: { type: "string", default: "css" },
       out: { type: "string", short: "o" },
+      dna: { type: "string", default: "design-dna.md" },
+      width: { type: "string", multiple: true },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
     },
@@ -59,6 +66,9 @@ export async function run(
   }
   if (command === "init") {
     return runInit(files, values.agent, values.force, out, err);
+  }
+  if (command === "inspect") {
+    return runInspect(files, values.dna, values.width, values.out, values.strict, out, err);
   }
   if (command === "tokens") {
     return runTokens(files, values.format, values.out, out, err);
@@ -90,6 +100,55 @@ export async function run(
   return failed ? 1 : 0;
 }
 
+async function loadDna(file: string, err: Output) {
+  let source: string;
+  try {
+    source = await readFile(file, "utf8");
+  } catch {
+    err.write(`✗ ${file}: cannot read file\n`);
+    return undefined;
+  }
+  const result = validateDesignDna(source);
+  if (!result.ok || !result.dna) {
+    err.write(`✗ ${file} is not valid, run designdna validate first\n`);
+    for (const e of result.errors) err.write(`  error   ${e.path}: ${e.message}\n`);
+    return undefined;
+  }
+  return result.dna;
+}
+
+async function runInspect(
+  urls: string[],
+  dnaFile: string,
+  widthFlags: string[] | undefined,
+  outDir: string | undefined,
+  strict: boolean,
+  out: Output,
+  err: Output,
+): Promise<number> {
+  const [url, ...rest] = urls;
+  if (!url || rest.length) {
+    err.write("inspect takes exactly one URL, for example: designdna inspect http://localhost:3000\n");
+    return 1;
+  }
+  const widths = (widthFlags ?? []).flatMap((w) => w.split(",")).map(Number);
+  if (widths.some((w) => !Number.isInteger(w) || w < 200 || w > 4000)) {
+    err.write("--width must be a whole number of pixels between 200 and 4000\n");
+    return 1;
+  }
+  const dna = await loadDna(dnaFile, err);
+  if (!dna) return 1;
+
+  const result = await inspectPage({ url, dna, widths, outDir: outDir ?? "designdna-report" });
+  for (const v of result.viewports) {
+    out.write(`${v.width}px\n`);
+    if (!v.findings.length) out.write("  no issues\n");
+    for (const f of v.findings) out.write(`  ${f.severity.padEnd(7)} ${f.rule}: ${f.message}\n`);
+  }
+  out.write(`\n${result.errors} error(s), ${result.warnings} warning(s). Report: ${result.report}\n`);
+  return result.errors || (strict && result.warnings) ? 1 : 0;
+}
+
 async function runTokens(
   files: string[],
   format: string,
@@ -105,21 +164,9 @@ async function runTokens(
     err.write(`Unknown format "${format}". Use one of: ${tokenFormats.join(", ")}\n`);
     return 1;
   }
-  const file = files[0] ?? "design-dna.md";
-  let source: string;
-  try {
-    source = await readFile(file, "utf8");
-  } catch {
-    err.write(`✗ ${file}: cannot read file\n`);
-    return 1;
-  }
-  const result = validateDesignDna(source);
-  if (!result.ok || !result.dna) {
-    err.write(`✗ ${file} is not valid, run designdna validate first\n`);
-    for (const e of result.errors) err.write(`  error   ${e.path}: ${e.message}\n`);
-    return 1;
-  }
-  const output = generateTokens(result.dna, format as TokenFormat);
+  const dna = await loadDna(files[0] ?? "design-dna.md", err);
+  if (!dna) return 1;
+  const output = generateTokens(dna, format as TokenFormat);
   if (outFile) {
     await writeFile(outFile, output);
     out.write(`✓ wrote ${outFile}\n`);

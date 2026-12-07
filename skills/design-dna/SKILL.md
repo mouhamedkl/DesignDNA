@@ -86,9 +86,17 @@ every error. Treat warnings as things to fix unless you can say why they do not 
 
 ## Step 7: Check the real output
 
-Code is not the design; the rendered page is. If you can run the app and open a browser
-(for example with Playwright), take screenshots at mobile and desktop widths and compare
-them against the DNA:
+Code is not the design; the rendered page is. Start the app, then, if the `designdna` CLI
+and Playwright are available, run:
+
+```bash
+npx designdna inspect http://localhost:3000 --dna design-dna.md
+```
+
+It opens the page at 375px and 1280px, saves screenshots and `designdna-report/report.md`,
+and reports DNA fonts that fail to load, fonts and colors outside the DNA, text below WCAG
+AA contrast, sideways scrolling, and text under 12px. Fix every error. Then look at the
+screenshots yourself, because no script can judge the art direction:
 
 - Would someone recognise this product with the logo removed?
 - Is any `avoid` pattern on the page?

@@ -227,7 +227,7 @@ We prefer a small, high-quality implementation over a large collection of unfini
 This repository currently contains the first building blocks:
 
 - [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `validate` and `tokens`).
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `validate`, `tokens` and `inspect`).
 - [`examples/`](examples): example Design DNA files.
 
 ### Install the skill into a project
@@ -269,6 +269,26 @@ node packages/designdna/dist/cli.js tokens design-dna.md --format css -o src/des
 | `tailwind` | A Tailwind CSS v4 `@theme` block, so utilities like `bg-accent`, `font-display`, `text-2xl` and `p-3` follow the DNA. Numbered spacing utilities map to the DNA spacing scale steps. |
 | `json` | [Design Tokens Community Group](https://www.designtokens.org/) JSON, with role colors as aliases |
 
+### Check the real page
+
+```bash
+npm i -D playwright && npx playwright install chromium
+node packages/designdna/dist/cli.js inspect http://localhost:3000 --dna design-dna.md
+```
+
+Opens the page in Chromium at 375px and 1280px (change with `--width`), saves full-page screenshots and a `designdna-report/report.md`, and checks the rendered output against the DNA:
+
+| Check | Severity |
+|---|---|
+| A DNA font is not actually loaded by the page | error |
+| Text below WCAG AA contrast (4.5:1, or 3:1 for large text) | error |
+| The page scrolls sideways | error |
+| Text uses a font outside the DNA | warning |
+| Text or background colors outside the DNA palette | warning |
+| Text smaller than 12px | warning |
+
+The report ends with a checklist of the DNA's signature moves and avoid list for a human (or the agent) to review against the screenshots. The command exits with 1 when there are errors, or warnings with `--strict`.
+
 ### Develop
 
 ```bash
@@ -307,10 +327,10 @@ pnpm test
 
 ### Phase 4 — Visual Quality Assurance
 
-- [ ] Browser-based inspection.
-- [ ] Responsive validation.
+- [x] Browser-based inspection.
+- [x] Responsive validation.
 - [ ] Visual consistency checks.
-- [ ] Design quality reports.
+- [x] Design quality reports.
 - [ ] Before-and-after comparisons.
 
 ### Phase 5 — Evaluation and Community
