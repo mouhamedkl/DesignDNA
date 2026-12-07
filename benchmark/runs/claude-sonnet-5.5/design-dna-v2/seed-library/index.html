@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Seed Commons | Borrow heirloom seeds from your library</title>
+<meta name="description" content="A community seed library at your public library branch. Borrow heirloom seeds in spring, return saved seeds in autumn, and join the monthly seed swap.">
+<meta name="theme-color" content="#1c1713">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --loam:#1c1713; --humus:#2a221b; --flour:#f2ece0; --clay:#c9bba6;
+  --sprout:#b9e04c; --bean:#4b1f4e; --squash:#e8a33a;
+  --ink-on-sprout:#1c1713;
+  --font-display:"Bricolage Grotesque","Arial Black",sans-serif;
+  --font-body:"Atkinson Hyperlegible",Verdana,sans-serif;
+  --s1:.5rem; --s2:1rem; --s3:1.5rem; --s4:2.5rem; --s5:4rem; --s6:6.5rem;
+  --radius:14px; --pill:999px;
+}
+*{box-sizing:border-box}
+html{font-size:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--loam);color:var(--flour);font-family:var(--font-body);font-size:1.1875rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:var(--sprout);text-underline-offset:.2em;text-decoration-thickness:2px}
+a:hover{color:var(--flour)}
+:focus-visible{outline:3px solid var(--squash);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--sprout);color:var(--ink-on-sprout);padding:.7rem 1.1rem;border-radius:var(--pill);font-weight:700;z-index:50}
+.skip:focus{top:1rem}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:1.02;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(3.1rem,10.5vw,8.2rem)}
+h2{font-size:clamp(2.3rem,6vw,4.4rem)}
+h3{font-size:1.6rem;line-height:1.15;letter-spacing:-.01em}
+p{margin:0 0 1em;max-width:38em}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+section{position:relative}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(28,23,19,.94);border-bottom:1px solid rgba(242,236,224,.14)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--flour);text-decoration:none;letter-spacing:-.01em}
+.brand .seed{width:1.7rem;height:1.1rem;flex:none}
+nav ul{display:flex;gap:.3rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{display:inline-block;padding:.55rem .95rem;border-radius:var(--pill);color:var(--flour);text-decoration:none;font-weight:700;font-size:1rem}
+nav a:hover{background:var(--humus);color:var(--sprout)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.6rem;min-height:3.4rem;padding:.8rem 1.8rem;border-radius:var(--pill);font:700 1.1rem/1.2 var(--font-body);text-decoration:none;border:3px solid var(--sprout);background:var(--sprout);color:var(--ink-on-sprout);cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{background:var(--flour);border-color:var(--flour);color:var(--ink-on-sprout);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--flour);border-color:var(--flour)}
+.btn.ghost:hover{background:var(--flour);color:var(--loam)}
+
+/* seeds */
+.seed{--c:#555;--c2:transparent;display:inline-block;position:relative;border-radius:50%;
+  background:
+   radial-gradient(ellipse 30% 22% at 32% 26%,rgba(255,255,255,.42),transparent 70%),
+   radial-gradient(circle at 22% 62%,var(--c2) 0 7%,transparent 8%),
+   radial-gradient(circle at 58% 40%,var(--c2) 0 6%,transparent 7%),
+   radial-gradient(circle at 74% 72%,var(--c2) 0 8%,transparent 9%),
+   radial-gradient(circle at 44% 82%,var(--c2) 0 5%,transparent 6%),
+   radial-gradient(circle at 82% 28%,var(--c2) 0 5%,transparent 6%),
+   radial-gradient(ellipse at 65% 85%,rgba(0,0,0,.35),transparent 60%),
+   var(--c);
+  box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.seed.bean{aspect-ratio:1.65/1;border-radius:52% 48% 50% 50%/62% 62% 38% 38%}
+.seed.bean::after{content:"";position:absolute;left:38%;top:42%;width:24%;height:9%;border-radius:50%;background:rgba(0,0,0,.28)}
+.seed.pea{aspect-ratio:1/1}
+.seed.flat{aspect-ratio:1.5/1;border-radius:50% 50% 50% 50%/78% 78% 22% 22%;clip-path:ellipse(50% 50% at 50% 50%)}
+.seed.tiny{aspect-ratio:1/1}
+.seed.stripe{background:
+   radial-gradient(ellipse 30% 22% at 32% 26%,rgba(255,255,255,.4),transparent 70%),
+   repeating-linear-gradient(100deg,transparent 0 12%,var(--c2) 12% 18%),var(--c);aspect-ratio:1.9/1;border-radius:50% 50% 50% 50%/50%}
+
+/* hero */
+.hero{padding-block:var(--s5) var(--s6);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:0 1.5rem;align-items:start}
+.hero h1{grid-column:1/-1;position:relative;z-index:2}
+.hero h1 .l2{display:block;margin-left:clamp(0rem,9vw,8rem);color:var(--sprout)}
+.hero-copy{grid-column:1/8;grid-row:2;margin-top:var(--s4);position:relative;z-index:2}
+.hero-copy .lede{font-size:1.45rem;line-height:1.45;max-width:27em}
+.hero-cta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:var(--s3)}
+.hero-seeds{grid-column:8/-1;grid-row:2;position:relative;min-height:26rem;margin-top:var(--s4)}
+.hero-seeds .seed{position:absolute;opacity:0;animation:settle .9s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes settle{from{opacity:0;transform:translateY(-40px) rotate(var(--r0,-20deg))}to{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}}
+.fact{margin-top:var(--s4);display:flex;gap:2rem;flex-wrap:wrap;color:var(--clay);font-size:1.05rem}
+.fact b{display:block;font-family:var(--font-display);font-size:2.4rem;color:var(--flour);line-height:1}
+
+/* how it works */
+.panel-green{background:var(--sprout);color:var(--ink-on-sprout);padding-block:var(--s6)}
+.panel-green h2,.panel-green h3{color:var(--ink-on-sprout)}
+.how-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:center;margin-top:var(--s4)}
+.dial{position:relative;max-width:30rem;margin-inline:auto;width:100%}
+.dial svg{width:100%;height:auto;display:block;transform:rotate(-90deg)}
+.dial circle{fill:none;stroke-width:34}
+.dial .center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-family:var(--font-display);font-weight:800;line-height:1.05;font-size:clamp(1.3rem,3.4vw,2rem);padding:2rem}
+.dial .center small{display:block;font-family:var(--font-body);font-weight:400;font-size:1rem;margin-top:.4rem}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:var(--s3)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:4.2rem 1fr;gap:1rem;align-items:start;padding-bottom:var(--s3);border-bottom:2px solid rgba(28,23,19,.25)}
+.steps li:last-child{border:0}
+.steps li::before{content:counter(s);display:grid;place-content:center;width:4rem;height:4rem;border-radius:50%;background:var(--loam);color:var(--sprout);font:800 1.9rem var(--font-display)}
+.steps .when{font-weight:700;display:block;margin-bottom:.15rem}
+.steps p{margin:.3rem 0 0}
+.season-key{display:flex;flex-wrap:wrap;gap:.6rem 1.3rem;margin-top:var(--s3);font-weight:700;font-size:1rem}
+.season-key span::before{content:"";display:inline-block;width:1rem;height:1rem;border-radius:50%;background:var(--k);margin-right:.5rem;vertical-align:-.1em;border:2px solid var(--loam)}
+
+/* stock */
+.stock{padding-block:var(--s6)}
+.stock-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:var(--s4)}
+.stock-head p{color:var(--clay);margin:0}
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:var(--s4)}
+.filters button{font:700 1.05rem var(--font-body);color:var(--flour);background:transparent;border:2px solid var(--clay);border-radius:var(--pill);padding:.6rem 1.3rem;min-height:3rem;cursor:pointer}
+.filters button:hover{border-color:var(--sprout);color:var(--sprout)}
+.filters button[aria-pressed=true]{background:var(--flour);color:var(--loam);border-color:var(--flour)}
+.tray{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:var(--s3) var(--s3)}
+.tray li{background:var(--humus);border-radius:var(--radius);padding:1.4rem 1.4rem 1.5rem;display:grid;grid-template-rows:6.2rem auto;gap:.9rem;transition:transform .25s}
+.tray li:hover{transform:translateY(-4px)}
+.tray li:nth-child(3n+2){margin-top:1.5rem}
+.tray li[hidden]{display:none}
+.tray .sw{display:flex;align-items:center;justify-content:space-between}
+.tray .sw .seed{height:4.4rem;width:auto}
+.tray .sw .seed.pea{width:4rem;height:4rem}
+.tray .sw .seed.tiny{height:2rem;width:2rem}
+.tray .sw .seed.flat{height:3.4rem}
+.tray .sw .seed.stripe{height:2.6rem}
+.count{text-align:right;font-family:var(--font-display);font-weight:800;font-size:2.7rem;line-height:.9;color:var(--sprout)}
+.count small{display:block;font:400 .9rem var(--font-body);color:var(--clay);margin-top:.3rem}
+.count.low{color:var(--squash)}
+.tray h3{margin-bottom:.35rem}
+.tray .kind{color:var(--clay);font-size:1rem;margin:0 0 .5rem}
+.tray .note{font-size:1.02rem;margin:0}
+.badge{display:inline-block;margin-top:.7rem;font-size:.95rem;font-weight:700;padding:.2rem .8rem;border-radius:var(--pill);border:2px solid var(--clay);color:var(--flour)}
+.stock-foot{margin-top:var(--s4);color:var(--clay)}
+
+/* swap */
+.swap{background:var(--bean);padding-block:var(--s6);overflow:hidden}
+.swap .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4) 1.5rem}
+.swap h2{grid-column:1/9}
+.swap .date{grid-column:1/6;background:var(--flour);color:var(--loam);border-radius:var(--radius);padding:1.8rem;align-self:start;transform:rotate(-1.5deg)}
+.swap .date .d{font:800 clamp(3.4rem,8vw,5.4rem)/.95 var(--font-display);display:block}
+.swap .date .t{font-weight:700;font-size:1.25rem}
+.swap .date p{margin:.6rem 0 0}
+.swap .what{grid-column:7/-1}
+.swap ul{padding:0;margin:0 0 1.4rem;list-style:none;display:grid;gap:.9rem}
+.swap li{display:grid;grid-template-columns:1.6rem 1fr;gap:.8rem}
+.swap li::before{content:"";width:1.3rem;height:.85rem;margin-top:.5rem;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:var(--sprout)}
+.swap a:not(.btn){color:var(--sprout)}
+.swap .btn:hover{color:var(--loam)}
+
+/* join / faq */
+.join{padding-block:var(--s6)}
+.join .wrap{display:grid;grid-template-columns:5fr 6fr;gap:var(--s5);align-items:start}
+.visit{background:var(--humus);border-radius:var(--radius);padding:var(--s3) var(--s3) var(--s2);margin-top:var(--s3)}
+.visit dl{margin:0;display:grid;grid-template-columns:7rem 1fr;gap:.7rem 1rem}
+.visit dt{color:var(--clay);font-weight:700}
+.visit dd{margin:0}
+details{border-bottom:2px solid rgba(242,236,224,.18)}
+details:first-of-type{border-top:2px solid rgba(242,236,224,.18)}
+summary{cursor:pointer;list-style:none;font:800 1.4rem/1.25 var(--font-display);padding:1.15rem 3rem 1.15rem 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:.2rem;top:50%;translate:0 -50%;font-size:2.2rem;color:var(--sprout);transition:rotate .25s}
+details[open] summary::after{rotate:45deg}
+details p{padding-bottom:1.2rem;margin:0}
+footer{border-top:1px solid rgba(242,236,224,.16);padding-block:var(--s4);color:var(--clay);font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 3rem;justify-content:space-between}
+footer p{margin:0}
+
+@media (max-width:860px){
+  .hero .wrap,.swap .wrap{display:block}
+  .hero-seeds{min-height:15rem;margin-top:var(--s4)}
+  .how-grid,.join .wrap{grid-template-columns:1fr;gap:var(--s4)}
+  .swap .date{max-width:22rem;margin-block:var(--s3) var(--s4)}
+  .tray li:nth-child(3n+2){margin-top:0}
+  .hero,.stock,.panel-green,.swap,.join{padding-block:var(--s5)}
+}
+@media (max-width:480px){
+  body{font-size:1.125rem}
+  .visit dl{grid-template-columns:1fr;gap:.1rem}
+  .visit dd{margin-bottom:.7rem}
+  nav a{padding:.5rem .7rem}
+  .hero-copy .lede{font-size:1.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hero-seeds .seed{opacity:1}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="The Seed Commons, home">
+      <span class="seed bean" style="--c:#8e2f3f;--c2:#f0dcc0" aria-hidden="true"></span>The Seed Commons
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#stock">In stock</a></li>
+        <li><a href="#swap">Seed swap</a></li>
+        <li><a href="#join">Visit</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <h1>Borrow a seed.<span class="l2">Grow it. Bring more back.</span></h1>
+    <div class="hero-copy">
+      <p class="lede">The Seed Commons is a free seed library inside your public library branch. Take home heirloom seeds in spring. In autumn, return seeds saved from what you grew, so the next gardener can borrow them.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#stock">See what is in stock</a>
+        <a class="btn ghost" href="#how">How borrowing works</a>
+      </div>
+      <div class="fact" aria-label="Quick facts">
+        <div><b>12</b>varieties this spring</div>
+        <div><b>Free</b>for every library member</div>
+        <div><b>No</b>experience needed</div>
+      </div>
+    </div>
+    <div class="hero-seeds" aria-hidden="true">
+      <span class="seed bean" style="--c:#8e2f3f;--c2:#f0dcc0;width:9rem;left:8%;top:0;--r:-14deg;--r0:-60deg;animation-delay:.1s"></span>
+      <span class="seed bean" style="--c:#5a2a5f;--c2:#15101a;width:11rem;right:0;top:4.5rem;--r:18deg;--r0:60deg;animation-delay:.25s"></span>
+      <span class="seed pea" style="--c:#9cb35a;--c2:#6f8a35;width:6.5rem;left:0;top:8.5rem;animation-delay:.4s"></span>
+      <span class="seed bean" style="--c:#171210;--c2:#2d4a3a;width:10rem;left:22%;top:12rem;--r:-6deg;--r0:-40deg;animation-delay:.55s"></span>
+      <span class="seed flat" style="--c:#e6d3a3;--c2:#c9ae6d;width:8rem;right:8%;top:16.5rem;--r:10deg;--r0:50deg;animation-delay:.7s"></span>
+      <span class="seed pea" style="--c:#e8a33a;--c2:#b3701a;width:4rem;left:4%;top:20rem;animation-delay:.85s"></span>
+      <span class="seed bean" style="--c:#7a1c1c;--c2:#d9a066;width:7rem;right:2%;top:22rem;--r:-24deg;--r0:-70deg;animation-delay:1s"></span>
+    </div>
+  </div>
+</section>
+
+<section class="panel-green" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">One year, two visits.</h2>
+    <div class="how-grid">
+      <div class="dial">
+        <svg viewBox="0 0 300 300" role="img" aria-label="A year as a circle: spring is borrowing, summer is growing, autumn is returning, winter is resting.">
+          <circle cx="150" cy="150" r="120" stroke="#f2ece0" stroke-dasharray="184 570" stroke-dashoffset="0"/>
+          <circle cx="150" cy="150" r="120" stroke="#e8a33a" stroke-dasharray="184 570" stroke-dashoffset="-188.5"/>
+          <circle cx="150" cy="150" r="120" stroke="#4b1f4e" stroke-dasharray="184 570" stroke-dashoffset="-377"/>
+          <circle cx="150" cy="150" r="120" stroke="#6f8a35" stroke-dasharray="184 570" stroke-dashoffset="-565.5"/>
+        </svg>
+        <div class="center"><span>Spring out,<br>autumn back</span><small>March to November</small></div>
+      </div>
+      <div>
+        <ol class="steps">
+          <li><div><h3>Borrow in spring</h3><span class="when">From 1 March</span><p>Choose up to five packets with your library card. Each packet holds enough seed for a small bed. Staff and volunteers will help you pick.</p></div></li>
+          <li><div><h3>Grow through summer</h3><span class="when">June to August</span><p>Plant, water, and let one or two of your best plants go to seed. Every packet has a one-page growing guide printed in large type.</p></div></li>
+          <li><div><h3>Return in autumn</h3><span class="when">1 September to 30 November</span><p>Dry the seed, put it in an envelope, and write the variety on it. Bring it back to the desk. No guilt if the crop failed: bring a story instead.</p></div></li>
+        </ol>
+        <div class="season-key" aria-hidden="true">
+          <span style="--k:#f2ece0">Spring: borrow</span>
+          <span style="--k:#e8a33a">Summer: grow</span>
+          <span style="--k:#4b1f4e">Autumn: return</span>
+          <span style="--k:#6f8a35">Winter: rest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stock" id="stock" aria-labelledby="stock-h">
+  <div class="wrap">
+    <div class="stock-head">
+      <h2 id="stock-h">In the tray<br>this spring.</h2>
+      <p>Counts show packets on the shelf as of the last Saturday. They change as members borrow.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter seeds by kind">
+      <button type="button" aria-pressed="true" data-f="all">All 12</button>
+      <button type="button" aria-pressed="false" data-f="beans">Beans and peas</button>
+      <button type="button" aria-pressed="false" data-f="veg">Vegetables</button>
+      <button type="button" aria-pressed="false" data-f="flowers">Herbs and flowers</button>
+    </div>
+    <ul class="tray" id="tray">
+      <li data-k="beans"><div class="sw"><span class="seed bean" style="--c:#171210;--c2:#2d4a3a;width:7rem" aria-hidden="true"></span><div class="count">14<small>packets</small></div></div><div><h3>Cherokee Trail of Tears</h3><p class="kind">Pole bean, climbs 2.5 m</p><p class="note">Glossy black beans. Heavy picker, good fresh or dried.</p><span class="badge">Easy</span></div></li>
+      <li data-k="beans"><div class="sw"><span class="seed bean" style="--c:#8e2f3f;--c2:#f0dcc0;width:7rem" aria-hidden="true"></span><div class="count">11<small>packets</small></div></div><div><h3>Vermont Cranberry</h3><p class="kind">Bush bean, 45 cm</p><p class="note">Crimson speckled beans for soups. No trellis needed.</p><span class="badge">Easy</span></div></li>
+      <li data-k="beans"><div class="sw"><span class="seed bean" style="--c:#5a2a5f;--c2:#15101a;width:7.4rem" aria-hidden="true"></span><div class="count">16<small>packets</small></div></div><div><h3>Scarlet Runner</h3><p class="kind">Pole bean, climbs 3 m</p><p class="note">Red flowers hummingbirds love. Violet seeds, edible pods.</p><span class="badge">Easy</span></div></li>
+      <li data-k="beans"><div class="sw"><span class="seed pea" style="--c:#9cb35a;--c2:#6f8a35" aria-hidden="true"></span><div class="count">22<small>packets</small></div></div><div><h3>Amish Snap Pea</h3><p class="kind">Climbing pea, 1.5 m</p><p class="note">Sweet crunchy pods. Sow early, as soon as soil can be worked.</p><span class="badge">Easy</span></div></li>
+      <li data-k="veg"><div class="sw"><span class="seed tiny" style="--c:#d8c08a;--c2:#b79e63" aria-hidden="true"></span><div class="count low">7<small>packets left</small></div></div><div><h3>Cherokee Purple Tomato</h3><p class="kind">Tomato, 1.8 m</p><p class="note">Dusky rose fruit with deep flavour. Needs a stake and sun.</p><span class="badge">Some experience</span></div></li>
+      <li data-k="veg"><div class="sw"><span class="seed tiny" style="--c:#d8c08a;--c2:#b79e63" aria-hidden="true"></span><div class="count low">9<small>packets left</small></div></div><div><h3>Brandywine Tomato</h3><p class="kind">Tomato, 1.8 m</p><p class="note">Big pink slicers. Start indoors six weeks before frost ends.</p><span class="badge">Some experience</span></div></li>
+      <li data-k="veg"><div class="sw"><span class="seed flat" style="--c:#e6d3a3;--c2:#c9ae6d;width:6rem" aria-hidden="true"></span><div class="count">18<small>packets</small></div></div><div><h3>Waltham Butternut</h3><p class="kind">Winter squash, vines 4 m</p><p class="note">Stores until February. Give it room, or train it up a fence.</p><span class="badge">Easy</span></div></li>
+      <li data-k="veg"><div class="sw"><span class="seed tiny" style="--c:#3a3128;--c2:#111" aria-hidden="true"></span><div class="count">25<small>packets</small></div></div><div><h3>Four Seasons Lettuce</h3><p class="kind">Butterhead lettuce, 25 cm</p><p class="note">Ruby-edged leaves. Forgiving, and a fine first crop.</p><span class="badge">Easy</span></div></li>
+      <li data-k="veg"><div class="sw"><span class="seed bean" style="--c:#7a1c1c;--c2:#d9a066;width:6rem" aria-hidden="true"></span><div class="count low">6<small>packets left</small></div></div><div><h3>Bloody Butcher Corn</h3><p class="kind">Dent corn, 2.4 m</p><p class="note">Deep red kernels for cornmeal. Plant in blocks, not rows.</p><span class="badge">Some experience</span></div></li>
+      <li data-k="flowers"><div class="sw"><span class="seed tiny" style="--c:#221b16;--c2:#000" aria-hidden="true"></span><div class="count">40<small>packets</small></div></div><div><h3>Genovese Basil</h3><p class="kind">Herb, 50 cm</p><p class="note">Classic pesto basil. Pinch the tops often and it keeps going.</p><span class="badge">Easy</span></div></li>
+      <li data-k="flowers"><div class="sw"><span class="seed stripe" style="--c:#e5e0d2;--c2:#3b3a36;width:6.6rem" aria-hidden="true"></span><div class="count">12<small>packets</small></div></div><div><h3>Mammoth Grey Stripe Sunflower</h3><p class="kind">Flower, up to 3 m</p><p class="note">Giant heads, striped seeds for birds and for you.</p><span class="badge">Easy</span></div></li>
+      <li data-k="flowers"><div class="sw"><span class="seed bean" style="--c:#b7864a;--c2:#7d5524;width:6rem" aria-hidden="true"></span><div class="count">30<small>packets</small></div></div><div><h3>Resina Calendula</h3><p class="kind">Flower, 50 cm</p><p class="note">Orange blooms for salves and tea. Self-sows kindly.</p><span class="badge">Easy</span></div></li>
+    </ul>
+    <p class="stock-foot" id="empty" hidden>Nothing here right now. Try another group.</p>
+    <p class="stock-foot">Seed colours above are drawn from the real seed. Looking for something else? Ask at the desk, or add it to the wish list book.</p>
+  </div>
+</section>
+
+<section class="swap" id="swap" aria-labelledby="swap-h">
+  <div class="wrap">
+    <h2 id="swap-h">Seed swap, first Saturday of every month.</h2>
+    <div class="date">
+      <span class="d">2 Jan</span>
+      <span class="t">10:00 to 13:00, Community Room</span>
+      <p>Next swap. Free, step-free access, tea on the table.</p>
+    </div>
+    <div class="what">
+      <ul>
+        <li><span><strong>Bring anything.</strong> Spare seedlings, cuttings, bulbs, saved seed, or just questions.</span></li>
+        <li><span><strong>Bring nothing.</strong> First-timers are the point. Leave with a packet and a neighbour who will answer your next question.</span></li>
+        <li><span><strong>Meet the seed keepers.</strong> Our volunteers have saved the same beans for forty years and will show you how.</span></li>
+      </ul>
+      <a class="btn" href="mailto:swap@seedcommons.example?subject=Seed%20swap">Tell us you are coming</a>
+    </div>
+  </div>
+</section>
+
+<section class="join" id="join" aria-labelledby="join-h">
+  <div class="wrap">
+    <div>
+      <h2 id="join-h">Come and see the tray.</h2>
+      <div class="visit">
+        <dl>
+          <dt>Where</dt><dd>Fernhill Branch Library, Garden Room, next to the returns desk</dd>
+          <dt>Open</dt><dd>Tuesday to Saturday, 10:00 to 17:00</dd>
+          <dt>Bring</dt><dd>Your library card. No card yet? Staff sign you up in two minutes, free.</dd>
+          <dt>Ask</dt><dd><a href="mailto:hello@seedcommons.example">hello@seedcommons.example</a></dd>
+        </dl>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:1rem">Good questions</h3>
+      <details><summary>Is it really free?</summary><p>Yes. Borrowing costs nothing. The only thing we ask is that you try to return seed in autumn.</p></details>
+      <details><summary>What if my seeds do not grow?</summary><p>Then you have still helped. Tell us what happened and we will note it, so the next gardener knows. You can borrow again next spring.</p></details>
+      <details><summary>What is an heirloom seed?</summary><p>A variety that has been grown and saved for generations, and grows true from its own seed. That means you can save yours and get the same plant next year.</p></details>
+      <details><summary>I have never saved seed. Is that a problem?</summary><p>Not at all. Beans, peas and lettuce are the easiest. We hold a short seed-saving class at each swap, and every packet has a simple guide.</p></details>
+      <details><summary>Can I volunteer?</summary><p>Please do. We need packet fillers, desk helpers and people who simply like to talk about tomatoes. Ask at the desk or email us.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong style="color:var(--flour)">The Seed Commons</strong><br>A volunteer-run seed library at Fernhill Branch Library.</p>
+    <p>Seeds are shared, never sold.<br>Thank you to everyone who returned some.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var btns=document.querySelectorAll('.filters button'),items=document.querySelectorAll('#tray li'),empty=document.getElementById('empty');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f'),n=0;
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+    items.forEach(function(li){var show=f==='all'||li.getAttribute('data-k')===f;li.hidden=!show;if(show)n++});
+    empty.hidden=n>0;
+  })});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bin Day – Which bins go out this week | City of Riverton</title>
+<meta name="description" content="Pick your street to see which bins go out this week, search what goes in each bin, and check holiday pickup changes.">
+<meta name="theme-color" content="#14532d">
+<style>
+:root{--ink:#16201a;--muted:#4a5750;--bg:#f6f4ee;--card:#fff;--line:#c9d1c8;--brand:#14532d;--brand-ink:#fff;--focus:#0b3ea8;--warn-bg:#fff4d6;--warn-line:#a86a00;
+--blue:#1d4ed8;--green:#15803d;--grey:#3f4a45;--red:#b42318}
+@media (prefers-color-scheme:dark){:root{--ink:#eef3ee;--muted:#b8c4bb;--bg:#101612;--card:#18211b;--line:#3a483f;--brand:#7ee2a0;--brand-ink:#0b1a10;--focus:#9ec1ff;--warn-bg:#3a2f10;--warn-line:#e0a53a;--blue:#8fb2ff;--green:#7ee2a0;--grey:#c3cdc6;--red:#ff9b8f}}
+*{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;color:var(--ink);background:var(--bg)}
+a{color:var(--brand)}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--card);color:var(--ink);padding:.7rem 1rem;z-index:10}
+.skip:focus{left:.5rem;top:.5rem}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1rem}
+header.top{background:var(--brand);color:var(--brand-ink)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.8rem;padding-bottom:.8rem;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;letter-spacing:.01em}
+nav a{color:var(--brand-ink);margin-left:1rem;font-weight:600;display:inline-block;padding:.45rem 0}
+h1{font-size:2rem;line-height:1.2;margin:1.6rem 0 .5rem}
+h2{font-size:1.5rem;line-height:1.25;margin:0 0 .6rem}
+h3{font-size:1.1rem;margin:0}
+section{padding:2rem 0;border-top:1px solid var(--line)}
+.lede{font-size:1.1rem;color:var(--muted);margin:0 0 1.2rem}
+.card{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:1.2rem}
+label{display:block;font-weight:700;margin-bottom:.4rem}
+select,input[type=search]{width:100%;font:inherit;font-size:1.1rem;padding:.8rem .8rem;min-height:3.2rem;border:2px solid var(--muted);border-radius:8px;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:3rem;padding:.6rem 1.1rem;border-radius:8px;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);cursor:pointer}
+button.ghost{background:transparent;color:var(--brand)}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:flex-end}
+.row .grow{flex:1 1 14rem}
+.next{margin-top:1.2rem}
+.next .big{font-size:1.7rem;font-weight:800;line-height:1.2;margin:.2rem 0 .3rem}
+.tag{display:inline-block;font-size:.85rem;font-weight:700;padding:.1rem .6rem;border-radius:99px;background:var(--warn-bg);border:2px solid var(--warn-line);margin-left:.4rem;vertical-align:middle}
+.bins{list-style:none;margin:.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.bin{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;padding:.4rem .8rem .4rem .5rem;border:3px solid currentColor;border-radius:10px;background:var(--card)}
+.bin svg{width:1.7rem;height:1.7rem;flex:none}
+.b-blue{color:var(--blue)}.b-green{color:var(--green)}.b-grey{color:var(--grey)}.b-red{color:var(--red)}
+.bin span{color:var(--ink)}
+ol.upcoming{list-style:none;margin:1rem 0 0;padding:0}
+ol.upcoming li{padding:.9rem 0;border-top:1px solid var(--line)}
+ol.upcoming .d{font-weight:700}
+.hint{color:var(--muted);font-size:.95rem;margin:.6rem 0 0}
+.legend{display:grid;gap:.7rem;margin:0 0 1.2rem;padding:0;list-style:none}
+.results{list-style:none;margin:1rem 0 0;padding:0}
+.results li{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:.8rem 1rem;margin-bottom:.6rem;display:flex;gap:.8rem;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.results .nm{font-weight:700;flex:1 1 12rem}
+.results .nt{display:block;font-weight:400;color:var(--muted);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.chips button{min-height:2.6rem;background:transparent;color:var(--brand);font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.9rem;color:var(--muted)}
+.mine{background:var(--warn-bg)}
+footer{border-top:1px solid var(--line);padding:2rem 0 3rem;color:var(--muted);font-size:.95rem}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+noscript .card{margin-top:1rem}
+@media (max-width:30rem){h1{font-size:1.65rem}nav a{margin-left:.8rem}}
+@media print{header.top nav,.chips,#finder button,.skip{display:none}body{background:#fff;color:#000}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<symbol id="i-blue" viewBox="0 0 32 32"><path fill="currentColor" d="M8 7h16l-1.6 21H9.6z"/><rect x="6" y="4" width="20" height="4" rx="1" fill="currentColor"/><path d="M13 14l3-3 3 3M19 22l-3 3-3-3" stroke="#fff" stroke-width="2" fill="none"/></symbol>
+<symbol id="i-green" viewBox="0 0 32 32"><path fill="currentColor" d="M8 7h16l-1.6 21H9.6z"/><rect x="6" y="4" width="20" height="4" rx="1" fill="currentColor"/><path d="M16 24c-4-1-5-5-4-9 4 0 8 2 8 6 0 2-1.5 3-4 3z" fill="#fff"/></symbol>
+<symbol id="i-grey" viewBox="0 0 32 32"><path fill="currentColor" d="M8 7h16l-1.6 21H9.6z"/><rect x="6" y="4" width="20" height="4" rx="1" fill="currentColor"/><path d="M12 13v10M16 13v10M20 13v10" stroke="#fff" stroke-width="2"/></symbol>
+<symbol id="i-red" viewBox="0 0 32 32"><path fill="currentColor" d="M16 3l14 25H2z"/><path d="M16 12v8M16 23v2" stroke="#fff" stroke-width="2.5"/></symbol>
+</defs></svg>
+
+<header class="top">
+<div class="wrap">
+<div class="logo">Bin Day <span style="font-weight:400;font-size:1rem">· City of Riverton</span></div>
+<nav aria-label="Page sections"><a href="#schedule">My pickups</a><a href="#guide">Where does it go?</a><a href="#holidays">Holidays</a></nav>
+</div>
+</header>
+
+<main id="main">
+<div class="wrap">
+<h1>Which bins go out this week?</h1>
+<p class="lede">Choose your street once. We will remember it on this device, so next time you just open this page.</p>
+
+<section id="schedule" aria-labelledby="sch-h" style="border-top:0;padding-top:.5rem">
+<h2 id="sch-h">Your pickups</h2>
+<form id="finder" class="card" onsubmit="return false">
+<div class="row">
+<div class="grow">
+<label for="street">Your street</label>
+<select id="street" name="street"><option value="">Choose your street…</option></select>
+</div>
+<button type="button" id="change" class="ghost" hidden>Change street</button>
+</div>
+<p class="hint">Can’t find your street? Call 311 and we will look it up for you.</p>
+</form>
+<div id="out" aria-live="polite">
+<div class="card next" id="empty"><p style="margin:0"><strong>Pick a street above</strong> to see your next pickup days and which bins to put out.</p></div>
+</div>
+<noscript><div class="card"><p>This page needs JavaScript to look up your street. Without it, call 311 or see the printed schedule that came with your bins. Pickup is between 6 am and 6 pm; put bins out by 6 am.</p></div></noscript>
+</section>
+
+<section id="guide" aria-labelledby="g-h">
+<h2 id="g-h">Where does this go?</h2>
+<p class="lede">Type what you are holding, such as “pizza box” or “batteries”.</p>
+<ul class="legend" aria-label="Bin key">
+<li><span class="bin b-blue"><svg aria-hidden="true"><use href="#i-blue"/></svg><span>Blue bin: recycling</span></span></li>
+<li><span class="bin b-green"><svg aria-hidden="true"><use href="#i-green"/></svg><span>Green bin: food and garden</span></span></li>
+<li><span class="bin b-grey"><svg aria-hidden="true"><use href="#i-grey"/></svg><span>Grey bin: rubbish</span></span></li>
+<li><span class="bin b-red"><svg aria-hidden="true"><use href="#i-red"/></svg><span>Special drop-off: not in any bin</span></span></li>
+</ul>
+<form role="search" onsubmit="return false">
+<label for="q">Search items</label>
+<input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="For example: glass jar">
+</form>
+<div class="chips" id="chips" aria-label="Common searches"></div>
+<p class="hint" id="count" role="status" aria-live="polite"></p>
+<ul class="results" id="results"></ul>
+</section>
+
+<section id="holidays" aria-labelledby="h-h">
+<h2 id="h-h">Holiday schedule changes</h2>
+<p class="lede">When a holiday falls Monday to Friday, every pickup on or after that day, in that same week, moves one day later. Friday pickups move to Saturday. Put your bins out by 6 am on the new day.</p>
+<div style="overflow-x:auto">
+<table>
+<caption class="vh">Holidays that change pickup days</caption>
+<thead><tr><th scope="col">Holiday</th><th scope="col">Date</th><th scope="col" id="mine-th">Your pickup that week</th></tr></thead>
+<tbody id="hol"></tbody>
+</table>
+</div>
+<p class="hint">Offices are closed on these days. Drop-off sites follow the holiday hours posted at the gate.</p>
+</section>
+</div>
+</main>
+
+<footer>
+<div class="wrap">
+<p><strong>Bin Day</strong> · Riverton Public Works · Questions? Call 311 (7 am to 6 pm, Monday to Friday) or visit City Hall, 1 Main Street.</p>
+<p>Missed pickup? Report it by 6 pm the next working day and we will return within 2 days.</p>
+</div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+// Zones: day 1=Mon..5=Fri. blueWeek = parity of weeks (since ref Monday) when blue recycling goes out.
+var ZONES={A:{d:1,p:0},B:{d:2,p:1},C:{d:3,p:0},D:{d:4,p:1},E:{d:5,p:0}};
+var STREETS={"Alder Lane":"C","Birch Street":"A","Cedar Court":"D","Chestnut Avenue":"E","Church Road":"B","Elm Street":"A","Fairview Drive":"D","Garden Terrace":"C","Hawthorn Way":"E","High Street":"B","Hill Road":"D","Juniper Close":"C","Lakeside Drive":"E","Main Street":"A","Maple Avenue":"B","Mill Lane":"C","Oak Street":"B","Orchard Road":"D","Park Avenue":"E","Pine Street":"A","River Road":"C","School Lane":"D","Station Road":"B","Willow Court":"E"};
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+var HOLS=[["Christmas Day",2026,12,25],["New Year’s Day",2027,1,1],["Martin Luther King Jr. Day",2027,1,18],["Presidents’ Day",2027,2,15],["Memorial Day",2027,5,31],["Independence Day (observed)",2027,7,5]];
+var REF=new Date(2026,0,5);
+var BINS={
+ grey:{cls:"b-grey",ic:"i-grey",nm:"Grey bin (rubbish)"},
+ blue:{cls:"b-blue",ic:"i-blue",nm:"Blue bin (recycling)"},
+ green:{cls:"b-green",ic:"i-green",nm:"Green bin (food and garden)"},
+ drop:{cls:"b-red",ic:"i-red",nm:"Special drop-off (not in a bin)"}
+};
+var ITEMS=[
+["Aluminium foil, clean","blue","Scrunch into a ball bigger than your fist."],
+["Aluminium foil, greasy","grey","Too dirty to recycle."],
+["Aerosol cans, empty","blue","Do not pierce. Leave the lid off."],
+["Appliances, large (fridge, washer)","drop","Book a free bulky pickup on 311, or use the Depot."],
+["Batteries, household","drop","Take to any library or the Depot. Never in a bin: they cause fires."],
+["Batteries, car","drop","Return to the shop or take to the Depot."],
+["Bottles, glass","blue","Rinse. Lids off. Any colour."],
+["Bottles, plastic","blue","Empty and rinse. Lids on."],
+["Bubble wrap","grey","Cannot be recycled."],
+["Cardboard boxes","blue","Flatten. Break down large boxes."],
+["Cat litter","grey","Bag it first."],
+["Cereal boxes","blue","Remove the plastic liner and put it in grey."],
+["Christmas tree, real","green","Cut to fit, or use the January tree pickup. Remove all decorations."],
+["Coffee cups, takeaway","grey","The lining stops them being recycled."],
+["Coffee grounds and filters","green","Paper filters are fine."],
+["Cooking oil","drop","Cool it, pour into a sealed container and take to the Depot."],
+["Cans, food and drink (steel/tin)","blue","Rinse. Labels can stay on."],
+["Diapers and nappies","grey","Bag them first."],
+["Eggshells","green",""],
+["Electronics, small (phones, chargers)","drop","Take to the Depot e-waste bay."],
+["Envelopes, with plastic window","blue","The window can stay."],
+["Fireworks and flares","drop","Contact the fire service for safe disposal."],
+["Fluorescent tubes and bulbs","drop","Take to the Depot. LED bulbs too."],
+["Food scraps, cooked","green","Includes meat, bones and fish."],
+["Fruit and vegetable peelings","green",""],
+["Garden waste, branches under 5 cm","green","Bundle with string, under 1 m long."],
+["Glass jars","blue","Rinse. Lids off."],
+["Glass, broken (windows, mirrors)","grey","Wrap in newspaper and label it."],
+["Grass clippings","green",""],
+["Juice cartons and milk cartons","blue","Rinse and flatten."],
+["Leaves","green",""],
+["Light bulbs, regular","grey","Wrap them so they do not cut anyone."],
+["Magazines and catalogues","blue",""],
+["Meat and bones","green",""],
+["Metal pots and pans","drop","Take to the Depot scrap metal bay."],
+["Milk bottles, plastic","blue","Rinse. Lids on."],
+["Newspaper","blue",""],
+["Paint, leftover","drop","Take to the Depot hazardous waste day. Dry empty cans can go in blue."],
+["Paper, shredded","grey","Too small to sort. Put it in a paper bag in grey."],
+["Paper, office and printer","blue",""],
+["Pizza box, clean","blue",""],
+["Pizza box, greasy","green","Greasy cardboard can go with food waste. Or tear off the clean lid for blue."],
+["Plastic bags and film","drop","Return to the supermarket collection point. Never in blue."],
+["Plastic containers and tubs","blue","Rinse. Numbers 1 to 7 are fine."],
+["Plastic cutlery and straws","grey",""],
+["Polystyrene (foam)","grey","Cannot be recycled."],
+["Pet waste","grey","Bag it first."],
+["Printer cartridges","drop","Return to an office supply shop or the Depot."],
+["Takeaway containers, plastic","blue","Rinse. Black plastic is accepted here."],
+["Takeaway containers, foil","blue","Rinse."],
+["Tea bags","green","Most are fine; remove if they have a plastic seal."],
+["Textiles and clothes, worn out","drop","Use clothing banks. Never in blue."],
+["Tissues and paper towels","green","Used ones are fine unless with chemicals."],
+["Tyres","drop","Take to the Depot. Fees apply."],
+["Wood, untreated offcuts","green","Under 1 m long."],
+["Yoghurt pots","blue","Rinse."]
+];
+function $(id){return document.getElementById(id)}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function dstr(d){return DAYS[d.getDay()]+", "+MONTHS[d.getMonth()]+" "+d.getDate()}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function sameDay(a,b){return a.getFullYear()==b.getFullYear()&&a.getMonth()==b.getMonth()&&a.getDate()==b.getDate()}
+var holDates=HOLS.map(function(h){return{n:h[0],d:new Date(h[1],h[2]-1,h[3])}});
+function pickup(zone,mon){
+ var z=ZONES[zone],base=addDays(mon,z.d-1),moved=null;
+ for(var i=0;i<holDates.length;i++){var h=holDates[i].d;
+  if(h>=mon&&h<=base){var dow=h.getDay();if(dow>=1&&dow<=5){moved=holDates[i].n;}}}
+ var date=moved?addDays(base,1):base;
+ var wk=Math.round((mon-REF)/(7*864e5));
+ var blue=(((wk%2)+2)%2)===z.p;
+ var bins=["green"];
+ if(blue)bins.push("blue");else bins.push("grey");
+ return{date:date,base:base,moved:moved,bins:bins};
+}
+function binHtml(k){var b=BINS[k];return '<li class="bin '+b.cls+'"><svg aria-hidden="true"><use href="#'+b.ic+'"/></svg><span>'+b.nm+'</span></li>'}
+function upcoming(zone,n){
+ var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+ var m=addDays(monday(today),-7),res=[];
+ for(var i=0;i<12&&res.length<n;i++,m=addDays(m,7)){
+  var p=pickup(zone,m);if(p.date>=today)res.push(p);
+ }
+ return {list:res,today:today};
+}
+function when(p,today){
+ var diff=Math.round((p.date-today)/864e5);
+ if(diff===0)return"Today";if(diff===1)return"Tomorrow";return null;
+}
+function render(street){
+ var out=$("out");
+ if(!street||!STREETS[street]){out.innerHTML='<div class="card next"><p style="margin:0"><strong>Pick a street above</strong> to see your next pickup days and which bins to put out.</p></div>';return}
+ var zone=STREETS[street],u=upcoming(zone,4),l=u.list,f=l[0],w=when(f,u.today);
+ var h='<div class="card next"><p style="margin:0">'+esc(street)+'</p>';
+ h+='<p class="big">Next pickup: '+(w?w+", ":"")+dstr(f.date)+(f.moved?'<span class="tag">Holiday change</span>':'')+'</p>';
+ h+='<p style="margin:0">Put these bins out by 6 am'+(w==="Today"?' (if you have not already)':'')+':</p><ul class="bins">'+f.bins.map(binHtml).join("")+'</ul>';
+ if(f.moved)h+='<p class="hint"><strong>Moved one day later</strong> because of '+esc(f.moved)+'. Normally '+DAYS[f.base.getDay()]+'.</p>';
+ h+='<p class="hint">Bins out the evening before is fine. Take them back in by the end of the day.</p></div>';
+ h+='<h3 style="margin-top:1.4rem">Coming up</h3><ol class="upcoming">';
+ for(var i=1;i<l.length;i++){var p=l[i];
+  h+='<li><div class="d">'+dstr(p.date)+(p.moved?'<span class="tag">Holiday change</span>':'')+'</div><ul class="bins">'+p.bins.map(binHtml).join("")+'</ul></li>';
+ }
+ h+='</ol><p class="hint"><button type="button" onclick="window.print()" class="ghost">Print this schedule</button></p>';
+ out.innerHTML=h;
+}
+function renderHols(street){
+ var zone=street&&STREETS[street],tb=$("hol"),h="";
+ $("mine-th").hidden=!zone;
+ holDates.forEach(function(x){
+  var dow=x.d.getDay(),weekend=dow===0||dow===6;
+  h+='<tr'+'><th scope="row" style="color:var(--ink);font-size:1rem">'+esc(x.n)+'</th><td>'+dstr(x.d)+'</td>';
+  if(zone){
+   var p=pickup(zone,monday(x.d));
+   var txt=p.moved?dstr(p.date)+' <strong>(moved from '+DAYS[p.base.getDay()]+')</strong>':dstr(p.date)+' (no change)';
+   h+='<td'+(p.moved?' class="mine"':'')+'>'+txt+'</td>';
+  }
+  h+='</tr>';
+ });
+ tb.innerHTML=h;
+}
+function save(v){try{localStorage.setItem("binday-street",v)}catch(e){}}
+function load(){try{return localStorage.getItem("binday-street")||""}catch(e){return""}}
+var sel=$("street"),names=Object.keys(STREETS).sort();
+names.forEach(function(n){var o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o)});
+function apply(v){render(v);renderHols(v);$("change").hidden=!v}
+sel.addEventListener("change",function(){save(sel.value);apply(sel.value)});
+$("change").addEventListener("click",function(){sel.value="";save("");apply("");sel.focus()});
+var saved=load();if(saved&&STREETS[saved])sel.value=saved;else saved="";
+apply(saved);
+
+// Guide
+var q=$("q"),res=$("results"),cnt=$("count");
+var chipWords=["pizza box","glass","batteries","plastic bag","coffee","paint"];
+$("chips").innerHTML=chipWords.map(function(w){return '<button type="button" data-w="'+w+'">'+w+'</button>'}).join("");
+$("chips").addEventListener("click",function(e){var w=e.target.getAttribute&&e.target.getAttribute("data-w");if(w){q.value=w;search();q.focus()}});
+function search(){
+ var t=q.value.toLowerCase().replace(/^\s+|\s+$/g,"");
+ if(!t){res.innerHTML="";cnt.textContent="Showing nothing yet. Type above, or tap an example.";return}
+ var words=t.split(/\s+/);
+ var hits=ITEMS.filter(function(it){var s=(it[0]+" "+it[2]).toLowerCase();return words.every(function(w){return s.indexOf(w)>-1})});
+ if(!hits.length){res.innerHTML="";cnt.textContent="Nothing found for “"+q.value+"”. Try a simpler word, or call 311 and ask.";return}
+ cnt.textContent=hits.length+(hits.length==1?" result":" results")+" for “"+q.value+"”.";
+ res.innerHTML=hits.map(function(it){var b=BINS[it[1]];
+  return '<li><span class="nm">'+esc(it[0])+(it[2]?'<span class="nt">'+esc(it[2])+'</span>':'')+'</span><span class="bin '+b.cls+'"><svg aria-hidden="true"><use href="#'+b.ic+'"/></svg><span>'+b.nm+'</span></span></li>'}).join("");
+}
+q.addEventListener("input",search);
+cnt.textContent="Type above, or tap an example.";
+})();
+</script>
+</body>
+</html>

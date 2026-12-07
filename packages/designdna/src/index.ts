@@ -63,3 +63,4 @@ export {
   type BenchOptions,
   type BenchResult,
 } from "./bench.js";
+export { computeSeed, conceptSources, grounds, typeCategories, type Seed } from "./seed.js";

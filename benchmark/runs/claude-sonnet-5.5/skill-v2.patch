@@ -1,0 +1,90 @@
+diff --git a/skills/design-dna/SKILL.md b/skills/design-dna/SKILL.md
+index 1af87a5..65b9765 100644
+--- a/skills/design-dna/SKILL.md
++++ b/skills/design-dna/SKILL.md
+@@ -46,11 +46,22 @@ do not count. For each direction give:
+   signature move nobody else in the category would make.
+ - Why it fits the product, and its main risk.
+ 
++The three directions must also differ on these, so they cannot collapse into one look:
++
++- **Background**: at most one may use a white, off-white or cream background. Consider
++  dark, saturated or strongly tinted grounds for the others.
++- **Display type**: use at least two different type categories across the three
++  (for example a serif, a grotesk or condensed sans, a slab, a rounded or a display face).
++- **Concept source**: take each concept from a different source in the art-direction
++  reference. At most one may be a printed artifact (ledger, ticket, receipt, catalogue).
++
+ At least one direction should feel slightly uncomfortable to you. Safe is the failure mode.
+ 
+ ## Step 4: Choose with the user
+ 
+-Present the three directions briefly and recommend one. If the user is not available,
++Before recommending, check each direction against "The newer AI house style" in the
++art-direction reference. Do not recommend a direction that matches three or more of its
++items. Present the three directions briefly and recommend one. If the user is not available,
+ pick the recommendation and say so. Keep the losing directions: they go into
+ `direction.explored` with the reason each lost.
+ 
+diff --git a/skills/design-dna/references/art-direction.md b/skills/design-dna/references/art-direction.md
+index b0cdbd2..7d38449 100644
+--- a/skills/design-dna/references/art-direction.md
++++ b/skills/design-dna/references/art-direction.md
+@@ -20,13 +20,21 @@ Two directions that share most positions are the same direction.
+ 
+ ## Where good concepts come from
+ 
+-Start from the product's own world, not from other websites:
++Start from the product's own world, not from other websites. Draw from **more than one** of
++these sources, and do not default to paper:
+ 
+-- **Materials**: what would the product be made of if it were a physical object?
++- **Materials**: what would the product be made of if it were a physical object? Steel,
++  rubber, neon tube, glass, concrete, felt, ceramic, water, light.
+ - **Rituals**: when and how do people use it? A morning check, a monthly report, a game night.
+-- **Artifacts of the domain**: receipts, maps, lab notebooks, ticket stubs, scoreboards,
+-  sewing patterns, shipping labels.
++- **Motion and machines**: dials, gauges, transit signage, arcade cabinets, sports scoreboards,
++  instrument panels, weather radar.
++- **Sound and screen**: album covers, VHS and broadcast graphics, synth interfaces, film titles.
++- **Nature and light**: the sky at the hour the product is used, seasons, terrain, water.
+ - **Place and culture**: where are the users, and what visual traditions do they share?
++  Street signage, local posters, regional craft, national design history.
++- **Printed artifacts** (receipts, ledgers, tickets, labels, index cards): useful, but they
++  are now an AI default themselves. Use one only if the product is truly about paperwork,
++  and never as the only idea on the table.
+ 
+ ## Common defaults to question
+ 
+@@ -38,3 +46,19 @@ These are not banned, but each needs a reason specific to the product:
+ - Inter or a system font for everything.
+ - Logo cloud, then testimonials carousel, then pricing table, then FAQ.
+ - Every section the same width with the same padding.
++
++### The newer AI house style
++
++Agents that avoid the defaults above often fall into a second, quieter template. Treat each
++of these as a default that needs a product-specific reason:
++
++- Warm off-white or cream "paper" background (roughly `#ece3d0` to `#f7f2e8`).
++- Editorial serif headline (Fraunces, Instrument Serif, Newsreader, Cormorant) with one
++  word set in italic or in the accent color.
++- Small uppercase monospace labels and eyebrows everywhere.
++- Hard offset drop shadows on cards and buttons, rubber-stamp marks, torn or perforated edges.
++- A "ledger", "logbook", "catalogue", "ticket" or "receipt" concept.
++- Muted brick-red, ochre or forest-green accent on cream.
++
++If your recommended direction uses three or more of these, it is the house style, not an
++identity. Pick a different direction or change at least two of them.
+diff --git a/skills/design-dna/references/format.md b/skills/design-dna/references/format.md
+index 5d9c869..428c835 100644
+--- a/skills/design-dna/references/format.md
++++ b/skills/design-dna/references/format.md
+@@ -64,4 +64,6 @@ Warnings (fail only with `--strict`):
+ - No `direction.explored` entries.
+ - No `## Rationale` section.
+ 
+-See [`examples/bakery.design-dna.md`](../../../examples/bakery.design-dna.md) for a full example.
++Full examples: [`examples/bakery.design-dna.md`](../../../examples/bakery.design-dna.md) (warm, printed)
++and [`examples/ev-charging.design-dna.md`](../../../examples/ev-charging.design-dna.md) (dark, electric).
++They show the format, not a style to copy: your direction should come from your product.

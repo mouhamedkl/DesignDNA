@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Ferrand — Watch Repair &amp; Restoration Atelier</title>
+<meta name="description" content="Three generations of watchmakers. Mechanical watch servicing, vintage restoration and carefully restored pieces. Request an appointment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14211c;--ink2:#1d2f28;--paper:#f6f1e7;--paper2:#ece4d3;--line:#d8cdb5;
+  --brass:#a77d2e;--brass-d:#7d5b19;--text:#27312d;--muted:#5d665f;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:var(--sans);color:var(--text);background:var(--paper);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;color:var(--ink)}
+h2{font-size:clamp(2.1rem,4.4vw,3.3rem);letter-spacing:-.01em}
+h3{font-size:1.7rem}
+.eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-d);font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:.8rem}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor}
+section{padding:clamp(4.5rem,9vw,8rem) 0}
+.btn{display:inline-block;padding:.95rem 1.7rem;background:var(--brass);color:#fff;text-decoration:none;font-weight:600;font-size:.92rem;letter-spacing:.04em;border:1px solid var(--brass);cursor:pointer;font-family:var(--sans);transition:background .2s,color .2s}
+.btn:hover{background:var(--brass-d);border-color:var(--brass-d)}
+.btn.ghost{background:transparent;color:var(--paper);border-color:rgba(246,241,231,.5)}
+.btn.ghost:hover{background:var(--paper);color:var(--ink)}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(20,33,28,.96);backdrop-filter:blur(8px);color:var(--paper)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--serif);font-size:1.55rem;text-decoration:none;letter-spacing:.04em}
+.logo span{color:#d4b06a;font-style:italic}
+nav ul{display:flex;gap:2rem;list-style:none;padding:0}
+nav a{text-decoration:none;font-size:.85rem;letter-spacing:.06em;opacity:.85}
+nav a:hover{opacity:1;color:#d4b06a}
+.nav .btn{padding:.6rem 1.1rem;font-size:.8rem}
+@media(max-width:860px){nav ul{display:none}}
+/* hero */
+.hero{background:var(--ink);color:var(--paper);padding:clamp(3.5rem,7vw,6.5rem) 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hero h1{color:var(--paper);font-size:clamp(2.8rem,6.5vw,5.2rem);letter-spacing:-.015em}
+.hero h1 em{color:#d4b06a}
+.hero p.lead{margin:1.6rem 0 2.2rem;max-width:30rem;font-size:1.1rem;color:#d3d0c4}
+.hero .actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero .eyebrow{color:#d4b06a}
+.dial{width:min(440px,100%);margin:0 auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.hand-s{transform-origin:200px 200px;animation:sweep 60s steps(60) infinite}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.dial{width:min(320px,80%)}}
+.facts{background:var(--ink2);color:var(--paper);border-top:1px solid rgba(255,255,255,.08)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;padding:2rem 0}
+.facts b{font-family:var(--serif);font-size:2.2rem;font-weight:500;color:#d4b06a;display:block;line-height:1}
+.facts span{font-size:.82rem;color:#bdbbae}
+@media(max-width:700px){.facts .wrap{grid-template-columns:1fr 1fr}}
+/* services */
+.head{max-width:40rem;margin-bottom:3.2rem}
+.head p{margin-top:1rem;color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{background:var(--paper);padding:2.2rem 2rem}
+.svc .n{font-family:var(--serif);color:var(--brass);font-size:1.1rem;font-style:italic}
+.svc h3{margin:.4rem 0 .8rem}
+.svc p{color:var(--muted);font-size:.96rem}
+.svc .meta{margin-top:1.3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.82rem;color:var(--brass-d);font-weight:600;letter-spacing:.03em}
+@media(max-width:900px){.services{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.services{grid-template-columns:1fr}}
+/* before after */
+.ba{background:var(--paper2)}
+.tabs{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.tabs button{font:600 .85rem var(--sans);padding:.65rem 1.2rem;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--paper)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.cmp{position:relative;aspect-ratio:1;background:#0f1a16;overflow:hidden;user-select:none;touch-action:pan-y;max-width:520px;width:100%}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%}
+.cmp .after{clip-path:inset(0 0 0 var(--p,50%))}
+.cmp .bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;background:#fff;pointer-events:none}
+.cmp .bar::after{content:"\2194";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:1.1rem;box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp:focus-within .bar::after{outline:2px solid var(--brass);outline-offset:2px}
+.tag{position:absolute;top:12px;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;background:rgba(0,0,0,.6);color:#fff;padding:.25rem .6rem;z-index:2;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px}
+.case h3{margin-bottom:.4rem}
+.case .sub{color:var(--brass-d);font-size:.85rem;font-weight:600;letter-spacing:.05em;margin-bottom:1.2rem}
+.case ul{margin:1.2rem 0 0;padding:0;list-style:none}
+.case li{padding:.55rem 0;border-top:1px solid var(--line);font-size:.95rem;display:flex;justify-content:space-between;gap:1rem}
+.case li span:last-child{color:var(--muted);text-align:right}
+.note{font-size:.8rem;color:var(--muted);margin-top:2rem}
+@media(max-width:860px){.ba-grid{grid-template-columns:1fr;gap:2rem}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;counter-reset:s}
+.step{counter-increment:s;border-top:2px solid var(--ink);padding-top:1.2rem}
+.step::before{content:"0" counter(s);font-family:var(--serif);font-style:italic;color:var(--brass);font-size:1.3rem}
+.step h3{font-size:1.5rem;margin:.3rem 0 .5rem}
+.step p{font-size:.94rem;color:var(--muted)}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+/* family */
+.family{background:var(--ink);color:#d3d0c4}
+.family h2{color:var(--paper)}
+.family .eyebrow{color:#d4b06a}
+.fam-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem}
+.gens{display:grid;gap:1.8rem}
+.gen{display:grid;grid-template-columns:auto 1fr;gap:1.4rem;padding-bottom:1.8rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.gen:last-child{border:0}
+.gen .era{font-family:var(--serif);font-size:1.9rem;color:#d4b06a;line-height:1;min-width:5.5rem}
+.gen h3{color:var(--paper);font-size:1.4rem;margin-bottom:.3rem}
+.gen p{font-size:.95rem}
+@media(max-width:860px){.fam-grid{grid-template-columns:1fr;gap:2rem}}
+/* for sale */
+.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.piece{background:#fff;border:1px solid var(--line)}
+.piece .pic{background:var(--ink2);aspect-ratio:1.1}
+.piece .pic svg{width:100%;height:100%}
+.piece .body{padding:1.4rem 1.5rem 1.6rem}
+.piece h3{font-size:1.45rem}
+.piece .spec{font-size:.85rem;color:var(--muted);margin:.4rem 0 1rem}
+.piece a{font-size:.85rem;font-weight:600;color:var(--brass-d)}
+@media(max-width:900px){.shop{grid-template-columns:1fr}.piece{display:grid;grid-template-columns:1fr 1.3fr}}
+@media(max-width:560px){.piece{display:block}}
+/* faq */
+.faq{background:var(--paper2)}
+.faq .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem}
+details{border-top:1px solid var(--line);padding:1.1rem 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-family:var(--serif);font-size:1.35rem;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brass);font-size:1.5rem;line-height:1}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:.7rem;color:var(--muted);font-size:.96rem;max-width:36rem}
+@media(max-width:860px){.faq .wrap{grid-template-columns:1fr;gap:2rem}}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem}
+.info dl{margin-top:2rem;display:grid;gap:1.2rem}
+.info dt{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-d);font-weight:600}
+.info dd{font-size:1.02rem}
+form{background:#fff;border:1px solid var(--line);padding:2rem;display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.f{display:grid;gap:.35rem}.f.full{grid-column:1/-1}
+label{font-size:.78rem;font-weight:600;letter-spacing:.04em;color:var(--ink)}
+input,select,textarea{font:inherit;font-size:.95rem;padding:.75rem .8rem;border:1px solid #bdb39b;background:var(--paper);color:var(--text);width:100%;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--brass);outline-offset:0;border-color:var(--brass)}
+.err{font-size:.78rem;color:#a12b1f;min-height:1em}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#a12b1f}
+.fine{font-size:.78rem;color:var(--muted)}
+#ok{display:none;grid-column:1/-1;background:#e6efe3;border:1px solid #9bb892;padding:1rem;font-size:.95rem;color:#24401d}
+@media(max-width:860px){.contact .wrap{grid-template-columns:1fr;gap:2.5rem}}
+@media(max-width:520px){form{grid-template-columns:1fr;padding:1.4rem}}
+footer{background:var(--ink);color:#bdbbae;padding:2.5rem 0;font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer .logo{color:var(--paper);font-size:1.3rem}
+@media(prefers-reduced-motion:reduce){.hand-s{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo">Maison <span>Ferrand</span></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#restorations">Restorations</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#atelier">The Atelier</a></li>
+      <li><a href="#for-sale">Restored Pieces</a></li>
+      <li><a href="#faq">Questions</a></li>
+    </ul></nav>
+    <a class="btn" href="#appointment">Request appointment</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Watch repair &amp; restoration</p>
+      <h1>Time, kept <em>by hand</em> for three generations.</h1>
+      <p class="lead">We service mechanical watches, restore vintage pieces to honest working order, and help families bring an inherited watch back to life, without erasing its history.</p>
+      <div class="actions">
+        <a class="btn" href="#appointment">Book a consultation</a>
+        <a class="btn ghost" href="#restorations">See restorations</a>
+      </div>
+    </div>
+    <svg class="dial" viewBox="0 0 400 400" role="img" aria-label="Illustration of a classic watch dial">
+      <defs>
+        <radialGradient id="hg" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#e8d29a"/><stop offset=".5" stop-color="#b18a3a"/><stop offset="1" stop-color="#6c4f15"/></radialGradient>
+        <radialGradient id="hd" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#f7f1e2"/><stop offset="1" stop-color="#d9ceb2"/></radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="190" fill="url(#hg)"/>
+      <circle cx="200" cy="200" r="168" fill="#3a2b0c"/>
+      <circle cx="200" cy="200" r="160" fill="url(#hd)"/>
+      <g id="ticks" stroke="#1b1a17"></g>
+      <text x="200" y="125" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="22" fill="#1b1a17" letter-spacing="3">FERRAND</text>
+      <text x="200" y="283" text-anchor="middle" font-family="Cormorant Garamond,serif" font-style="italic" font-size="14" fill="#5c5546">Remontage automatique</text>
+      <g stroke="#1b1a17" stroke-linecap="round">
+        <line x1="200" y1="200" x2="200" y2="70" stroke-width="5" transform="rotate(300 200 200)"/>
+        <line x1="200" y1="200" x2="200" y2="40" stroke-width="3.5" transform="rotate(48 200 200)"/>
+      </g>
+      <g class="hand-s"><line x1="200" y1="225" x2="200" y2="36" stroke="#9c2b1e" stroke-width="1.6"/></g>
+      <circle cx="200" cy="200" r="7" fill="#b18a3a" stroke="#1b1a17"/>
+    </svg>
+  </div>
+</div>
+<div class="facts"><div class="wrap">
+  <div><b>3</b><span>generations at the bench</span></div>
+  <div><b>1 yr</b><span>warranty on every service</span></div>
+  <div><b>Written</b><span>estimate before any work</span></div>
+  <div><b>Kept</b><span>every replaced part returned to you</span></div>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="head"><p class="eyebrow">Services</p><h2>Careful work, explained plainly.</h2><p>Every watch is examined under the loupe before we quote. You receive a written estimate, and we begin only when you approve it.</p></div>
+  <div class="services">
+    <article class="svc"><span class="n">i.</span><h3>Full mechanical service</h3><p>Complete disassembly, ultrasonic cleaning, inspection of every wheel and pivot, re-oiling, regulation in several positions and a water-resistance check where the case allows.</p><div class="meta">Typically 6 to 10 weeks</div></article>
+    <article class="svc"><span class="n">ii.</span><h3>Vintage restoration</h3><p>Movement overhaul, case refinishing, dial and hand conservation, and replacement of missing components with period-correct or hand-made parts.</p><div class="meta">Scoped case by case</div></article>
+    <article class="svc"><span class="n">iii.</span><h3>Inherited watches</h3><p>A quiet, unhurried assessment of a family piece: what it is, what it needs, and what is better left alone. Honest advice, including when not to restore.</p><div class="meta">Assessment by appointment</div></article>
+    <article class="svc"><span class="n">iv.</span><h3>Repairs &amp; part making</h3><p>Broken staffs, stems, crowns, crystals and mainsprings. Where no part exists, we turn and fit one in the workshop.</p><div class="meta">Quoted after inspection</div></article>
+    <article class="svc"><span class="n">v.</span><h3>Case &amp; bracelet care</h3><p>Gentle polishing that preserves original edges and lines, plus bracelet repair, resizing and crystal replacement.</p><div class="meta">Quoted after inspection</div></article>
+    <article class="svc"><span class="n">vi.</span><h3>Appraisal &amp; advice</h3><p>Condition reports for collectors and for insurance, and guidance on buying or selling a vintage watch.</p><div class="meta">By appointment</div></article>
+  </div>
+</div></section>
+
+<section class="ba" id="restorations"><div class="wrap">
+  <div class="head"><p class="eyebrow">Restorations</p><h2>Before and after.</h2><p>Drag the handle to compare. We restore function first and appearance second, keeping original character wherever it can be kept.</p></div>
+  <div class="tabs" role="tablist" aria-label="Restoration case studies"></div>
+  <div class="ba-grid">
+    <div class="cmp" id="cmp" style="--p:50%">
+      <span class="tag l">Before</span><span class="tag r">After</span>
+      <div id="before-svg"></div><div id="after-svg"></div>
+      <div class="bar"></div>
+      <input type="range" min="2" max="98" value="50" aria-label="Compare before and after restoration">
+    </div>
+    <div class="case" id="case"></div>
+  </div>
+  <p class="note">Illustrations are representative of the type of work shown, not photographs of client watches.</p>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="head"><p class="eyebrow">How it works</p><h2>From your hands to ours, and back.</h2></div>
+  <div class="steps">
+    <div class="step"><h3>Consultation</h3><p>Bring the watch in or send it insured. We talk through its history and what you hope for.</p></div>
+    <div class="step"><h3>Inspection &amp; estimate</h3><p>We open the watch, document its condition with photographs and send a written estimate.</p></div>
+    <div class="step"><h3>Work at the bench</h3><p>One watchmaker follows your piece through, with updates at the milestones that matter.</p></div>
+    <div class="step"><h3>Return</h3><p>Timing results, replaced parts and a one-year warranty come back with the watch.</p></div>
+  </div>
+</div></section>
+
+<section class="family" id="atelier"><div class="wrap fam-grid">
+  <div>
+    <p class="eyebrow">The Atelier</p>
+    <h2>A trade passed from hand to hand.</h2>
+    <p style="margin-top:1.2rem">Maison Ferrand began as a single bench and a set of tools. Today the same habits are taught across three generations: patience, a clean workbench, and never promising what the watch cannot deliver.</p>
+  </div>
+  <div class="gens">
+    <div class="gen"><div class="era">I</div><div><h3>The founder</h3><p>Learned the trade on pocket watches and pendulum clocks, and built the workshop's reputation on repairs others had declined.</p></div></div>
+    <div class="gen"><div class="era">II</div><div><h3>The second generation</h3><p>Brought chronographs and early automatics into the practice, and a rigorous approach to timing and documentation.</p></div></div>
+    <div class="gen"><div class="era">III</div><div><h3>Today</h3><p>Combines traditional hand-finishing with modern timing equipment, and works closely with collectors and heirs alike.</p></div></div>
+  </div>
+</div></section>
+
+<section id="for-sale"><div class="wrap">
+  <div class="head"><p class="eyebrow">Restored pieces</p><h2>Occasionally, a watch finds a new home.</h2><p>From time to time we restore a watch for the collection. Each is fully serviced, described honestly, and sold with a one-year warranty. Availability changes, so please ask.</p></div>
+  <div class="shop">
+    <article class="piece"><div class="pic" data-dial="cream"></div><div class="body"><h3>Manual-wind dress watch</h3><div class="spec">Steel case, 34 mm, 1960s. Original dial, serviced movement.</div><a href="#appointment" data-subject="Enquiry: manual-wind dress watch">Enquire about this piece &rarr;</a></div></article>
+    <article class="piece"><div class="pic" data-dial="black"></div><div class="body"><h3>Automatic diver</h3><div class="spec">Steel case, 38 mm, 1970s. Refinished case, period-correct bezel insert.</div><a href="#appointment" data-subject="Enquiry: automatic diver">Enquire about this piece &rarr;</a></div></article>
+    <article class="piece"><div class="pic" data-dial="champagne"></div><div class="body"><h3>Gold-cased calendar</h3><div class="spec">18k gold case, 35 mm, 1950s. Conserved dial with natural patina.</div><a href="#appointment" data-subject="Enquiry: gold-cased calendar">Enquire about this piece &rarr;</a></div></article>
+  </div>
+</div></section>
+
+<section class="faq" id="faq"><div class="wrap">
+  <div><p class="eyebrow">Questions</p><h2>Before you come in.</h2></div>
+  <div>
+    <details><summary>How often should a mechanical watch be serviced?</summary><p>As a general guide, every five to eight years, depending on the movement and how often it is worn. Sooner if it loses accuracy, the power reserve shortens, or moisture is suspected.</p></details>
+    <details><summary>Will you replace the dial or hands on my vintage watch?</summary><p>Only if you ask us to and we think it is right. Original, even worn, parts usually matter most to the value and story of a watch. We will always tell you what we would do and why.</p></details>
+    <details><summary>I inherited a watch that does not run. Is it worth repairing?</summary><p>Often, yes, and value is not only monetary. Book an assessment and we will tell you honestly what it needs and what it will cost before any work begins.</p></details>
+    <details><summary>Can I send my watch by post?</summary><p>Yes. Request an appointment and we will explain how to send it insured and photographed. We confirm receipt and condition on arrival.</p></details>
+    <details><summary>Do you work on every brand?</summary><p>We work on most mechanical watches. Some very complex or recent pieces are better returned to the maker, and we will say so plainly.</p></details>
+  </div>
+</div></section>
+
+<section class="contact" id="appointment"><div class="wrap">
+  <div class="info">
+    <p class="eyebrow">Appointment</p>
+    <h2>Request a visit.</h2>
+    <p style="margin-top:1rem;color:var(--muted)">Tell us about the watch and when suits you. We reply within two working days to confirm a time.</p>
+    <dl>
+      <div><dt>Workshop</dt><dd>Maison Ferrand, by appointment only</dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:atelier@maisonferrand.example">atelier@maisonferrand.example</a></dd></div>
+      <div><dt>Hours</dt><dd>Tuesday to Saturday, 10:00 to 17:00</dd></div>
+    </dl>
+  </div>
+  <form id="form" novalidate>
+    <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required><div class="err" id="e-name"></div></div>
+    <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err" id="e-email"></div></div>
+    <div class="f"><label for="phone">Phone (optional)</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="f"><label for="service">I am interested in</label>
+      <select id="service" name="service" required>
+        <option value="">Select a service</option><option>Full mechanical service</option><option>Vintage restoration</option><option>Inherited watch assessment</option><option>Repair</option><option>Appraisal or advice</option><option>A restored piece</option>
+      </select><div class="err" id="e-service"></div></div>
+    <div class="f"><label for="brand">Watch (brand, model, approximate year)</label><input id="brand" name="brand" placeholder="If known"></div>
+    <div class="f"><label for="date">Preferred date</label><input id="date" name="date" type="date"></div>
+    <div class="f full"><label for="msg">Tell us about the watch</label><textarea id="msg" name="msg" placeholder="Condition, history, anything it has been through"></textarea></div>
+    <div class="f full"><button class="btn" type="submit">Send request</button></div>
+    <p class="fine full" style="grid-column:1/-1">Submitting opens your email app with the request prepared, so you can review it before sending. We use your details only to reply.</p>
+    <div id="ok" role="status"></div>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><a href="#top" class="logo">Maison <span style="color:#d4b06a;font-style:italic">Ferrand</span></a><span>Watch repair and restoration &middot; Three generations</span><span>&copy; <span id="yr">2026</span> Maison Ferrand</span></div></footer>
+
+<script>
+(function(){
+  // dial ticks for hero
+  var t='';for(var i=0;i<60;i++){var a=i*6*Math.PI/180,big=i%5===0,r1=big?136:146,r2=152;
+    t+='<line x1="'+(200+r1*Math.sin(a)).toFixed(2)+'" y1="'+(200-r1*Math.cos(a)).toFixed(2)+'" x2="'+(200+r2*Math.sin(a)).toFixed(2)+'" y2="'+(200-r2*Math.cos(a)).toFixed(2)+'" stroke-width="'+(big?3.5:1)+'"/>';}
+  document.getElementById('ticks').innerHTML=t;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // watch illustrations
+  var P={
+    cream:{face:'#efe6cf',ring:'#b9bcc0',ink:'#222',hand:'#222',sec:'#9c2b1e',lume:'#222'},
+    black:{face:'#15181a',ring:'#9ea3a8',ink:'#eee',hand:'#e9e9e9',sec:'#d96a1d',lume:'#cfe7b0'},
+    champagne:{face:'#dfc79a',ring:'#c9a24a',ink:'#2a2214',hand:'#2a2214',sec:'#8c2a1c',lume:'#2a2214'}
+  };
+  function watch(p,o){o=o||{};var id='x'+Math.random().toString(36).slice(2,7),s='';
+    s+='<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>'+
+      '<linearGradient id="'+id+'g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+(o.worn?'#6d6a60':'#f4f4f2')+'"/><stop offset=".5" stop-color="'+(o.worn?'#4f4d46':p.ring)+'"/><stop offset="1" stop-color="'+(o.worn?'#38362f':'#8d9196')+'"/></linearGradient>'+
+      '<radialGradient id="'+id+'s" cx=".3" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity="'+(o.worn?.05:.35)+'"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>'+
+      '<rect width="400" height="400" fill="#16231e"/>'+
+      '<rect x="160" y="0" width="80" height="400" fill="'+(o.worn?'#2b2620':'#3a2a1d')+'"/>'+
+      (o.worn?'':'<g stroke="#2a1c12" stroke-width="2"><line x1="160" y1="40" x2="240" y2="40"/><line x1="160" y1="80" x2="240" y2="80"/><line x1="160" y1="320" x2="240" y2="320"/><line x1="160" y1="360" x2="240" y2="360"/></g>')+
+      '<circle cx="200" cy="200" r="150" fill="url(#'+id+'g)"/>'+
+      '<circle cx="200" cy="200" r="132" fill="'+(o.worn?'#2a2823':'#e8e8e6')+'"/>'+
+      '<circle cx="200" cy="200" r="126" fill="'+(o.worn?'#7a6a45':p.face)+'"/>';
+    if(o.worn){ s+='<g opacity=".55"><circle cx="150" cy="260" r="34" fill="#4b3a1e"/><circle cx="262" cy="150" r="22" fill="#52411f"/><circle cx="238" cy="276" r="14" fill="#3f3018"/><circle cx="130" cy="170" r="10" fill="#3f3018"/></g>';}
+    for(var i=0;i<12;i++){var a=i*30*Math.PI/180,r1=i%3===0?96:104,r2=116;
+      s+='<line x1="'+(200+r1*Math.sin(a)).toFixed(1)+'" y1="'+(200-r1*Math.cos(a)).toFixed(1)+'" x2="'+(200+r2*Math.sin(a)).toFixed(1)+'" y2="'+(200-r2*Math.cos(a)).toFixed(1)+'" stroke="'+(o.worn?'#b9a77b':p.lume)+'" stroke-width="'+(i%3===0?6:3.5)+'" stroke-linecap="round" opacity="'+(o.worn&&i%2?.5:1)+'"/>';}
+    s+='<g stroke="'+(o.worn?'#c8b98e':p.hand)+'" stroke-linecap="round"><line x1="200" y1="200" x2="200" y2="116" stroke-width="7" transform="rotate(-62 200 200)"/><line x1="200" y1="200" x2="200" y2="82" stroke-width="5" transform="rotate('+(o.worn?70:60)+' 200 200)"/></g>'+
+      (o.worn?'':'<line x1="200" y1="222" x2="200" y2="78" stroke="'+p.sec+'" stroke-width="1.8" transform="rotate(150 200 200)"/>')+
+      '<circle cx="200" cy="200" r="7" fill="'+(o.worn?'#6b6455':'#c4a35a')+'"/>'+
+      '<circle cx="200" cy="200" r="126" fill="url(#'+id+'s)"/>';
+    if(o.worn){ s+='<g stroke="#e8e0cc" stroke-opacity=".5" fill="none"><path d="M120 120 L190 160 L240 135"/><path d="M250 250 L215 220"/></g><circle cx="200" cy="200" r="126" fill="#000" opacity=".12"/>';}
+    s+='</svg>';return s;}
+
+  document.querySelectorAll('[data-dial]').forEach(function(el){el.innerHTML=watch(P[el.dataset.dial]);});
+
+  var cases=[
+    {n:'1960s dress watch',p:'cream',sub:'Manual-wind, steel case',t:'Stopped for decades in a drawer. The dial had foxed, the hands were tarnished and the movement was gummed with dried oil.',rows:[['Movement','Fully overhauled, regulated'],['Dial','Cleaned and conserved, not repainted'],['Hands','Cleaned, original retained'],['Case','Light refinish, edges preserved']]},
+    {n:'1970s diver',p:'black',sub:'Automatic, steel case',t:'Heavy wear, water in the case and a corroded crown tube. Brought in as a repair that was not expected to be possible.',rows:[['Movement','Replaced corroded parts, serviced'],['Crown & tube','Hand-made replacement'],['Crystal','New, period-correct profile'],['Seals','Replaced, pressure tested']]},
+    {n:'1950s gold calendar',p:'champagne',sub:'Automatic, 18k gold case',t:'Inherited from a grandfather. Running erratically, with a scratched crystal and years of grime in the case.',rows:[['Movement','Serviced, mainspring replaced'],['Dial','Conserved, patina kept'],['Case','Hand-polished, hallmarks intact'],['Strap','New leather, original buckle']]}
+  ];
+  var tabs=document.querySelector('.tabs'),box=document.getElementById('case'),cmp=document.getElementById('cmp'),rng=cmp.querySelector('input');
+  function show(i){
+    var c=cases[i];
+    document.getElementById('before-svg').innerHTML=watch(P[c.p],{worn:true});
+    document.getElementById('after-svg').innerHTML=watch(P[c.p]);
+    document.getElementById('after-svg').className='after';
+    box.innerHTML='<h3>'+c.n+'</h3><div class="sub">'+c.sub+'</div><p>'+c.t+'</p><ul>'+c.rows.map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join('')+'</ul>';
+    tabs.querySelectorAll('button').forEach(function(b,j){b.setAttribute('aria-selected',j===i);});
+  }
+  cases.forEach(function(c,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.textContent=c.n;b.onclick=function(){show(i)};tabs.appendChild(b);});
+  // slider: svg wrappers need to fill
+  var st=document.createElement('style');st.textContent='#before-svg,#after-svg{position:absolute;inset:0}#before-svg svg,#after-svg svg{position:absolute;inset:0;width:100%;height:100%}';document.head.appendChild(st);
+  rng.addEventListener('input',function(){cmp.style.setProperty('--p',rng.value+'%');});
+  show(0);
+
+  // enquiry links prefill
+  document.querySelectorAll('[data-subject]').forEach(function(a){a.addEventListener('click',function(){
+    document.getElementById('service').value='A restored piece';document.getElementById('brand').value=a.dataset.subject.replace('Enquiry: ','');});});
+
+  // form
+  var f=document.getElementById('form');
+  function setErr(id,m){var el=document.getElementById(id);document.getElementById('e-'+id).textContent=m;el.setAttribute('aria-invalid',!!m);return !m;}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=function(id){return document.getElementById(id).value.trim()};
+    var ok=true;
+    ok=setErr('name',v('name')?'':'Please enter your name.')&&ok;
+    ok=setErr('email',/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))?'':'Please enter a valid email address.')&&ok;
+    ok=setErr('service',v('service')?'':'Please choose a service.')&&ok;
+    if(!ok){f.querySelector('[aria-invalid=true]').focus();return;}
+    var body=['Name: '+v('name'),'Email: '+v('email'),'Phone: '+v('phone'),'Interested in: '+v('service'),'Watch: '+v('brand'),'Preferred date: '+v('date'),'','Details:',v('msg')].join('\n');
+    var ok2=document.getElementById('ok');
+    ok2.style.display='block';
+    ok2.textContent='Thank you, '+v('name').split(' ')[0]+'. Your email app should open with the request ready to send. If it does not, write to atelier@maisonferrand.example.';
+    window.location.href='mailto:atelier@maisonferrand.example?subject='+encodeURIComponent('Appointment request: '+v('service'))+'&body='+encodeURIComponent(body);
+  });
+})();
+</script>
+</body>
+</html>

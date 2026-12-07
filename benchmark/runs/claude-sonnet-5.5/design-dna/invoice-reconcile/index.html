@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally: invoice reconciliation for accounting firms</title>
+<meta name="description" content="Tally matches bank transactions to invoices across hundreds of client books and flags only the mismatches that need a human. Book a demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4efe3; --sheet:#fbf8ef; --ink:#1b1f1a; --pencil:#545a4e; --rule:#cdc5ac;
+  --tick:#1d6b43; --red:#a62a1c;
+  --display:"Instrument Serif",Georgia,serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:104px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--tick);outline-offset:3px}
+.skip{position:absolute;left:-999px;background:var(--ink);color:var(--paper);padding:8px 16px}
+.skip:focus{left:8px;top:8px;z-index:9}
+.wrap{max-width:1160px;margin:0 auto;padding:0 var(--s4)}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.label{font:500 12.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--pencil)}
+
+/* nav */
+header{border-bottom:1px solid var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:400 30px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:22px;height:22px}
+.nav nav{display:flex;gap:var(--s4);align-items:center}
+.nav nav a{font-size:15px;text-decoration:none;color:var(--pencil)}
+.nav nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--tick);color:#fff;font:600 16px/1 var(--body);padding:16px 24px;border:1px solid var(--tick);text-decoration:none;cursor:pointer;min-height:48px;transition:background .15s}
+.btn:hover{background:#15523a}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.nav .btn{padding:12px 18px;min-height:40px;font-size:15px;color:#fff}
+.nav nav a.btn:hover{color:#fff}
+
+/* ruled sections */
+section{padding:var(--s7) 0 0}
+.page{display:grid;grid-template-columns:96px 1fr;gap:var(--s4)}
+.folio{font:500 13px/1 var(--mono);color:var(--pencil);padding-top:14px;border-top:1px solid var(--ink)}
+.page>div>h2{border-top:1px solid var(--ink);padding-top:var(--s3)}
+h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+h1{font-size:clamp(46px,7vw,88px);line-height:.98}
+h2{font-size:clamp(34px,4.4vw,56px);line-height:1.03;max-width:18ch}
+h3{font-size:28px;line-height:1.1}
+em{font-style:italic;color:var(--tick)}
+.lede{font-size:20px;color:var(--pencil);max-width:46ch;margin-top:var(--s4)}
+
+/* hero */
+.hero{padding-top:var(--s6)}
+.hero-grid{display:grid;grid-template-columns:5fr 6fr;gap:var(--s6);align-items:start}
+.hero .actions{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
+.hero .note{margin-top:var(--s3);font-size:14px;color:var(--pencil)}
+.ledger{background:var(--sheet);border:1px solid var(--ink);box-shadow:8px 8px 0 var(--rule)}
+.ledger-h{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:24px 1fr 94px 70px;gap:10px;align-items:center;padding:0 16px;height:46px;border-bottom:1px dotted var(--rule);font-size:14.5px;position:relative}
+.row .d{font:400 13px var(--mono);color:var(--pencil);display:none}
+.row b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .amt{font:500 14px var(--mono);text-align:right}
+.row .st{font:500 11.5px var(--mono);letter-spacing:.06em;text-align:right;color:var(--tick)}
+.row.bad .st,.row.bad .amt{color:var(--red)}
+.tk{width:20px;height:20px;overflow:visible}
+.tk path{fill:none;stroke:var(--tick);stroke-width:2.6;stroke-linecap:square;stroke-dasharray:24;stroke-dashoffset:24;animation:draw .4s ease forwards;animation-delay:calc(var(--i)*.28s + .3s)}
+.row.bad .tk path{stroke:var(--red)}
+.circle{position:absolute;left:8px;right:8px;top:3px;bottom:3px;width:calc(100% - 16px);height:40px;pointer-events:none}
+.circle path{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:700;stroke-dashoffset:700;animation:draw 1s ease forwards;animation-delay:2.1s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ledger-f{display:flex;justify-content:space-between;padding:14px 16px;font:500 13px var(--mono);border-top:1px solid var(--ink);gap:12px;flex-wrap:wrap}
+.ledger-f .ok{color:var(--tick)}.ledger-f .no{color:var(--red)}
+.caption{font-size:13px;color:var(--pencil);margin-top:14px}
+
+/* figures strip */
+.figs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-top:var(--s6)}
+.fig{padding:var(--s4) var(--s3);border-right:1px dotted var(--pencil)}
+.fig:last-child{border:0}
+.fig .n{font:400 clamp(40px,5vw,64px)/1 var(--display)}
+.fig p{font-size:14.5px;color:var(--pencil);margin-top:8px;line-height:1.4}
+
+/* how */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);margin-top:var(--s5);border-top:1px solid var(--rule)}
+.step{padding:var(--s4) var(--s4) var(--s4) 0}
+.step+.step{padding-left:var(--s4);border-left:1px dotted var(--pencil)}
+.step .label{color:var(--tick);margin-bottom:var(--s3);display:block}
+.step p{margin-top:var(--s2);color:var(--pencil)}
+
+/* review */
+.review{display:grid;grid-template-columns:5fr 6fr;gap:var(--s6);margin-top:var(--s5);align-items:start}
+.review ul{list-style:none;padding:0;margin-top:var(--s4)}
+.review li{padding:14px 0;border-top:1px dotted var(--pencil);display:grid;grid-template-columns:28px 1fr;gap:8px}
+.review li:last-child{border-bottom:1px dotted var(--pencil)}
+.review li span.k{font:500 12px var(--mono);color:var(--red)}
+.review li b{font-weight:600}
+.card{background:var(--sheet);border:1px solid var(--ink)}
+.card .hd{padding:12px 16px;border-bottom:1px solid var(--ink);display:flex;justify-content:space-between;color:var(--red)}
+.cmp{display:grid;grid-template-columns:1fr 1fr}
+.cmp>div{padding:var(--s3)}
+.cmp>div+div{border-left:1px dotted var(--pencil)}
+.cmp dl{margin-top:12px;font-size:14.5px}
+.cmp dt{font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pencil);margin-top:10px}
+.cmp dd{font-family:var(--mono);font-size:14px}
+.cmp .diff{color:var(--red);font-weight:500;background:linear-gradient(transparent 60%,rgba(166,42,28,.16) 60%)}
+.card .ft{display:flex;gap:8px;padding:12px 16px;border-top:1px solid var(--ink);flex-wrap:wrap}
+.card .ft span{font:500 12.5px var(--mono);border:1px solid var(--ink);padding:6px 10px}
+.card .ft kbd{font:inherit;color:var(--tick)}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(2,1fr);margin-top:var(--s5);border-top:1px solid var(--ink)}
+.trust article{padding:var(--s4) var(--s4) var(--s4) 0;border-bottom:1px dotted var(--pencil)}
+.trust article:nth-child(even){padding:var(--s4) 0 var(--s4) var(--s4);border-left:1px dotted var(--pencil)}
+.trust p{color:var(--pencil);margin-top:8px;max-width:44ch}
+
+/* demo */
+.demo{display:grid;grid-template-columns:5fr 6fr;gap:var(--s6);align-items:start}
+form{background:var(--sheet);border:1px solid var(--ink);padding:var(--s4);box-shadow:8px 8px 0 var(--rule)}
+form label{display:block;font:500 12.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--pencil);margin-top:var(--s3)}
+form label:first-of-type{margin-top:0}
+input,select{width:100%;margin-top:6px;font:400 17px var(--body);color:var(--ink);background:var(--paper);border:1px solid var(--ink);border-radius:0;padding:12px;min-height:48px}
+form .btn{width:100%;justify-content:center;margin-top:var(--s4)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.ok-msg{display:none;padding:var(--s4);border:1px solid var(--tick);margin-top:var(--s3)}
+.sent .ok-msg{display:block}.sent form>:not(.ok-msg){display:none}
+.promise{list-style:none;padding:0;margin-top:var(--s4)}
+.promise li{padding:10px 0 10px 32px;position:relative;border-top:1px dotted var(--pencil)}
+.promise li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:8px;border-left:2.5px solid var(--tick);border-bottom:2.5px solid var(--tick);transform:rotate(-45deg)}
+
+footer{margin-top:var(--s7);border-top:1px solid var(--ink);padding:var(--s4) 0 var(--s5);font-size:14px;color:var(--pencil)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero-grid,.review,.demo{grid-template-columns:1fr;gap:var(--s5)}
+  .page{grid-template-columns:1fr;gap:var(--s2)}
+  .folio{border:0;padding:0}
+  .figs{grid-template-columns:1fr 1fr}
+  .fig:nth-child(2){border-right:0}.fig:nth-child(-n+2){border-bottom:1px dotted var(--pencil)}
+  .steps,.trust{grid-template-columns:1fr}
+  .step+.step{padding-left:0;border-left:0;border-top:1px dotted var(--pencil)}
+  .trust article:nth-child(even){padding-left:0;border-left:0}
+  .nav nav a:not(.btn){display:none}
+  section{padding-top:var(--s6)}
+}
+@media (max-width:480px){
+  .wrap{padding:0 16px}
+  .row{grid-template-columns:20px 1fr 84px;padding:0 10px}
+  .row .st{display:none}
+  .two,.cmp{grid-template-columns:1fr}
+  .cmp>div+div{border-left:0;border-top:1px dotted var(--pencil)}
+  .hero .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto!important}
+  .tk path,.circle path{stroke-dashoffset:0!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#demo">Skip to demo booking</a>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Tally home"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M3 12l5 5L19 4" fill="none" stroke="#1d6b43" stroke-width="3"/></svg>Tally</a>
+    <nav aria-label="Primary">
+      <a href="#how">How it works</a><a href="#review">Review</a><a href="#trust">Trust</a>
+      <a class="btn" href="#demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="label">Invoice reconciliation for accounting firms</p>
+      <h1 id="h1" style="margin-top:16px">Every client's books, <em>ticked off</em> before Monday.</h1>
+      <p class="lede">Tally matches bank transactions to invoices across all of your clients and puts only the mismatches in front of a bookkeeper. The rest is already ticked.</p>
+      <div class="actions">
+        <a class="btn" href="#demo">Book a 30-minute demo <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#how">See how matching works</a>
+      </div>
+      <p class="note">We run the demo on a sample of your own anonymised export, not a canned dataset.</p>
+    </div>
+    <div>
+      <div class="ledger" role="img" aria-label="Example reconciliation ledger: five transactions matched to invoices, one flagged as a mismatch with a 40.00 difference">
+        <div class="ledger-h label"><span>Harbour Bakery Ltd</span><span>Mar 2026</span></div>
+        <div class="row" style="--i:0"><svg class="tk" viewBox="0 0 20 20"><path d="M2 10l5 5L18 3"/></svg><b>Marlow Flour Co. · INV-2041</b><span class="amt">1,284.00</span><span class="st">MATCHED</span></div>
+        <div class="row" style="--i:1"><svg class="tk" viewBox="0 0 20 20"><path d="M2 10l5 5L18 3"/></svg><b>Eastgate Packaging · INV-2044</b><span class="amt">312.50</span><span class="st">MATCHED</span></div>
+        <div class="row bad" style="--i:2"><svg class="tk" viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></svg><b>Alder Utilities · INV-2047</b><span class="amt">−218.40</span><span class="st">SHORT 40.00</span>
+          <svg class="circle" viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M60 8 C 200 -2, 380 4, 392 20 C 396 36, 220 40, 40 35 C 4 32, 2 14, 70 5"/></svg></div>
+        <div class="row" style="--i:3"><svg class="tk" viewBox="0 0 20 20"><path d="M2 10l5 5L18 3"/></svg><b>Kitchen Supply 24 · INV-2049</b><span class="amt">96.75</span><span class="st">MATCHED</span></div>
+        <div class="row" style="--i:4"><svg class="tk" viewBox="0 0 20 20"><path d="M2 10l5 5L18 3"/></svg><b>Dunmore Insurance · INV-2050</b><span class="amt">640.00</span><span class="st">MATCHED</span></div>
+        <div class="ledger-f"><span class="ok">4 matched automatically</span><span class="no">1 needs review</span></div>
+      </div>
+      <p class="caption">Illustrative data. The red circle is the only row a person has to open.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="figs">
+      <div class="fig"><div class="n">1 of N</div><p>One queue across every client, ranked by amount at risk.</p></div>
+      <div class="fig"><div class="n">0</div><p>Entries posted without a recorded rule or a named person.</p></div>
+      <div class="fig"><div class="n">100%</div><p>Of matches link back to the bank line and the invoice they came from.</p></div>
+      <div class="fig"><div class="n">Keys</div><p>Every review action works from the keyboard. No mouse trips.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap page">
+    <div class="folio">P. 01</div>
+    <div>
+      <h2 id="how-h">Match first. Ask second.</h2>
+      <div class="steps">
+        <div class="step"><span class="label">1 · Ingest</span><h3>Feeds, not uploads</h3><p>Bank feeds and your clients' invoicing tools sync on a schedule. Duplicates and split payments are detected on the way in.</p></div>
+        <div class="step"><span class="label">2 · Match</span><h3>Rules you can read</h3><p>Exact reference, amount and date windows, then payer history. Each match shows the rule that made it, in plain language.</p></div>
+        <div class="step"><span class="label">3 · Flag</span><h3>Only the exceptions</h3><p>Short-pays, overpayments, missing invoices and duplicates land in a single review queue, grouped by cause.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="review" aria-labelledby="rev-h">
+  <div class="wrap page">
+    <div class="folio">P. 02</div>
+    <div>
+      <h2 id="rev-h">Built for the person who clears the queue all day.</h2>
+      <div class="review">
+        <div>
+          <p class="lede" style="margin-top:0">Bookkeepers spend hours here, so the review screen is dense, side by side, and fast. The difference is highlighted. The next item is already loaded.</p>
+          <ul>
+            <li><span class="k">A</span><span><b>Accept</b> the suggested match, or write off the difference with a reason code.</span></li>
+            <li><span class="k">S</span><span><b>Split</b> one payment across several invoices without leaving the screen.</span></li>
+            <li><span class="k">N</span><span><b>Note</b> a question for the client; it travels with the item.</span></li>
+          </ul>
+        </div>
+        <div class="card" role="img" aria-label="Review card comparing bank line of 218.40 against invoice of 258.40, difference 40.00">
+          <div class="hd label" style="color:var(--red)"><span>Mismatch · short-pay</span><span>Item 1 of 12</span></div>
+          <div class="cmp">
+            <div><span class="label">Bank</span>
+              <dl><dt>Payee</dt><dd>ALDER UTIL DD</dd><dt>Date</dt><dd>2026-03-14</dd><dt>Amount</dt><dd class="diff">218.40</dd></dl></div>
+            <div><span class="label">Invoice INV-2047</span>
+              <dl><dt>Supplier</dt><dd>Alder Utilities</dd><dt>Due</dt><dd>2026-03-12</dd><dt>Amount</dt><dd class="diff">258.40</dd></dl></div>
+          </div>
+          <div class="ft"><span><kbd>A</kbd> Accept</span><span><kbd>S</kbd> Split</span><span><kbd>N</kbd> Note</span><span><kbd>J</kbd> Next</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trust" aria-labelledby="tr-h">
+  <div class="wrap page">
+    <div class="folio">P. 03</div>
+    <div>
+      <h2 id="tr-h">A partner can sign off on what it did.</h2>
+      <div class="trust">
+        <article><h3>Nothing posts silently</h3><p>Auto-matches follow rules you approve per client. Anything outside them goes to review, never to the ledger.</p></article>
+        <article><h3>A trail for every line</h3><p>Who matched it, by which rule, when, and what it was before. Exportable for your own file review.</p></article>
+        <article><h3>Client data stays separate</h3><p>Per-client workspaces with role-based access, so a bookkeeper sees only the books they are assigned.</p></article>
+        <article><h3>Undo that holds</h3><p>Any match can be reversed with the original bank and invoice records restored exactly as they were.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" aria-labelledby="demo-h">
+  <div class="wrap page">
+    <div class="folio">P. 04</div>
+    <div class="demo">
+      <div>
+        <h2 id="demo-h" style="border-top:1px solid var(--ink);padding-top:16px">See it on a month of your own books.</h2>
+        <ul class="promise">
+          <li>30 minutes with someone who has worked in practice</li>
+          <li>Your anonymised export, matched live</li>
+          <li>A clear view of rules, audit trail and onboarding for your client load</li>
+        </ul>
+      </div>
+      <div id="wrapForm">
+        <form id="demoForm" aria-label="Book a demo">
+          <div class="two">
+            <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></div>
+            <div><label for="f">Firm</label><input id="f" name="firm" autocomplete="organization" required></div>
+          </div>
+          <label for="e">Work email</label><input id="e" name="email" type="email" autocomplete="email" required>
+          <label for="c">Active client count</label>
+          <select id="c" name="clients"><option>Under 100</option><option selected>100 to 300</option><option>300 to 800</option><option>800+</option></select>
+          <button class="btn" type="submit">Request my demo <span aria-hidden="true">→</span></button>
+          <div class="ok-msg" role="status" tabindex="-1"><h3>Request received.</h3><p style="margin-top:8px">We will reply within one business day with times that suit you.</p></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Tally</span><span>Reconciliation for accounting firms</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+document.getElementById('demoForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  document.getElementById('wrapForm').classList.add('sent');
+  var m=this.querySelector('.ok-msg');m.focus();
+});
+</script>
+</body>
+</html>

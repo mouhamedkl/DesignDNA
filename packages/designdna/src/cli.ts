@@ -5,6 +5,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
 import { inspectPage } from "./inspect.js";
+import { computeSeed } from "./seed.js";
 import { isDirectory, runBench } from "./bench.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
 import { agents, initSkill, isAgent, type Agent } from "./init.js";
@@ -14,6 +15,7 @@ const HELP = `designdna ${VERSION}
 
 Usage:
   designdna init [dir]            Install the Design DNA skill into a project (default: .)
+  designdna seed <product name>   Show the seeded starting point for the first art direction
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
   designdna inspect <url>         Check a rendered page against design-dna.md with Playwright
   designdna bench <runs-dir>      Score how diverse and generic benchmark pages are (see benchmark/)
@@ -68,6 +70,15 @@ export async function run(
   }
   if (command === "init") {
     return runInit(files, values.agent, values.force, out, err);
+  }
+  if (command === "seed") {
+    if (!files.length) {
+      err.write('seed takes a product name, for example: designdna seed "Crux Yard"\n');
+      return 1;
+    }
+    const seed = computeSeed(files.join(" "));
+    out.write(`total:  ${seed.total}\nsource: ${seed.source}\nground: ${seed.ground}\ntype:   ${seed.type}\n`);
+    return 0;
   }
   if (command === "bench") {
     const [dir, ...rest] = files;

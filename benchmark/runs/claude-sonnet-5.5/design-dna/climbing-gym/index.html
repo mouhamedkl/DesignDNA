@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux Yard — Bouldering in the old rail depot</title>
+<meta name="description" content="Crux Yard is a bouldering gym in a converted rail depot. Live capacity, new problems by grade, day passes, memberships and events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Hanken+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chalk:#efeae0; --stock:#e2dac9; --ink:#16140f; --graphite:#55503f; --signal:#c4320e; --amber:#ffb21a;
+  --font-display:"Big Shoulders Display",Impact,sans-serif;
+  --font-body:"Hanken Grotesk",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+  --rule:2px solid var(--ink);
+  --t:280ms;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--chalk);color:var(--ink);font:400 17px/1.55 var(--font-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 var(--s3)}
+.mono{font-family:var(--font-mono);font-weight:500;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--chalk);padding:8px 16px;z-index:100}
+.skip:focus{left:8px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:50;background:var(--chalk);border-bottom:var(--rule)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:var(--s2)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 28px/1 var(--font-display);text-transform:uppercase;letter-spacing:.02em}
+.logo svg{width:34px;height:34px;flex:none}
+nav ul{display:flex;gap:var(--s3);list-style:none;padding:0}
+nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--signal)}
+.btn{display:inline-block;font:700 15px/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase;text-decoration:none;background:var(--signal);color:#fff;padding:16px 24px;border:var(--rule);box-shadow:4px 4px 0 var(--ink);transition:transform var(--t),box-shadow var(--t);cursor:pointer}
+.btn{background:var(--signal);color:#fff}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:12px 16px;font-size:14px}
+@media(max-width:820px){nav{display:none}}
+
+/* section heads: waybill fields */
+.field{display:flex;align-items:baseline;gap:var(--s2);border-top:var(--rule);padding-top:var(--s1);margin-bottom:var(--s4)}
+.field .mono{color:var(--graphite)}
+.field h2{font:900 clamp(44px,7vw,92px)/.9 var(--font-display);text-transform:uppercase;letter-spacing:-.005em}
+.field .no{color:var(--signal);font:900 20px var(--font-display)}
+section{padding:var(--s5) 0}
+
+/* hero */
+.hero{padding:var(--s4) 0 var(--s5)}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);align-items:start}
+.hero-copy{grid-column:1/8}
+.hero h1{font:900 clamp(64px,11.5vw,168px)/.84 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;margin:var(--s2) 0 var(--s3)}
+.hero h1 em{font-style:normal;color:var(--signal)}
+.hero p.lead{font-size:20px;max-width:34em;margin-bottom:var(--s3)}
+.hero .cta{display:flex;gap:var(--s3);flex-wrap:wrap;align-items:center}
+.stencil{display:inline-block;border:var(--rule);padding:6px 10px;transform:rotate(-1.5deg)}
+
+/* board */
+.board{grid-column:8/13;background:var(--ink);color:#f3ecdc;padding:var(--s3);margin-top:var(--s5);position:relative;border:var(--rule);box-shadow:8px 8px 0 var(--signal)}
+.board h2{font:700 14px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--amber);display:flex;justify-content:space-between;gap:8px}
+.board .live{display:inline-flex;align-items:center;gap:8px}
+.board .live i{width:9px;height:9px;border-radius:50%;background:var(--amber);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.digits{display:flex;gap:6px;margin:var(--s2) 0 4px;align-items:flex-end}
+.digit{font:900 112px/1 var(--font-display);background:#25221a;color:var(--amber);width:.62em;height:1.05em;display:grid;place-items:center;position:relative;border-radius:2px;font-size:96px;overflow:hidden}
+.digit::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ink)}
+.digit.flip span{animation:flip var(--t) steps(4)}
+@keyframes flip{0%{transform:translateY(-60%);opacity:0}100%{transform:none;opacity:1}}
+.of{font:700 28px var(--font-display);color:#c9c0aa;padding-bottom:12px;margin-left:8px}
+.status{font:900 34px/1 var(--font-display);text-transform:uppercase;margin-bottom:var(--s2)}
+.zones{list-style:none;padding:0;border-top:1px solid #4a4536}
+.zones li{display:grid;grid-template-columns:1fr 90px 40px;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #4a4536;font-size:15px}
+.bar{height:10px;background:#35311f;position:relative}
+.bar b{position:absolute;inset:0 auto 0 0;background:var(--amber);transition:width 1s}
+.zones .n{font:500 14px var(--font-mono);text-align:right}
+.hours{margin-top:var(--s2)}
+.hours .mono{color:#c9c0aa;font-size:12px;display:flex;justify-content:space-between}
+.strip{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;align-items:end;height:56px;margin:8px 0}
+.strip span{background:#5b5440;display:block}
+.strip span.now{background:var(--signal)}
+@media(max-width:980px){.hero-copy,.board{grid-column:1/-1}.board{margin-top:var(--s3)}}
+
+/* marquee-ish ticker */
+.ticker{background:var(--signal);color:#fff;border-block:var(--rule);overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-block;padding:10px 0;animation:tick 40s linear infinite;font:900 22px var(--font-display);text-transform:uppercase;letter-spacing:.04em}
+.ticker span{margin:0 var(--s3)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* problems */
+.filters{display:flex;gap:var(--s1);flex-wrap:wrap;margin-bottom:var(--s3)}
+.filters button{font:700 14px var(--font-body);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--ink);border:var(--rule);padding:12px 18px;cursor:pointer;min-height:44px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--chalk)}
+.tags{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:var(--s3);list-style:none;padding:0}
+.tag{background:var(--stock);border:var(--rule);position:relative;padding:var(--s3) var(--s3) var(--s2) calc(var(--s3) + 14px);display:grid;gap:6px;animation:slide var(--t) both}
+.tag:nth-child(3n+2){transform:translateY(16px)}
+@keyframes slide{from{opacity:0;transform:translateX(-10px)}}
+.tag::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:var(--tape);border-right:var(--rule)}
+.tag::after{content:"";position:absolute;top:14px;right:14px;width:12px;height:12px;border-radius:50%;background:var(--chalk);border:var(--rule)}
+.grade{font:900 80px/.85 var(--font-display);letter-spacing:-.01em}
+.tag h3{font:700 22px/1.1 var(--font-display);text-transform:uppercase;letter-spacing:.02em}
+.tag .meta{color:var(--graphite);font-size:15px}
+.tag .row{display:flex;justify-content:space-between;border-top:1px dashed var(--ink);padding-top:8px;margin-top:6px}
+.tag .row .mono{font-size:12px}
+.new{color:var(--signal)}
+.pcount{margin-bottom:var(--s3);color:var(--graphite)}
+
+/* passes */
+.tickets{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s3)}
+.ticket{background:var(--stock);border:var(--rule);display:flex;flex-direction:column;position:relative}
+.ticket.hot{background:var(--chalk);box-shadow:8px 8px 0 var(--ink);transform:translateY(-12px)}
+.ticket .stub{padding:var(--s3);border-bottom:2px dashed var(--ink);position:relative}
+.ticket .stub::before,.ticket .stub::after{content:"";position:absolute;bottom:-11px;width:20px;height:20px;border-radius:50%;background:var(--chalk);border:var(--rule)}
+.ticket.hot .stub::before,.ticket.hot .stub::after{background:var(--chalk)}
+.ticket .stub::before{left:-11px;clip-path:inset(0 0 0 50%)}
+.ticket .stub::after{right:-11px;clip-path:inset(0 50% 0 0)}
+.ticket h3{font:900 44px/.95 var(--font-display);text-transform:uppercase;margin:6px 0}
+.ticket .price{font:900 72px/1 var(--font-display)}
+.ticket .price small{font:400 16px var(--font-body);color:var(--graphite)}
+.ticket .body{padding:var(--s3);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.ticket ul{padding:0;list-style:none;display:grid;gap:8px;flex:1}
+.ticket li{padding-left:24px;position:relative}
+.ticket li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:3px solid var(--signal);border-bottom:3px solid var(--signal);transform:rotate(-45deg)}
+.badge{position:absolute;top:-14px;right:16px;background:var(--signal);color:#fff;padding:4px 10px;border:var(--rule)}
+.fine{margin-top:var(--s3);color:var(--graphite);font-size:15px}
+@media(max-width:900px){.tickets{grid-template-columns:1fr}.ticket.hot{transform:none}}
+
+/* events */
+.events{background:var(--ink);color:#f3ecdc}
+.events .field{border-color:#f3ecdc}
+.events .field .mono{color:#cfc6b0}
+.events .field .no{color:var(--amber)}
+.sched{list-style:none;padding:0}
+.sched li{display:grid;grid-template-columns:150px 1fr auto;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-top:1px solid #4a4536}
+.sched li:last-child{border-bottom:1px solid #4a4536}
+.date{font:900 64px/.85 var(--font-display);color:var(--amber)}
+.date small{display:block;font:500 13px var(--font-mono);letter-spacing:.08em;color:#cfc6b0;margin-top:6px}
+.sched h3{font:900 36px/1 var(--font-display);text-transform:uppercase;margin-bottom:6px}
+.sched p{color:#d6cdb8;max-width:42em}
+.kind{display:inline-block;border:2px solid var(--amber);color:var(--amber);padding:2px 8px;margin-bottom:8px}
+.events .btn{background:var(--amber);color:var(--ink);box-shadow:4px 4px 0 var(--signal);border-color:var(--amber)}
+.events .btn:hover{box-shadow:2px 2px 0 var(--signal)}
+@media(max-width:760px){.sched li{grid-template-columns:1fr;gap:var(--s2)}}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4)}
+.visit-grid .a{grid-column:1/7}
+.visit-grid .b{grid-column:8/13}
+.visit-grid h3{font:900 30px var(--font-display);text-transform:uppercase;margin-bottom:var(--s1)}
+.first{font:900 clamp(40px,5vw,68px)/.95 var(--font-display);text-transform:uppercase;margin-bottom:var(--s3)}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:var(--s2)}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:var(--s2)}
+.steps li::before{content:counter(s);font:900 44px/1 var(--font-display);color:var(--signal)}
+.steps b{display:block}
+table.hrs{width:100%;border-collapse:collapse;margin-bottom:var(--s3)}
+.hrs th,.hrs td{text-align:left;padding:10px 0;border-bottom:1px dashed var(--ink);font-weight:400}
+.hrs td{font-family:var(--font-mono);font-weight:500;font-size:15px;text-align:right}
+@media(max-width:900px){.visit-grid .a,.visit-grid .b{grid-column:1/-1}}
+
+footer{border-top:var(--rule);padding:var(--s4) 0 var(--s5);background:var(--stock)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;align-items:flex-end}
+footer .big{font:900 clamp(56px,10vw,140px)/.82 var(--font-display);text-transform:uppercase}
+footer p{color:var(--graphite);font-size:15px}
+
+@media(max-width:480px){
+  .digit{font-size:72px}.wrap{padding:0 16px}.btn.small.hide-s{display:none}
+  .zones li{grid-template-columns:1fr 64px 34px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Crux Yard home">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" fill="#16140f"/><path d="M8 25 L17 8 L26 25 M12 19 H22" stroke="#efeae0" stroke-width="3" fill="none"/><circle cx="17" cy="8" r="3" fill="#c4320e"/></svg>
+      Crux Yard
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#now">Right now</a></li>
+        <li><a href="#problems">New problems</a></li>
+        <li><a href="#passes">Passes</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a class="btn small" href="#passes">Buy a pass</a>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="mono"><span class="stencil">Platform 9 · Old Goods Depot · Open 7 days</span></p>
+      <h1>Boulder in the <em>old depot.</em></h1>
+      <p class="lead">Four thousand square metres of plywood under a cast-iron roof, where freight used to roll in. New problems every week, a rope-free day for everyone, and rental shoes at the desk.</p>
+      <div class="cta">
+        <a class="btn" href="#passes">Get a day pass</a>
+        <a href="#problems" class="mono">See this week's sets &rarr;</a>
+      </div>
+    </div>
+
+    <aside class="board" id="now" aria-labelledby="board-h">
+      <h2 id="board-h"><span>Departures: climbers</span><span class="live"><i></i>Live</span></h2>
+      <div class="digits" role="img" aria-label="Current climbers in the gym" id="digits"></div>
+      <p class="status" id="status" aria-live="polite">&nbsp;</p>
+      <ul class="zones" id="zones" aria-label="Occupancy by zone"></ul>
+      <div class="hours">
+        <div class="strip" id="strip" aria-hidden="true"></div>
+        <p class="mono"><span>8</span><span>Typical today</span><span>23</span></p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
+
+<section id="problems">
+  <div class="wrap">
+    <div class="field"><span class="no">01</span><h2>New on the wall</h2><span class="mono">Set this week</span></div>
+    <div class="filters" role="group" aria-label="Filter by grade">
+      <button type="button" aria-pressed="true" data-f="all">All grades</button>
+      <button type="button" aria-pressed="false" data-f="0-2">V0–V2</button>
+      <button type="button" aria-pressed="false" data-f="3-4">V3–V4</button>
+      <button type="button" aria-pressed="false" data-f="5-6">V5–V6</button>
+      <button type="button" aria-pressed="false" data-f="7-99">V7+</button>
+    </div>
+    <p class="pcount mono" id="pcount" aria-live="polite"></p>
+    <ul class="tags" id="tags"></ul>
+  </div>
+</section>
+
+<section id="passes" style="background:var(--stock);border-block:var(--rule)">
+  <div class="wrap">
+    <div class="field"><span class="no">02</span><h2>Pick your ticket</h2><span class="mono">All prices in GBP</span></div>
+    <div class="tickets">
+      <article class="ticket">
+        <div class="stub"><p class="mono">Single · Valid 1 day</p><h3>Day pass</h3><p class="price">£14 <small>/ entry</small></p></div>
+        <div class="body">
+          <ul><li>All walls, all sets</li><li>Chalk and mats included</li><li>Shoe rental £3</li><li>Under 18s £10</li></ul>
+          <a class="btn ghost" href="#visit">Buy day pass</a>
+        </div>
+      </article>
+      <article class="ticket hot">
+        <span class="badge mono">Most regulars</span>
+        <div class="stub"><p class="mono">Monthly · Cancel anytime</p><h3>Unlimited</h3><p class="price">£52 <small>/ month</small></p></div>
+        <div class="body">
+          <ul><li>Climb every day we're open</li><li>Two free guest passes a month</li><li>Free shoe rental</li><li>Member nights and early set previews</li></ul>
+          <a class="btn" href="#visit">Join the yard</a>
+        </div>
+      </article>
+      <article class="ticket">
+        <div class="stub"><p class="mono">10 entries · Valid 1 year</p><h3>Ten-clip</h3><p class="price">£115 <small>/ ten</small></p></div>
+        <div class="body">
+          <ul><li>Share with friends</li><li>Never expires in a month</li><li>Shoe rental £2 with pass</li><li>Top up any time</li></ul>
+          <a class="btn ghost" href="#visit">Buy ten-clip</a>
+        </div>
+      </article>
+    </div>
+    <p class="fine">Students and under-25s: £44 a month with ID. First timers, your induction is free and takes 20 minutes.</p>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="field"><span class="no">03</span><h2>Timetable</h2><span class="mono">Upcoming events</span></div>
+    <ol class="sched">
+      <li>
+        <div class="date">12<small>DEC · FRI 18:30</small></div>
+        <div><span class="kind mono">Beginner night</span><h3>First Contact</h3><p>Never climbed? Two coaches, a guided warm-up and the easiest problems on the wall. Shoes and induction included in the £10 ticket.</p></div>
+        <a class="btn small" href="#visit">Reserve a spot</a>
+      </li>
+      <li>
+        <div class="date">20<small>DEC · SAT 10:00</small></div>
+        <div><span class="kind mono">Competition</span><h3>Last Train Open</h3><p>Four hours, thirty problems, flash format. Categories for Novice, Intermediate and Open. Finals under the lights with a DJ in the booking hall.</p></div>
+        <a class="btn small" href="#visit">Enter · £18</a>
+      </li>
+      <li>
+        <div class="date">07<small>JAN · WED 19:00</small></div>
+        <div><span class="kind mono">Clinic</span><h3>Heel Hooks and Other Crimes</h3><p>A technique session on compression and body position for V3 to V5 climbers. Limited to twelve.</p></div>
+        <a class="btn small" href="#visit">Reserve a spot</a>
+      </li>
+      <li>
+        <div class="date">24<small>JAN · SAT 18:00</small></div>
+        <div><span class="kind mono">Under 21s</span><h3>Youth Night</h3><p>Music, a fresh set and cheap entry for 16 to 20 year olds. Bring a friend and they climb for £5.</p></div>
+        <a class="btn small" href="#visit">Reserve a spot</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="wrap">
+    <div class="field"><span class="no">04</span><h2>Your first visit</h2><span class="mono">Consignment note</span></div>
+    <div class="visit-grid">
+      <div class="a">
+        <p class="first">Arrive. Sign. Climb.</p>
+        <ol class="steps">
+          <li><div><b>Book or just turn up</b>Walk-ins welcome. Buy online to skip the desk queue.</div></li>
+          <li><div><b>Free 20 minute induction</b>A staff member shows you falling, down-climbing and the grade system.</div></li>
+          <li><div><b>Rent shoes, grab chalk</b>Start on the green tags and work from there. Ask anyone for beta.</div></li>
+        </ol>
+      </div>
+      <div class="b">
+        <h3>Hours</h3>
+        <table class="hrs">
+          <tr><th scope="row">Mon – Fri</th><td>08:00 – 23:00</td></tr>
+          <tr><th scope="row">Saturday</th><td>09:00 – 21:00</td></tr>
+          <tr><th scope="row">Sunday</th><td>09:00 – 20:00</td></tr>
+        </table>
+        <h3>Find us</h3>
+        <p>Old Goods Depot, Arch 4–9<br>Siding Lane, behind the station<br>4 min walk from the main line</p>
+        <p style="margin-top:16px"><a href="mailto:hello@cruxyard.example">hello@cruxyard.example</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Crux<br>Yard</div>
+    <p>&copy; 2026 Crux Yard Climbing Ltd.<br>Climbing is dangerous. Induction required.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const CAP=140;
+  const zones=[["Main hall",60],["Slab wall",20],["Overhang cave",30],["Kids and training",30]];
+  // typical busyness per hour 8..23 (0-1)
+  const curve=[.12,.1,.12,.2,.26,.2,.18,.22,.35,.6,.85,.95,.88,.6,.3,.12];
+  const now=new Date();
+  const h=Math.min(23,Math.max(8,now.getHours()));
+  let total=Math.round(CAP*curve[h-8]*(.9+Math.random()*.2));
+  const digitsEl=document.getElementById('digits');
+  const statusEl=document.getElementById('status');
+  const zonesEl=document.getElementById('zones');
+  const strip=document.getElementById('strip');
+  curve.forEach((v,i)=>{const s=document.createElement('span');s.style.height=Math.max(8,v*100)+'%';if(i+8===h)s.className='now';strip.appendChild(s)});
+  function render(flip){
+    const str=String(total).padStart(3,'0');
+    digitsEl.innerHTML='';
+    str.split('').forEach(c=>{const d=document.createElement('div');d.className='digit'+(flip?' flip':'');d.innerHTML='<span>'+c+'</span>';digitsEl.appendChild(d)});
+    const of=document.createElement('span');of.className='of';of.textContent='/ '+CAP+' climbing';digitsEl.appendChild(of);
+    digitsEl.setAttribute('aria-label',total+' of '+CAP+' climbers in the gym');
+    const p=total/CAP;
+    statusEl.textContent=p<.35?'Quiet · plenty of wall':p<.7?'Steady · easy to find a problem':p<.9?'Busy · expect a queue on the cave':'Full · entry on a one-in, one-out basis';
+    let left=total;
+    zonesEl.innerHTML='';
+    zones.forEach(([n,c],i)=>{
+      const w=i===zones.length-1?left:Math.min(c,Math.round(total*c/CAP*(.85+Math.random()*.3)));
+      const v=Math.max(0,Math.min(c,w));left-=v;
+      const li=document.createElement('li');
+      li.innerHTML='<span>'+n+'</span><span class="bar"><b style="width:'+Math.round(v/c*100)+'%"></b></span><span class="n">'+v+'/'+c+'</span>';
+      zonesEl.appendChild(li);
+    });
+  }
+  render(false);
+  setInterval(()=>{total=Math.max(0,Math.min(CAP,total+Math.round((Math.random()-.5)*6)));render(true)},20000);
+
+  // problems
+  const P=[
+    ["Ballast",1,"Slab wall","Green","#2f8f4e","Slab, smears","Mara"],
+    ["Brake Van",2,"Main hall","Green","#2f8f4e","Jugs, big moves","Tom"],
+    ["Points Failure",2,"Kids and training","Green","#2f8f4e","Easy volumes","Mara"],
+    ["Signal Box",3,"Main hall","Blue","#2b6cb0","Crimps, balance","Ife"],
+    ["Cattle Truck",4,"Slab wall","Blue","#2b6cb0","Technical slab","Tom"],
+    ["Coal Hopper",4,"Overhang cave","Blue","#2b6cb0","Pockets, power","Ife"],
+    ["Shunt",5,"Main hall","Orange","#d98a1f","Compression","Jo"],
+    ["Turntable",6,"Overhang cave","Orange","#d98a1f","Heel hooks","Jo"],
+    ["Night Mail",6,"Main hall","Orange","#d98a1f","Dyno finish","Mara"],
+    ["Derailment",7,"Overhang cave","Black","#16140f","Roof, tension","Ife"],
+    ["Buffer Stop",8,"Main hall","Black","#16140f","Slopers","Jo"],
+    ["The Long Siding",9,"Overhang cave","Black","#16140f","Endurance, 14 moves","Tom"]
+  ];
+  const days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  const tags=document.getElementById('tags'),count=document.getElementById('pcount');
+  function draw(f){
+    const [lo,hi]=f==='all'?[0,99]:f.split('-').map(Number);
+    const list=P.filter(p=>p[1]>=lo&&p[1]<=hi);
+    count.textContent=list.length+' problems shown';
+    tags.innerHTML=list.map((p,i)=>'<li class="tag" style="--tape:'+p[4]+';animation-delay:'+i*40+'ms"><div class="grade" aria-label="Grade V'+p[1]+'">V'+p[1]+'</div><h3>'+p[0]+'</h3><p class="meta">'+p[2]+' · '+p[5]+'</p><div class="row mono"><span>'+p[3]+' tape · Set by '+p[6]+'</span><span class="new">'+(i%4===0?'New':days[i%7])+'</span></div></li>').join('');
+  }
+  draw('all');
+  document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    draw(b.dataset.f);
+  }));
+
+  const items=["Fresh sets every Monday","Open late to 23:00 weekdays","Beginner night 12 Dec","Last Train Open 20 Dec","First induction free","Shoe rental £3"];
+  const t=document.getElementById('ticker');
+  const one=items.map(i=>'<span>'+i+'</span><span>&#9654;</span>').join('');
+  t.innerHTML=one+one;
+})();
+</script>
+</body>
+</html>

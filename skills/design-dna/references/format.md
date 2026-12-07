@@ -15,6 +15,8 @@ direction:
   name: string
   concept: string
   references: [string]            # optional, non-website inspiration
+  seed:                           # recommended: the Step 3a seed
+    { total: int, source: string, ground: string, type: string }
   explored:                       # recommended: the directions that lost
     - { name: string, reason: string }
 typography:
@@ -64,4 +66,6 @@ Warnings (fail only with `--strict`):
 - No `direction.explored` entries.
 - No `## Rationale` section.
 
-See [`examples/bakery.design-dna.md`](../../../examples/bakery.design-dna.md) for a full example.
+Full examples: [`examples/bakery.design-dna.md`](../../../examples/bakery.design-dna.md) (warm, printed)
+and [`examples/ev-charging.design-dna.md`](../../../examples/ev-charging.design-dna.md) (dark, electric).
+They show the format, not a style to copy: your direction should come from your product.
