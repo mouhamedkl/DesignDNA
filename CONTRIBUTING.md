@@ -39,7 +39,9 @@ Requirements: Node 20 or newer and pnpm 10.
 
 Maintainers release by bumping `version` in `packages/designdna/package.json` and publishing
 a GitHub release tagged `vX.Y.Z`. The release workflow tests the package and publishes it to
-npm with provenance. It needs an `NPM_TOKEN` repository secret.
+npm (with provenance once the repository is public). It needs an `NPM_TOKEN` repository
+secret: a granular access token with read and write access to packages and **Bypass 2FA**
+enabled, or an Automation token.
 
 ## Code of conduct
 
