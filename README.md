@@ -227,12 +227,25 @@ We prefer a small, high-quality implementation over a large collection of unfini
 This repository currently contains the first building blocks:
 
 - [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and a `designdna validate` CLI.
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init` and `validate`).
 - [`examples/`](examples): example Design DNA files.
 
-### Use the skill
+### Install the skill into a project
 
-Copy `skills/design-dna` into your agent's skills folder, for example `.claude/skills/design-dna` for Claude Code. Agents that read `AGENTS.md` can be pointed at `skills/design-dna/SKILL.md`.
+```bash
+pnpm install
+pnpm build
+node packages/designdna/dist/cli.js init path/to/your-project
+```
+
+This copies the skill to:
+
+| Agent | Folder |
+|---|---|
+| Claude Code | `.claude/skills/design-dna` |
+| Codex, Cursor, Gemini CLI | `.agents/skills/design-dna` (the shared Agent Skills folder) |
+
+Use `--agent claude` (or `codex`, `cursor`, `gemini`, comma-separated) to install for specific agents only, and `--force` to overwrite an existing copy.
 
 ### Validate a Design DNA file
 
