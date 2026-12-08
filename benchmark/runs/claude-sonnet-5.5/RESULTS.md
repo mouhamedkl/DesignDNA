@@ -37,7 +37,7 @@ Full report with per-page fonts and screenshots: [report/report.md](report/repor
 ![Baseline](report/sheet-baseline.png)
 *Baseline, first screen at 1280px.*
 
-![Design DNA](report/sheet-design-dna.png)
+_Contact sheet removed to keep the repository small; it is in the git history._
 *With Design DNA, first screen at 1280px.*
 
 ## What we learned
@@ -70,7 +70,7 @@ Full report with per-page fonts and screenshots: [report/report.md](report/repor
 
 ## Run 1b: an anti-convergence skill change (v2), and why it was reverted
 
-To break the warm-paper house style, the skill was changed ([skill-v2.patch](skill-v2.patch)):
+To break the warm-paper house style, the skill was changed (the patch, `skill-v2.patch`, was removed with the old runs; it is in the git history):
 a new "newer AI house style" list to avoid (cream paper, editorial serif with an italic
 word, mono labels, ledgers), more concept sources (machines, transit signage, sound, light),
 and a rule that at most one of the three directions may use a light background. Eight fresh
@@ -82,7 +82,7 @@ a yellow or lime accent, and 4 of 8 directions are a "departures board". Diversi
 **0.45** and generic patterns rose to 0.88 per page. One v2 DNA file failed validation
 (`layout.density` outside the allowed values).
 
-![Design DNA v2](report/sheet-design-dna-v2.png)
+_Contact sheet removed to keep the repository small; it is in the git history._
 *Skill v2, first screen at 1280px.*
 
 **Lesson:** each agent works alone, so whatever the skill makes most salient becomes the
@@ -116,7 +116,7 @@ differ from it. Eight fresh agents rebuilt the Design DNA condition.
 All 8 agents computed the seed correctly and followed the seeded direction. All 8 DNA files
 pass validation.
 
-![Design DNA v3](report/sheet-design-dna-v3.png)
+_Contact sheet removed to keep the repository small; it is in the git history._
 *Skill v3, first screen at 1280px.*
 
 **Result:** diversity **0.61** (best of all conditions, from 0.56 with v1), layout diversity
@@ -162,7 +162,7 @@ All 8 agents used the seed, all 8 DNA files pass validation, and 7 of 8 final pa
 `inspect` with no errors (horror-podcast reports Arvo as not loaded because the sandbox could not
 reach Google Fonts).
 
-![Design DNA v4](report/sheet-design-dna-v4.png)
+_Contact sheet removed to keep the repository small; it is in the git history._
 *Skill v4, first screen at 1280px.*
 
 **Better:** diversity **0.66** (best so far), font diversity **0.95** (8 different display faces,
