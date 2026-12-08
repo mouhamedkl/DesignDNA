@@ -57,7 +57,7 @@ See the [before/after gallery](benchmark/gallery/index.html), the [three-run res
 The Agent Skill walks the agent through seven steps:
 
 1. **Read the project.** Detect what already exists: framework, styling, component library, fonts, colors.
-2. **Understand the product.** Its purpose, users, context and personality.
+2. **Understand the product and study real references.** Its type, users, how often and how expertly they use it, their 2 to 5 journeys, and each page's goal, primary object and density. Then live sites in the category are measured with `designdna refs` to find the conventions to move away from and the principles worth borrowing.
 3. **Seed the direction.** A seed computed from the product name picks a concept, a ground, a hue, three typefaces and a page composition to start from, so two products never begin from the same place.
 4. **Explore three art directions.** Contrasting directions, each with a reason, before choosing one.
 5. **Write the Design DNA.** Typography, color roles, spacing, layout, motion, signature moves, an avoid list and component rules, saved as `design-dna.md`.
@@ -78,7 +78,7 @@ The Agent Skill walks the agent through seven steps:
 | Part | What it does |
 |---|---|
 | [Agent Skill](skills/design-dna/SKILL.md) | The seven-step design process, with references for art direction, typefaces and the `design-dna.md` format |
-| [`@medkl/designdna` CLI](packages/designdna) | `init`, `detect`, `seed`, `validate`, `tokens`, `components`, `inspect`, `bench` and `mcp` |
+| [`@medkl/designdna` CLI](packages/designdna) | `init`, `detect`, `seed`, `refs`, `validate`, `tokens`, `components`, `inspect`, `critique`, `compare`, `bench` and `mcp` |
 | MCP server | The same tools for agents that call MCP servers, including an `inspect` tool that returns screenshots so the agent can look at its own page |
 | GitHub Action | Checks every pull request against `design-dna.md` and keeps one comment on the PR up to date |
 | [Benchmark](benchmark) | Eight briefs, a protocol, a scorer, a gallery and a blind A/B page |
@@ -227,7 +227,7 @@ Inputs: `urls` (required), `dna` (default `design-dna.md`), `start`, `wait-timeo
 
 ## Use it as an MCP server
 
-`designdna mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio with the tools `designdna_detect`, `designdna_seed`, `designdna_validate`, `designdna_tokens`, `designdna_components` and `designdna_inspect`.
+`designdna mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio with the tools `designdna_detect`, `designdna_seed`, `designdna_validate`, `designdna_tokens`, `designdna_components`, `designdna_refs` and `designdna_inspect`.
 
 | Agent | Setup |
 |---|---|

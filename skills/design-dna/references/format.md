@@ -11,6 +11,19 @@ product:
   summary: string                 # one sentence
   audience: [string]              # at least 1
   personality: [string]           # 2 to 5 specific traits
+  type: string                    # optional: "B2B accounting workspace", "single-shop store"
+  frequency: once | occasional | weekly | daily | all-day    # optional
+  expertise: newcomer | mixed | expert                       # optional
+  journeys:                       # optional: the 2 to 5 things users come to do
+    - { name: kebab-case, user?: string, goal: string, steps: [string] }   # 2+ steps
+pages:                            # optional: the pages or screens this design covers
+  - name: string
+    goal: string                  # one sentence: what the page must achieve
+    primary: string               # the object users came for (references/layout.md)
+    density: compact | balanced | airy
+    journeys: [string]            # optional: journey names that pass through it
+    show: [string]                # optional: visible without scrolling, most important first
+    action: string                # optional: the one main action
 direction:
   name: string
   concept: string

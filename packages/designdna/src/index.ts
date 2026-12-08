@@ -3,6 +3,8 @@ export {
   fontSchema,
   componentSchema,
   colorRoleNames,
+  frequencies,
+  expertiseLevels,
   type DesignDna,
   type ComponentGuideline,
 } from "./schema.js";

@@ -80,3 +80,31 @@ describe("contrastRatio", () => {
     expect(bad.errors.map((e) => e.path)).toContain("research.references.0.url");
   });
 });
+
+describe("product intelligence", () => {
+  const ev = readFileSync(fileURLToPath(new URL("../../../examples/ev-charging.design-dna.md", import.meta.url)), "utf8");
+
+  it("accepts journeys and pages", () => {
+    const result = validateDesignDna(ev);
+    expect(result.errors).toEqual([]);
+    expect(result.warnings).toEqual([]);
+    expect(result.dna?.pages?.[0]?.journeys).toEqual(["find-a-free-plug"]);
+  });
+
+  it("rejects a page that names an unknown journey", () => {
+    const result = validateDesignDna(ev.replace("journeys: [plan-a-route]", "journeys: [plan-a-trip]"));
+    expect(result.errors.map((e) => e.path)).toEqual(["pages.1.journeys.0"]);
+  });
+
+  it("warns when density goes against frequency and expertise", () => {
+    const heavy = validateDesignDna(ev.replace("frequency: weekly", "frequency: all-day").replace("expertise: mixed", "expertise: expert").replace(/density: compact\n    journeys: \[find/, "density: airy\n    journeys: [find"));
+    expect(heavy.warnings.map((w) => w.path)).toContain("pages.0.density");
+    const light = validateDesignDna(ev.replace("frequency: weekly", "frequency: once").replace("expertise: mixed", "expertise: newcomer"));
+    expect(light.warnings.map((w) => w.path)).toEqual(["pages.0.density", "pages.1.density"]);
+  });
+
+  it("warns about a journey no page serves", () => {
+    const result = validateDesignDna(ev.replace("journeys: [plan-a-route]", "journeys: [find-a-free-plug]"));
+    expect(result.warnings.map((w) => w.message)).toContain('Journey "plan-a-route" passes through none of the pages');
+  });
+});
