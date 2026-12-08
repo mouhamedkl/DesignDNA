@@ -24,8 +24,9 @@ After `npm i -D @medkl/designdna`, run them as `npx designdna <command>`.
 |---|---|
 | `designdna init [dir]` | Copy the skill to `.claude/skills` and `.agents/skills` (`--agent`, `--force`) |
 | `designdna seed "<name>"` | Show the seeded starting point for the first art direction |
+| `designdna detect [dir]` | List the stack, component libraries, fonts and colors a project already uses (`--json`) |
 | `designdna validate [files]` | Check `design-dna.md` (errors, WCAG contrast and rationale warnings, `--strict`) |
-| `designdna tokens [file]` | Generate tokens: `--format css` (default), `tailwind` (v4 `@theme`) or `json` (DTCG), `-o` to write a file |
+| `designdna tokens [file]` | Generate tokens: `--format css` (default), `tailwind` (v4 `@theme`), `shadcn` (shadcn/ui variables) or `json` (DTCG), `-o` to write a file |
 | `designdna inspect <url>` | Render the page with Playwright at 375px and 1280px and check fonts, palette, contrast, overflow and text size against the DNA |
 | `designdna bench <runs-dir>` | Score a set of pages for visual diversity and generic patterns |
 

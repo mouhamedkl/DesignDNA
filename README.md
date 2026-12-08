@@ -227,7 +227,7 @@ We prefer a small, high-quality implementation over a large collection of unfini
 This repository currently contains the first building blocks:
 
 - [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `validate`, `tokens`, `inspect` and `bench`).
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `seed`, `detect`, `validate`, `tokens`, `inspect` and `bench`).
 - [`examples/`](examples): example Design DNA files.
 
 ### Install the skill into a project
@@ -275,7 +275,16 @@ node packages/designdna/dist/cli.js tokens design-dna.md --format css -o src/des
 |---|---|
 | `css` (default) | `:root` custom properties: `--color-*` (palette and roles), `--font-*`, `--text-*` (modular scale), `--space-*`, `--radius-base`, `--duration-base` |
 | `tailwind` | A Tailwind CSS v4 `@theme` block, so utilities like `bg-accent`, `font-display`, `text-2xl` and `p-3` follow the DNA. Numbered spacing utilities map to the DNA spacing scale steps. |
+| `shadcn` | The CSS variables shadcn/ui components read (`--background`, `--primary`, `--muted-foreground`, `--border`, `--radius`...), so existing components take on the DNA without being rewritten |
 | `json` | [Design Tokens Community Group](https://www.designtokens.org/) JSON, with role colors as aliases |
+
+### Read an existing project
+
+```bash
+node packages/designdna/dist/cli.js detect path/to/app
+```
+
+Lists what the project already decided: framework, styling (Tailwind v3/v4, CSS modules, CSS-in-JS), component and icon libraries (shadcn/ui, Radix, MUI, Chakra, Lucide...), fonts (`next/font`, Google Fonts, `@fontsource`, CSS), named colors (CSS variables, Tailwind theme), the most used hex colors, dark mode and RTL. Add `--json` for machine-readable output. The skill runs it in Step 1 so the DNA restyles what exists instead of replacing it.
 
 ### Check the real page
 
@@ -327,7 +336,7 @@ pnpm test
 - [x] Define layout and spacing principles.
 - [ ] Generate component guidelines.
 - [x] Generate structured design tokens.
-- [ ] Support existing design systems.
+- [x] Support existing design systems.
 
 ### Phase 3 — Universal Integration
 

@@ -1,0 +1,5 @@
+{
+  "name": "shadcn-app",
+  "dependencies": { "next": "16.0.0", "react": "19.0.0", "lucide-react": "0.400.0", "@radix-ui/react-dialog": "1.0.0", "@fontsource/space-grotesk": "5.0.0" },
+  "devDependencies": { "tailwindcss": "4.0.0" }
+}

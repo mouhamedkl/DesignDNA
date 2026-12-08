@@ -1,7 +1,8 @@
 import type { DesignDna } from "./schema.js";
+import { contrastRatio, hexToRgb } from "./contrast.js";
 
-export type TokenFormat = "css" | "tailwind" | "json";
-export const tokenFormats: TokenFormat[] = ["css", "tailwind", "json"];
+export type TokenFormat = "css" | "tailwind" | "json" | "shadcn";
+export const tokenFormats: TokenFormat[] = ["css", "tailwind", "json", "shadcn"];
 
 /** Type scale steps relative to the base size. */
 export const typeSteps = [
@@ -114,6 +115,46 @@ export function toJson(dna: DesignDna): string {
   return `${JSON.stringify(out, null, 2)}\n`;
 }
 
+function mix(a: string, b: string, weightA: number): string {
+  const [ra, ga, ba] = hexToRgb(a);
+  const [rb, gb, bb] = hexToRgb(b);
+  const m = (x: number, y: number) => Math.round(x * weightA + y * (1 - weightA)).toString(16).padStart(2, "0");
+  return `#${m(ra, rb)}${m(ga, gb)}${m(ba, bb)}`;
+}
+
+/**
+ * shadcn/ui theme variables, so an existing shadcn project takes on the DNA without
+ * touching its components. Paste over the :root block in globals.css.
+ */
+export function toShadcn(dna: DesignDna): string {
+  const role = (r: string) => {
+    const ref = dna.color.roles[r];
+    return (ref && dna.color.palette[ref]?.value.toLowerCase()) || "#000000";
+  };
+  const bg = role("background");
+  const surface = role("surface");
+  const text = role("text");
+  const muted = role("muted");
+  const accent = role("accent");
+  const onAccent = contrastRatio(accent, bg) >= contrastRatio(accent, text) ? bg : text;
+  const border = mix(text, bg, 0.15);
+  const vars: Array<[string, string]> = [
+    ["background", bg], ["foreground", text],
+    ["card", surface], ["card-foreground", text],
+    ["popover", surface], ["popover-foreground", text],
+    ["primary", accent], ["primary-foreground", onAccent],
+    ["secondary", surface], ["secondary-foreground", text],
+    ["muted", surface], ["muted-foreground", muted],
+    ["accent", surface], ["accent-foreground", text],
+    ["border", border], ["input", border], ["ring", accent],
+  ];
+  if (dna.layout.radius) vars.push(["radius", dna.layout.radius]);
+  const fonts = buildTokens(dna).fonts;
+  for (const [name, stack] of fonts) vars.push([`font-${name === "body" ? "sans" : name}`, stack]);
+  const body = vars.map(([k, v]) => `  --${k}: ${v};`).join("\n");
+  return `${header(dna)}\n/* shadcn/ui theme: replace the :root variables in your globals.css. */\n:root {\n${body}\n}\n`;
+}
+
 export function generateTokens(dna: DesignDna, format: TokenFormat): string {
   switch (format) {
     case "css":
@@ -122,5 +163,7 @@ export function generateTokens(dna: DesignDna, format: TokenFormat): string {
       return toTailwind(dna);
     case "json":
       return toJson(dna);
+    case "shadcn":
+      return toShadcn(dna);
   }
 }

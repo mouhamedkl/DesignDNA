@@ -24,6 +24,7 @@ export {
   toCss,
   toTailwind,
   toJson,
+  toShadcn,
   tokenFormats,
   typeSteps,
   type TokenFormat,
@@ -64,3 +65,4 @@ export {
   type BenchResult,
 } from "./bench.js";
 export { computeSeed, conceptSources, grounds, typeCategories, type Seed } from "./seed.js";
+export { detectProject, renderDetection, type ProjectDesign } from "./detect.js";

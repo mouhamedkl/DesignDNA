@@ -6,6 +6,7 @@ import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
 import { inspectPage } from "./inspect.js";
 import { computeSeed } from "./seed.js";
+import { detectProject, renderDetection } from "./detect.js";
 import { isDirectory, runBench } from "./bench.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
 import { agents, initSkill, isAgent, type Agent } from "./init.js";
@@ -17,6 +18,7 @@ const HELP = `designdna ${VERSION}
 
 Usage:
   designdna init [dir]            Install the Design DNA skill into a project (default: .)
+  designdna detect [dir]          Report the project's existing stack, fonts and colors (default: .)
   designdna seed <product name>   Show the seeded starting point for the first art direction
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
   designdna inspect <url>         Check a rendered page against design-dna.md with Playwright
@@ -27,7 +29,8 @@ Options:
   --agent <name>  init: claude, codex, cursor, gemini or all (repeatable, default: all)
   --force         init: overwrite an existing skill folder
   --strict        validate: treat warnings as errors
-  --format <f>    tokens: css, tailwind or json (default: css)
+  --format <f>    tokens: css, tailwind, json or shadcn (default: css)
+  --json          detect: print JSON instead of Markdown
   -o, --out <p>   tokens: write to a file instead of stdout
                   inspect, bench: report folder (default: designdna-report, bench-report)
   --dna <file>    inspect: Design DNA file (default: design-dna.md)
@@ -53,6 +56,7 @@ export async function run(
       agent: { type: "string", multiple: true },
       force: { type: "boolean", default: false },
       format: { type: "string", default: "css" },
+      json: { type: "boolean", default: false },
       out: { type: "string", short: "o" },
       dna: { type: "string", default: "design-dna.md" },
       width: { type: "string", multiple: true },
@@ -72,6 +76,15 @@ export async function run(
   }
   if (command === "init") {
     return runInit(files, values.agent, values.force, out, err);
+  }
+  if (command === "detect") {
+    if (files.length > 1) {
+      err.write("detect takes at most one project directory\n");
+      return 1;
+    }
+    const result = await detectProject(files[0] ?? ".");
+    out.write(values.json ? `${JSON.stringify(result, null, 2)}\n` : renderDetection(result));
+    return 0;
   }
   if (command === "seed") {
     if (!files.length) {
