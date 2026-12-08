@@ -49,7 +49,7 @@ Call the total **S**. For example "Crux Yard" is 3+18+21+24+25+1+18+4 = 114.
   categories" in the same file.
 
 Record the seed in `direction.seed` of `design-dna.md`. If the `designdna` CLI is
-available, `npx designdna seed "<product name>"` computes it for you. Do not recompute it to
+available, `npx @medkl/designdna seed "<product name>"` computes it for you. Do not recompute it to
 get a result you prefer.
 
 ### 3b. Three directions
@@ -92,14 +92,14 @@ Rules:
 - `avoid` names the specific generic patterns this product will not use.
 - Body text must reach 4.5:1 contrast against background and surface.
 
-If the `designdna` CLI is available, run `npx designdna validate design-dna.md` and fix
+If the `designdna` CLI is available, run `npx @medkl/designdna validate design-dna.md` and fix
 every error. Treat warnings as things to fix unless you can say why they do not apply.
 
 ## Step 6: Implement from the DNA
 
 - Turn the DNA into tokens first, then build components from those tokens. No raw hex
   values or font names in components. If the `designdna` CLI is available, generate them:
-  `npx designdna tokens --format css -o src/design-dna.css` (plain CSS variables),
+  `npx @medkl/designdna tokens --format css -o src/design-dna.css` (plain CSS variables),
   `--format tailwind` (a Tailwind v4 `@theme` block) or `--format json` (DTCG tokens).
   Otherwise write the equivalent into the theme file the stack already uses.
 - Apply the signature moves on the pages where users will notice them, not everywhere.
@@ -115,7 +115,7 @@ Code is not the design; the rendered page is. Start the app, then, if the `desig
 and Playwright are available, run:
 
 ```bash
-npx designdna inspect http://localhost:3000 --dna design-dna.md
+npx @medkl/designdna inspect http://localhost:3000 --dna design-dna.md
 ```
 
 It opens the page at 375px and 1280px, saves screenshots and `designdna-report/report.md`,

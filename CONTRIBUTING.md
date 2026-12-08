@@ -19,7 +19,7 @@ welcome: issues, ideas, examples, benchmark runs and code.
 
 ```bash
 pnpm install
-pnpm --filter designdna exec playwright install chromium   # for inspect and bench tests
+pnpm --filter @medkl/designdna exec playwright install chromium   # for inspect and bench tests
 pnpm typecheck
 pnpm build
 pnpm test
