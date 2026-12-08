@@ -12,6 +12,24 @@ export const fontSchema = z.object({
   usage: z.string().optional(),
 });
 
+const paletteRef = z.string().regex(/^[a-z][a-z0-9-]*$/, "Use a color.palette name");
+
+export const componentSchema = z.object({
+  /** What kind of element this is: button, input, card, nav, table, badge... */
+  kind: z.string().optional(),
+  /** Where the product uses it. */
+  purpose: z.string().optional(),
+  /** How it looks, in one or two sentences an implementer can follow. */
+  look: nonEmpty,
+  fill: paletteRef.optional(),
+  text: paletteRef.optional(),
+  border: paletteRef.optional(),
+  /** How it changes: hover, focus, active, disabled, error, loading, empty... */
+  states: z.record(z.string(), nonEmpty).optional(),
+  do: z.array(nonEmpty).optional(),
+  avoid: z.array(nonEmpty).optional(),
+});
+
 export const colorRoleNames = [
   "background",
   "surface",
@@ -90,6 +108,9 @@ export const designDnaSchema = z
         durationMs: z.number().nonnegative().optional(),
       })
       .optional(),
+    components: z
+      .record(z.string().regex(/^[a-z][a-z0-9-]*$/, "Component names must be kebab-case"), componentSchema)
+      .optional(),
     signatures: z
       .array(nonEmpty)
       .min(1, "List at least one signature move that makes this product recognizable"),
@@ -105,6 +126,19 @@ export const designDnaSchema = z
         });
       }
     }
+    for (const [name, component] of Object.entries(dna.components ?? {})) {
+      for (const key of ["fill", "text", "border"] as const) {
+        const ref = component[key];
+        if (ref && !(ref in dna.color.palette)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["components", name, key],
+            message: `Component "${name}" uses "${ref}" as ${key}, which is not in color.palette`,
+          });
+        }
+      }
+    }
   });
 
 export type DesignDna = z.infer<typeof designDnaSchema>;
+export type ComponentGuideline = z.infer<typeof componentSchema>;

@@ -65,6 +65,32 @@ layout:
 motion:
   style: Current lines pulse slowly along routes; numbers tick, never bounce.
   durationMs: 240
+components:
+  charger-card:
+    kind: card
+    purpose: One charger in the docked panel.
+    look: Panel fill, 6px corners, free-plug count in Space Grotesk at the left, connector types in IBM Plex Mono.
+    fill: panel
+    text: signal
+    states:
+      busy: Whole card drops to the dim color; no red.
+      degraded: Thin surge line along the left edge and the real kW in surge.
+  start-button:
+    kind: button
+    purpose: Navigate to or start a session at a free charger.
+    look: Current fill with night text, 6px corners, IBM Plex Sans 600, at least 48px tall for use in the car.
+    fill: current
+    text: night
+    states:
+      hover: Slight glow of the current color around the edge.
+      focus: 2px signal outline, offset 2px.
+      disabled: Dim text on panel.
+  speed-gauge:
+    kind: indicator
+    look: Arc gauge with a current-colored stroke on a dim track, live kW in the middle in Space Grotesk 700.
+    text: current
+    do:
+      - Give the kW value as text too; the arc is not the only signal.
 signatures:
   - Live charging speed shown as a glowing gauge arc, not a progress bar.
   - Free plug count set huge in the accent color, like a dashboard readout.
