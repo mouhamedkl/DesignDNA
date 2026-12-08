@@ -5,13 +5,13 @@
 </p>
 
 <p align="center">
-  A universal design intelligence toolkit for AI coding agents.
+  An open-source design intelligence toolkit for AI coding agents: an Agent Skill, a CLI, an MCP server and a GitHub Action.
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/status-early%20development-orange" />
-  <img src="https://img.shields.io/badge/license-MIT-green" />
-  <img src="https://img.shields.io/badge/focus-Design%20Intelligence-purple" />
+  <a href="https://www.npmjs.com/package/@medkl/designdna"><img src="https://img.shields.io/npm/v/@medkl/designdna?color=cb3837" alt="npm version" /></a>
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license" />
+  <img src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-purple" alt="Supported agents" />
 </p>
 
 <p align="center">
@@ -22,317 +22,144 @@
   Same agent, same brief, without and with Design DNA. <a href="benchmark/gallery/index.html">See all eight</a>.
 </p>
 
----
-
-## The Vision
-
-AI has made building websites faster than ever.
-
-But something is happening to the web: more websites are starting to look the same.
-
-Different products. Different companies. Different audiences.
-
-Yet the same layouts, the same hero sections, the same card grids, the same gradients, and the same visual patterns.
-
-AI coding agents are becoming incredibly good at writing frontend code, but they often lack a strong understanding of product identity, visual direction, and intentional design decisions.
-
-**Design DNA aims to change that.**
-
-It is an open-source design intelligence toolkit that helps AI coding agents create distinctive, coherent, and product-specific user interfaces.
-
-Our goal is simple:
-
-**Make AI-generated interfaces more creative, intentional, and visually diverse.**
-
-## The Problem
-
-Most AI-generated interfaces rely heavily on familiar design patterns.
-
-This often results in:
-
-- Generic SaaS layouts.
-- Repetitive hero sections.
-- Predictable card-based interfaces.
-- Overused gradients and visual effects.
-- Weak typography decisions.
-- Little distinction between different product identities.
-- Inconsistent design decisions across pages.
-
-The issue is not that these patterns are inherently bad.
-
-The issue is that they are often selected without understanding why they are appropriate for a particular product.
-
-We believe every product deserves a visual language that reflects its purpose, audience, and personality.
-
-## What Is Design DNA?
-
-Design DNA is a design intelligence layer that works alongside AI coding agents.
-
-Before implementation, it helps the agent understand the product and establish a deliberate visual identity.
-
-Instead of immediately generating components, it encourages a structured design process:
-
-1. Understand the product.
-2. Analyze its users and context.
-3. Explore different art directions.
-4. Establish a distinctive visual identity.
-5. Define a coherent design system.
-6. Guide frontend implementation.
-7. Validate the actual browser output.
-
-The result should not simply be a beautiful website.
-
-It should be a website that looks and feels like its own product.
-
-## Core Principles
-
-### 1. Product Before Pixels
-
-Understand the product before deciding how it should look.
-
-Design decisions must reflect the product's purpose, audience, industry, and user experience.
-
-### 2. Distinctiveness Over Templates
-
-Different products should not automatically inherit the same visual language.
-
-Explore meaningful differences in composition, typography, layout, visual hierarchy, and interaction.
-
-### 3. Art Direction Matters
-
-Design is more than choosing colors and components.
-
-It involves visual storytelling, composition, hierarchy, rhythm, proportion, and personality.
-
-### 4. Consistency Without Repetition
-
-A product should have a recognizable identity across its pages without making every section look identical.
-
-### 5. Quality Over Speed
-
-A distinctive and well-executed interface is more valuable than a generic interface generated in seconds.
-
-### 6. Validate Real Interfaces
-
-Design quality must be evaluated through actual browser output, not just generated code.
-
-### 7. Accessibility Is Part of Design
-
-Good visual design must remain usable, readable, responsive, and accessible.
-
-## The Design DNA Workflow
-
-```text
-       EXISTING PROJECT
-              |
-              v
-      PROJECT DISCOVERY
-              |
-              v
-      PRODUCT UNDERSTANDING
-              |
-              v
-       ART DIRECTION
-              |
-              v
-    VISUAL IDENTITY DEFINITION
-              |
-              v
-       DESIGN DNA SYSTEM
-              |
-              v
-     AI AGENT IMPLEMENTATION
-              |
-              v
-       VISUAL VALIDATION
-              |
-              v
-     DISTINCTIVE USER INTERFACE
+```bash
+npx @medkl/designdna init
 ```
 
-## Planned Capabilities
+---
 
-Design DNA is being developed around the following capabilities.
+## Why Design DNA
 
-| Capability | Purpose |
+AI coding agents write frontend code fast, and more and more of the web is starting to look the same: the same centered hero, the same row of three cards, the same purple-to-blue gradient, the same default fonts. Different products, different audiences, one look.
+
+These patterns are not bad in themselves. The problem is that an agent picks them by default, without asking whether they fit the product.
+
+Design DNA gives the agent a design process before it writes any UI code. It makes the agent understand the product, explore contrasting art directions, commit to one, and write that decision down as a `design-dna.md` file. Then it checks the real page in a browser against that decision.
+
+The result is not just a nice page. It is a page that looks like its own product.
+
+## Results
+
+We built eight product briefs with the same agent, with and without Design DNA, three runs per brief:
+
+| | Without | With Design DNA |
+|---|---|---|
+| Generic patterns per page | 1.58 | **0.21** |
+| Visual diversity across products | 0.57 | **0.65** |
+| Pages built around a row of equal cards | 88% | **0%** |
+
+See the [before/after gallery](benchmark/gallery/index.html), the [three-run results](benchmark/runs/THREE-RUNS.md), or rate the pages yourself on the [blind A/B page](benchmark/eval/index.html).
+
+## How it works
+
+The Agent Skill walks the agent through seven steps:
+
+1. **Read the project.** Detect what already exists: framework, styling, component library, fonts, colors.
+2. **Understand the product.** Its purpose, users, context and personality.
+3. **Seed the direction.** A seed computed from the product name picks a concept, a ground, a hue and three typefaces to start from, so two products never begin from the same place.
+4. **Explore three art directions.** Contrasting directions, each with a reason, before choosing one.
+5. **Write the Design DNA.** Typography, color roles, spacing, layout, motion, signature moves, an avoid list and component rules, saved as `design-dna.md`.
+6. **Implement.** Generate tokens (CSS, Tailwind, shadcn/ui or JSON) and component guidelines, and restyle what exists instead of replacing it.
+7. **Check the real page.** Inspect the rendered page in a browser, then score it with a visual self-critique and fix it, for up to two rounds.
+
+## Principles
+
+- **Product before pixels.** Decide how it should look only after understanding what it is.
+- **Distinctiveness over templates.** Different products should not inherit the same visual language.
+- **Art direction matters.** Composition, hierarchy, rhythm and personality, not just colors and components.
+- **Consistency without repetition.** One recognizable identity across pages, without every section looking the same.
+- **Validate real interfaces.** Judge the browser output, not the generated code.
+- **Accessibility is part of design.** Contrast, focus states and readable sizes are checked, not hoped for.
+
+## What's inside
+
+| Part | What it does |
 |---|---|
-| Product Intelligence | Understand product context and users |
-| Project Analysis | Understand existing frontend architecture |
-| Art Direction | Explore meaningfully different design approaches |
-| Visual Identity | Establish a unique product identity |
-| Design System Generation | Define typography, colors, layouts, and components |
-| Design Tokens | Generate structured and reusable design tokens |
-| Agent Integration | Work across different AI coding environments |
-| Visual QA | Inspect real browser output and identify design issues |
-| Design Consistency | Preserve design decisions across the project |
+| [Agent Skill](skills/design-dna/SKILL.md) | The seven-step design process, with references for art direction, typefaces and the `design-dna.md` format |
+| [`@medkl/designdna` CLI](packages/designdna) | `init`, `detect`, `seed`, `validate`, `tokens`, `components`, `inspect`, `bench` and `mcp` |
+| MCP server | The same tools for agents that call MCP servers, including an `inspect` tool that returns screenshots so the agent can look at its own page |
+| GitHub Action | Checks every pull request against `design-dna.md` and keeps one comment on the PR up to date |
+| [Benchmark](benchmark) | Eight briefs, a protocol, a scorer, a gallery and a blind A/B page |
+| [Examples](examples) | Complete `design-dna.md` files |
 
-These capabilities represent the project vision and roadmap, not a claim that they are already implemented.
+## Quick start
 
-## Universal AI Agent Support
-
-Design DNA aims to work across the AI coding ecosystem.
-
-Target integrations include:
-
-- OpenAI Codex
-- Claude Code
-- Cursor
-- Gemini CLI
-- Other compatible AI coding agents
-
-The project will prioritize open standards and reusable instructions rather than depending on a single AI provider.
-
-The core design principles should remain portable across agents.
-
-## Technology Direction
-
-The initial development direction includes:
-
-- TypeScript
-- Node.js
-- Agent Skills Standard
-- Playwright
-- Zod
-- pnpm
-- Vitest
-- GitHub Actions
-
-Technology choices may evolve during development.
-
-The project should remain lightweight, modular, and easy to integrate into existing frontend workflows.
-
-## Non-Goals
-
-Design DNA is not intended to be:
-
-- Another component library.
-- Another collection of generic UI prompts.
-- A website builder.
-- A replacement for professional designers.
-- A tool that blindly prohibits popular design patterns.
-- A framework-specific design system.
-
-It should enhance the design capabilities of existing AI coding agents.
-
-## Development Philosophy
-
-Design DNA will be developed incrementally.
-
-We prioritize:
-
-1. A genuinely useful core design workflow.
-2. Strong art direction principles.
-3. Meaningful visual differences between generated interfaces.
-4. Compatibility with multiple AI agents.
-5. Measurable design quality.
-6. Real-world testing.
-7. Community-driven improvement.
-
-We prefer a small, high-quality implementation over a large collection of unfinished features.
-
-## Getting Started
-
-This repository currently contains the first building blocks:
-
-- [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `seed`, `detect`, `validate`, `tokens`, `components`, `inspect`, `bench` and `mcp`).
-- [`examples/`](examples): example Design DNA files.
-
-### Install the skill into a project
-
-From npm:
+Install the skill into your project:
 
 ```bash
 npx @medkl/designdna init
 ```
 
-Or from a clone of this repository:
+Then ask your agent to design or redesign the UI. The skill runs before any UI code is written.
 
-```bash
-pnpm install
-pnpm build
-node packages/designdna/dist/cli.js init path/to/your-project
-```
-
-This copies the skill to:
-
-| Agent | Folder |
+| Agent | Skill folder |
 |---|---|
 | Claude Code | `.claude/skills/design-dna` |
 | Codex, Cursor, Gemini CLI | `.agents/skills/design-dna` (the shared Agent Skills folder) |
 
 Use `--agent claude` (or `codex`, `cursor`, `gemini`, comma-separated) to install for specific agents only, and `--force` to overwrite an existing copy.
 
-### Validate a Design DNA file
-
-```bash
-pnpm install
-pnpm build
-node packages/designdna/dist/cli.js validate path/to/design-dna.md
-```
-
-Add `--strict` to treat warnings (low contrast, no explored alternatives, missing rationale) as errors.
-
-### Generate design tokens
-
-```bash
-node packages/designdna/dist/cli.js tokens design-dna.md --format css -o src/design-dna.css
-```
-
-| Format | Output |
-|---|---|
-| `css` (default) | `:root` custom properties: `--color-*` (palette and roles), `--font-*`, `--text-*` (modular scale), `--space-*`, `--radius-base`, `--duration-base` |
-| `tailwind` | A Tailwind CSS v4 `@theme` block, so utilities like `bg-accent`, `font-display`, `text-2xl` and `p-3` follow the DNA. Numbered spacing utilities map to the DNA spacing scale steps. |
-| `shadcn` | The CSS variables shadcn/ui components read (`--background`, `--primary`, `--muted-foreground`, `--border`, `--radius`...), so existing components take on the DNA without being rewritten |
-| `json` | [Design Tokens Community Group](https://www.designtokens.org/) JSON, with role colors as aliases |
-
-### Component guidelines
-
-```bash
-node packages/designdna/dist/cli.js components design-dna.md -o design-components.md
-```
-
-Writes Markdown guidelines from the DNA's optional `components` section: for each component its purpose, look, colors with their tokens and contrast, states (hover, focus, disabled, error...), and do/avoid lists, plus the shared type, corner and product-wide rules. Without a `components` section it derives a primary button, text input and card from the color roles as a starting point. `validate` checks that component colors exist in the palette, that their text contrast reaches 4.5:1 and that interactive components define a focus state.
+## Using the CLI
 
 ### Read an existing project
 
 ```bash
-node packages/designdna/dist/cli.js detect path/to/app
+npx @medkl/designdna detect path/to/app
 ```
 
-Lists what the project already decided: framework, styling (Tailwind v3/v4, CSS modules, CSS-in-JS), component and icon libraries (shadcn/ui, Radix, MUI, Chakra, Lucide...), fonts (`next/font`, Google Fonts, `@fontsource`, CSS), named colors (CSS variables, Tailwind theme), the most used hex colors, dark mode and RTL. Add `--json` for machine-readable output. The skill runs it in Step 1 so the DNA restyles what exists instead of replacing it.
+Lists what the project already decided: framework, styling (Tailwind v3/v4, CSS modules, CSS-in-JS), component and icon libraries (shadcn/ui, Radix, MUI, Chakra, Lucide...), fonts, named colors, the most used hex colors, dark mode and RTL. Add `--json` for machine-readable output.
+
+### Validate a Design DNA file
+
+```bash
+npx @medkl/designdna validate design-dna.md
+```
+
+Checks the file against the schema and warns about low contrast, missing alternatives, missing rationale and components without a focus state. Add `--strict` to treat warnings as errors.
+
+### Generate design tokens
+
+```bash
+npx @medkl/designdna tokens design-dna.md --format css -o src/design-dna.css
+```
+
+| Format | Output |
+|---|---|
+| `css` (default) | `:root` custom properties: `--color-*`, `--font-*`, `--text-*` (modular scale), `--space-*`, `--radius-base`, `--duration-base` |
+| `tailwind` | A Tailwind CSS v4 `@theme` block, so utilities like `bg-accent`, `font-display` and `p-3` follow the DNA |
+| `shadcn` | The CSS variables shadcn/ui reads (`--background`, `--primary`, `--border`, `--radius`...), so existing components take on the DNA without being rewritten |
+| `json` | [Design Tokens Community Group](https://www.designtokens.org/) JSON |
+
+### Component guidelines
+
+```bash
+npx @medkl/designdna components design-dna.md -o design-components.md
+```
+
+Writes guidelines for each component: purpose, look, colors with their tokens and contrast, states (hover, focus, disabled, error...) and do/avoid lists.
 
 ### Check the real page
 
 ```bash
 npm i -D playwright && npx playwright install chromium
-node packages/designdna/dist/cli.js inspect http://localhost:3000 --dna design-dna.md
+npx @medkl/designdna inspect http://localhost:3000 http://localhost:3000/pricing --dna design-dna.md
 ```
 
-Opens the page in Chromium at 375px and 1280px (change with `--width`), saves full-page screenshots and a `designdna-report/report.md`, and checks the rendered output against the DNA:
+Opens each page in Chromium at 375px and 1280px, saves full-page screenshots and writes a report to `designdna-report/`:
 
 | Check | Severity |
 |---|---|
 | A DNA font is not actually loaded by the page | error |
-| Text below WCAG AA contrast (4.5:1, or 3:1 for large text) | error |
+| Text below WCAG AA contrast | error |
 | The page scrolls sideways | error |
 | Text uses a font outside the DNA | warning |
-| Text or background colors outside the DNA palette | warning |
+| Colors outside the DNA palette | warning |
 | Text smaller than 12px | warning |
+| Headings, body text, buttons or backgrounds differ between pages | warning |
 
-The report ends with a checklist of the DNA's signature moves and avoid list for a human (or the agent) to review against the screenshots. The command exits with 1 when there are errors, or warnings with `--strict`.
+The report ends with a checklist of the DNA's signature moves and avoid list to review against the screenshots.
 
-Pass several URLs to check a whole product:
-
-```bash
-node packages/designdna/dist/cli.js inspect http://localhost:3000 http://localhost:3000/pricing http://localhost:3000/settings
-```
-
-Each page gets its own report in `designdna-report/page-N/`, and `designdna-report/report.md` compares the pages at each width: H1, H2, H3 and body text styles, page background, the main button style, and how many corner radii buttons use. Differences are warnings, since a landing page can have a deliberately bigger heading.
-
-### Check every pull request
-
-The repository is also a GitHub Action. It starts your app, checks the pages against `design-dna.md`, uploads the screenshots and reports, and keeps one comment on the pull request up to date:
+## Check every pull request
 
 ```yaml
 # .github/workflows/design-dna.yml
@@ -355,11 +182,11 @@ jobs:
           urls: http://localhost:3000 http://localhost:3000/pricing
 ```
 
-Inputs: `urls` (required), `dna` (default `design-dna.md`), `start`, `wait-timeout` (seconds, default 120), `widths` (default `375,1280`), `fail-on` (`error`, `warning` or `never`), `comment` (default `true`) and `version` (npm version of `@medkl/designdna`, default `latest`). Outputs: `errors` and `warnings`. It needs `@medkl/designdna` 0.5.0 or later.
+Inputs: `urls` (required), `dna` (default `design-dna.md`), `start`, `wait-timeout` (seconds, default 120), `widths` (default `375,1280`), `fail-on` (`error`, `warning` or `never`), `comment` (default `true`) and `version`. Outputs: `errors` and `warnings`.
 
-### Use it as an MCP server
+## Use it as an MCP server
 
-`designdna mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio, so the agent calls Design DNA as tools instead of shelling out. Tools: `designdna_detect`, `designdna_seed`, `designdna_validate`, `designdna_tokens`, `designdna_components` and `designdna_inspect` (which returns the findings and the screenshots, so the agent can look at its own page).
+`designdna mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio with the tools `designdna_detect`, `designdna_seed`, `designdna_validate`, `designdna_tokens`, `designdna_components` and `designdna_inspect`.
 
 | Agent | Setup |
 |---|---|
@@ -368,93 +195,37 @@ Inputs: `urls` (required), `dna` (default `design-dna.md`), `start`, `wait-timeo
 | Gemini CLI | `gemini mcp add designdna npx -y @medkl/designdna mcp` |
 | Cursor | Add to `.cursor/mcp.json`: `{"mcpServers": {"designdna": {"command": "npx", "args": ["-y", "@medkl/designdna", "mcp"]}}}` |
 
-Start the agent from the project folder: tools read `design-dna.md` there. `designdna_inspect` needs Playwright installed in the project.
+Start the agent from the project folder, since the tools read `design-dna.md` there. `designdna_inspect` needs Playwright installed in the project.
 
-### Benchmark
+## What Design DNA is not
 
-[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md) and the [before/after gallery](benchmark/gallery/index.html) (rebuild it with `node benchmark/gallery/build.mjs`, and the demo video with `node benchmark/gallery/video.mjs`). To rate designs yourself, open the [blind A/B page](benchmark/eval/index.html): it shows each brief's two pages unlabelled and in random order, and lets you download your votes (`node benchmark/eval/tally.mjs votes/*.json` sums them). Latest results, three runs per brief: generic patterns per page **1.58 → 0.21**, visual diversity **0.57 → 0.65** ([details](benchmark/runs/THREE-RUNS.md); history in [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md)).
+- Not a component library or a collection of UI prompts.
+- Not a website builder or a replacement for designers.
+- Not a list of banned patterns: a centered hero is fine when the product calls for it.
+- Not tied to one framework or one AI provider.
 
-### Develop
+## Develop
 
 ```bash
 pnpm install
+pnpm build
 pnpm typecheck
 pnpm test
 ```
 
-## Roadmap
-
-### Phase 1 — Design Intelligence
-
-- [x] Define the core design principles.
-- [x] Build the initial Agent Skill.
-- [x] Create the product understanding workflow.
-- [x] Develop the art direction system.
-- [x] Generate project-specific Design DNA.
-- [x] Define the design specification format.
-
-### Phase 2 — Design System Generation
-
-- [x] Generate typography systems.
-- [x] Generate color systems.
-- [x] Define layout and spacing principles.
-- [x] Generate component guidelines.
-- [x] Generate structured design tokens.
-- [x] Support existing design systems.
-
-### Phase 3 — Universal Integration
-
-- [ ] Codex support.
-- [x] Claude Code support.
-- [ ] Cursor support.
-- [ ] Gemini CLI support.
-- [ ] Additional agent integrations.
-
-### Phase 4 — Visual Quality Assurance
-
-- [x] Browser-based inspection.
-- [x] Responsive validation.
-- [x] Visual consistency checks.
-- [x] Design quality reports.
-- [x] Before-and-after comparisons.
-
-### Phase 5 — Evaluation and Community
-
-- [x] Create a reproducible benchmark.
-- [x] Compare AI-generated interfaces with and without Design DNA.
-- [x] Introduce human design evaluation.
-- [x] Publish examples and design directions.
-- [x] Welcome community contributions.
+Rebuild the gallery with `node benchmark/gallery/build.mjs` and the demo video with `node benchmark/gallery/video.mjs`. See [benchmark/README.md](benchmark/README.md) to run the benchmark yourself.
 
 ## Contributing
 
-Design DNA is intended to be an open-source project built with the community.
-
-We welcome contributions from:
-
-- Frontend developers.
-- UI/UX designers.
-- Product designers.
-- AI agent developers.
-- Design system engineers.
-- Open-source contributors.
-
-Ideas, discussions, issues, and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Frontend developers, designers, design system engineers and AI agent developers are all welcome. Ideas, issues and pull requests help. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT License.
-
-See [LICENSE](LICENSE) for details.
+MIT. See [LICENSE](LICENSE).
 
 ---
 
-## Our Belief
-
-AI should make the web more diverse, not more repetitive.
-
-It should help developers explore better ideas, discover new visual directions, and build products with genuine personality.
-
-We do not want every website to look like it was generated by the same machine.
-
-**Every product deserves its own Design DNA.**
+<p align="center">
+  AI should make the web more diverse, not more repetitive.<br />
+  <strong>Every product deserves its own Design DNA.</strong>
+</p>
