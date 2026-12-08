@@ -11,6 +11,7 @@ describe("computeSeed", () => {
       type: "Rounded, humanist or expressive display face",
       hue: 318,
       fonts: ["Shrikhand", "Quicksand", "Righteous"],
+      composition: "Object first",
     });
   });
 
@@ -33,6 +34,17 @@ describe("computeSeed", () => {
     expect(text).toContain("total:  114");
     expect(text).toContain("hue:    318 (magenta)");
     expect(text).toContain("fonts:  Shrikhand, Quicksand, Righteous");
+    expect(text).toContain("layout: Object first");
+  });
+});
+
+describe("layout reference", () => {
+  it("lists the compositions the CLI uses, in order", async () => {
+    const { readFileSync } = await import("node:fs");
+    const md = readFileSync(new URL("../../../skills/design-dna/references/layout.md", import.meta.url), "utf8");
+    const { compositions } = await import("../src/index.js");
+    const names = [...md.matchAll(/^(\d)\. \*\*(.+?)\.\*\*/gm)].map((m) => m[2]);
+    expect(names.map((n) => n!.toLowerCase())).toEqual(compositions.map((c) => c.toLowerCase()));
   });
 });
 

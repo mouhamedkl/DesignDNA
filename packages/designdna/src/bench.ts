@@ -10,9 +10,16 @@ export const DEFAULT_FONTS = new Set([
   "blinkmacsystemfont", "segoe ui", "ui-sans-serif", "sans-serif", "open sans",
 ]);
 
-export type PatternName = "centered-hero" | "gradient-background" | "card-row" | "default-font" | "purple-blue";
+export type PatternName =
+  | "centered-hero"
+  | "gradient-background"
+  | "card-row"
+  | "default-font"
+  | "purple-blue"
+  | "split-hero"
+  | "uniform-sections";
 export const patternNames: PatternName[] = [
-  "centered-hero", "gradient-background", "card-row", "default-font", "purple-blue",
+  "centered-hero", "gradient-background", "card-row", "default-font", "purple-blue", "split-hero", "uniform-sections",
 ];
 
 export interface PageResult {
@@ -32,6 +39,10 @@ export interface ConditionScore {
   fontDiversity: number;
   colorDiversity: number;
   layoutDiversity: number;
+  /** Share of page pairs whose first screens use a different composition (0 to 1). */
+  compositionDiversity: number;
+  /** Count of pages per detected composition. */
+  compositions: Record<string, number>;
   genericPerPage: number;
   patternRates: Record<PatternName, number>;
 }
@@ -61,6 +72,8 @@ export function detectPatterns(fp: StyleFingerprint): PatternName[] {
     return c.weight > 0.03 && h >= 230 && h <= 290 && s > 0.4 && l > 0.2 && l < 0.8;
   });
   if (purpleBlue) out.push("purple-blue");
+  if (fp.layout?.composition === "split") out.push("split-hero");
+  if (fp.layout?.uniformSections) out.push("uniform-sections");
   return out;
 }
 
@@ -99,6 +112,7 @@ export function scoreCondition(condition: string, pages: PageResult[]): Conditio
   const font: number[] = [];
   const color: number[] = [];
   const layout: number[] = [];
+  const composition: number[] = [];
   for (let i = 0; i < pages.length; i++) {
     for (let j = i + 1; j < pages.length; j++) {
       const a = pages[i]!;
@@ -107,19 +121,28 @@ export function scoreCondition(condition: string, pages: PageResult[]): Conditio
       color.push(colorSetDistance(a.fingerprint, b.fingerprint));
       // Thumbnails differ less than the other signals, so scale them up to a comparable range.
       layout.push(Math.min(1, thumbnailDistance(a.thumbnail, b.thumbnail) * 3));
+      const [ca, cb] = [a.fingerprint.layout?.composition, b.fingerprint.layout?.composition];
+      composition.push(ca && cb && ca !== cb ? 1 : 0);
     }
   }
   const patternRates = Object.fromEntries(
     patternNames.map((p) => [p, pages.length ? pages.filter((pg) => pg.patterns.includes(p)).length / pages.length : 0]),
   ) as Record<PatternName, number>;
-  const [f, c, l] = [mean(font), mean(color), mean(layout)];
+  const [f, c, l, k] = [mean(font), mean(color), mean(layout), mean(composition)];
+  const compositions: Record<string, number> = {};
+  for (const p of pages) {
+    const name = p.fingerprint.layout?.composition ?? "unknown";
+    compositions[name] = (compositions[name] ?? 0) + 1;
+  }
   return {
     condition,
     pages: pages.length,
-    diversity: (f + c + l) / 3,
+    diversity: (f + c + l + k) / 4,
     fontDiversity: f,
     colorDiversity: c,
     layoutDiversity: l,
+    compositionDiversity: k,
+    compositions,
     genericPerPage: mean(pages.map((p) => p.patterns.length)),
     patternRates,
   };
@@ -213,11 +236,21 @@ export function renderBenchReport(result: BenchResult): string {
     "",
     "Higher diversity is better; fewer generic patterns is better. See benchmark/README.md for definitions.",
     "",
-    "| Condition | Pages | Diversity | Fonts | Colors | Layout | Generic patterns per page |",
-    "|---|---|---|---|---|---|---|",
+    "| Condition | Pages | Diversity | Fonts | Colors | Layout | Composition | Generic patterns per page |",
+    "|---|---|---|---|---|---|---|---|",
     ...result.scores.map(
       (s) =>
-        `| ${s.condition} | ${s.pages} | **${fix(s.diversity)}** | ${fix(s.fontDiversity)} | ${fix(s.colorDiversity)} | ${fix(s.layoutDiversity)} | **${fix(s.genericPerPage)}** |`,
+        `| ${s.condition} | ${s.pages} | **${fix(s.diversity)}** | ${fix(s.fontDiversity)} | ${fix(s.colorDiversity)} | ${fix(s.layoutDiversity)} | ${fix(s.compositionDiversity)} | **${fix(s.genericPerPage)}** |`,
+    ),
+    "",
+    "## First-screen compositions (pages)",
+    "",
+    ...result.scores.map(
+      (s) =>
+        `- ${s.condition}: ${Object.entries(s.compositions)
+          .sort((a, b) => b[1] - a[1])
+          .map(([name, n]) => `${name} ${n}`)
+          .join(", ")}`,
     ),
     "",
     "## Generic patterns (share of pages)",
@@ -233,7 +266,7 @@ export function renderBenchReport(result: BenchResult): string {
     const fonts = p.fingerprint.fonts.map((f) => f.family).join(", ") || "none";
     lines.push(`### ${p.condition} / ${p.brief}`, "");
     if (p.screenshot) lines.push(`![${p.condition} ${p.brief}](${p.screenshot})`, "");
-    lines.push(`- Fonts: ${fonts}`, `- Generic patterns: ${p.patterns.join(", ") || "none"}`, "");
+    lines.push(`- Fonts: ${fonts}`, `- Composition: ${p.fingerprint.layout?.composition ?? "unknown"}`, `- Generic patterns: ${p.patterns.join(", ") || "none"}`, "");
   }
   return `${lines.join("\n")}\n`;
 }

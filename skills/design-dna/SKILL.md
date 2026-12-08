@@ -60,26 +60,31 @@ Call the total **S**. For example "Crux Yard" is 3+18+21+24+25+1+18+4 = 114.
 - Display face: three candidates from [references/type-catalog.md](references/type-catalog.md):
   in the seeded category's list, entries number **K**, **K+5** and **K+10** (wrapping past
   11), where K = (S ÷ 5, rounded down) mod 12. Pick one of the three for the display face.
+- Composition = **(S ÷ 7, rounded down) mod 8**, from "Compositions" in
+  [references/layout.md](references/layout.md). It sets the structure of the first screen
+  and the page, independently of the look.
 
-Record the seed (including `hue` and the chosen `font`) in `direction.seed` of `design-dna.md`. If the `designdna` CLI is
+Record the seed (including `hue`, the chosen `font` and `composition`) in `direction.seed` of `design-dna.md`. If the `designdna` CLI is
 available, `npx @medkl/designdna seed "<product name>"` computes it for you. Do not recompute it to
 get a result you prefer.
 
 ### 3b. Three directions
 
-- **Direction 1 (seeded)** must use the seeded concept source, ground, hue, type category
-  and one of the three seeded display faces.
+- **Direction 1 (seeded)** must use the seeded concept source, ground, hue, type category,
+  composition and one of the three seeded display faces.
   Make it as good and as specific to this product as you can, not a token effort.
-- **Directions 2 and 3** are free, but each must differ from direction 1 in ground and in
-  concept source, and from each other in at least one of the two.
+- **Directions 2 and 3** are free, but each must differ from direction 1 in ground, concept
+  source and composition, and from each other in at least one of the three.
 
 All three must also differ on at least three axes from the art-direction reference. For each
 direction give:
 
 - A short evocative name and a one-paragraph concept rooted in the product's world
   (its materials, rituals, history, or users), not in other websites.
-- Typography pairing, a 4 to 6 color palette with hex values, layout idea, and one
-  signature move nobody else in the category would make.
+- Typography pairing, a 4 to 6 color palette with hex values, and one signature move nobody
+  else in the category would make.
+- Layout: the composition, and how the primary object (step 1 of
+  [references/layout.md](references/layout.md)) fills its dominant area.
 - Why it fits the product, and its main risk.
 
 At least one direction should feel slightly uncomfortable to you. Safe is the failure mode.
@@ -105,6 +110,8 @@ Rules:
   not adjectives.
 - `avoid` names the specific generic patterns this product will not use.
 - Body text must reach 4.5:1 contrast against background and surface.
+- `layout.composition` names the chosen composition; the Rationale says how the primary
+  object fills it.
 - `components` covers the 3 to 6 components this product leans on most (its main action,
   the object it shows most, its main input), not a generic kit. Name them in the product's
   words (`order-slip`, not `card-2`), and give every interactive one a `focus` state.
@@ -127,6 +134,9 @@ every error. Treat warnings as things to fix unless you can say why they do not 
   through its tokens and theme instead of replacing its components.
 - Apply the signature moves on the pages where users will notice them, not everywhere.
   Consistency without repetition: sections should share a language, not a template.
+- Build the first screen in `layout.composition`, with the primary object in its dominant
+  area, then follow "Page rhythm" in [references/layout.md](references/layout.md): sections
+  vary in width, alignment and density, and only repeated content repeats a structure.
 - Before reaching for a pattern listed in `avoid`, stop and find the product-specific
   alternative.
 - Keep it accessible: semantic HTML, visible focus states, readable sizes, reduced-motion
@@ -158,7 +168,7 @@ art director would. Write one sentence of evidence per score, pointing at someth
 |---|---|---|
 | 1 | Identity: with the logo removed, could this only be this product? | The concept is obvious in the first screen. |
 | 2 | Signatures: is every `signatures` move visible where users will notice it? | All present, none buried below the fold. |
-| 3 | Hierarchy: is there one clear first thing to read and one main action per screen? | The eye lands where it should. |
+| 3 | Hierarchy and layout: one clear first thing to read, one main action per screen, the first screen built in `layout.composition`? | The eye lands on the primary object, and the sections do not share one container width. |
 | 4 | Craft: alignment, spacing rhythm, line lengths, type sizes from the scale. | Nothing looks accidental. |
 | 5 | Restraint: no `avoid` pattern, no decoration the concept does not explain, no row of equal cards. | Every element earns its place, and repeated items vary in size or form. |
 | 6 | Mobile: does the 375px screenshot keep the concept, not just stack it? | It feels designed for the phone. |

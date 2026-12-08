@@ -77,7 +77,7 @@ export const tools: Tool[] = [
     name: "designdna_seed",
     title: "Seed the first art direction",
     description:
-      "Compute the seeded starting point (concept source, ground, ground hue, display type category and three display face candidates) for a product name, used for the first of three art directions.",
+      "Compute the seeded starting point (concept source, ground, ground hue, display type category, three display face candidates and page composition) for a product name, used for the first of three art directions.",
     inputSchema: {
       type: "object",
       properties: { name: { type: "string", description: "Product name" } },
@@ -88,7 +88,7 @@ export const tools: Tool[] = [
       if (typeof args.name !== "string" || !args.name.trim()) return text("name is required", true);
       const s = computeSeed(args.name);
       return text(
-        `total: ${s.total}\nsource: ${s.source}\nground: ${s.ground}\nhue: ${s.hue} (${hueName(s.hue)})\ntype: ${s.type}\nfonts: ${s.fonts.join(", ")}`,
+        `total: ${s.total}\nsource: ${s.source}\nground: ${s.ground}\nhue: ${s.hue} (${hueName(s.hue)})\ntype: ${s.type}\nfonts: ${s.fonts.join(", ")}\nlayout: ${s.composition}`,
       );
     },
   },

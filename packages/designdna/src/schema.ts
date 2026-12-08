@@ -62,6 +62,7 @@ export const designDnaSchema = z
           hue: z.number().int().min(0).max(359).optional(),
           type: nonEmpty,
           font: z.string().optional(),
+          composition: z.string().optional(),
         })
         .optional(),
       explored: z
@@ -94,6 +95,8 @@ export const designDnaSchema = z
         .catchall(nonEmpty),
     }),
     layout: z.object({
+      /** First-screen and page composition, e.g. "Index" (see the skill's references/layout.md). */
+      composition: z.string().optional(),
       grid: nonEmpty,
       density: z.enum(["compact", "balanced", "airy"]),
       radius: z.string().optional(),

@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Ferrand — Watch repair and restoration, three generations</title>
+<meta name="description" content="Maison Ferrand services mechanical watches, restores vintage pieces and helps families with inherited watches. Request an appointment at the bench.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --low-sun:#e4742a; --dial-cream:#f8e8cf; --bench-ink:#1b0d05; --umber:#3f1d07; --night-blue:#0c2a36; --lume:#d6f06a;
+  --bg:var(--low-sun); --surface:var(--dial-cream); --text:var(--bench-ink); --muted:var(--umber); --accent:var(--night-blue);
+  --display:'Antonio','Impact','Arial Narrow',sans-serif;
+  --body:'Newsreader',Georgia,serif;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+  --rail:220px;
+  --t0:1rem; --t1:1.125rem; --t2:1.5rem; --t3:2rem; --t4:2.66rem; --t5:3.55rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:var(--t1);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.on-dark :focus-visible,.btn:focus-visible{outline-color:var(--text)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:8px;top:-60px;background:var(--text);color:var(--surface);padding:8px 16px;z-index:50;font-family:var(--display);letter-spacing:.08em;text-transform:uppercase}
+.skip:focus{top:8px}
+.lab{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.95rem;font-weight:400}
+
+/* layout: rail + column */
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;border-right:1.5px solid var(--text);padding:var(--s3) var(--s3) var(--s3);display:flex;flex-direction:column;gap:var(--s3);z-index:20;background:var(--bg)}
+.brand{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:.95;text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.brand small{display:block;font-weight:400;font-size:.8rem;letter-spacing:.2em;margin-top:6px}
+.clock{width:150px;height:150px;margin:var(--s1) 0}
+.clock svg{width:100%;height:100%;display:block;overflow:visible}
+.hand{transform-origin:60px 60px;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
+.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.rail li a{display:grid;grid-template-columns:22px 1fr;align-items:baseline;gap:6px;text-decoration:none;font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:1.02rem;padding:5px 0}
+.rail li a .n{font-size:.8rem;opacity:.85}
+.rail li a:hover span:last-child{text-decoration:underline;text-underline-offset:4px}
+.rail li a[aria-current="true"]{font-weight:700}
+.rail li a[aria-current="true"] .n{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.rail .foot{margin-top:auto;font-size:.9rem;line-height:1.4;color:var(--muted)}
+.rail .foot b{display:block;font-family:var(--display);font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--text);font-size:.85rem}
+
+main{min-width:0}
+section{position:relative}
+.pad{padding-left:var(--s5);padding-right:var(--s5)}
+
+/* hero */
+.hero{min-height:100vh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s4);align-items:center;padding:var(--s4) var(--s4) var(--s4) var(--s5);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 100% 0%,rgba(255,214,150,.45),rgba(255,214,150,0) 70%);pointer-events:none}
+.hero-t{position:relative;z-index:2;align-self:end;padding-bottom:var(--s4)}
+.hero h1{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(4rem,8.2vw,8.6rem);line-height:.92;margin:var(--s2) 0 var(--s3);letter-spacing:-.005em}
+.hero p{max-width:30ch;font-size:var(--t2);line-height:1.3;margin:0 0 var(--s3)}
+.hero .hint{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.9rem;color:var(--muted);margin-top:var(--s3)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:var(--surface);font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:1.05rem;padding:16px 28px;border:0;border-radius:0;text-decoration:none;cursor:pointer;min-height:48px;transition:background .3s}
+.btn:hover{background:var(--text)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+
+/* comparison dial */
+.cmp{position:relative;width:100%;aspect-ratio:1;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;--p:50%}
+.cmp svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cmp .after{clip-path:inset(0 0 0 var(--p))}
+.cmp .edge{position:absolute;top:3%;bottom:3%;left:var(--p);width:2px;margin-left:-1px;background:var(--lume);box-shadow:0 0 18px 4px rgba(214,240,106,.55);pointer-events:none}
+.cmp .grip{position:absolute;top:50%;left:var(--p);width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--accent);color:var(--lume);display:grid;place-items:center;font-family:var(--display);font-size:1.1rem;letter-spacing:0;transition:transform .2s;border:2px solid var(--lume)}
+.cmp .grip:hover,.cmp.drag .grip{transform:scale(1.15)}
+.cmp .grip:focus-visible{outline:3px solid var(--text);outline-offset:4px}
+.cmp .tag{position:absolute;bottom:2%;font-family:var(--display);text-transform:uppercase;letter-spacing:.14em;font-size:.85rem;background:var(--text);color:var(--surface);padding:3px 10px;pointer-events:none}
+.cmp .tag.l{left:6%}.cmp .tag.r{right:6%}
+.cmp.small .grip{width:36px;height:36px;margin:-18px 0 0 -18px}
+.cmp.small .tag{font-size:.75rem}
+
+/* services index */
+.index{background:var(--bg);padding:var(--s6) var(--s4) var(--s6) var(--s5);border-top:1.5px solid var(--text)}
+.sec-h{display:flex;align-items:baseline;gap:var(--s3);margin:0 0 var(--s4)}
+.sec-h h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(2.6rem,5vw,4.6rem);line-height:.9;margin:0}
+.sec-h .lab{color:var(--muted)}
+.rows{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--text)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) 150px;gap:var(--s3);align-items:baseline;padding:var(--s2) var(--s2);border-bottom:1.5px solid var(--text);transition:background .3s}
+.row:hover,.row:focus-within{background:var(--surface)}
+.row h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:var(--t3);line-height:1;margin:0}
+.row p{margin:0;max-width:44ch}
+.row.big{padding:var(--s4) var(--s2)}
+.row.big h3{font-size:clamp(2.8rem,5vw,4.4rem)}
+.row.big p{font-size:var(--t2);line-height:1.3}
+.row .wk{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:.95rem}
+.row .wk i{display:block;height:6px;background:var(--text);margin-top:6px;width:var(--w)}
+.row .wk em{font-style:normal;color:var(--muted)}
+
+/* cases */
+.cases{background:var(--text);color:var(--surface);padding:var(--s6) var(--s4) var(--s6) var(--s5)}
+.cases .sec-h .lab{color:var(--surface);opacity:.8}
+.cases a{color:var(--surface)}
+.mods{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--s3) var(--s4);align-items:start}
+.mod{min-width:0}
+.mod.m1{grid-column:1 / span 4;grid-row:1;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s3);align-items:end}
+.mod.m2{grid-column:5 / span 2;grid-row:1;margin-top:var(--s5)}
+.mod.m3{grid-column:5 / span 2;grid-row:2}
+.mod.m4{grid-column:1 / span 4;grid-row:2;align-self:center;display:grid;grid-template-columns:150px minmax(0,1fr);gap:var(--s3);align-items:center;border-top:1px solid rgba(248,232,207,.4);padding-top:var(--s3)}
+.mod h3{font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:var(--t3);line-height:1;margin:var(--s2) 0 8px}
+.mod.m1 h3{font-size:clamp(2.4rem,4vw,3.6rem)}
+.mod p{margin:0 0 8px;max-width:40ch;color:var(--surface)}
+.mod dl{margin:var(--s2) 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px var(--s2);font-size:.95rem}
+.mod dt{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;opacity:.8;font-size:.85rem;padding-top:2px}
+.mod dd{margin:0}
+.mod.m4 h3{margin-top:0}
+.drag-note{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.85rem;opacity:.8;margin-top:var(--s2)}
+
+/* family: long column off-centre */
+.family{padding:var(--s6) var(--s4) var(--s6) var(--s5);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,34rem) minmax(0,16rem);gap:var(--s4);background:var(--surface)}
+.family .sec-h{grid-column:1 / -1;margin-bottom:0}
+.family .sec-h .lab{color:var(--muted)}
+.family .lead{grid-column:2;grid-row:2}
+.family .lead p{margin:0 0 var(--s3)}
+.family .lead p:first-child{font-size:var(--t2);line-height:1.35}
+.gen{position:relative}
+.gen b{display:block;font-family:var(--display);font-weight:700;font-size:var(--t4);line-height:1;letter-spacing:.01em}
+.gen span{display:block;font-size:.95rem;color:var(--muted);line-height:1.35;max-width:22ch}
+.gens{grid-column:3;grid-row:2;display:flex;flex-direction:column;gap:var(--s4);padding-top:6px}
+.gens .gen:nth-child(2){margin-left:var(--s3)}
+.gens .gen:nth-child(3){margin-left:var(--s4)}
+.pull{grid-column:1 / span 2;grid-row:3;font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:clamp(2rem,3.4vw,3.2rem);line-height:1;margin:var(--s4) 0 0;max-width:20ch}
+
+/* for sale */
+.sale{padding:var(--s6) var(--s4) var(--s6) var(--s5);border-bottom:1.5px solid var(--text)}
+.sale-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--s5);align-items:start}
+.sale .sec-h{flex-direction:column;gap:var(--s2);margin:0}
+.sale .sec-h p{margin:0;max-width:28ch;font-size:var(--t1)}
+.pieces{list-style:none;margin:0;padding:0}
+.piece{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:var(--s3);align-items:center;padding:var(--s2) 0;border-top:1.5px solid var(--text)}
+.piece:last-child{border-bottom:1.5px solid var(--text)}
+.piece svg{width:96px;height:96px;display:block}
+.piece h3{font-family:var(--display);text-transform:uppercase;font-weight:700;font-size:var(--t2);line-height:1.05;margin:0 0 2px}
+.piece p{margin:0;font-size:.98rem;line-height:1.4}
+.piece .pr{font-family:var(--display);font-size:var(--t2);text-align:right;white-space:nowrap}
+.piece .pr small{display:block;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.piece a{font-family:var(--display);letter-spacing:.1em;text-transform:uppercase;font-size:.85rem}
+
+/* appointment */
+.visit{padding:var(--s6) var(--s4) var(--s6) var(--s5);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);align-items:start}
+.visit h2{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(3rem,6.2vw,6.4rem);line-height:.86;margin:0 0 var(--s3)}
+.visit .side p{max-width:34ch;margin:0 0 var(--s3)}
+.visit .side ul{list-style:none;padding:0;margin:var(--s3) 0 0;border-top:1.5px solid var(--text)}
+.visit .side li{display:flex;justify-content:space-between;gap:var(--s2);padding:8px 0;border-bottom:1.5px solid var(--text);font-size:1rem}
+.visit .side li span:first-child{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em}
+.slip{background:var(--surface);color:var(--text);padding:var(--s5) var(--s4) var(--s4);position:relative;}
+.slip::before{content:"";position:absolute;left:0;right:0;top:20px;border-top:2px dashed var(--text);opacity:.5}
+.slip .no{position:absolute;top:30px;right:var(--s4);font-family:var(--display);letter-spacing:.14em;font-size:.85rem;color:var(--muted);text-transform:uppercase}
+.slip h3{font-family:var(--display);text-transform:uppercase;font-weight:700;margin:0 0 var(--s3);font-size:var(--t3);line-height:1}
+.f{display:block;margin-bottom:var(--s3)}
+.f>span{display:block;font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:.9rem;margin-bottom:2px}
+.f input,.f select,.f textarea{width:100%;font:inherit;font-size:1.1rem;color:var(--text);background:transparent;border:0;border-bottom:2px solid var(--text);border-radius:0;padding:8px 0;min-height:44px;transition:border-color .2s}
+.f select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%231b0d05' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 4px center}
+.f textarea{resize:vertical;min-height:96px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:3px solid var(--accent);outline-offset:2px;border-bottom-color:var(--accent);border-bottom-width:4px}
+.f .err{display:none;font-style:italic;margin-top:4px;font-size:.95rem}
+.f.bad .err{display:block}
+.f.bad input,.f.bad select{border-bottom-style:dashed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 var(--s3)}
+.ok{display:none;border:2px solid var(--text);padding:var(--s3);margin-top:var(--s3)}
+.ok.show{display:block}
+.ok b{font-family:var(--display);text-transform:uppercase;letter-spacing:.1em;font-size:1.3rem;display:block}
+
+footer{padding:var(--s4) var(--s4) var(--s4) var(--s5);border-top:1.5px solid var(--text);display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);justify-content:space-between;font-size:.95rem;background:var(--bg)}
+footer b{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-weight:400;display:block}
+
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr;padding:var(--s4) var(--s3);min-height:0}
+  .hero-t{order:2;padding-bottom:0}
+  .family{grid-template-columns:minmax(0,1fr) minmax(0,16rem)}
+  .family .lead{grid-column:1}
+  .gens{grid-column:2}
+  .pull{grid-column:1 / -1}
+  .visit,.sale-wrap{grid-template-columns:1fr}
+  .mods{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mod.m1,.mod.m2,.mod.m3,.mod.m4{grid-row:auto}
+  .mod.m1{grid-column:1 / -1}
+  .mod.m2,.mod.m3{grid-column:auto;margin-top:0}
+  .mod.m4{grid-column:1 / -1}
+}
+@media (max-width:900px){
+  .shell{display:block}
+  .rail{position:sticky;top:0;height:auto;flex-direction:row;align-items:center;gap:var(--s2);padding:8px 12px;border-right:0;border-bottom:1.5px solid var(--text)}
+  .brand{font-size:1.15rem;flex:none}
+  .brand small{display:none}
+  .clock{width:34px;height:34px;margin:0;flex:none}
+  .rail nav{overflow-x:auto;flex:1;min-width:0;scrollbar-width:none;-webkit-mask:linear-gradient(90deg,#000 88%,#0000)}
+  .rail nav::-webkit-scrollbar{display:none}
+  .rail ol{flex-direction:row;gap:var(--s2);width:max-content;padding-right:30px}
+  .rail li a{padding:10px 2px;font-size:.95rem;grid-template-columns:auto auto;white-space:nowrap}
+  .rail li a[aria-current="true"]{box-shadow:inset 0 -3px var(--text)}
+    .rail .foot{display:none}
+  html{scroll-padding-top:60px}
+  .pad,.index,.cases,.family,.sale,.visit,footer{padding-left:var(--s3);padding-right:var(--s3)}
+  .index,.cases,.family,.sale,.visit{padding-top:var(--s5);padding-bottom:var(--s5)}
+}
+@media (max-width:640px){
+  :root{--t1:1.05rem;--t2:1.3rem;--t3:1.7rem}
+  .hero{padding:var(--s3) 14px var(--s4)}
+  .hero h1{font-size:clamp(4rem,23vw,6rem)}
+  .row,.row.big{grid-template-columns:1fr;gap:8px}
+  .row.big{padding:var(--s3) var(--s2)}
+  .sec-h{flex-direction:column;gap:6px}
+  .mods{grid-template-columns:1fr}
+  .mod.m1{grid-template-columns:1fr}
+  .mod.m4{grid-template-columns:96px minmax(0,1fr)}
+  .family{grid-template-columns:1fr}
+  .gens{grid-column:1;grid-row:3;flex-direction:row;flex-wrap:wrap;gap:var(--s3)}
+  .gens .gen:nth-child(n){margin-left:0}
+  .pull{grid-row:4}
+  .piece{grid-template-columns:72px minmax(0,1fr)}
+  .piece svg{width:72px;height:72px}
+  .piece .pr{grid-column:2;text-align:left}
+  .two{grid-template-columns:1fr}
+  .slip{padding:var(--s5) var(--s3) var(--s3)}
+  .slip .no{right:var(--s3)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared SVG defs for dials -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="patina" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".022 .03" numOctaves="4" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .32  0 0 0 0 .17  0 0 0 0 .05  0 0 0 2.4 -.9"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <filter id="foxing" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="turbulence" baseFrequency=".16" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .25  0 0 0 0 .12  0 0 0 0 .04  0 0 0 5 -2.7"/>
+      <feComposite in2="SourceGraphic" operator="in"/>
+    </filter>
+    <radialGradient id="agedDial" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#d8b983"/><stop offset=".7" stop-color="#b48d54"/><stop offset="1" stop-color="#7d5a2c"/></radialGradient>
+    <radialGradient id="newDial" cx="40%" cy="34%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".8" stop-color="#f1e5cb"/><stop offset="1" stop-color="#dccdac"/></radialGradient>
+    <radialGradient id="blueDial" cx="40%" cy="34%" r="75%"><stop offset="0" stop-color="#27506a"/><stop offset="1" stop-color="#0c2a36"/></radialGradient>
+    <linearGradient id="caseOld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d7a5b"/><stop offset=".5" stop-color="#4f4230"/><stop offset="1" stop-color="#2a2218"/></linearGradient>
+    <linearGradient id="caseNew" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f1ea"/><stop offset=".45" stop-color="#9ea3a6"/><stop offset="1" stop-color="#e6e8e8"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="shell">
+  <aside class="rail" aria-label="Page index">
+    <a class="brand" href="#top">Maison<br>Ferrand<small>Horlogers since 1952</small></a>
+    <div class="clock" aria-hidden="true">
+      <svg viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="none" stroke="#1b0d05" stroke-width="2"/>
+        <g id="ticks"></g>
+        <g class="hand" id="hand"><path d="M60 64 L60 14" stroke="#1b0d05" stroke-width="3" stroke-linecap="butt"/><path d="M60 14 l-4 10 h8z" fill="#1b0d05"/><circle cx="60" cy="60" r="4.5" fill="#1b0d05"/></g>
+      </svg>
+    </div>
+    <nav aria-label="Sections">
+      <ol id="nav">
+        <li><a href="#top" data-i="0"><span class="n" data-n="1">1</span><span>Restoration</span></a></li>
+        <li><a href="#services" data-i="1"><span class="n" data-n="2">2</span><span>Services</span></a></li>
+        <li><a href="#cases" data-i="2"><span class="n" data-n="3">3</span><span>Cases</span></a></li>
+        <li><a href="#family" data-i="3"><span class="n" data-n="4">4</span><span>The family</span></a></li>
+        <li><a href="#sale" data-i="4"><span class="n" data-n="5">5</span><span>Restored, for sale</span></a></li>
+        <li><a href="#visit" data-i="5"><span class="n" data-n="6">6</span><span>Appointment</span></a></li>
+      </ol>
+    </nav>
+    <p class="foot"><b>Bench hours</b>Tue to Sat<br>9:30 to 17:30</p>
+  </aside>
+
+  <main id="main">
+    <!-- 1 HERO: primary object -->
+    <section class="hero" id="top" data-sec>
+      <div class="hero-t">
+        <span class="lab">Watch repair &amp; restoration</span>
+        <h1>Time, returned.</h1>
+        <p>Three generations at one bench. We service mechanical watches and bring vintage and inherited pieces back, keeping what makes them theirs.</p>
+        <a class="btn" href="#visit">Request an appointment <span aria-hidden="true">→</span></a>
+        <div class="hint">Drag the light across the dial. 1957 dress watch, before and after.</div>
+      </div>
+      <div class="cmp" data-start="46" data-kind="baton" data-label="1957 dress watch dial, before and after restoration" id="heroCmp"></div>
+    </section>
+
+    <!-- 2 SERVICES: index -->
+    <section class="index" id="services" data-sec aria-labelledby="h-serv">
+      <div class="sec-h"><h2 id="h-serv">What we do</h2><span class="lab">Turnaround in weeks, from receipt</span></div>
+      <ul class="rows">
+        <li class="row big">
+          <h3>Full overhaul</h3>
+          <p>Movement fully dismantled, cleaned, re-oiled and regulated on the timing machine in six positions. Every part is inspected under the loupe and kept if it can be.</p>
+          <div class="wk"><em>Weeks</em> 8 to 12<i style="--w:90%"></i></div>
+        </li>
+        <li class="row">
+          <h3>Dial &amp; hands</h3>
+          <p>Cleaning, stabilising and, only when asked, refinishing. We would rather keep honest patina than invent a new dial.</p>
+          <div class="wk"><em>Weeks</em> 6 to 10<i style="--w:70%"></i></div>
+        </li>
+        <li class="row">
+          <h3>Parts made by hand</h3>
+          <p>Staffs, stems, crowns and winding wheels turned to fit when the maker's supply ran dry decades ago.</p>
+          <div class="wk"><em>Weeks</em> 4 to 14<i style="--w:100%"></i></div>
+        </li>
+        <li class="row">
+          <h3>Case &amp; crystal</h3>
+          <p>Gentle polishing that keeps the original bevels, new gaskets, a correct crystal.</p>
+          <div class="wk"><em>Weeks</em> 2 to 3<i style="--w:22%"></i></div>
+        </li>
+        <li class="row">
+          <h3>Water &amp; accuracy test</h3>
+          <p>Pressure check and rate report with every watch we release.</p>
+          <div class="wk"><em>Days</em> 3<i style="--w:8%"></i></div>
+        </li>
+        <li class="row big">
+          <h3>Inherited a watch?</h3>
+          <p>Bring it in. In thirty minutes we tell you what it is, what it needs, what it might be worth and whether it should be worn, kept as it is or sent to rest. No fee, no pressure.</p>
+          <div class="wk"><em>Minutes</em> 30<i style="--w:3%"></i></div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3 CASES -->
+    <section class="cases on-dark" id="cases" data-sec aria-labelledby="h-cases">
+      <div class="sec-h"><h2 id="h-cases">Before, after</h2><span class="lab">Drag any dial</span></div>
+      <div class="mods">
+        <article class="mod m1">
+          <div class="cmp" data-start="35" data-kind="arabic" data-aged="rust" data-label="1949 dress watch dial, before and after" data-small="0"></div>
+          <div>
+            <span class="lab">Inherited, 1949</span>
+            <h3>Grandfather's wristwatch</h3>
+            <p>Stopped in a drawer for thirty-one years. Hairspring rusted solid, dial spotted by damp. We stabilised the dial and left its warm tone.</p>
+            <dl><dt>Work</dt><dd>Overhaul, new mainspring, dial stabilised</dd><dt>Time</dt><dd>11 weeks</dd></dl>
+          </div>
+        </article>
+        <article class="mod m2">
+          <div class="cmp small" data-start="55" data-kind="rail" data-aged="tropic" data-label="1971 diver dial, before and after"></div>
+          <span class="lab" style="display:block;margin-top:16px">Collector, 1971</span>
+          <h3>Diver, tropical</h3>
+          <p>A chocolate-brown dial worth keeping. Hands relumed in matching cream.</p>
+        </article>
+        <article class="mod m3">
+          <div class="cmp small" data-start="40" data-kind="baton" data-aged="rust" data-dark="1" data-label="1962 chronograph dial, before and after"></div>
+          <span class="lab" style="display:block;margin-top:16px">Collector, 1962</span>
+          <h3>Pilot's chronograph</h3>
+          <p>Case unpolished, pushers rebuilt, movement running to plus two seconds a day.</p>
+        </article>
+        <article class="mod m4">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Restored dial" data-dial='{"kind":"arabic","aged":false}' style="width:150px;height:150px"></svg>
+          <div>
+            <h3>What we will not do</h3>
+            <p>Refinish a dial that can be saved. Polish a case until its edges vanish. Replace a part we can repair. Say yes before we have looked.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4 FAMILY -->
+    <section class="family" id="family" data-sec aria-labelledby="h-fam">
+      <div class="sec-h"><h2 id="h-fam">Three generations</h2><span class="lab">One bench, moved twice</span></div>
+      <div class="lead">
+        <p>Lucien Ferrand opened the bench in 1952, a single window and a lamp angled low so that every scratch on a movement threw a shadow. The lamp is still on the bench. The window is now a shop front.</p>
+        <p>His son Marcel learned to make parts when parts could no longer be bought: balance staffs, setting levers, a crown for a watch that had not been made since the war. He taught that a restoration should be quiet. The owner should recognise the watch, not admire the work.</p>
+        <p>Camille joined in 2012, bringing a timing machine and a habit of writing everything down. Every watch leaves with a record of what was touched, what was kept and why. We keep a copy, so that in thirty years, whoever sits here can read it.</p>
+      </div>
+      <div class="gens" aria-label="Timeline">
+        <div class="gen"><b>1952</b><span>Lucien Ferrand opens the bench</span></div>
+        <div class="gen"><b>1981</b><span>Marcel takes the loupe, starts making parts</span></div>
+        <div class="gen"><b>2012</b><span>Camille joins, a written record for every watch</span></div>
+      </div>
+      <p class="pull">Keep what is honest. Repair what is not.</p>
+    </section>
+
+    <!-- 5 SALE -->
+    <section class="sale" id="sale" data-sec aria-labelledby="h-sale">
+      <div class="sale-wrap">
+        <div class="sec-h"><h2 id="h-sale">Restored, for sale</h2><span class="lab">Occasionally</span><p>A few pieces come through the bench each year that are worth passing on. Each leaves with our record and a two-year guarantee on the movement.</p></div>
+        <ul class="pieces">
+          <li class="piece"><svg viewBox="0 0 200 200" role="img" aria-label="Cream dial with baton markers" data-dial='{"kind":"baton","aged":false}'></svg>
+            <div><h3>Dress watch, 1958</h3><p>Steel, 34 mm, manual wind. Original dial, new strap. <a href="#visit">Ask about it</a></p></div>
+            <div class="pr"><small>Price</small>€ 3,400</div></li>
+          <li class="piece"><svg viewBox="0 0 200 200" role="img" aria-label="Railway-track dial" data-dial='{"kind":"rail","aged":false,"blue":true}'></svg>
+            <div><h3>Field watch, 1966</h3><p>Steel, 36 mm, with seconds sub-dial. Serviced, running at plus one second a day. <a href="#visit">Ask about it</a></p></div>
+            <div class="pr"><small>Price</small>€ 2,150</div></li>
+          <li class="piece"><svg viewBox="0 0 200 200" role="img" aria-label="Arabic numeral dial" data-dial='{"kind":"arabic","aged":false}'></svg>
+            <div><h3>Officer's watch, 1944</h3><p>Steel, 33 mm, hand-made crown. Dial kept as found. <a href="#visit">Ask about it</a></p></div>
+            <div class="pr"><small>Price</small>On request</div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 6 APPOINTMENT -->
+    <section class="visit" id="visit" data-sec aria-labelledby="h-visit">
+      <div class="side">
+        <span class="lab">Appointment</span>
+        <h2 id="h-visit">Bring it to the bench.</h2>
+        <p>Tell us what you have. We reply within two working days with a time that suits you. You can come without the watch's papers; most people do.</p>
+        <ul>
+          <li><span>Where</span><span>14 Rue de l'Horloge</span></li>
+          <li><span>Hours</span><span>Tue to Sat, 9:30 to 17:30</span></li>
+          <li><span>Call</span><span>+00 000 000 000</span></li>
+        </ul>
+      </div>
+      <form class="slip" id="slip" novalidate>
+        <span class="no">Repair tag</span>
+        <h3>Appointment request</h3>
+        <div class="two">
+          <label class="f"><span>Your name</span><input name="name" autocomplete="name" required><em class="err">Please tell us your name.</em></label>
+          <label class="f"><span>Email</span><input name="email" type="email" autocomplete="email" required><em class="err">We need a valid email to reply.</em></label>
+        </div>
+        <label class="f"><span>I would like to</span>
+          <select name="kind">
+            <option>Have a watch serviced</option>
+            <option>Restore a vintage watch</option>
+            <option>Understand a watch I inherited</option>
+            <option>See a watch for sale</option>
+          </select></label>
+        <div class="two">
+          <label class="f"><span>Watch (make, age if known)</span><input name="watch" placeholder="Unknown is fine"></label>
+          <label class="f"><span>Preferred day</span><input name="day" type="date"></label>
+        </div>
+        <label class="f"><span>Anything we should know</span><textarea name="note" placeholder="Stopped running, was a gift, has a story"></textarea></label>
+        <button class="btn" type="submit">Send request <span aria-hidden="true">→</span></button>
+        <div class="ok" id="ok" role="status" aria-live="polite"><b>Request received</b><span id="okt"></span></div>
+      </form>
+    </section>
+
+    <footer>
+      <div><b>Maison Ferrand</b>Watch repair and restoration, since 1952</div>
+      <div><b>Visit</b>14 Rue de l'Horloge<br>Tue to Sat, 9:30 to 17:30</div>
+      <div><b>Write</b>atelier@maisonferrand.example</div>
+    </footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function pt(r,a){var t=(a-90)*Math.PI/180;return [100+r*Math.cos(t),100+r*Math.sin(t)]}
+  function hand(a,len,tail,w,fill){
+    var p=pt(len,a),q=pt(-tail,a);
+    return '<line x1="'+q[0].toFixed(1)+'" y1="'+q[1].toFixed(1)+'" x2="'+p[0].toFixed(1)+'" y2="'+p[1].toFixed(1)+'" stroke="'+fill+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  }
+  /* opts: kind baton|arabic|rail, aged false|true|'rust'|'tropic', blue, dark */
+  function dial(o){
+    var aged=!!o.aged, trop=o.aged==='tropic', blue=o.blue;
+    var face=aged?(trop?'#4a2c18':'url(#agedDial)'):(blue?'url(#blueDial)':'url(#newDial)');
+    var ink=aged?(trop?'#d9bd8a':'#2a1b0b'):(blue?'#f6ecd4':'#1b1410');
+    var lumeFill=aged?(trop?'#c9a56a':'#b8985a'):(blue?'#e8f4a8':'#e9eed0');
+    var s='<circle cx="100" cy="100" r="98" fill="url(#'+(aged?'caseOld':'caseNew')+')"/>';
+    s+='<circle cx="100" cy="100" r="92" fill="none" stroke="'+(aged?'#171008':'#7c8286')+'" stroke-width="1"/>';
+    s+='<circle cx="100" cy="100" r="88" fill="'+face+'"/>';
+    var i,p,q,a;
+    if(o.kind==='rail'){
+      s+='<circle cx="100" cy="100" r="79" fill="none" stroke="'+ink+'" stroke-width=".8"/><circle cx="100" cy="100" r="84" fill="none" stroke="'+ink+'" stroke-width=".8"/>';
+      for(i=0;i<60;i++){a=i*6;p=pt(79,a);q=pt(84,a);s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+ink+'" stroke-width=".7"/>';}
+    }
+    for(i=0;i<12;i++){
+      a=i*30;
+      if(o.kind==='arabic'){
+        p=pt(66,a);var n=i===0?12:i;
+        s+='<text x="'+p[0].toFixed(1)+'" y="'+(p[1]+7).toFixed(1)+'" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-weight="700" font-size="22" fill="'+ink+'">'+n+'</text>';
+      }else{
+        p=pt(62,a);q=pt(80,a);
+        s+='<line x1="'+p[0].toFixed(1)+'" y1="'+p[1].toFixed(1)+'" x2="'+q[0].toFixed(1)+'" y2="'+q[1].toFixed(1)+'" stroke="'+ink+'" stroke-width="'+(i%3===0?6:4)+'" stroke-linecap="butt"/>';
+        var l1=pt(66,a),l2=pt(76,a);
+        s+='<line x1="'+l1[0].toFixed(1)+'" y1="'+l1[1].toFixed(1)+'" x2="'+l2[0].toFixed(1)+'" y2="'+l2[1].toFixed(1)+'" stroke="'+lumeFill+'" stroke-width="'+(i%3===0?2.6:1.6)+'" stroke-linecap="butt"/>';
+      }
+    }
+    if(o.kind==='rail'){
+      s+='<circle cx="100" cy="132" r="15" fill="none" stroke="'+ink+'" stroke-width="1"/>';
+      for(i=0;i<8;i++){p=[100+11*Math.cos(i*Math.PI/4),132+11*Math.sin(i*Math.PI/4)];s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r=".9" fill="'+ink+'"/>';}
+      s+='<line x1="100" y1="132" x2="106" y2="126" stroke="'+ink+'" stroke-width="1"/>';
+    }
+    s+='<text x="100" y="'+(o.kind==='arabic'?118:76)+'" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="8" letter-spacing="2.4" fill="'+ink+'">FERRAND</text>';
+    if(o.kind!=='arabic') s+='<text x="100" y="86" text-anchor="middle" font-family="Newsreader,Georgia,serif" font-size="5" letter-spacing="1.2" fill="'+ink+'" opacity=".85">AUTOMATIC · 17 JEWELS</text>';
+    if(aged){
+      var rust=o.aged==='rust';
+      s+='<g clip-path="url(#dialClip)"><rect width="200" height="200" filter="url(#patina)" opacity="'+(trop?.55:.95)+'"/><rect width="200" height="200" filter="url(#foxing)" opacity="'+(rust?.9:.6)+'"/></g>';
+      s+='<ellipse cx="128" cy="60" rx="30" ry="18" fill="#2b1a08" opacity=".12" transform="rotate(-30 128 60)"/>';
+      s+='<path d="M24 118 C48 120 60 150 56 172" stroke="#2b1a08" stroke-width=".6" opacity=".35" fill="none"/>';
+    }
+    var hc=aged?(trop?'#a88f5f':'#3c2d19'):(blue?'#f1e8d2':'#0c2a36');
+    s+=hand(304,50,10,7,hc)+hand(48,74,12,4.6,hc);
+    if(!aged&&!blue)s+=hand(304,50,10,2,'#f3ecd6')+hand(48,74,12,1.2,'#f3ecd6');
+    if(aged&&trop)s+=hand(48,74,12,1.4,'#e5d7b5');
+    s+=hand(172,80,18,1.2,aged?'#7a2e12':'#b8421a');
+    s+='<circle cx="100" cy="100" r="5" fill="'+hc+'"/><circle cx="100" cy="100" r="1.8" fill="'+(aged?'#8a6a3a':'#c9ccc8')+'"/>';
+    s+='<path d="M30 60 A78 78 0 0 1 120 22" stroke="#fff" stroke-opacity="'+(aged?.14:.4)+'" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    return s;
+  }
+  var clipDef='<clipPath id="dialClip"><circle cx="100" cy="100" r="88"/></clipPath>';
+  document.querySelector('svg[aria-hidden] defs').insertAdjacentHTML('beforeend',clipDef);
+
+  /* static dials */
+  document.querySelectorAll('svg[data-dial]').forEach(function(el){el.innerHTML=dial(JSON.parse(el.getAttribute('data-dial')))});
+
+  /* comparison sliders */
+  document.querySelectorAll('.cmp').forEach(function(el){
+    var kind=el.dataset.kind, aged=el.dataset.aged==='rust'?'rust':el.dataset.aged==='tropic'?'tropic':true;
+    var blue=el.dataset.dark==='1';
+    var before=document.createElementNS(NS,'svg');before.setAttribute('viewBox','0 0 200 200');before.setAttribute('aria-hidden','true');before.innerHTML=dial({kind:kind,aged:aged});
+    var after=document.createElementNS(NS,'svg');after.setAttribute('viewBox','0 0 200 200');after.setAttribute('aria-hidden','true');after.setAttribute('class','after');after.innerHTML=dial({kind:kind,aged:false,blue:blue});
+    el.appendChild(before);el.appendChild(after);
+    el.insertAdjacentHTML('beforeend','<div class="edge"></div><span class="tag l">Before</span><span class="tag r">After</span><div class="grip" role="slider" tabindex="0" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-label="'+el.dataset.label+': drag or use arrow keys to reveal the restored side">↔</div>');
+    var grip=el.querySelector('.grip'),v=+el.dataset.start;
+    function set(x){v=Math.max(2,Math.min(98,x));el.style.setProperty('--p',v+'%');grip.setAttribute('aria-valuenow',Math.round(v));grip.setAttribute('aria-valuetext',Math.round(v)+' percent shown as before')}
+    set(v);
+    function fromEvent(e){var r=el.getBoundingClientRect();set((e.clientX-r.left)/r.width*100)}
+    el.addEventListener('pointerdown',function(e){el.classList.add('drag');try{el.setPointerCapture(e.pointerId)}catch(_){}fromEvent(e)});
+    el.addEventListener('pointermove',function(e){if(el.classList.contains('drag'))fromEvent(e)});
+    ['pointerup','pointercancel'].forEach(function(n){el.addEventListener(n,function(){el.classList.remove('drag')})});
+    grip.addEventListener('keydown',function(e){
+      var k=e.key;if(k==='ArrowLeft'||k==='ArrowDown'){set(v-4);e.preventDefault()}
+      else if(k==='ArrowRight'||k==='ArrowUp'){set(v+4);e.preventDefault()}
+      else if(k==='Home'){set(2);e.preventDefault()}else if(k==='End'){set(98);e.preventDefault()}
+    });
+  });
+
+  /* rail clock */
+  var ticks='';for(var i=0;i<12;i++){var a=i*30,t=(a-90)*Math.PI/180,big=i%2===0,r1=big?44:49,r2=54;
+    ticks+='<line x1="'+(60+r1*Math.cos(t)).toFixed(1)+'" y1="'+(60+r1*Math.sin(t)).toFixed(1)+'" x2="'+(60+r2*Math.cos(t)).toFixed(1)+'" y2="'+(60+r2*Math.sin(t)).toFixed(1)+'" stroke="#1b0d05" stroke-width="'+(big?3:1.5)+'"/>';}
+  document.getElementById('ticks').innerHTML=ticks;
+  var secs=[].slice.call(document.querySelectorAll('[data-sec]')),links=[].slice.call(document.querySelectorAll('#nav a')),handEl=document.getElementById('hand');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function update(){
+    var y=window.scrollY+window.innerHeight*.35,idx=0;
+    secs.forEach(function(s,k){if(s.offsetTop<=y)idx=k});
+    var cur=secs[idx],next=secs[idx+1],f=next?Math.min(1,Math.max(0,(y-cur.offsetTop)/(next.offsetTop-cur.offsetTop))):0;
+    handEl.style.transform='rotate('+((idx+f)*60)+'deg)';
+    links.forEach(function(l,k){if(k===idx)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current')});
+    var act=links[idx];
+    if(innerWidth<=900&&act){var nav=act.closest('nav');nav.scrollTo({left:act.offsetLeft-20,behavior:reduce?'auto':'smooth'})}
+  }
+  var tick=false;addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(function(){update();tick=false})}},{passive:true});
+  addEventListener('resize',update);update();
+
+  /* form */
+  var form=document.getElementById('slip');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var ok=true;
+    ['name','email'].forEach(function(n){var f=form.elements[n],w=f.closest('.f'),good=f.value.trim()&&(n!=='email'||/^\S+@\S+\.\S+$/.test(f.value));w.classList.toggle('bad',!good);f.setAttribute('aria-invalid',!good);if(!good&&ok){f.focus();ok=false}});
+    if(!ok)return;
+    document.getElementById('okt').textContent='Thank you, '+form.elements.name.value.trim().split(' ')[0]+'. We will write to '+form.elements.email.value.trim()+' within two working days.';
+    document.getElementById('ok').classList.add('show');
+    form.querySelector('button').disabled=true;
+  });
+})();
+</script>
+</body>
+</html>

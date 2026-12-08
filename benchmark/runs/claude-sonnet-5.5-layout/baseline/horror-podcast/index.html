@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Between Stations — a fiction podcast of late-night ghost broadcasts</title>
+<meta name="description" content="Static Between Stations is an independent fiction podcast. Each episode is a ghost story told as a found late-night radio broadcast. Listen in the browser and order a limited run of cassette tapes.">
+<meta property="og:title" content="Static Between Stations">
+<meta property="og:description" content="Ghost stories told as found late-night radio broadcasts.">
+<meta name="theme-color" content="#0d0b09">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b09;--bg2:#15120e;--line:#2c261e;--ink:#e8dfcf;--dim:#a79d8a;--amber:#e0a43a;--red:#c8503a;--max:1120px}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 "Source Serif 4",Georgia,serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>")}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+h1,h2,h3{font-family:Fraunces,serif;font-weight:400;line-height:1.1}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:96px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(2rem,4.5vw,3.2rem);margin:10px 0 18px}
+.lede{max-width:60ch;color:var(--dim)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--amber);color:#000;padding:8px 12px;z-index:99}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(13,11,9,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+.logo{font-family:Fraunces,serif;font-size:1.05rem;text-decoration:none}
+.nav ul{display:flex;gap:26px;list-style:none;padding:0}
+.nav ul a{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.nav ul a:hover{color:var(--amber)}
+.hero{padding:120px 0 100px;position:relative;overflow:hidden;border:0}
+.hero h1{font-size:clamp(3rem,10vw,7.4rem);letter-spacing:-.02em;margin:18px 0 26px}
+.hero h1 em{color:var(--amber);font-style:italic}
+.hero p{max-width:52ch;font-size:1.2rem;color:#cfc5b2}
+.dial{margin-top:56px;position:relative;height:54px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:repeating-linear-gradient(90deg,var(--dim) 0 1px,transparent 1px 14px) 0 100%/100% 12px no-repeat}
+.dial span{position:absolute;top:8px;font:.7rem "IBM Plex Mono",monospace;color:var(--dim)}
+.needle{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:12%;animation:drift 38s ease-in-out infinite alternate;box-shadow:0 0 12px var(--red)}
+@keyframes drift{0%{left:12%}30%{left:34%}34%{left:33%}60%{left:71%}100%{left:86%}}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{font:500 .8rem "IBM Plex Mono",monospace;letter-spacing:.12em;text-transform:uppercase;padding:14px 22px;border:1px solid var(--amber);background:var(--amber);color:#120d05;text-decoration:none;cursor:pointer;border-radius:2px}
+.btn:hover{background:#f0b84f}
+.btn.ghost{background:transparent;color:var(--amber)}.btn.ghost:hover{background:rgba(224,164,58,.1)}
+/* episodes */
+.eps{margin-top:44px;border-top:1px solid var(--line)}
+.ep{display:grid;grid-template-columns:70px 1fr auto;gap:22px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line)}
+.ep .no{font:2rem Fraunces,serif;color:var(--dim)}
+.ep h3{font-size:1.5rem}
+.ep p{color:var(--dim);font-size:.98rem;max-width:62ch;margin-top:4px}
+.ep .meta{margin-top:6px}
+.play{width:54px;height:54px;border-radius:50%;border:1px solid var(--amber);background:none;color:var(--amber);cursor:pointer;display:grid;place-items:center}
+.play:hover,.ep.on .play{background:var(--amber);color:#000}
+.play svg{width:20px;height:20px;fill:currentColor}
+.ep.on{background:linear-gradient(90deg,rgba(224,164,58,.07),transparent)}
+.ep.on .no{color:var(--amber)}
+/* player */
+.player{position:sticky;bottom:0;z-index:30;background:var(--bg2);border-top:1px solid var(--amber);padding:12px 0;display:none}
+.player.show{display:block}
+.player .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center}
+.player b{font-family:Fraunces,serif;font-weight:400;display:block;font-size:1.05rem}
+.bar{display:flex;align-items:center;gap:12px}
+.bar input{flex:1;accent-color:var(--amber);min-width:0}
+.pbtn{background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:50%;cursor:pointer}
+.pbtn:hover{border-color:var(--amber)}
+.note{font-size:.85rem;color:var(--dim);margin-top:18px;max-width:70ch}
+/* cast */
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px}
+.cast article{background:var(--bg);padding:26px}
+.cast h3{font-size:1.3rem;margin:8px 0 4px}
+.cast p{font-size:.95rem;color:var(--dim)}
+.cast .role{color:var(--amber)}
+/* shop */
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:44px}
+.tape{aspect-ratio:1.58;background:#1c1812;border:1px solid var(--line);border-radius:10px;padding:5% 6%;position:relative;box-shadow:0 30px 60px -20px #000;transform:rotate(-2deg)}
+.tape .label{background:#e8dfcf;color:#1a140c;height:56%;border-radius:4px;padding:4% 5%;position:relative}
+.tape .label b{font:600 clamp(1rem,2.6vw,1.5rem) Fraunces,serif;display:block}
+.tape .label i{font:.7rem "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.1em}
+.tape .label .stripe{position:absolute;left:0;right:0;bottom:0;height:18%;background:var(--red)}
+.tape .win{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:44%;height:22%;background:#0d0b09;border-radius:40px;display:flex;justify-content:space-between;align-items:center;padding:0 7%}
+.tape .win u{width:26%;aspect-ratio:1;border-radius:50%;border:3px dotted #8a7f6c;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.price{font:2.4rem Fraunces,serif;margin:6px 0}
+ul.spec{padding-left:1.1em;color:var(--dim);margin:14px 0 24px}
+form.order{display:grid;gap:14px;max-width:420px}
+label{font:.75rem "IBM Plex Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);display:grid;gap:6px}
+input,select{background:var(--bg2);border:1px solid var(--line);color:var(--ink);font:1rem "Source Serif 4",serif;padding:12px;border-radius:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#msg{min-height:1.5em;color:var(--amber);font-size:.95rem}
+.stock{display:inline-block;margin-left:8px;color:var(--red)}
+footer{border-top:1px solid var(--line);padding:50px 0 120px;color:var(--dim);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+@media(max-width:760px){
+ .nav ul{gap:14px}.nav ul li:nth-child(n+4){display:none}
+ .ep{grid-template-columns:44px 1fr 54px;gap:12px}
+ .shop{grid-template-columns:1fr}
+ .player .wrap{grid-template-columns:auto 1fr}.player .bar{grid-column:1/-1}
+ section{padding:68px 0}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#episodes">Skip to episodes</a>
+<header class="nav"><div class="wrap">
+ <a class="logo" href="#top">Static Between Stations</a>
+ <nav aria-label="Primary"><ul>
+  <li><a href="#episodes">Episodes</a></li><li><a href="#cast">Voices</a></li><li><a href="#tapes">Cassettes</a></li><li><a href="#about">About</a></li>
+ </ul></nav>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+ <p class="mono">Broadcasting after midnight · 91.7 and nowhere</p>
+ <h1>Someone is still<br>on the <em>air.</em></h1>
+ <p>Ghost stories, told as radio broadcasts you were never meant to hear. Slow, quiet, and unsettling. No gore. Just the feeling that the voice on the other end knows your name.</p>
+ <div class="btns"><a class="btn" href="#episodes">Start listening</a><a class="btn ghost" href="#tapes">Order a cassette</a></div>
+ <div class="dial" aria-hidden="true"><span style="left:2%">88</span><span style="left:25%">92</span><span style="left:50%">98</span><span style="left:75%">104</span><span style="right:2%">108</span><i class="needle"></i></div>
+</div></section>
+
+<section id="episodes"><div class="wrap">
+ <p class="mono">Season One · Six transmissions</p>
+ <h2>Episodes</h2>
+ <p class="lede">Best heard alone, after dark, with headphones. Press play on any transmission; the player stays with you as you scroll.</p>
+ <div class="eps" id="eps"></div>
+ <p class="note">Demo build: the in-browser player generates a synthesized static-and-drone signal in place of the final episode audio, which is delivered through your podcast app and the tape.</p>
+</div></section>
+
+<section id="cast"><div class="wrap">
+ <p class="mono">Credits</p>
+ <h2>The voices on the line</h2>
+ <p class="lede">Every episode is performed live to tape in a single take, with one microphone and the lights off.</p>
+ <div class="cast">
+  <article><p class="mono role">The Night Host</p><h3>Marguerite Oyelaran</h3><p>Our late-night announcer, warm until she isn't. Appears in every episode.</p></article>
+  <article><p class="mono role">Ep. 1 · 3</p><h3>Tobias Wren</h3><p>The night watchman of Kessler Pass and the caller who rang the wrong number.</p></article>
+  <article><p class="mono role">Ep. 2 · 4 · 6</p><h3>Imani Castellanos</h3><p>Speaks the letters read aloud, and the one voice that answers back.</p></article>
+  <article><p class="mono role">Ep. 5</p><h3>Declan Ferreira-Holt</h3><p>The lighthouse engineer, recorded in an actual stairwell.</p></article>
+  <article><p class="mono role">Sound &amp; Writing</p><h3>June Halvorsen</h3><p>Writer, director, and the person holding the tape machine.</p></article>
+ </div>
+</div></section>
+
+<section id="tapes"><div class="wrap">
+ <p class="mono">Limited run · 150 copies</p>
+ <h2>Cassette tapes</h2>
+ <div class="shop">
+  <div class="tape" role="img" aria-label="Illustration of a cassette tape labelled Static Between Stations, Side A">
+   <div class="label"><i>Side A · Season One</i><b>Static Between Stations</b><i>Transmissions 1–3</i><div class="stripe"></div></div>
+   <div class="win"><u></u><u></u></div>
+  </div>
+  <div>
+   <h3>Season One, on tape</h3>
+   <p class="price">$18 <span class="mono">+ shipping <span class="stock" id="stock">112 left</span></span></p>
+   <p class="lede" style="margin-bottom:6px">Two cassettes, each dubbed in real time on a deck from 1989. A download code is included for when the machine eats it.</p>
+   <ul class="spec"><li>Chrome tape, hand-numbered J-card</li><li>Includes a bonus unlisted transmission</li><li>Ships worldwide within 3 weeks</li></ul>
+   <form class="order" id="order">
+    <div class="row">
+     <label>Quantity<select id="qty"><option>1</option><option>2</option><option>3</option></select></label>
+     <label>Ships to<select id="reg"><option value="5">US ($5)</option><option value="9">Canada ($9)</option><option value="14">Elsewhere ($14)</option></select></label>
+    </div>
+    <label>Email<input type="email" id="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <p id="total" class="mono" aria-live="polite"></p>
+    <button class="btn" type="submit">Reserve my tape</button>
+    <p id="msg" role="status"></p>
+   </form>
+  </div>
+ </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+ <p class="mono">About</p>
+ <h2>What you are listening to</h2>
+ <p class="lede">Static Between Stations is made by a very small team. Each story is framed as a found broadcast: a station that closed years ago, a host who keeps going, callers who should not be calling. It is horror built from pacing and silence. If you want fear that lingers rather than jolts, tune in.</p>
+ <p class="lede" style="margin-top:14px">Content note: themes of grief, isolation and death. No graphic violence.</p>
+</div></section>
+</main>
+
+<div class="player" id="player" role="region" aria-label="Audio player"><div class="wrap">
+ <button class="pbtn" id="pp" aria-label="Play or pause">❚❚</button>
+ <div><b id="ptitle">—</b><span class="mono" id="ptime">0:00</span></div>
+ <div class="bar"><input type="range" id="seek" min="0" max="100" value="0" aria-label="Seek"><button class="pbtn" id="close" aria-label="Close player">✕</button></div>
+</div></div>
+
+<footer><div class="wrap">
+ <div><strong style="font-family:Fraunces,serif;font-weight:400;font-size:1.1rem">Static Between Stations</strong><br>An independent fiction podcast.</div>
+ <div>New transmissions every second Friday, 00:00.<br>© 2026 Static Between Stations</div>
+</div></footer>
+
+<script>
+const EPS=[
+["The Kessler Pass Relay","A watchman logs a signal from a tower that was demolished in 1974.","38:12",2292],
+["Dead Air at Hollis Road","The overnight host takes a call from a listener who is already in the studio.","41:05",2465],
+["Letters to the Third Floor","A reading of correspondence that arrives a day before it is written.","35:48",2148],
+["Weather for Nobody","A forecast for a town that is not on any map, repeated each hour.","29:30",1770],
+["The Lamp Keeper's Frequency","An engineer climbs the stairwell for the last time. The count never ends.","44:20",2660],
+["Sign-Off","The station says goodnight. Something keeps the microphone open.","52:03",3123]];
+const list=document.getElementById('eps');
+list.innerHTML=EPS.map((e,i)=>`<article class="ep" id="ep${i}"><div class="no">0${i+1}</div><div><h3>${e[0]}</h3><p>${e[1]}</p><p class="meta mono">${e[2]}</p></div><button class="play" data-i="${i}" aria-label="Play ${e[0]}"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></button></article>`).join('');
+const P=document.getElementById('player'),pp=document.getElementById('pp'),seek=document.getElementById('seek'),ptime=document.getElementById('ptime');
+let ctx,nodes,cur=-1,playing=false,pos=0,timer;
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function build(){
+ ctx=new (window.AudioContext||window.webkitAudioContext)();
+ const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+ for(let i=0;i<len;i++)d[i]=Math.random()*2-1;
+ const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+ const bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.5;
+ const ng=ctx.createGain();ng.gain.value=.05;
+ const o=ctx.createOscillator();o.type='sine';o.frequency.value=55;
+ const o2=ctx.createOscillator();o2.type='sine';o2.frequency.value=58;
+ const og=ctx.createGain();og.gain.value=.08;
+ const lfo=ctx.createOscillator();lfo.frequency.value=.12;const lg=ctx.createGain();lg.gain.value=700;lfo.connect(lg);lg.connect(bp.frequency);
+ src.connect(bp);bp.connect(ng);ng.connect(ctx.destination);
+ o.connect(og);o2.connect(og);og.connect(ctx.destination);
+ src.start();o.start();o2.start();lfo.start();nodes={o,o2};
+}
+function tick(){pos+=.25;const t=EPS[cur][3];seek.value=pos/t*100;ptime.textContent=fmt(pos)+' / '+EPS[cur][2];}
+function setPlay(v){
+ playing=v;pp.textContent=v?'❚❚':'▶';
+ if(ctx)v?ctx.resume():ctx.suspend();
+ clearInterval(timer);if(v)timer=setInterval(tick,250);
+ document.querySelectorAll('.ep').forEach((el,i)=>el.classList.toggle('on',i===cur));
+ document.querySelectorAll('.play').forEach((b,i)=>{b.innerHTML=(v&&i===cur)?'<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>'});
+}
+list.addEventListener('click',e=>{
+ const b=e.target.closest('.play');if(!b)return;const i=+b.dataset.i;
+ if(i===cur){setPlay(!playing);return}
+ cur=i;pos=0;if(!ctx)build();
+ document.getElementById('ptitle').textContent='0'+(i+1)+' · '+EPS[i][0];
+ P.classList.add('show');tick();setPlay(true);
+});
+pp.onclick=()=>cur>=0&&setPlay(!playing);
+seek.oninput=()=>{if(cur<0)return;pos=seek.value/100*EPS[cur][3];tick()};
+document.getElementById('close').onclick=()=>{setPlay(false);P.classList.remove('show');cur=-1;document.querySelectorAll('.ep').forEach(x=>x.classList.remove('on'))};
+/* shop */
+const q=document.getElementById('qty'),r=document.getElementById('reg'),tt=document.getElementById('total');
+function total(){tt.textContent='Total: $'+(18*q.value+ +r.value)}
+q.onchange=r.onchange=total;total();
+document.getElementById('order').onsubmit=e=>{
+ e.preventDefault();
+ const m=document.getElementById('msg');
+ m.textContent='Reserved. We will email '+document.getElementById('email').value+' a payment link when your tape is dubbed.';
+ const s=document.getElementById('stock');s.textContent=(112-q.value)+' left';
+ e.target.reset();total();
+};
+</script>
+</body>
+</html>

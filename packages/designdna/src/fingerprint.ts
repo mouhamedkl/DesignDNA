@@ -1,3 +1,22 @@
+/**
+ * How the first screen is composed, as detected by the browser:
+ * - centered: the main heading is centered
+ * - split: heading on one side, a panel, image or mockup beside it on the other
+ * - poster: the main heading alone takes up a large part of the first screen
+ * - object-first: a wide panel (table, map, tool...) dominates the first screen under a small heading
+ * - rail: a tall fixed or sticky column at one edge beside the content
+ * - text-column: a left- or right-aligned block of text with nothing large beside it
+ * - other: none of these
+ */
+export type Composition =
+  | "centered"
+  | "split"
+  | "poster"
+  | "object-first"
+  | "rail"
+  | "text-column"
+  | "other";
+
 /** A compact description of a page's visual style, collected in the browser. */
 export interface StyleFingerprint {
   /** Font families weighted by amount of text, most used first. */
@@ -8,6 +27,13 @@ export interface StyleFingerprint {
     centeredHero: boolean;
     gradientBackground: boolean;
     cardRow: boolean;
+  };
+  layout?: {
+    composition: Composition;
+    /** Top-level sections found down the page. */
+    sections: number;
+    /** Four or more sections, and nearly all share one text left edge and the same vertical padding. */
+    uniformSections: boolean;
   };
 }
 
@@ -59,6 +85,13 @@ export function fingerprintInPage(): StyleFingerprint {
     if (rect.top < vh && (!hero || size > hero.size)) hero = { size, el };
   }
 
+  // The page's own main heading beats a large number or label inside a panel.
+  const h1 = Array.from(document.querySelectorAll<HTMLElement>("h1")).find((el) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && r.top < vh && (el.textContent ?? "").trim() !== "";
+  });
+  if (h1) hero = { size: parseFloat(getComputedStyle(h1).fontSize), el: h1 };
+
   let centeredHero = false;
   if (hero) {
     const r = hero.el.getBoundingClientRect();
@@ -89,6 +122,90 @@ export function fingerprintInPage(): StyleFingerprint {
     }
   }
 
+  // ---- Layout: first-screen composition ----
+  const transparent = (c: string) => /rgba?\(0,\s*0,\s*0,\s*0\)|transparent/.test(c);
+  const bodyBg = getComputedStyle(document.body).backgroundColor;
+  let composition: Composition = "other";
+  const heroRect = hero?.el.getBoundingClientRect();
+  const rail = all.some((el) => {
+    const st = getComputedStyle(el);
+    if (st.position !== "fixed" && st.position !== "sticky") return false;
+    const r = el.getBoundingClientRect();
+    return r.height >= vh * 0.7 && r.width >= vw * 0.08 && r.width <= vw * 0.35 && (r.left < vw * 0.05 || r.right > vw * 0.95);
+  });
+  // The largest visible block on the first screen that is not the heading or one of its ancestors.
+  let panel: DOMRect | undefined;
+  let panelArea = 0;
+  for (const el of all) {
+    if (hero && (el === hero.el || el.contains(hero.el) || hero.el.contains(el))) continue;
+    const r = el.getBoundingClientRect();
+    if (r.top >= vh * 0.75 || r.bottom <= 0) continue;
+    const w = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0));
+    const h = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    const area = w * h;
+    if (area < vw * vh * 0.08 || area > vw * vh * 0.85 || area <= panelArea) continue;
+    const st = getComputedStyle(el);
+    const tag = el.tagName.toLowerCase();
+    const visual =
+      ["img", "svg", "canvas", "video", "picture", "table", "iframe", "figure", "form"].includes(tag) ||
+      (!transparent(st.backgroundColor) && st.backgroundColor !== bodyBg) ||
+      st.backgroundImage !== "none" ||
+      parseFloat(st.borderTopWidth) > 0 ||
+      st.boxShadow !== "none";
+    if (!visual) continue;
+    panel = r;
+    panelArea = area;
+  }
+  if (rail) composition = "rail";
+  else if (heroRect && hero) {
+    const heroArea = Math.min(heroRect.width, vw) * Math.max(0, Math.min(heroRect.bottom, vh) - Math.max(heroRect.top, 0));
+    const heroMid = heroRect.left + heroRect.width / 2;
+    const beside =
+      panel &&
+      panel.width < vw * 0.7 &&
+      panel.top < heroRect.bottom &&
+      panel.bottom > heroRect.top &&
+      (panel.left >= heroRect.right - 20 || panel.right <= heroRect.left + 20);
+    if (panel && panel.width >= vw * 0.6 && panelArea >= vw * vh * 0.25 && hero.size < 56) composition = "object-first";
+    else if (beside) composition = "split";
+    else if (heroArea >= vw * vh * 0.3 || hero.size >= vh * 0.14) composition = "poster";
+    else if (centeredHero) composition = "centered";
+    else if (Math.abs(heroMid - vw / 2) >= vw * 0.05 || heroRect.width >= vw * 0.5) composition = "text-column";
+  }
+
+  // ---- Layout: section rhythm down the page ----
+  let container: HTMLElement = document.body;
+  for (let i = 0; i < 4; i++) {
+    const tall = Array.from(container.children).filter(
+      (c): c is HTMLElement => c instanceof HTMLElement && c.getBoundingClientRect().height > 150,
+    );
+    if (tall.length === 1) container = tall[0]!;
+    else break;
+  }
+  const sections = Array.from(container.children).filter(
+    (c): c is HTMLElement => c instanceof HTMLElement && c.getBoundingClientRect().height > 150,
+  );
+  const textLeft = (sec: HTMLElement) => {
+    let left = Infinity;
+    for (const el of Array.from(sec.querySelectorAll<HTMLElement>("h1,h2,h3,h4,p,li,td,dt,dd,blockquote,figcaption"))) {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.height > 0 && (el.textContent ?? "").trim()) left = Math.min(left, r.left);
+    }
+    return left;
+  };
+  const mostShared = (values: number[], tolerance: number) =>
+    Math.max(0, ...values.map((v) => values.filter((w) => Math.abs(w - v) <= tolerance).length));
+  let uniformSections = false;
+  if (sections.length >= 4) {
+    const lefts = sections.map(textLeft).filter((l) => Number.isFinite(l));
+    const pads = sections.map((sec) => {
+      const st = getComputedStyle(sec);
+      return parseFloat(st.paddingTop) + parseFloat(st.paddingBottom);
+    });
+    const need = Math.ceil(sections.length * 0.8);
+    uniformSections = lefts.length >= 4 && mostShared(lefts, 8) >= need && mostShared(pads, 16) >= need;
+  }
+
   const top = <K>(m: Map<K, number>, n: number) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
   const fontTotal = [...fonts.values()].reduce((a, b) => a + b, 0) || 1;
   const colorTotal = [...colors.values()].reduce((a, b) => a + b, 0) || 1;
@@ -99,6 +216,7 @@ export function fingerprintInPage(): StyleFingerprint {
       weight: w / colorTotal,
     })),
     patterns: { centeredHero, gradientBackground, cardRow },
+    layout: { composition, sections: sections.length, uniformSections },
   };
 }
 

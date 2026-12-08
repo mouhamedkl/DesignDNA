@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Between Stations — ghost stories from a radio nobody owns</title>
+<meta name="description" content="An independent fiction podcast. Each episode is a ghost story told as a found late-night radio broadcast. Listen in the browser, meet the voices, order a cassette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --safelight:#a9291a; --ink:#1b0a08; --ink-raised:#2b110d;
+  --bone:#fff0e0; --rose-dust:#f7cdbd; --filament:#ffbe55;
+  --font-display:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --font-body:"Newsreader",Georgia,serif;
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;
+  --step-0:1.125rem;--step-1:1.5rem;--step-2:2rem;--step-3:2.667rem;--step-4:3.55rem;
+  --ease:cubic-bezier(.3,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--safelight);color:var(--bone);font-family:var(--font-body);font-size:var(--step-0);line-height:1.6;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--filament);outline-offset:3px}
+.mono{font-family:var(--font-display)}
+.label{font-family:var(--font-display);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--rose-dust)}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.skip{position:absolute;left:-999px;background:var(--filament);color:var(--ink);padding:8px 16px;font-family:var(--font-display)}
+.skip:focus{left:8px;top:8px;z-index:99}
+
+/* Dial navigation */
+.dial{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:2px solid var(--filament)}
+.dial .wrap{display:flex;align-items:stretch;gap:var(--s3);height:64px}
+.dial-name{font:800 .8rem/1 var(--font-display);letter-spacing:.1em;text-transform:uppercase;align-self:center;white-space:nowrap;text-decoration:none}
+.scale{position:relative;flex:1;display:flex;justify-content:space-between;align-items:flex-end;
+  background:repeating-linear-gradient(90deg,var(--rose-dust) 0 1px,transparent 1px 12px) bottom/100% 8px no-repeat;padding-bottom:8px}
+.scale a{font:500 .75rem/1 var(--font-display);text-decoration:none;color:var(--rose-dust);padding:8px 4px;margin-bottom:8px;position:relative;letter-spacing:.06em}
+.scale a small{display:block;font-size:.75rem;opacity:.85;margin-bottom:2px}
+.scale a:hover,.scale a[aria-current="true"]{color:var(--filament)}
+.needle{position:absolute;bottom:0;height:18px;width:2px;background:var(--filament);box-shadow:0 0 12px 2px rgba(255,190,85,.6);left:0;transition:transform .6s var(--ease);pointer-events:none}
+
+/* Hero */
+.hero{padding:var(--s5) 0 var(--s5);position:relative}
+.hero .meta{display:flex;justify-content:space-between;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s4)}
+.hero h1{font:800 clamp(2.6rem,9.2vw,7.6rem)/.92 var(--font-display);letter-spacing:-.045em;text-transform:uppercase;margin-left:-.04em}
+.hero h1 span{display:block;position:relative}
+.hero h1 span:nth-child(2){padding-left:12%;color:var(--filament)}
+.hero h1 span:nth-child(3){padding-left:3%}
+.hero h1.lock span{animation:jit .9s steps(2) 1}
+.hero h1 span:nth-child(2).lock{}
+@keyframes jit{0%{transform:translateX(-14px);clip-path:inset(0 0 55% 0)}30%{transform:translateX(18px);clip-path:inset(40% 0 0 0)}60%{transform:translateX(-6px)}100%{transform:none;clip-path:none}}
+.hero-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3);margin-top:var(--s5);align-items:end}
+.hero-grid p{grid-column:1/span 6;font-size:var(--step-1);line-height:1.4;max-width:30ch}
+.hero-grid .cta{grid-column:9/span 4;justify-self:end;text-align:right}
+.btn{display:inline-block;font:800 .9rem/1 var(--font-display);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;background:var(--ink);color:var(--bone);border:2px solid var(--ink);padding:18px 24px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--filament);color:var(--ink);border-color:var(--filament)}
+.hint{display:block;margin-top:var(--s1)}
+
+/* Sections */
+section{padding:var(--s6) 0}
+.sec-head{display:grid;grid-template-columns:150px 1fr;gap:var(--s3);margin-bottom:var(--s5);align-items:baseline}
+.sec-head h2{font:800 var(--step-3)/1 var(--font-display);letter-spacing:-.03em;text-transform:uppercase}
+.sec-head .label{padding-top:12px}
+
+/* Log */
+.log{display:grid;gap:var(--s2)}
+.tx{display:grid;grid-template-columns:150px 1fr auto;gap:var(--s3);align-items:center;background:var(--ink);padding:var(--s3);border-left:6px solid var(--ink);text-align:left;color:var(--bone);width:100%;font:inherit;cursor:pointer;border-top:0;border-right:0;border-bottom:0;transition:transform .3s var(--ease),border-color .2s}
+.tx:nth-child(2){margin-left:5%;width:95%}
+.tx:nth-child(3){margin-left:2%;width:98%;padding-block:var(--s2)}
+.tx:nth-child(4){margin-left:8%;width:92%}
+.tx:hover,.tx[aria-pressed="true"]{transform:translateX(8px);border-left-color:var(--filament)}
+.tx .freq{font:800 var(--step-1)/1 var(--font-display);color:var(--filament)}
+.tx .freq small{display:block;font:400 .75rem var(--font-display);color:var(--rose-dust);letter-spacing:.06em;margin-top:6px}
+.tx h3{font:800 var(--step-2)/1.05 var(--font-display);letter-spacing:-.03em;margin-bottom:6px}
+.tx p{color:var(--rose-dust);max-width:56ch}
+.tx .run{font:500 .8rem var(--font-display);text-align:right;color:var(--rose-dust);white-space:nowrap}
+.tx .run b{display:block;color:var(--bone);font-size:1rem}
+.bars{display:inline-flex;gap:3px;align-items:flex-end;height:14px;margin-top:6px;visibility:hidden}
+.tx[aria-pressed="true"] .bars{visibility:visible}
+.bars i{width:3px;background:var(--filament);height:100%;animation:eq 1s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.2s);transform-origin:bottom}
+@keyframes eq{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.paused .bars i{animation-play-state:paused}
+
+/* Player */
+.player{margin-top:var(--s4);background:var(--ink);border:2px solid var(--filament);padding:var(--s3);display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:center;position:relative}
+.play{width:76px;height:76px;border-radius:50%;border:2px solid var(--filament);background:transparent;color:var(--filament);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.play:hover{background:var(--filament);color:var(--ink)}
+.play svg{width:28px;height:28px;fill:currentColor}
+.now .label{display:block;margin-bottom:6px}
+.now strong{font:800 var(--step-1)/1.1 var(--font-display);display:block;margin-bottom:var(--s2)}
+.meter{display:grid;grid-template-columns:repeat(48,1fr);gap:3px;height:20px}
+.meter i{background:var(--ink-raised);border-bottom:2px solid #4a2018}
+.meter i.on{background:var(--filament);border-color:var(--filament)}
+.time{font:500 1rem var(--font-display);color:var(--bone);text-align:right}
+.player .note{grid-column:1/-1;border-top:1px solid var(--ink-raised);padding-top:var(--s2)}
+.scrub{position:absolute;inset:auto 0 0 0;height:100%;opacity:0}
+
+/* Cast */
+.cast{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s2) var(--s3)}
+.cast article{border-top:2px solid var(--ink);padding-top:var(--s2)}
+.cast .lead{grid-column:1/span 7}
+.cast .lead h3{font:800 var(--step-4)/.95 var(--font-display);letter-spacing:-.04em;text-transform:uppercase;margin:var(--s1) 0}
+.cast .lead p{font-size:var(--step-1);line-height:1.35;max-width:34ch}
+.cast .b{grid-column:9/span 4}
+.cast .c{grid-column:2/span 4}
+.cast .d{grid-column:7/span 3}
+.cast .e{grid-column:10/span 3}
+.cast h3{font:800 var(--step-1)/1.1 var(--font-display);letter-spacing:-.02em}
+.cast p{color:var(--rose-dust)}
+.cast .lead p{color:var(--bone)}
+.cast .role{display:block;margin-top:2px}
+
+/* Tapes */
+.tapes{background:var(--ink);padding-block:var(--s6)}
+.tapes-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5);align-items:start}
+.jcard{background:var(--bone);color:var(--ink);padding:var(--s4) var(--s3) var(--s3);position:relative;border:2px solid var(--bone);min-height:380px;display:flex;flex-direction:column;justify-content:space-between}
+.jcard::before{content:"SIDE A";position:absolute;top:var(--s2);left:var(--s3);font:800 .7rem var(--font-display);letter-spacing:.2em}
+.jcard::after{content:"SBS-01";position:absolute;top:var(--s2);right:var(--s3);font:800 .7rem var(--font-display);letter-spacing:.2em}
+.jcard h3{font:800 clamp(2rem,4.2vw,3.2rem)/.95 var(--font-display);letter-spacing:-.04em;text-transform:uppercase}
+.jcard ol{font:400 .85rem/1.9 var(--font-display);padding-left:1.6em;border-top:2px solid var(--ink);margin-top:var(--s3);padding-top:var(--s2)}
+.jcard .ed{font:800 var(--step-1) var(--font-display);color:var(--safelight)}
+.jcard .ed s{opacity:.55}
+.order h2{font:800 var(--step-3)/1 var(--font-display);text-transform:uppercase;letter-spacing:-.03em;margin-bottom:var(--s3)}
+.order p{color:var(--rose-dust);max-width:44ch;margin-bottom:var(--s3)}
+.slip{border:2px solid var(--filament);padding:var(--s3);display:grid;gap:var(--s3)}
+.slip label{font:500 .75rem var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--rose-dust);display:block;margin-bottom:6px}
+.slip input,.slip select{width:100%;background:var(--ink-raised);color:var(--bone);border:0;border-bottom:2px solid var(--rose-dust);padding:12px;font:500 1rem var(--font-display);border-radius:0}
+.slip input:focus-visible,.slip select:focus-visible{outline:2px solid var(--filament);outline-offset:2px;border-bottom-color:var(--filament)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.total{display:flex;justify-content:space-between;align-items:baseline;font:800 var(--step-2) var(--font-display);border-top:1px dashed var(--rose-dust);padding-top:var(--s2)}
+.slip .btn{background:var(--safelight);border-color:var(--safelight);width:100%}
+.slip .btn:hover{background:var(--filament);border-color:var(--filament);color:var(--ink)}
+.msg{font:500 .9rem var(--font-display);min-height:1.4em;color:var(--filament)}
+
+footer{padding:var(--s5) 0 var(--s4);font:400 .8rem/1.8 var(--font-display)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+footer .signoff{font:800 var(--step-1) var(--font-display);text-transform:uppercase;letter-spacing:-.02em}
+
+@media (max-width:820px){
+  .dial .wrap{height:56px;gap:var(--s2)}
+  .dial-name{display:none}
+  .scale a small{display:none}
+  .hero{padding:var(--s4) 0 var(--s5)}
+  .hero h1 span:nth-child(2){padding-left:6%}
+  .hero-grid{display:block}
+  .hero-grid .cta{text-align:left;margin-top:var(--s3)}
+  section{padding:var(--s5) 0}
+  .sec-head{grid-template-columns:1fr;gap:var(--s1);margin-bottom:var(--s4)}
+  .sec-head h2{font-size:var(--step-2)}
+  .tx,.tx:nth-child(n){grid-template-columns:1fr;gap:var(--s1);margin-left:0;width:100%;padding:var(--s2)}
+  .tx .run{text-align:left}
+  .tx .run b{display:inline;margin-right:8px}
+  .tx h3{font-size:var(--step-1)}
+  .player{grid-template-columns:auto 1fr;padding:var(--s2)}
+  .play{width:60px;height:60px}
+  .time{grid-column:1/-1;text-align:left}
+  .meter{grid-template-columns:repeat(32,1fr)}
+  .meter i:nth-child(n+33){display:none}
+  .cast{display:block}
+  .cast article{margin-bottom:var(--s3)}
+  .cast .lead h3{font-size:var(--step-3)}
+  .tapes-grid{grid-template-columns:1fr;gap:var(--s4)}
+  .order h2{font-size:var(--step-2)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="dial">
+  <div class="wrap">
+    <a class="dial-name" href="#top">Static Between Stations</a>
+    <nav class="scale" aria-label="Sections" id="scale">
+      <a href="#top" aria-current="true"><small>88.1</small>Tune in</a>
+      <a href="#episodes"><small>91.7</small>Episodes</a>
+      <a href="#voices"><small>99.3</small>Voices</a>
+      <a href="#tapes"><small>107.9</small>Tapes</a>
+      <span class="needle" id="needle" aria-hidden="true"></span>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="meta label"><span>Transmitting after midnight</span><span>Four broadcasts recovered</span><span>No station of origin</span></div>
+    <h1 id="title"><span>Static</span><span>Between</span><span>Stations</span></h1>
+    <div class="hero-grid">
+      <p>Ghost stories, found on a dial that was never tuned to anything. Slow, quiet, and a little too close to the microphone.</p>
+      <div class="cta">
+        <a class="btn" href="#episodes" id="tune">Tune in to Episode 01</a>
+        <span class="label hint">Headphones recommended</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="episodes" aria-labelledby="ep-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Log / 4 entries</span><h2 id="ep-h">Recovered transmissions</h2></div>
+    <div class="log" id="log">
+      <button class="tx" type="button" aria-pressed="false" data-i="0">
+        <span class="freq">91.7<small>MAR 14 · 02:11</small></span>
+        <span><h3>The Lighthouse Keeper Calls In</h3><p>A night host takes a call from a man reading weather for a coast that has no sea. He knows her name before she gives it.</p></span>
+        <span class="run"><b>38:20</b>signal: faint<br><span class="bars" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span></span>
+      </button>
+      <button class="tx" type="button" aria-pressed="false" data-i="1">
+        <span class="freq">94.2<small>APR 02 · 03:40</small></span>
+        <span><h3>Room 9, Dial Tone</h3><p>The motel's switchboard still rings through to the empty room. Someone keeps answering.</p></span>
+        <span class="run"><b>44:05</b>signal: clear, then not<br><span class="bars" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span></span>
+      </button>
+      <button class="tx" type="button" aria-pressed="false" data-i="2">
+        <span class="freq">96.8<small>MAY 19 · 01:03</small></span>
+        <span><h3>The Long Way Home</h3><p>A trucker's CB log. Every mile marker is one he already passed.</p></span>
+        <span class="run"><b>29:48</b>signal: drifting<br><span class="bars" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span></span>
+      </button>
+      <button class="tx" type="button" aria-pressed="false" data-i="3">
+        <span class="freq">99.3<small>JUN 30 · 04:55</small></span>
+        <span><h3>What the Nightlight Hums</h3><p>A baby monitor picks up a lullaby in a house with no baby. It is in the key of the mother's voice.</p></span>
+        <span class="run"><b>51:12</b>signal: close<br><span class="bars" aria-hidden="true"><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></span></span>
+      </button>
+    </div>
+
+    <div class="player" id="player" role="group" aria-label="Receiver">
+      <button class="play" id="play" type="button" aria-label="Play"><svg viewBox="0 0 24 24" id="ico"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <div class="now"><span class="label">Receiving</span><strong id="now">Select a transmission</strong>
+        <div class="meter" id="meter" aria-hidden="true"></div></div>
+      <div class="time" id="time" role="timer" aria-live="off">00:00 / 00:00</div>
+      <p class="note label" id="pnote">Preview plays a synthesised carrier. Drop full episodes at audio/ep1.mp3 to ep4.mp3 and they play here.</p>
+    </div>
+  </div>
+</section>
+
+<section id="voices" aria-labelledby="v-h">
+  <div class="wrap">
+    <div class="sec-head"><span class="label">Credits / 5 voices</span><h2 id="v-h">The people on the line</h2></div>
+    <div class="cast">
+      <article class="lead"><span class="label">The Host · all episodes</span><h3>Marguerite Oyelaran</h3><p>The night voice. Reads the dedications, the weather, and, eventually, things she did not write.</p></article>
+      <article class="b"><h3>Tobias Hale</h3><span class="label role">The Keeper · Ep 01</span><p>Gravel and salt air, recorded in a stairwell.</p></article>
+      <article class="c"><h3>Inés Valcourt</h3><span class="label role">The Caller · Ep 02, 04</span><p>Speaks softly enough that you lean in.</p></article>
+      <article class="d"><h3>Dunmore Pike</h3><span class="label role">The Trucker · Ep 03</span><p>Thirty years behind a real wheel.</p></article>
+      <article class="e"><h3>June Ashworth</h3><span class="label role">Sound and signal</span><p>Built every hiss from tape she found.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="tapes" id="tapes" aria-labelledby="t-h">
+  <div class="wrap tapes-grid">
+    <div class="jcard">
+      <h3 id="t-h">Season One<br>on C-60</h3>
+      <div>
+        <p class="ed">No. <span id="left">96</span> <s>/ 120</s></p>
+        <ol><li>The Lighthouse Keeper Calls In</li><li>Room 9, Dial Tone</li><li>The Long Way Home</li><li>What the Nightlight Hums</li></ol>
+      </div>
+    </div>
+    <div class="order">
+      <h2>One run of 120. Then it is gone.</h2>
+      <p>Hand-dubbed, hiss left in. Each tape ships in a clear case with a numbered J-card and a download code for the full season.</p>
+      <form class="slip" id="slip" novalidate>
+        <div class="row2">
+          <div><label for="qty">Tapes</label><select id="qty"><option>1</option><option>2</option><option>3</option></select></div>
+          <div><label for="ship">Ship to</label><select id="ship"><option value="6">Domestic</option><option value="14">International</option></select></div>
+        </div>
+        <div><label for="email">Email for receipt</label><input id="email" type="email" autocomplete="email" placeholder="you@somewhere.late" required></div>
+        <div class="total"><span>Total</span><span id="total">$24</span></div>
+        <button class="btn" type="submit">Reserve my tape</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="signoff">If it stops, do not touch the dial.</p>
+    <p>Static Between Stations is an independent fiction. Any resemblance to a real broadcast is the broadcast's fault.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  /* Dial needle */
+  var links=[].slice.call(document.querySelectorAll('#scale a')),needle=$('#needle'),scale=$('#scale');
+  function place(a){var s=scale.getBoundingClientRect(),r=a.getBoundingClientRect();needle.style.transform='translateX('+(r.left-s.left+r.width/2)+'px)';links.forEach(function(l){l.removeAttribute('aria-current')});a.setAttribute('aria-current','true')}
+  var targets=links.map(function(l){return document.querySelector(l.getAttribute('href'))});
+  function onScroll(){var y=window.scrollY+window.innerHeight*.4,i=0;targets.forEach(function(t,k){if(t.offsetTop<=y)i=k});place(links[i])}
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+  document.fonts&&document.fonts.ready.then(onScroll);onScroll();
+  /* Hero lock-in */
+  var h=$('#title');requestAnimationFrame(function(){h.classList.add('lock')});
+
+  /* Player */
+  var eps=[{t:'The Lighthouse Keeper Calls In',d:2300,f:174},{t:'Room 9, Dial Tone',d:2645,f:233},{t:'The Long Way Home',d:1788,f:147},{t:'What the Nightlight Hums',d:3072,f:196}];
+  var meter=$('#meter'),bars=[],i;
+  for(i=0;i<48;i++){var b=document.createElement('i');meter.appendChild(b);bars.push(b)}
+  var cur=-1,playing=false,pos=0,tick=null,ctx=null,nodes=null,audio=null,usingFile=false;
+  var play=$('#play'),ico=$('#ico'),tx=[].slice.call(document.querySelectorAll('.tx'));
+  function fmt(s){s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+  function draw(){var d=cur<0?0:eps[cur].d,n=d?Math.round(pos/d*48):0;bars.forEach(function(x,k){x.className=k<n?'on':''});$('#time').textContent=fmt(pos)+' / '+fmt(d)}
+  function synth(on){
+    if(on){
+      ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      var len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),dt=buf.getChannelData(0);
+      for(var k=0;k<len;k++)dt[k]=Math.random()*2-1;
+      var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+      var bp=ctx.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.6;
+      var ng=ctx.createGain();ng.gain.value=.05;
+      var o=ctx.createOscillator();o.type='sine';o.frequency.value=eps[cur].f;
+      var og=ctx.createGain();og.gain.value=.06;
+      var lfo=ctx.createOscillator();lfo.frequency.value=.15;var lg=ctx.createGain();lg.gain.value=.05;lfo.connect(lg);lg.connect(og.gain);
+      src.connect(bp);bp.connect(ng);ng.connect(ctx.destination);o.connect(og);og.connect(ctx.destination);
+      src.start();o.start();lfo.start();nodes=[src,o,lfo];
+    }else if(nodes){nodes.forEach(function(n){try{n.stop()}catch(e){}});nodes=null}
+  }
+  function stop(){playing=false;clearInterval(tick);synth(false);if(audio)audio.pause();ico.innerHTML='<path d="M7 4l13 8-13 8z"/>';play.setAttribute('aria-label','Play');$('#log').classList.add('paused')}
+  function start(){
+    if(cur<0)select(0,false);
+    playing=true;ico.innerHTML='<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';play.setAttribute('aria-label','Pause');$('#log').classList.remove('paused');
+    audio=audio||new Audio();
+    var src='audio/ep'+(cur+1)+'.mp3';
+    function fallback(){usingFile=false;if(playing){synth(true);clearInterval(tick);tick=setInterval(step,1000)}}
+    if(!audio.src||audio.getAttribute('data-ep')!=cur){audio.setAttribute('data-ep',cur);audio.src=src}
+    audio.onerror=fallback;
+    var p=audio.play();
+    if(p&&p.then)p.then(function(){usingFile=true;clearInterval(tick);tick=setInterval(function(){pos=audio.currentTime;eps[cur].d=audio.duration||eps[cur].d;draw();if(audio.ended)stop()},500)}).catch(function(){fallback()});
+  }
+  function step(){pos+=1;if(pos>=eps[cur].d){pos=0;stop()}draw()}
+  function select(n,go){
+    if(n!==cur){stop();pos=0}cur=n;
+    tx.forEach(function(b,k){b.setAttribute('aria-pressed',k===n?'true':'false')});
+    $('#now').textContent='Ep 0'+(n+1)+' — '+eps[n].t;draw();
+    if(go!==false)start();
+  }
+  tx.forEach(function(b){b.addEventListener('click',function(){var n=+b.dataset.i;if(n===cur&&playing)stop();else select(n)})});
+  play.addEventListener('click',function(){playing?stop():start()});
+  $('#tune').addEventListener('click',function(){setTimeout(function(){select(0,false)},400)});
+  $('#log').classList.add('paused');draw();
+
+  /* Order slip */
+  var qty=$('#qty'),ship=$('#ship');
+  function total(){$('#total').textContent='$'+(qty.value*18+ +ship.value)}
+  qty.onchange=ship.onchange=total;total();
+  $('#slip').addEventListener('submit',function(e){e.preventDefault();var em=$('#email'),m=$('#msg');
+    if(!/^\S+@\S+\.\S+$/.test(em.value)){m.textContent='We need a valid address to send the receipt.';em.focus();return}
+    var left=$('#left');left.textContent=Math.max(0,+left.textContent-qty.value);
+    m.textContent='Reserved. A receipt is on its way to '+em.value+'. Tape numbers are assigned at dubbing.'})
+})();
+</script>
+</body>
+</html>

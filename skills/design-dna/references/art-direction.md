@@ -56,8 +56,10 @@ The seed also picks these for the first direction.
 These are not banned, but each needs a reason specific to the product:
 
 - Centered hero with headline, subtext, two buttons and a screenshot.
+- Headline and buttons on the left, a panel or product mockup on the right.
 - Three or four feature cards in a row with icons.
 - Purple or blue gradients, glassmorphism, glowing blobs.
 - Inter or a system font for everything.
 - Logo cloud, then testimonials carousel, then pricing table, then FAQ.
-- Every section the same width with the same padding.
+- Every section the same width with the same padding (see "Page rhythm" in
+  [layout.md](layout.md)).
