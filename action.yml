@@ -95,7 +95,8 @@ runs:
         WIDTHS: ${{ inputs.widths }}
       run: |
         set -uo pipefail
-        $DESIGNDNA inspect $URLS --dna "$DNA" --width "$WIDTHS" --out designdna-report
+        # inspect exits 1 when it finds errors; the last step decides whether that fails the job.
+        $DESIGNDNA inspect $URLS --dna "$DNA" --width "$WIDTHS" --out designdna-report || echo "inspect exited with $?"
         node -e '
           const r = require(process.cwd() + "/designdna-report/report.json");
           const fs = require("fs");
