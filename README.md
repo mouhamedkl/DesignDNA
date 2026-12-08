@@ -147,7 +147,7 @@ npm i -D playwright && npx playwright install chromium
 npx @medkl/designdna inspect http://localhost:3000 http://localhost:3000/pricing --dna design-dna.md
 ```
 
-Opens each page in Chromium at 375px and 1280px, saves full-page screenshots and writes a report to `designdna-report/`:
+Opens each page in Chromium at 375px and 1280px (or `--viewports mobile,tablet,laptop,desktop,wide`, or `all`), saves full-page screenshots and writes a report to `designdna-report/`:
 
 | Check | Severity |
 |---|---|
@@ -158,6 +158,14 @@ Opens each page in Chromium at 375px and 1280px, saves full-page screenshots and
 | Colors outside the DNA palette | warning |
 | Text smaller than 12px | warning |
 | Headings, body text, buttons or backgrounds differ between pages | warning |
+| Hierarchy: no H1 or several, H1 below the first screen, heading levels out of size order, H1 under 1.5× the body size | warning |
+| Hierarchy: another text is bigger than the H1, or two texts of the same size compete in the first screen | warning |
+| Hierarchy: no button in the first screen, or four or more filled buttons competing there | warning |
+| Composition: text drawn over other text, text cut off without an ellipsis, content hidden past the right edge | warning |
+| Composition: four or more bands in a row with the same structure and height | warning |
+| Tap targets under 24×24px at mobile widths (WCAG 2.5.8, with its spacing exception) | warning |
+
+Each viewport in the report also gets a table of measurements: the focal point, H1/body scale, heading sizes, main action, first-screen coverage, where the visual weight sits, alignment lines, and page length in screens.
 
 The report ends with a checklist of the DNA's signature moves and avoid list to review against the screenshots.
 

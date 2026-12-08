@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
 import { renderComponentGuide } from "./components.js";
-import { inspectPage, inspectSite, pageName } from "./inspect.js";
+import { inspectPage, inspectSite, isViewportPreset, pageName, viewportPresets } from "./inspect.js";
 import { computeSeed, hueName } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
 import { isDirectory, runBench } from "./bench.js";
@@ -39,6 +39,8 @@ Options:
                   inspect, bench: report folder (default: designdna-report, bench-report)
   --dna <file>    inspect: Design DNA file (default: design-dna.md)
   --width <px>    inspect: viewport width (repeatable, default: 375 and 1280)
+  --viewports <l> inspect: named viewports, comma-separated: mobile (375), tablet (768),
+                  laptop (1280), desktop (1440), wide (1920), or all
   -h, --help    Show this help
   -v, --version Show the version
 `;
@@ -64,6 +66,7 @@ export async function run(
       out: { type: "string", short: "o" },
       dna: { type: "string", default: "design-dna.md" },
       width: { type: "string", multiple: true },
+      viewports: { type: "string", multiple: true },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
     },
@@ -121,7 +124,16 @@ export async function run(
     return 0;
   }
   if (command === "inspect") {
-    return runInspect(files, values.dna, values.width, values.out, values.strict, out, err);
+    const names = (values.viewports ?? []).flatMap((v) => v.split(",")).map((v) => v.trim().toLowerCase()).filter(Boolean);
+    const expanded = names.flatMap((n) => (n === "all" ? Object.keys(viewportPresets) : [n]));
+    const unknown = expanded.filter((n) => !isViewportPreset(n));
+    if (unknown.length) {
+      err.write(`Unknown viewport "${unknown[0]}". Use ${Object.keys(viewportPresets).join(", ")} or all\n`);
+      return 1;
+    }
+    const presetWidths = expanded.filter(isViewportPreset).map((n) => String(viewportPresets[n].width));
+    const widthFlags = [...(values.width ?? []), ...presetWidths];
+    return runInspect(files, values.dna, widthFlags.length ? widthFlags : undefined, values.out, values.strict, out, err);
   }
   if (command === "components") {
     if (files.length > 1) {
@@ -200,7 +212,7 @@ async function runInspect(
     err.write("inspect takes one or more URLs, for example: designdna inspect http://localhost:3000 http://localhost:3000/pricing\n");
     return 1;
   }
-  const widths = (widthFlags ?? []).flatMap((w) => w.split(",")).map(Number);
+  const widths = [...new Set((widthFlags ?? []).flatMap((w) => w.split(",")).map(Number))].sort((a, b) => a - b);
   if (widths.some((w) => !Number.isInteger(w) || w < 200 || w > 4000)) {
     err.write("--width must be a whole number of pixels between 200 and 4000\n");
     return 1;

@@ -148,13 +148,13 @@ export const tools: Tool[] = [
     name: "designdna_inspect",
     title: "Inspect rendered pages",
     description:
-      "Open running pages in Chromium (needs Playwright), check fonts, palette, contrast, overflow and text size against design-dna.md, compare pages with each other, and return the findings with screenshots so you can judge the art direction yourself.",
+      "Open running pages in Chromium (needs Playwright), check fonts, palette, contrast, overflow, text size, visual hierarchy, composition and tap targets against design-dna.md, compare pages with each other, and return the findings with screenshots so you can judge the art direction yourself.",
     inputSchema: {
       type: "object",
       properties: {
         urls: { type: "array", items: { type: "string" }, minItems: 1, description: "Page URLs, e.g. http://localhost:3000" },
         path: pathProp,
-        widths: { type: "array", items: { type: "integer", minimum: 200, maximum: 4000 }, description: "Default: [375, 1280]" },
+        widths: { type: "array", items: { type: "integer", minimum: 200, maximum: 4000 }, description: "Default: [375, 1280]. Tablet: 768, desktop: 1440, wide: 1920" },
         screenshots: { type: "boolean", description: "Return screenshots of the widest viewport (default: true, first 4 pages)" },
       },
       required: ["urls"],
@@ -179,6 +179,13 @@ export const tools: Tool[] = [
         for (const v of p.viewports) {
           lines.push(`${v.width}px: ${v.findings.length ? "" : "no issues"}`);
           for (const f of v.findings) lines.push(`- ${f.severity} ${f.rule}: ${f.message}${f.examples.length ? ` (${f.examples.slice(0, 2).join("; ")})` : ""}`);
+          const m = v.metrics;
+          if (m) {
+            const focal = m.hierarchy.focal ? `${m.hierarchy.focal.tag} ${m.hierarchy.focal.fontSize}px "${m.hierarchy.focal.text}"` : "none";
+            lines.push(
+              `  measures: focal ${focal}; H1/body ${m.hierarchy.scale ?? "n/a"}x; main action ${m.hierarchy.primaryAction ? `"${m.hierarchy.primaryAction}"` : "none"}; first-screen coverage ${Math.round(m.composition.coverage * 100)}%; weight x ${m.composition.balance.x}, y ${m.composition.balance.y}; ${m.composition.screens} screens`,
+            );
+          }
         }
       }
       if (site.pages.length > 1) {
