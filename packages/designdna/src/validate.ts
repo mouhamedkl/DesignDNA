@@ -71,6 +71,25 @@ export function validateDesignDna(source: string): ValidationResult {
     }
   }
 
+  const interactive = /button|link|input|field|select|tab|toggle|switch|checkbox|radio|menu|nav|search|slider/;
+  for (const [name, c] of Object.entries(dna.components ?? {})) {
+    if (c.fill && c.text) {
+      const ratio = contrastRatio(dna.color.palette[c.text]!.value, dna.color.palette[c.fill]!.value);
+      if (ratio < WCAG_AA_TEXT) {
+        warnings.push({
+          path: `components.${name}.text`,
+          message: `${c.text} on ${c.fill} has contrast ${ratio.toFixed(2)}:1, below ${WCAG_AA_TEXT}:1 (WCAG AA)`,
+        });
+      }
+    }
+    if (interactive.test(`${name} ${c.kind ?? ""}`) && !Object.keys(c.states ?? {}).some((s) => /focus/i.test(s))) {
+      warnings.push({
+        path: `components.${name}.states`,
+        message: `"${name}" is interactive but has no focus state`,
+      });
+    }
+  }
+
   if (!dna.direction.explored?.length) {
     warnings.push({
       path: "direction.explored",
