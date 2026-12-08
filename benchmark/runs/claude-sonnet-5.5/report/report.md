@@ -82,224 +82,224 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 
 ### design-dna / climbing-gym
 
-![design-dna climbing-gym](design-dna--climbing-gym.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Hanken Grotesk, JetBrains Mono, Big Shoulders Display
 - Generic patterns: card-row
 
 ### design-dna / horror-podcast
 
-![design-dna horror-podcast](design-dna--horror-podcast.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Newsreader, IBM Plex Mono, Young Serif
 - Generic patterns: gradient-background
 
 ### design-dna / invoice-reconcile
 
-![design-dna invoice-reconcile](design-dna--invoice-reconcile.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: IBM Plex Sans, IBM Plex Mono, Instrument Serif
 - Generic patterns: none
 
 ### design-dna / kids-coding
 
-![design-dna kids-coding](design-dna--kids-coding.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Bricolage Grotesque, DM Mono
 - Generic patterns: none
 
 ### design-dna / recycling-schedule
 
-![design-dna recycling-schedule](design-dna--recycling-schedule.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Bitter
 - Generic patterns: none
 
 ### design-dna / seed-library
 
-![design-dna seed-library](design-dna--seed-library.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Courier Prime, Fraunces
 - Generic patterns: card-row
 
 ### design-dna / tide-tables
 
-![design-dna tide-tables](design-dna--tide-tables.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Atkinson Hyperlegible Mono, Newsreader
 - Generic patterns: card-row
 
 ### design-dna / watch-atelier
 
-![design-dna watch-atelier](design-dna--watch-atelier.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Hanken Grotesk, DM Mono, Instrument Serif
 - Generic patterns: none
 
 ### design-dna-v2 / climbing-gym
 
-![design-dna-v2 climbing-gym](design-dna-v2--climbing-gym.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Barlow, Big Shoulders Display, JetBrains Mono
 - Generic patterns: none
 
 ### design-dna-v2 / horror-podcast
 
-![design-dna-v2 horror-podcast](design-dna-v2--horror-podcast.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Hanken Grotesk, Big Shoulders Display, IBM Plex Mono
 - Generic patterns: gradient-background
 
 ### design-dna-v2 / invoice-reconcile
 
-![design-dna-v2 invoice-reconcile](design-dna-v2--invoice-reconcile.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Public Sans, Barlow Condensed, IBM Plex Mono
 - Generic patterns: none
 
 ### design-dna-v2 / kids-coding
 
-![design-dna-v2 kids-coding](design-dna-v2--kids-coding.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Lexend, Bricolage Grotesque
 - Generic patterns: card-row
 
 ### design-dna-v2 / recycling-schedule
 
-![design-dna-v2 recycling-schedule](design-dna-v2--recycling-schedule.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Barlow Condensed
 - Generic patterns: centered-hero, card-row
 
 ### design-dna-v2 / seed-library
 
-![design-dna-v2 seed-library](design-dna-v2--seed-library.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Bricolage Grotesque
 - Generic patterns: card-row
 
 ### design-dna-v2 / tide-tables
 
-![design-dna-v2 tide-tables](design-dna-v2--tide-tables.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Barlow Condensed
 - Generic patterns: gradient-background
 
 ### design-dna-v2 / watch-atelier
 
-![design-dna-v2 watch-atelier](design-dna-v2--watch-atelier.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Hanken Grotesk, Archivo, IBM Plex Mono
 - Generic patterns: gradient-background
 
 ### design-dna-v3 / climbing-gym
 
-![design-dna-v3 climbing-gym](design-dna-v3--climbing-gym.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Figtree, DM Mono, Baloo 2
 - Generic patterns: none
 
 ### design-dna-v3 / horror-podcast
 
-![design-dna-v3 horror-podcast](design-dna-v3--horror-podcast.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Source Serif 4, IBM Plex Mono, Zilla Slab
 - Generic patterns: none
 
 ### design-dna-v3 / invoice-reconcile
 
-![design-dna-v3 invoice-reconcile](design-dna-v3--invoice-reconcile.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Hanken Grotesk, IBM Plex Mono, Fraunces
 - Generic patterns: none
 
 ### design-dna-v3 / kids-coding
 
-![design-dna-v3 kids-coding](design-dna-v3--kids-coding.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Bricolage Grotesque
 - Generic patterns: none
 
 ### design-dna-v3 / recycling-schedule
 
-![design-dna-v3 recycling-schedule](design-dna-v3--recycling-schedule.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Fraunces
 - Generic patterns: none
 
 ### design-dna-v3 / seed-library
 
-![design-dna-v3 seed-library](design-dna-v3--seed-library.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, IBM Plex Mono, Zilla Slab
 - Generic patterns: gradient-background, card-row
 
 ### design-dna-v3 / tide-tables
 
-![design-dna-v3 tide-tables](design-dna-v3--tide-tables.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, IBM Plex Mono, Fraunces
 - Generic patterns: none
 
 ### design-dna-v3 / watch-atelier
 
-![design-dna-v3 watch-atelier](design-dna-v3--watch-atelier.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Newsreader, Barlow Condensed
 - Generic patterns: gradient-background, card-row
 
 ### design-dna-v4 / climbing-gym
 
-![design-dna-v4 climbing-gym](design-dna-v4--climbing-gym.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Hanken Grotesk, IBM Plex Mono, Righteous
 - Generic patterns: purple-blue
 
 ### design-dna-v4 / horror-podcast
 
-![design-dna-v4 horror-podcast](design-dna-v4--horror-podcast.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Spectral, JetBrains Mono, Arvo
 - Generic patterns: none
 
 ### design-dna-v4 / invoice-reconcile
 
-![design-dna-v4 invoice-reconcile](design-dna-v4--invoice-reconcile.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Hanken Grotesk, IBM Plex Mono, Newsreader
 - Generic patterns: gradient-background
 
 ### design-dna-v4 / kids-coding
 
-![design-dna-v4 kids-coding](design-dna-v4--kids-coding.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Instrument Sans, Bricolage Grotesque, ui-monospace
 - Generic patterns: card-row
 
 ### design-dna-v4 / recycling-schedule
 
-![design-dna-v4 recycling-schedule](design-dna-v4--recycling-schedule.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Gloock
 - Generic patterns: card-row
 
 ### design-dna-v4 / seed-library
 
-![design-dna-v4 seed-library](design-dna-v4--seed-library.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Atkinson Hyperlegible, Zilla Slab
 - Generic patterns: card-row
 
 ### design-dna-v4 / tide-tables
 
-![design-dna-v4 tide-tables](design-dna-v4--tide-tables.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Public Sans, Libre Caslon Text, IBM Plex Mono
 - Generic patterns: gradient-background, card-row
 
 ### design-dna-v4 / watch-atelier
 
-![design-dna-v4 watch-atelier](design-dna-v4--watch-atelier.png)
+_Screenshot removed to keep the repository small. It is in the git history (before the "Slim" commit)._
 
 - Fonts: Newsreader, Barlow Condensed, DM Mono
 - Generic patterns: card-row
