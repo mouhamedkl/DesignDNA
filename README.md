@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="benchmark/gallery/before-after.png" alt="The same brief built by the same AI agent, without and with Design DNA" width="900" />
+  <img src="benchmark/gallery/demo.gif" alt="Eight product briefs built by the same AI agent, each shown without and then with Design DNA" width="800" />
 </p>
 
 <p align="center">
@@ -345,7 +345,7 @@ Start the agent from the project folder: tools read `design-dna.md` there. `desi
 
 ### Benchmark
 
-[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md) and the [before/after gallery](benchmark/gallery/index.html) (rebuild it with `node benchmark/gallery/build.mjs`). First results: [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md).
+[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md) and the [before/after gallery](benchmark/gallery/index.html) (rebuild it with `node benchmark/gallery/build.mjs`, and the demo video with `node benchmark/gallery/video.mjs`). To rate designs yourself, open the [blind A/B page](benchmark/eval/index.html): it shows each brief's two pages unlabelled and in random order, and lets you download your votes (`node benchmark/eval/tally.mjs votes/*.json` sums them). First results: [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md).
 
 ### Develop
 
@@ -395,7 +395,7 @@ pnpm test
 
 - [x] Create a reproducible benchmark.
 - [x] Compare AI-generated interfaces with and without Design DNA.
-- [ ] Introduce human design evaluation.
+- [x] Introduce human design evaluation.
 - [x] Publish examples and design directions.
 - [x] Welcome community contributions.
 

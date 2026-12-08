@@ -16,21 +16,73 @@ export const typeCategories = [
   "Rounded, humanist or expressive display face",
 ] as const;
 
+/**
+ * Display faces per type category, in the same order as references/type-catalog.md.
+ * Deliberately leaves out the faces agents already reach for (Inter, Fraunces, Playfair Display,
+ * Space Grotesk...). The seed shows three of them, so two products rarely get the same three.
+ */
+export const typeCatalog: Record<(typeof typeCategories)[number], readonly string[]> = {
+  Serif: [
+    "Newsreader", "Literata", "Source Serif 4", "Spectral", "Cormorant Garamond", "EB Garamond",
+    "Libre Caslon Text", "Crimson Pro", "Young Serif", "Gloock", "Bodoni Moda", "Instrument Serif",
+  ],
+  "Grotesk or neo-grotesk sans": [
+    "Archivo", "Schibsted Grotesk", "Hanken Grotesk", "Public Sans", "Familjen Grotesk", "Bricolage Grotesque",
+    "Work Sans", "Instrument Sans", "Onest", "Golos Text", "Funnel Display", "Host Grotesk",
+  ],
+  "Condensed or compressed display sans": [
+    "Oswald", "Barlow Condensed", "Big Shoulders Display", "Antonio", "Bebas Neue", "Anton",
+    "Saira Condensed", "Sofia Sans Condensed", "Fjalla One", "League Gothic", "Pathway Extreme", "Archivo Narrow",
+  ],
+  "Slab serif or monospace": [
+    "Zilla Slab", "Roboto Slab", "Arvo", "Bitter", "Josefin Slab", "Aleo",
+    "IBM Plex Mono", "DM Mono", "Space Mono", "JetBrains Mono", "Martian Mono", "Red Hat Mono",
+  ],
+  "Rounded, humanist or expressive display face": [
+    "Nunito", "Baloo 2", "Fredoka", "Quicksand", "Rubik", "Lexend",
+    "Unbounded", "Syne", "Righteous", "Sora", "Shrikhand", "Gluten",
+  ],
+};
+
 export interface Seed {
   total: number;
   source: (typeof conceptSources)[number];
   ground: (typeof grounds)[number];
   type: (typeof typeCategories)[number];
+  /** Hue (0-359) the ground is built on: a pale tint, a deep shade or a saturated field of it. */
+  hue: number;
+  /** Three display face candidates from the type catalog. */
+  fonts: string[];
+}
+
+/** (S × 37) mod 360, moved 60° on when it lands in the violet band AI interfaces overuse. */
+export function seedHue(total: number): number {
+  const hue = (total * 37) % 360;
+  return hue >= 250 && hue < 290 ? hue + 60 : hue;
+}
+
+/** Plain-language name for a hue, so the agent does not have to picture 258°. */
+export function hueName(hue: number): string {
+  const names: Array<[number, string]> = [
+    [15, "red"], [40, "orange"], [65, "yellow"], [95, "yellow-green"], [150, "green"], [185, "teal"],
+    [215, "cyan-blue"], [250, "blue"], [285, "violet"], [320, "magenta"], [345, "pink"], [360, "red"],
+  ];
+  return names.find(([max]) => hue < max)?.[1] ?? "red";
 }
 
 /** The Design DNA seed: alphabet positions of the name's letters, summed (accents folded). */
 export function computeSeed(name: string): Seed {
   const letters = name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
   const total = [...letters].reduce((sum, c) => sum + c.charCodeAt(0) - 96, 0);
+  const type = typeCategories[total % 5]!;
+  const catalog = typeCatalog[type];
+  const start = Math.floor(total / 5) % catalog.length;
   return {
     total,
     source: conceptSources[total % 7]!,
     ground: grounds[total % 3]!,
-    type: typeCategories[total % 5]!,
+    type,
+    hue: seedHue(total),
+    fonts: [0, 1, 2].map((i) => catalog[(start + i * 5) % catalog.length]!),
   };
 }

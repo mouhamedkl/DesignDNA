@@ -16,7 +16,7 @@ direction:
   concept: string
   references: [string]            # optional, non-website inspiration
   seed:                           # recommended: the Step 3a seed
-    { total: int, source: string, ground: string, type: string }
+    { total: int, source: string, ground: string, hue?: int, type: string, font?: string }
   explored:                       # recommended: the directions that lost
     - { name: string, reason: string }
 typography:
