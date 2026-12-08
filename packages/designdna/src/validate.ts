@@ -97,6 +97,22 @@ export function validateDesignDna(source: string): ValidationResult {
     });
   }
 
+  // A missing study is not flagged (older files, offline work); a thin one is.
+  if (dna.research) {
+    if (dna.research.references.length < 3) {
+      warnings.push({
+        path: "research.references",
+        message: `Only ${dna.research.references.length} reference(s); compare at least 3 to see what the category shares`,
+      });
+    }
+    if (!dna.research.conventions?.length) {
+      warnings.push({
+        path: "research.conventions",
+        message: "Name the conventions the references share that this product moves away from",
+      });
+    }
+  }
+
   for (const section of recommendedSections) {
     if (!new RegExp(`^#{1,3}\\s+${section}\\b`, "im").test(body)) {
       warnings.push({

@@ -140,6 +140,14 @@ npx @medkl/designdna components design-dna.md -o design-components.md
 
 Writes guidelines for each component: purpose, look, colors with their tokens and contrast, states (hover, focus, disabled, error...) and do/avoid lists.
 
+### Study real references
+
+```bash
+npx @medkl/designdna refs https://competitor-a.com https://competitor-b.com https://outside-the-category.com
+```
+
+Opens each reference in Chromium, measures its type, colors, first-screen composition, navigation and density, and writes `designdna-refs/refs.md` with first-screen screenshots and the **conventions** most of them share: the category's default look, which your design should question. With a `design-dna.md`, it also reports which conventions the DNA follows and flags a DNA that copies one reference (same faces, colors and composition). The skill asks the agent to find the references with web search and to borrow principles, never looks.
+
 ### Check the real page
 
 ```bash

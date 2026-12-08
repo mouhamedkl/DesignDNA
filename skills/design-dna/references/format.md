@@ -19,6 +19,10 @@ direction:
     { total: int, source: string, ground: string, hue?: int, type: string, font?: string, composition?: string }
   explored:                       # recommended: the directions that lost
     - { name: string, reason: string }
+research:                         # recommended: Step 2b reference study
+  references:                     # at least 1, ideally 4 to 7
+    - { url: string, takeaway: string, outside?: boolean }   # takeaway = a principle, not a look
+  conventions: [string]           # what the references share that this product moves away from
 typography:
   display: { family, fallback?, weights?: [int], usage? }
   body:    { family, fallback?, weights?: [int], usage? }

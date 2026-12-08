@@ -1,5 +1,5 @@
 import { readFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { join, resolve } from "node:path";
 import { validateDesignDna } from "./validate.js";
@@ -9,6 +9,7 @@ import { critiqueInstructions } from "./critique.js";
 import { computeSeed, hueName } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
+import { profileReferences, renderRefsSummary } from "./refs.js";
 
 /**
  * A Model Context Protocol server over stdio (JSON-RPC 2.0, one message per line) that exposes
@@ -146,6 +147,56 @@ export const tools: Tool[] = [
     },
   },
   {
+    name: "designdna_refs",
+    title: "Study reference sites",
+    description:
+      "Measure real websites in the product's category (find them with web search first) in Chromium (needs Playwright): fonts, type scale, ground and accent colors, first-screen composition, navigation, density, corners. Returns the conventions most of them share (the category's default look to move away from) and their first-screen screenshots. With a design-dna.md present, also reports which conventions the DNA follows and whether it is too close to any one reference.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        urls: { type: "array", items: { type: "string" }, minItems: 1, description: "Reference URLs, ideally 4 to 6 from the category and 1 or 2 from outside it" },
+        path: { type: "string", description: "Path to design-dna.md to compare with (default: design-dna.md, skipped when it does not exist)" },
+        screenshots: { type: "boolean", description: "Return the desktop first screens (default: true, first 6)" },
+      },
+      required: ["urls"],
+    },
+    annotations: { readOnlyHint: false, openWorldHint: true },
+    async run(args, cwd) {
+      const urls = Array.isArray(args.urls) ? args.urls.filter((u): u is string => typeof u === "string") : [];
+      if (!urls.length) return text("urls is required", true);
+      let dna;
+      if (existsSync(resolve(cwd, str(args.path, "design-dna.md")))) {
+        const loaded = await loadDna(args, cwd);
+        if (loaded.error) return loaded.error;
+        dna = loaded.dna;
+      }
+      const outDir = join(cwd, "designdna-refs");
+      let result;
+      try {
+        result = await profileReferences({ urls, dna, outDir });
+      } catch (e) {
+        return text((e as Error).message, true);
+      }
+      const lines = [
+        renderRefsSummary(result),
+        "",
+        `Full table: ${result.report}`,
+        "",
+        "Now look at the screenshots: for each reference, name one principle worth borrowing (how it orders information, paces the page, makes the main action obvious), not its look. Record them in research.references of design-dna.md, and the conventions you will not repeat in research.conventions.",
+      ];
+      const content: Content[] = [{ type: "text", text: lines.join("\n") }];
+      if (args.screenshots !== false) {
+        for (const p of result.profiles.slice(0, 6)) {
+          const shot = p.screenshots.find((s) => s.endsWith("-1280.png"));
+          if (!shot) continue;
+          const data = await readFile(join(outDir, shot));
+          content.push({ type: "text", text: p.url }, { type: "image", data: data.toString("base64"), mimeType: "image/png" });
+        }
+      }
+      return { content };
+    },
+  },
+  {
     name: "designdna_inspect",
     title: "Inspect rendered pages",
     description:
@@ -244,7 +295,7 @@ export async function handleMessage(msg: Request, cwd = process.cwd()): Promise<
         capabilities: { tools: { listChanged: false } },
         serverInfo: { name: "designdna", title: "Design DNA", version: VERSION },
         instructions:
-          "Design DNA tools. Typical flow: designdna_detect, then write design-dna.md with the design-dna skill (designdna_seed for the first direction), designdna_validate, designdna_tokens, build, then designdna_inspect on every changed page.",
+          "Design DNA tools. Typical flow: designdna_detect, designdna_refs on real sites in the category, then write design-dna.md with the design-dna skill (designdna_seed for the first direction), designdna_validate, designdna_tokens, build, then designdna_inspect on every changed page.",
       });
     }
     case "ping":

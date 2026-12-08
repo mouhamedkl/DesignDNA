@@ -108,3 +108,22 @@ export {
 export { computeSeed, compositions, conceptSources, grounds, typeCategories, typeCatalog, hueName, seedHue, type Seed } from "./seed.js";
 export { detectProject, renderDetection, type ProjectDesign } from "./detect.js";
 export { handleMessage as handleMcpMessage, tools as mcpTools, serveStdio, supportedProtocolVersions } from "./mcp.js";
+export {
+  profileReferences,
+  summarizeReferences,
+  measureInPage,
+  traitsOf,
+  dnaTraits,
+  findConventions,
+  compareDnaWithReference,
+  groundTone,
+  accentHue,
+  renderRefsReport,
+  renderRefsSummary,
+  type PageMeasures,
+  type ReferenceProfile,
+  type Convention,
+  type DnaMatch,
+  type RefsResult,
+  type RefsOptions,
+} from "./refs.js";

@@ -67,4 +67,16 @@ describe("contrastRatio", () => {
     expect(contrastRatio("#000000", "#ffffff")).toBeCloseTo(21, 5);
     expect(contrastRatio("#fff", "#fff")).toBeCloseTo(1, 5);
   });
+
+  it("checks a reference study when one is recorded", () => {
+    const withResearch = example.replace(
+      /^typography:/m,
+      "research:\n  references:\n    - url: https://one.example\n      takeaway: Shows tomorrow's batch first.\ntypography:",
+    );
+    const result = validateDesignDna(withResearch);
+    expect(result.ok).toBe(true);
+    expect(result.warnings.map((w) => w.path)).toEqual(["research.references", "research.conventions"]);
+    const bad = validateDesignDna(example.replace(/^typography:/m, "research:\n  references:\n    - url: not a url\n      takeaway: x\ntypography:"));
+    expect(bad.errors.map((e) => e.path)).toContain("research.references.0.url");
+  });
 });
