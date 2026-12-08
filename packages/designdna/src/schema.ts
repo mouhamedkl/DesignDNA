@@ -38,6 +38,9 @@ export const colorRoleNames = [
   "accent",
 ] as const;
 
+export const frequencies = ["once", "occasional", "weekly", "daily", "all-day"] as const;
+export const expertiseLevels = ["newcomer", "mixed", "expert"] as const;
+
 export const designDnaSchema = z
   .object({
     version: z.literal(1),
@@ -49,7 +52,44 @@ export const designDnaSchema = z
         .array(nonEmpty)
         .min(2, "Give at least 2 personality traits")
         .max(5, "Keep personality to at most 5 traits"),
+      /** What kind of product this is, in plain words: "B2B accounting workspace", "single-shop store". */
+      type: nonEmpty.optional(),
+      /** How often a typical user comes back. Drives density more than the industry does. */
+      frequency: z.enum(frequencies).optional(),
+      /** How much the typical user already knows about the domain and the product. */
+      expertise: z.enum(expertiseLevels).optional(),
+      /** The 2 to 5 things users come to do, as steps. */
+      journeys: z
+        .array(
+          z.object({
+            name: z.string().regex(/^[a-z][a-z0-9-]*$/, "Journey names must be kebab-case"),
+            user: nonEmpty.optional(),
+            goal: nonEmpty,
+            steps: z.array(nonEmpty).min(2, "A journey has at least 2 steps"),
+          }),
+        )
+        .min(1)
+        .optional(),
     }),
+    /** The pages (or screens) this design covers, each with one job. */
+    pages: z
+      .array(
+        z.object({
+          name: nonEmpty,
+          goal: nonEmpty,
+          /** The one thing on this page users came for (see references/layout.md). */
+          primary: nonEmpty,
+          density: z.enum(["compact", "balanced", "airy"]),
+          /** Journeys (by name) that pass through this page. */
+          journeys: z.array(nonEmpty).optional(),
+          /** What must be visible without scrolling, most important first. */
+          show: z.array(nonEmpty).optional(),
+          /** The one main action, if any. */
+          action: nonEmpty.optional(),
+        }),
+      )
+      .min(1)
+      .optional(),
     direction: z.object({
       name: nonEmpty,
       concept: nonEmpty,
@@ -143,6 +183,18 @@ export const designDnaSchema = z
           path: ["color", "roles", role],
           message: `Color role "${role}" points to "${ref}", which is not in color.palette`,
         });
+      }
+    }
+    const journeys = new Set((dna.product.journeys ?? []).map((j) => j.name));
+    for (const [i, page] of (dna.pages ?? []).entries()) {
+      for (const [k, j] of (page.journeys ?? []).entries()) {
+        if (!journeys.has(j)) {
+          ctx.addIssue({
+            code: "custom",
+            path: ["pages", i, "journeys", k],
+            message: `Page "${page.name}" names journey "${j}", which is not in product.journeys`,
+          });
+        }
       }
     }
     for (const [name, component] of Object.entries(dna.components ?? {})) {

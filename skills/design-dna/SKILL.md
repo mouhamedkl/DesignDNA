@@ -31,15 +31,31 @@ brand color, a component library the team relies on) and which are open.
 
 ## Step 2: Understand the product
 
-Answer these, from what you found. Ask the user only about what you truly cannot infer,
-in one short message:
+A design that fits the product's *name* is not enough: an accounting firm's dashboard and
+a sneaker shop need different screens even before they need different colors. Follow
+[references/product.md](references/product.md) and answer these from what you found. Ask
+the user only about what you truly cannot infer, in one short message:
 
-1. What does the product do, in one sentence a customer would say?
-2. Who uses it, and in what situation (on a phone at night, at a desk all day, once a year)?
-3. What should they feel? Pick 2 to 5 personality traits that are specific
+1. What does the product do, in one sentence a customer would say? What **type** of product
+   is it, in plain words ("B2B accounting workspace", "single-shop online store",
+   "portfolio of a type designer")?
+2. Who uses it, in what situation, how often (`once`, `occasional`, `weekly`, `daily`,
+   `all-day`) and how expert are they (`newcomer`, `mixed`, `expert`)? Different user groups
+   may answer differently: name the one the design is for first.
+3. What are the 2 to 5 **journeys**, the things users come to do, as short steps from
+   arrival to done? Name each in kebab-case.
+4. Which **pages** (or screens) does this work cover? For each: its goal in one sentence,
+   the primary object users came for, its density, what must be visible without scrolling
+   (most important first), its one main action, and the journeys that pass through it.
+5. What should users feel? Pick 2 to 5 personality traits that are specific
    ("unhurried", "forensic", "mischievous"), not generic ("modern", "clean", "professional").
-4. What do competitors in this space usually look like? Do not answer from memory: study
+6. What do competitors in this space usually look like? Do not answer from memory: study
    them in Step 2b.
+
+Frequency and expertise decide density, not the industry: people who live in a tool all day
+want more on one screen; people who come once need it staged. The journeys and page goals
+decide what each page shows first, and they feed the layout in Step 3 (the primary object)
+and the critique in Step 7.
 
 ## Step 2b: Study real references
 
@@ -128,6 +144,9 @@ a Markdown body that must include a `## Rationale` section.
 
 Rules:
 
+- `product.type`, `frequency`, `expertise` and `journeys`, and `pages`, come from Step 2.
+  Each page's `density` follows from who uses it; if it goes against the guidance in
+  [references/product.md](references/product.md), say why in the Rationale.
 - `signatures` are concrete, buildable moves ("order summary styled as a torn receipt"),
   not adjectives.
 - `avoid` names the specific generic patterns this product will not use, starting with the
@@ -163,6 +182,8 @@ them. Treat warnings as things to fix unless you can say why they do not apply.
   through its tokens and theme instead of replacing its components.
 - Apply the signature moves on the pages where users will notice them, not everywhere.
   Consistency without repetition: sections should share a language, not a template.
+- Build each page for its entry in `pages`: its `show` list visible without scrolling, in
+  that order, its one `action` as the main action, and the density it names.
 - Build the first screen in `layout.composition`, with the primary object in its dominant
   area, then follow "Page rhythm" in [references/layout.md](references/layout.md): sections
   vary in width, alignment and density, and only repeated content repeats a structure.

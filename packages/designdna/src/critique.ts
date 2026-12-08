@@ -57,6 +57,10 @@ export function critiqueBrief(dna: DesignDna, result: InspectResult | SiteResult
     `Product: ${dna.product.name}: ${dna.product.summary}`,
     `Audience: ${dna.product.audience.join(", ")}. Personality: ${dna.product.personality.join(", ")}.`,
     `Art direction: ${dna.direction.name}: ${dna.direction.concept}`,
+    ...(dna.product.type ? [`Product type: ${dna.product.type}${dna.product.frequency ? `, used ${dna.product.frequency}` : ""}${dna.product.expertise ? ` by ${dna.product.expertise} users` : ""}.`] : []),
+    ...(dna.pages?.length
+      ? ["", "Pages and what each must do (judge hierarchy against these):", ...dna.pages.map((p) => `- ${p.name}: ${p.goal} Primary: ${p.primary}. Density: ${p.density}.${p.show?.length ? ` First screen shows: ${p.show.join(", ")}.` : ""}`)]
+      : []),
     "",
     "Signature moves that should be visible:",
     ...dna.signatures.map((s) => `- ${s}`),

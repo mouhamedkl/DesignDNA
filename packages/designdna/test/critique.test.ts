@@ -77,3 +77,15 @@ describe("visual critic", () => {
     expect(blocks.at(-1).text).toContain(dna.direction.name);
   }, 60_000);
 });
+
+describe("critique brief with product intelligence", () => {
+  it("lists page goals for the critic", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { fileURLToPath } = await import("node:url");
+    const { critiqueBrief, validateDesignDna } = await import("../src/index.js");
+    const ev = validateDesignDna(readFileSync(fileURLToPath(new URL("../../../examples/ev-charging.design-dna.md", import.meta.url)), "utf8")).dna!;
+    const brief = critiqueBrief(ev, { url: "http://x", viewports: [], errors: 0, warnings: 0 });
+    expect(brief).toContain("Product type: Live map app for EV drivers, used weekly by mixed users.");
+    expect(brief).toContain("- Map: The driver knows within five seconds");
+  });
+});

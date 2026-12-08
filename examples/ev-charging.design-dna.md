@@ -7,6 +7,33 @@ product:
     - Drivers checking from the car, often at night or in a car park
     - Fleet managers planning routes for delivery vans
   personality: [alert, precise, nocturnal, quietly confident]
+  type: Live map app for EV drivers
+  frequency: weekly
+  expertise: mixed
+  journeys:
+    - name: find-a-free-plug
+      user: Driver in the car
+      goal: Reach a free, fast charger before the battery runs low
+      steps: [See free chargers near me, Compare real speed and distance, Start navigation]
+    - name: plan-a-route
+      user: Fleet manager at a desk
+      goal: Make sure tomorrow's van routes pass reliable chargers
+      steps: [Enter the route, See chargers along it with their reliability, Save the stops]
+pages:
+  - name: Map
+    goal: The driver knows within five seconds where the nearest free, fast plug is.
+    primary: Live charger map
+    density: compact
+    journeys: [find-a-free-plug]
+    show: [Free chargers around me, Real kW and distance of the best one, Navigate button]
+    action: Navigate
+  - name: Route planner
+    goal: The fleet manager trusts every charging stop on tomorrow's routes.
+    primary: Route with its charging stops
+    density: compact
+    journeys: [plan-a-route]
+    show: [Route line, Stops with reliability, Save]
+    action: Save stops
 direction:
   name: Night Grid
   concept: >

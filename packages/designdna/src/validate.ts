@@ -97,6 +97,36 @@ export function validateDesignDna(source: string): ValidationResult {
     });
   }
 
+  // Product intelligence: who comes back how often decides how much a screen should hold.
+  const { frequency, expertise } = dna.product;
+  const heavy = (frequency === "daily" || frequency === "all-day") && expertise !== "newcomer";
+  const light = (frequency === "once" || frequency === "occasional") && expertise !== "expert";
+  for (const [i, page] of (dna.pages ?? []).entries()) {
+    if (heavy && page.density === "airy") {
+      warnings.push({
+        path: `pages.${i}.density`,
+        message: `"${page.name}" is airy, but its users come back ${frequency} and know the product: they usually need more on one screen (compact or balanced), or say why in the Rationale`,
+      });
+    }
+    if (light && page.density === "compact") {
+      warnings.push({
+        path: `pages.${i}.density`,
+        message: `"${page.name}" is compact, but its users come ${frequency} and are not experts: stage the information (balanced or airy), or say why in the Rationale`,
+      });
+    }
+  }
+  const used = new Set((dna.pages ?? []).flatMap((p) => p.journeys ?? []));
+  if (dna.pages?.some((p) => p.journeys)) {
+    for (const j of dna.product.journeys ?? []) {
+      if (!used.has(j.name)) {
+        warnings.push({ path: "product.journeys", message: `Journey "${j.name}" passes through none of the pages` });
+      }
+    }
+  }
+  if (dna.pages && !dna.product.journeys) {
+    warnings.push({ path: "product.journeys", message: "Pages are listed but no user journeys: name the 2 to 5 things users come to do" });
+  }
+
   // A missing study is not flagged (older files, offline work); a thin one is.
   if (dna.research) {
     if (dna.research.references.length < 3) {
