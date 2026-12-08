@@ -10,7 +10,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 const runDir = join(root, process.argv[2] ?? "benchmark/runs/claude-sonnet-5.5");
 const before = process.argv[3] ?? "baseline";
-const after = process.argv[4] ?? "design-dna-v3";
+const after = process.argv[4] ?? "design-dna-v4";
 
 const report = JSON.parse(readFileSync(join(runDir, "report", "report.json"), "utf8"));
 const score = (c) => report.scores.find((s) => s.condition === c);

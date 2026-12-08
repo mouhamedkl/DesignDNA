@@ -59,7 +59,9 @@ export const designDnaSchema = z
           total: z.number().int().nonnegative(),
           source: nonEmpty,
           ground: nonEmpty,
+          hue: z.number().int().min(0).max(359).optional(),
           type: nonEmpty,
+          font: z.string().optional(),
         })
         .optional(),
       explored: z

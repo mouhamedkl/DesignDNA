@@ -1,8 +1,9 @@
 # Run 1: Claude Sonnet 5.5, 2026-12-08
 
-This folder holds three Design DNA conditions against the same baseline: `design-dna` (skill v1),
-`design-dna-v2` (an experimental change that was dropped, Run 1b) and `design-dna-v3` (the
-seeded skill, Run 1c).
+This folder holds four Design DNA conditions against the same baseline: `design-dna` (skill v1),
+`design-dna-v2` (an experimental change that was dropped, Run 1b), `design-dna-v3` (the
+seeded skill, Run 1c) and `design-dna-v4` (seeded hue and type catalog, visual self-critique,
+CLI available, Run 1d).
 
 **Agent:** Claude Sonnet 5.5 as a Claude Code subagent. Each site was built by a fresh agent
 with no shared context, in an empty folder, using the prompts in
@@ -20,7 +21,8 @@ meaningful result.
 | baseline | 8 | 0.60 | 0.92 | 0.11 | 0.78 | 1.50 |
 | design-dna | 8 | 0.56 | 0.90 | 0.11 | 0.66 | **0.50** |
 | design-dna-v2 | 8 | 0.45 | 0.88 | 0.13 | 0.34 | 0.88 |
-| design-dna-v3 | 8 | **0.61** | 0.85 | 0.14 | **0.84** | **0.50** |
+| design-dna-v3 | 8 | 0.61 | 0.85 | 0.14 | 0.84 | **0.50** |
+| design-dna-v4 | 8 | **0.66** | **0.95** | **0.18** | **0.85** | 1.00 |
 
 | Condition | centered-hero | gradient-background | card-row | default-font | purple-blue |
 |---|---|---|---|---|---|
@@ -28,6 +30,7 @@ meaningful result.
 | design-dna | 0% | 13% | 38% | 0% | 0% |
 | design-dna-v2 | 13% | 38% | 38% | 0% | 0% |
 | design-dna-v3 | 0% | 25% | 25% | 0% | 0% |
+| design-dna-v4 | 0% | 25% | 63% | 0% | 13% |
 
 Full report with per-page fonts and screenshots: [report/report.md](report/report.md).
 
@@ -127,3 +130,55 @@ the number.
 
 **Next:** define "light" as white or a cool or colored pale tint and say cream needs a reason;
 run each brief at least three times; try other agents.
+
+## Run 1d: seeded hue and type catalog, visual self-critique (skill v4)
+
+Changes from v3:
+
+- The seed also gives a **ground hue**, (S × 37) mod 360. A light ground is a pale tint of it,
+  a dark ground a deep shade, a color field a strong version. This replaces "white or a pale
+  tint", which agents read as cream.
+- The seed offers **three display faces** from a 60-face catalog
+  ([type-catalog.md](../../../skills/design-dna/references/type-catalog.md)) that leaves out the
+  faces agents already reach for (Inter, Fraunces, Playfair Display, Space Grotesk...).
+- Step 7 adds a **visual critique**: the agent scores its own screenshots 1 to 5 on identity,
+  signatures, hierarchy, craft, restraint and mobile, fixes anything under 4, and stops after
+  two rounds.
+- Unlike earlier runs, the agents could run the CLI (`seed`, `validate`, `inspect`) and look at
+  the screenshots.
+
+| Brief | Seed | Hue | Direction | Display face | Ground | Self-critique |
+|---|---|---|---|---|---|---|
+| climbing-gym | 114 | 258 | Departures Board | Righteous | `#eeebf8` | 5 4 4 4 4 4 |
+| horror-podcast | 263 | 11 | Safelight Frequency | Arvo | `#8a1f14` | 5 5 4 4 5 4 |
+| invoice-reconcile | 70 | 70 | Split Hazel | Newsreader | `#14160b` | 5 4 5 4 4 4 |
+| kids-coding | 96 | 312 | The Number 8 Loop | Bricolage Grotesque | `#f6ecf6` | 4 4 5 4 4 4 |
+| recycling-schedule | 55 | 235 | Collection Ticket | Gloock | `#111a33` | 5 4 5 4 5 4 |
+| seed-library | 158 | 86 | Packet Light | Zilla Slab | `#92cd3e` | 4 4 5 4 4 4 |
+| tide-tables | 90 | 90 | Pencilled Almanac | Libre Caslon Text | `#eaeed2` | 5 5 5 4 5 4 |
+| watch-atelier | 137 | 29 | North Window, Late Afternoon | Barlow Condensed | `#d8701f` | 5 4 5 4 4 4 |
+
+All 8 agents used the seed, all 8 DNA files pass validation, and 7 of 8 final pages pass
+`inspect` with no errors (horror-podcast reports Arvo as not loaded because the sandbox could not
+reach Google Fonts).
+
+![Design DNA v4](report/sheet-design-dna-v4.png)
+*Skill v4, first screen at 1280px.*
+
+**Better:** diversity **0.66** (best so far), font diversity **0.95** (8 different display faces,
+no Fraunces), color diversity **0.18** (from 0.14). **No cream ground**: the three light grounds
+are lilac, pink and sage tints, and the others are navy, oxblood red, olive black, leaf green and
+burnt orange.
+
+**Worse:** generic patterns rose to **1.00** per page, mostly rows of equal cards (5 of 8: bin
+tickets, seed packets, event cards). One page triggers the purple-blue detector because its seed
+hue (258) gave a lilac ground. Some of these rows are the product's own objects rather than
+filler feature cards, which the detector cannot tell apart, but it is still a regression.
+
+**Self-critique is generous:** every agent scored itself 4 or 5 on every line. The scores
+explain what the agent saw, but they are not a quality measure; human ratings are needed.
+
+**Applied after this run (not yet measured):** the seed hue skips the violet band (250° to 289°
+moves on by 60°), and the restraint question now names rows of equal cards.
+
+**Next:** run each brief three times; collect blind human ratings.

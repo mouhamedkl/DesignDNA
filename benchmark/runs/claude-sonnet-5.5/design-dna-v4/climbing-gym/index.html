@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux Yard | Bouldering in the old rail depot</title>
+<meta name="description" content="Crux Yard is a bouldering gym in a converted rail depot. Day passes, memberships, live crowd level, new problems by grade and events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Hanken+Grotesk:wght@400;600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --daylight:#eeebf8; --paper:#faf9fe; --enamel:#1c1640; --enamel-soft:#2b2360;
+  --muted-ink:#544d7c;--lilac:#d3cdf3; --signal:#c2410c; --amber:#ffb71b; --go-green:#2fd27a;
+  --font-display:"Righteous",system-ui,sans-serif;
+  --font-body:"Hanken Grotesk",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --radius:4px;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:96px;
+  --t0:1.0625rem;--t1:1.33rem;--t2:1.66rem;--t3:2.08rem;--t4:2.6rem;--t5:clamp(3rem,9vw,6.4rem);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--daylight);color:var(--enamel);font:400 var(--t0)/1.6 var(--font-body);overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.board :focus-visible,.dark :focus-visible{outline-color:var(--amber)}
+.wrap{width:min(1180px,100% - 2*var(--s3));margin-inline:auto}
+.skip{position:absolute;left:-999px;background:var(--enamel);color:var(--amber);padding:var(--s2) var(--s3);z-index:50}
+.skip:focus{left:var(--s3);top:var(--s3)}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.02;letter-spacing:.005em}
+.mono{font-family:var(--font-mono);font-weight:500}
+.eyebrow{font:600 .8rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted-ink)}
+.dark .eyebrow{color:var(--lilac)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:var(--s2);font:400 1.1rem/1 var(--font-display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  background:var(--signal);color:#fff;padding:16px 24px;border:2px solid var(--enamel);border-radius:var(--radius);box-shadow:4px 4px 0 var(--enamel);
+  transition:transform .15s,box-shadow .15s;cursor:pointer;min-height:48px}
+.btn:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--enamel)}
+.btn:focus-visible{outline:3px solid var(--enamel);outline-offset:3px}
+.btn.ghost{background:transparent;color:var(--enamel);box-shadow:none}
+.btn.ghost:hover{background:var(--paper);transform:none}
+
+/* header */
+header.site{position:sticky;top:0;z-index:20;background:var(--daylight);border-bottom:2px solid var(--enamel)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 1.5rem/1 var(--font-display);letter-spacing:.02em}
+.logo .roundel{width:34px;height:34px;border-radius:50%;background:var(--enamel);color:var(--amber);display:grid;place-items:center;font-size:1rem}
+nav ul{display:flex;gap:var(--s4);list-style:none;padding:0}
+nav a{font:600 .95rem var(--font-body);text-decoration:none;padding:8px 2px;border-bottom:3px solid transparent}
+nav a:hover{border-color:var(--signal)}
+header .btn{padding:10px 16px;font-size:.95rem;min-height:44px;box-shadow:3px 3px 0 var(--enamel)}
+
+/* hero */
+.hero{position:relative;padding:var(--s6) 0 var(--s7);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;z-index:-1;left:-10%;right:-10%;top:66%;height:90px;background:var(--enamel);transform:rotate(-4deg);
+  background-image:repeating-linear-gradient(90deg,transparent 0 46px,var(--enamel-soft) 46px 52px)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--s5);align-items:center}
+.hero h1{font-size:var(--t5);margin:var(--s3) 0 var(--s4);text-transform:uppercase}
+.hero h1 span{color:var(--signal);display:block}
+.hero h1 em{font-style:normal;background:var(--daylight);padding:0 .12em;margin-left:-.12em}
+.hero p.lead{font-size:var(--t1);max-width:30ch;line-height:1.4;background:var(--daylight);display:inline-block;padding-right:var(--s2)}
+.cta{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s4);position:relative}
+.cta .btn.ghost{background:var(--daylight)}
+.hours{margin-top:var(--s4);color:var(--muted-ink);font:500 .9rem var(--font-mono)}
+
+/* board */
+.board{background:var(--enamel);color:var(--amber);border:2px solid var(--enamel);border-radius:var(--radius);box-shadow:8px 8px 0 rgba(28,22,64,.22);font-family:var(--font-mono)}
+.board-head{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:2px solid var(--enamel-soft);font:600 .8rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--lilac)}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live i{width:10px;height:10px;border-radius:50%;background:var(--go-green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.crowd{padding:var(--s4) 20px 20px}
+.flaps{display:flex;gap:6px;align-items:flex-end}
+.flap{display:inline-grid;place-items:center;background:var(--enamel-soft);color:var(--amber);border-radius:3px;position:relative;
+  font:600 1em/1 var(--font-mono);width:.82em;height:1.3em;overflow:hidden;perspective:300px}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--enamel)}
+.flap.flip{animation:flip .45s ease-out}
+@keyframes flip{0%{transform:rotateX(-90deg);opacity:.2}100%{transform:rotateX(0);opacity:1}}
+.crowd .flaps{font-size:4.2rem}
+.crowd .of{font:500 1rem var(--font-mono);color:var(--lilac);padding-bottom:10px;margin-left:var(--s2)}
+.status{margin-top:var(--s3);font:600 1.2rem var(--font-mono);letter-spacing:.1em;display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.status small{font:500 .85rem var(--font-mono);letter-spacing:0;color:var(--lilac);align-self:center}
+.segs{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;margin-top:var(--s3)}
+.segs b{height:14px;background:var(--enamel-soft);border-radius:1px}
+.segs b.on{background:var(--amber)}
+.segs b.on.cool{background:var(--go-green)}
+.hourly{display:flex;align-items:flex-end;gap:4px;height:48px;margin-top:var(--s3)}
+.hourly span{flex:1;background:var(--enamel-soft);border-radius:1px 1px 0 0;position:relative}
+.hourly span.now{background:var(--amber)}
+.hourly-lbl{display:flex;justify-content:space-between;font:500 .75rem var(--font-mono);color:var(--lilac);margin-top:6px}
+
+/* sections */
+section{padding:var(--s7) 0}
+.sec-head{display:grid;grid-template-columns:auto 1fr;gap:var(--s4);align-items:end;margin-bottom:var(--s5)}
+.sec-head h2{font-size:var(--t4);text-transform:uppercase}
+.sec-head p{color:var(--muted-ink);max-width:46ch;justify-self:end}
+.dark{background:var(--enamel);color:var(--paper)}
+.dark .sec-head p{color:var(--lilac)}
+
+/* tickets */
+.tickets{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4);align-items:start}
+.ticket{grid-column:span 4;background:var(--paper);border:2px solid var(--enamel);border-radius:var(--radius);display:flex;flex-direction:column;position:relative;
+  transition:transform .2s,box-shadow .2s;--notch:var(--daylight)}
+.ticket:nth-child(1){transform:rotate(-1.2deg)}
+.ticket:nth-child(2){transform:translateY(-16px)}
+.ticket:nth-child(3){transform:rotate(1deg)}
+.ticket:hover{transform:translateY(-4px) rotate(0);box-shadow:6px 6px 0 var(--enamel)}
+.ticket::before,.ticket::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--notch);border:2px solid var(--enamel);top:calc(100% - 118px - 11px)}
+.ticket::before{left:-13px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-13px;clip-path:inset(0 50% 0 0)}
+.ticket .main{padding:var(--s4) var(--s4) var(--s4)}
+.ticket .kind{display:flex;justify-content:space-between}
+.ticket h3{font-size:var(--t2);margin:var(--s3) 0 var(--s2);text-transform:uppercase}
+.price{font:400 3.4rem/1 var(--font-display);margin:var(--s2) 0}
+.price small{font:600 .95rem var(--font-body);color:var(--muted-ink)}
+.ticket ul{list-style:none;padding:0;display:grid;gap:6px;font-size:.98rem}
+.ticket li{padding-left:22px;position:relative}
+.ticket li::before{content:"";position:absolute;left:2px;top:.5em;width:10px;height:6px;border-left:3px solid var(--signal);border-bottom:3px solid var(--signal);transform:rotate(-45deg)}
+.ticket .stub{border-top:3px dashed var(--enamel);padding:var(--s3) var(--s4);display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:118px;background:var(--daylight)}
+.ticket .stub .mono{font-size:.8rem;color:var(--muted-ink);line-height:1.4}
+.ticket.feat{background:var(--paper);outline:4px solid var(--amber);outline-offset:3px}
+.tag{background:var(--enamel);color:var(--amber);font:600 .8rem var(--font-mono);letter-spacing:.12em;padding:4px 8px;border-radius:2px;text-transform:uppercase}
+.fine{margin-top:var(--s5);color:var(--muted-ink);font-size:.95rem;max-width:70ch}
+
+/* problems */
+.filters{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s4)}
+.chip{font:400 1.05rem/1 var(--font-display);padding:12px 18px;min-height:44px;border:2px solid var(--paper);border-radius:999px;background:transparent;color:var(--paper);cursor:pointer}
+.chip:hover{background:var(--enamel-soft)}
+.chip[aria-pressed="true"]{background:var(--amber);color:var(--enamel);border-color:var(--amber)}
+.rows{list-style:none;padding:0;border:2px solid var(--enamel-soft);border-radius:var(--radius);background:var(--enamel)}
+.rows li{display:grid;grid-template-columns:70px 64px 1fr 130px 110px;gap:var(--s3);align-items:center;padding:14px 20px;font-family:var(--font-mono);font-weight:500;color:var(--amber);text-transform:uppercase;letter-spacing:.04em}
+.rows li:nth-child(odd){background:var(--enamel-soft)}
+.rows li:hover{background:#3a3180}
+.rows .nm{font:600 1.05rem var(--font-mono);overflow-wrap:anywhere}
+.rows .tm{white-space:nowrap}.rows .dim{color:var(--lilac);font-size:.85rem}
+.roundel{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:50%;font:400 1.2rem/1 var(--font-display);border:3px solid var(--amber);color:var(--amber);background:var(--enamel);letter-spacing:0;text-transform:none}
+.roundel.v0,.roundel.v1{background:var(--go-green);border-color:var(--go-green);color:var(--enamel)}
+.roundel.v2,.roundel.v3{background:var(--amber);color:var(--enamel)}
+.roundel.v4,.roundel.v5{background:var(--signal);border-color:var(--signal);color:#fff}
+.roundel.v6,.roundel.v7,.roundel.v8{background:var(--paper);border-color:var(--paper);color:var(--enamel)}
+.empty{padding:var(--s4);font-family:var(--font-mono);color:var(--amber)}
+.wall-tag{justify-self:end}
+
+/* events */
+.events{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4)}
+.event{grid-column:span 4;background:var(--paper);border:2px solid var(--enamel);border-radius:var(--radius);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3)}
+.event:first-child{grid-column:span 6;background:var(--signal);color:#fff;border-color:var(--enamel);box-shadow:6px 6px 0 var(--enamel)}
+.event:first-child .eyebrow,.event:first-child p{color:#fff}
+.event:first-child .date{background:var(--paper);color:var(--enamel)}
+.event:nth-child(2){grid-column:span 6}
+.date{display:inline-flex;flex-direction:column;align-items:center;align-self:flex-start;background:var(--enamel);color:var(--amber);padding:10px 16px;border-radius:var(--radius);font:600 .75rem var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.date b{font:400 2.2rem/1 var(--font-display);letter-spacing:0}
+.event h3{font-size:var(--t2);text-transform:uppercase}
+.event a.link{font:600 1rem var(--font-body);margin-top:auto;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.event:first-child a.link{color:#fff}
+
+/* visit */
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.timetable{border-collapse:collapse;width:100%;font-family:var(--font-mono);font-weight:500}
+.timetable th,.timetable td{padding:12px 0;border-bottom:2px dotted var(--muted-ink);text-align:left}
+.timetable td{text-align:right}
+.timetable caption{text-align:left;font:400 var(--t2)/1 var(--font-display);text-transform:uppercase;padding-bottom:var(--s3)}
+.visit p{margin-bottom:var(--s3);max-width:44ch}
+.visit address{font-style:normal;font:400 var(--t2)/1.2 var(--font-display);margin:var(--s3) 0}
+.firsttime{background:var(--paper);border:2px solid var(--enamel);border-radius:var(--radius);padding:var(--s4);margin-top:var(--s4)}
+.firsttime h3{font-size:var(--t1);margin-bottom:var(--s2);text-transform:uppercase}
+
+footer{background:var(--enamel);color:var(--lilac);padding:var(--s5) 0;font-size:.95rem}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;align-items:center}
+footer .logo{color:var(--amber)}
+footer .logo .roundel{background:var(--amber);color:var(--enamel)}
+footer a{padding:6px 2px}
+
+@media (max-width:900px){
+  nav{display:none}
+  .hero-grid,.visit-grid{grid-template-columns:1fr}
+  .sec-head{grid-template-columns:1fr}.sec-head p{justify-self:start}
+  .ticket,.event,.event:first-child,.event:nth-child(2){grid-column:1/-1}
+  .ticket:nth-child(n){transform:none}
+  .rows li{grid-template-columns:56px 1fr auto;grid-template-areas:"g n w" "g t t";gap:4px 12px}
+  .rows .tm{grid-area:t;font-size:.8rem;color:var(--lilac)}.rows .g{grid-area:g}.rows .nm{grid-area:n}.rows .wall-tag{grid-area:w}.rows .ago{display:none}
+}
+@media (max-width:480px){
+  section{padding:var(--s6) 0}
+  .hero{padding:var(--s5) 0 var(--s6)}
+  .hero::before{top:70%;height:60px}
+  .crowd .flaps{font-size:3.4rem}
+  .btn{width:100%;justify-content:center}
+  header .btn{width:auto}
+  .sec-head h2{font-size:var(--t3)}
+  .price{font-size:3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Crux Yard home"><span class="roundel" aria-hidden="true">CY</span>Crux Yard</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="#passes">Passes</a></li>
+      <li><a href="#problems">New problems</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#visit">Visit</a></li>
+    </ul></nav>
+    <a class="btn" href="#passes">Buy a pass</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">Bouldering / Old Depot Road / Platform 0</p>
+      <h1><em>All aboard</em> <span>the wall.</span></h1>
+      <p class="lead">Forty-two tonnes of fresh plastic under a 1912 train shed. Problems reset every week.</p>
+      <div class="cta">
+        <a class="btn" href="#passes">Get a day pass</a>
+        <a class="btn ghost" href="#problems">See what is new</a>
+      </div>
+      <p class="hours">Open today 07:00 - 23:00</p>
+    </div>
+    <aside class="board" aria-labelledby="crowd-h">
+      <div class="board-head"><span id="crowd-h">Now in the shed</span><span class="live"><i aria-hidden="true"></i>Live</span></div>
+      <div class="crowd">
+        <div class="flaps" id="count" role="img" aria-label="Climbers in the building">
+        </div>
+        <p class="of" id="of"></p>
+        <div class="status"><span id="word">...</span><small id="wait">&nbsp;</small></div>
+        <div class="segs" id="segs" aria-hidden="true"></div>
+        <div class="hourly" id="hourly" aria-hidden="true"></div>
+        <div class="hourly-lbl" aria-hidden="true"><span>07</span><span>12</span><span>17</span><span>22</span></div>
+        <p class="sr-only" style="position:absolute;left:-999px">Updated every minute</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section id="passes">
+  <div class="wrap">
+    <div class="sec-head"><h2>Tickets</h2><p>Pick a fare. Day passes work the moment you scan in; memberships pause any time.</p></div>
+    <div class="tickets">
+      <article class="ticket">
+        <div class="main">
+          <div class="kind"><span class="eyebrow">Single</span></div>
+          <h3>Day pass</h3>
+          <p class="price">$18<small> / day</small></p>
+          <ul><li>All walls, all day</li><li>Shoe hire $4, chalk free</li><li>Under 18s $14</li></ul>
+        </div>
+        <div class="stub"><span class="mono">VALID<br>ONE DAY</span><a class="btn" href="#visit" aria-label="Buy day pass">Buy</a></div>
+      </article>
+      <article class="ticket feat">
+        <div class="main">
+          <div class="kind"><span class="eyebrow">Regulars</span><span class="tag">Most taken</span></div>
+          <h3>Monthly</h3>
+          <p class="price">$64<small> / month</small></p>
+          <ul><li>Unlimited visits, 07:00 to 23:00</li><li>Bring a guest twice a month</li><li>Pause for free, up to 60 days</li></ul>
+        </div>
+        <div class="stub"><span class="mono">RENEWS<br>MONTHLY</span><a class="btn" href="#visit" aria-label="Join monthly">Join</a></div>
+      </article>
+      <article class="ticket">
+        <div class="main">
+          <div class="kind"><span class="eyebrow">Ten trips</span></div>
+          <h3>Punch card</h3>
+          <p class="price">$140<small> / 10 visits</small></p>
+          <ul><li>Share with a friend</li><li>Never expires</li><li>First-timer induction included</li></ul>
+        </div>
+        <div class="stub"><span class="mono">10 PUNCHES<br>NO EXPIRY</span><a class="btn" href="#visit" aria-label="Buy punch card">Buy</a></div>
+      </article>
+    </div>
+    <p class="fine">Students and under 25s get 15% off monthly with ID. Cancel any time with 14 days notice.</p>
+  </div>
+</section>
+
+<section id="problems" class="dark">
+  <div class="wrap">
+    <div class="sec-head"><h2>New on the board</h2><p>Set this week by the crew. Filter by grade, then go and get it before it is stripped.</p></div>
+    <div class="filters" role="group" aria-label="Filter by grade" id="filters"></div>
+    <ul class="rows board" id="rows" aria-live="polite"></ul>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head"><h2>Upcoming services</h2><p>Comps, learn-to-climb nights and a lot of pizza.</p></div>
+    <div class="events">
+      <article class="event">
+        <div class="date"><span>DEC</span><b>20</b></div>
+        <span class="eyebrow">Competition</span>
+        <h3>Depot Dyno Open</h3>
+        <p>Twenty problems, four hours, flash format. Categories for novice, intermediate and open. Finals at 21:00 under the big lights.</p>
+        <a class="link" href="#visit">Enter for $15</a>
+      </article>
+      <article class="event">
+        <div class="date"><span>DEC</span><b>11</b></div>
+        <span class="eyebrow">Beginner night</span>
+        <h3>First Fare</h3>
+        <p>Free induction, shoes included, a coach on the floor. Every second Thursday, 18:30. No experience needed, nobody is watching.</p>
+        <a class="link" href="#visit">Reserve a spot</a>
+      </article>
+      <article class="event">
+        <div class="date"><span>JAN</span><b>08</b></div>
+        <span class="eyebrow">Social</span>
+        <h3>Reset Night</h3>
+        <p>The whole east wall comes down and goes back up. Help strip, get first go on the new set.</p>
+        <a class="link" href="#visit">Join the crew</a>
+      </article>
+      <article class="event">
+        <div class="date"><span>JAN</span><b>24</b></div>
+        <span class="eyebrow">Youth</span>
+        <h3>Under-18 League</h3>
+        <p>Six Saturday sessions with coaching, scored ladder and a small cash prize for snacks.</p>
+        <a class="link" href="#visit">See the format</a>
+      </article>
+      <article class="event">
+        <div class="date"><span>FEB</span><b>05</b></div>
+        <span class="eyebrow">Clinic</span>
+        <h3>Footwork Clinic</h3>
+        <p>Ninety minutes on toes, hips and quiet feet with head coach Ines. Limited to twelve.</p>
+        <a class="link" href="#visit">Book $25</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="visit" class="visit" style="padding-top:0">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="eyebrow">Find us</p>
+      <address>14 Goods Line,<br>Old Depot Quarter</address>
+      <p>Five minutes from the central station, with covered bike racks where the freight bays used to be. The side door on Goods Line is the entrance.</p>
+      <div class="firsttime">
+        <h3>First time?</h3>
+        <p style="margin:0">Buy a day pass, tell the desk it is your first visit and we will walk you through shoes, falling and the colour system. Takes ten minutes.</p>
+      </div>
+    </div>
+    <table class="timetable">
+      <caption>Timetable</caption>
+      <tbody>
+        <tr><th scope="row">Mon - Fri</th><td>07:00 - 23:00</td></tr>
+        <tr><th scope="row">Saturday</th><td>09:00 - 21:00</td></tr>
+        <tr><th scope="row">Sunday</th><td>09:00 - 20:00</td></tr>
+        <tr><th scope="row">Quietest</th><td>Tue - Thu, 10:00 - 15:00</td></tr>
+        <tr><th scope="row">Busiest</th><td>Weekdays 18:00 - 20:30</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="roundel" aria-hidden="true">CY</span>Crux Yard</a>
+    <p>14 Goods Line, Old Depot Quarter / hello@cruxyard.example</p>
+    <p><a href="#passes">Passes</a> / <a href="#events">Events</a> / <a href="#visit">Visit</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CAP=120;
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Occupancy: plausible curve by hour of day, since there is no live feed in a static page.
+  function curve(h,d){
+    var wk=d>0&&d<6;
+    var base=wk?[2,2,3,4,7,12,20,34,48,54,40,24,16]:[2,4,8,16,26,34,36,30,22,14,8,4,2];
+    var start=wk?7:9, i=Math.floor(h)-start;
+    if(i<0||i>=base.length) return 4;
+    return base[i];
+  }
+  function level(){
+    var n=new Date(), v=curve(n.getHours()+n.getMinutes()/60,n.getDay());
+    return Math.min(CAP,Math.round(v*1.4+ (n.getMinutes()%7)));
+  }
+  var countEl=document.getElementById('count');
+  function setDigits(str){
+    var old=countEl.textContent;
+    countEl.innerHTML='';
+    str.split('').forEach(function(c,i){
+      var s=document.createElement('span');s.className='flap'+(!reduce&&old.charAt(i)!==c?' flip':'');s.textContent=c;s.setAttribute('aria-hidden','true');countEl.appendChild(s);
+    });
+    countEl.setAttribute('aria-label',parseInt(str,10)+' climbers in the building');
+  }
+  function render(){
+    var n=level(), pct=n/CAP;
+    setDigits(String(n).padStart(3,'0'));
+    document.getElementById('of').textContent='climbers in the building / capacity '+CAP;
+    var w=pct<.3?'QUIET':pct<.6?'STEADY':pct<.85?'BUSY':'FULL UP';
+    document.getElementById('word').textContent=w;
+    document.getElementById('wait').textContent=pct<.6?'Walk straight in':pct<.85?'Expect a short wait on the popular problems':'Queue at the desk, about 10 min';
+    var segs=document.getElementById('segs');segs.innerHTML='';
+    var on=Math.round(pct*20);
+    for(var i=0;i<20;i++){var b=document.createElement('b');if(i<on){b.className='on'+(pct<.3?' cool':'')}segs.appendChild(b)}
+    var hr=document.getElementById('hourly');hr.innerHTML='';
+    var now=new Date().getHours(), d=new Date().getDay();
+    for(var h=7;h<=22;h++){var s=document.createElement('span');s.style.height=Math.max(8,curve(h,d)/54*100)+'%';if(h===now)s.className='now';hr.appendChild(s)}
+  }
+  render();setInterval(render,60000);
+
+  // Problems
+  var P=[
+    ['V0','Ticket Inspector','Platform','East wall','2d'],
+    ['V1','Lost Luggage','Goods','Slab','2d'],
+    ['V2','Signal Failure','Platform','Overhang','1d'],
+    ['V3','Mind The Gap','Turntable','Cave','1d'],
+    ['V3','Night Freight','Goods','East wall','3d'],
+    ['V4','Dead Man\'s Handle','Turntable','Roof','1d'],
+    ['V5','Express Service','Signal box','Cave','today'],
+    ['V6','Points Change','Signal box','Roof','today'],
+    ['V7','Last Train Home','Turntable','Cave','today'],
+    ['V2','Left Luggage','Platform','Slab','4d'],
+    ['V4','Buffer Stop','Goods','East wall','3d'],
+    ['V8','Overshoot','Turntable','Roof','today']
+  ];
+  var grades=['All','V0','V1','V2','V3','V4','V5','V6','V7','V8'];
+  var fEl=document.getElementById('filters'), rEl=document.getElementById('rows'), cur='All';
+  grades.forEach(function(g){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=g;b.setAttribute('aria-pressed',g==='All');
+    b.onclick=function(){cur=g;[].forEach.call(fEl.children,function(x){x.setAttribute('aria-pressed',x===b)});list()};
+    fEl.appendChild(b);
+  });
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function list(){
+    var rows=P.filter(function(p){return cur==='All'||p[0]===cur});
+    if(!rows.length){rEl.innerHTML='<li class="empty" style="display:block">NO PROBLEMS SET AT '+cur+' THIS WEEK</li>';return}
+    rEl.innerHTML=rows.map(function(p){
+      return '<li><span class="g"><span class="roundel '+p[0].toLowerCase()+'" aria-label="Grade '+p[0]+'">'+p[0].slice(1)+'</span></span>'+
+      '<span class="tm ago">'+(p[4]==='today'?'NEW':p[4]+' AGO')+'</span>'+
+      '<span class="nm">'+esc(p[1])+'<br><span class="dim">'+esc(p[2])+' sector</span></span>'+
+      '<span class="wall-tag">'+esc(p[3])+'</span><span class="tm" style="justify-self:end">'+(p[4]==='today'?'':'')+'V'+p[0].slice(1)+'</span></li>';
+    }).join('');
+  }
+  list();
+})();
+</script>
+</body>
+</html>

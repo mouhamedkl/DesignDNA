@@ -53,14 +53,22 @@ Call the total **S**. For example "Crux Yard" is 3+18+21+24+25+1+18+4 = 114.
   [references/art-direction.md](references/art-direction.md).
 - Ground = **S mod 3**, and display type category = **S mod 5**, from "Grounds and type
   categories" in the same file.
+- Ground hue = **(S × 37) mod 360**, in degrees on the color wheel; if it falls from 250 to
+  289 (violet, the most common AI accent), add 60. A light ground is a pale
+  tint of this hue, a dark ground a deep shade of it, a color field a strong version of it.
+  Stay within 30° of it.
+- Display face: three candidates from [references/type-catalog.md](references/type-catalog.md):
+  in the seeded category's list, entries number **K**, **K+5** and **K+10** (wrapping past
+  11), where K = (S ÷ 5, rounded down) mod 12. Pick one of the three for the display face.
 
-Record the seed in `direction.seed` of `design-dna.md`. If the `designdna` CLI is
+Record the seed (including `hue` and the chosen `font`) in `direction.seed` of `design-dna.md`. If the `designdna` CLI is
 available, `npx @medkl/designdna seed "<product name>"` computes it for you. Do not recompute it to
 get a result you prefer.
 
 ### 3b. Three directions
 
-- **Direction 1 (seeded)** must use the seeded concept source, ground and type category.
+- **Direction 1 (seeded)** must use the seeded concept source, ground, hue, type category
+  and one of the three seeded display faces.
   Make it as good and as specific to this product as you can, not a token effort.
 - **Directions 2 and 3** are free, but each must differ from direction 1 in ground and in
   concept source, and from each other in at least one of the two.
@@ -138,11 +146,23 @@ and reports DNA fonts that fail to load, fonts and colors outside the DNA, text 
 AA contrast, sideways scrolling, and text under 12px. If you built or changed more than one
 page, pass every URL (`inspect http://localhost:3000 http://localhost:3000/pricing`): the
 report then also compares heading, body text, button and background styles across pages.
-Fix every error, and every consistency warning the DNA does not explain. Then look at the
-screenshots yourself, because no script can judge the art direction:
+Fix every error, and every consistency warning the DNA does not explain.
 
-- Would someone recognise this product with the logo removed?
-- Is any `avoid` pattern on the page?
-- Does the type scale, spacing and color match the DNA?
+### Critique the screenshots
 
-Fix what fails, and update `design-dna.md` if a deliberate decision changed.
+No script can judge the art direction, so open the screenshots (if you cannot view images,
+read the rendered HTML top to bottom instead) and score each line from 1 to 5, as a strict
+art director would. Write one sentence of evidence per score, pointing at something visible.
+
+| # | Question | 5 means |
+|---|---|---|
+| 1 | Identity: with the logo removed, could this only be this product? | The concept is obvious in the first screen. |
+| 2 | Signatures: is every `signatures` move visible where users will notice it? | All present, none buried below the fold. |
+| 3 | Hierarchy: is there one clear first thing to read and one main action per screen? | The eye lands where it should. |
+| 4 | Craft: alignment, spacing rhythm, line lengths, type sizes from the scale. | Nothing looks accidental. |
+| 5 | Restraint: no `avoid` pattern, no decoration the concept does not explain, no row of equal cards. | Every element earns its place, and repeated items vary in size or form. |
+| 6 | Mobile: does the 375px screenshot keep the concept, not just stack it? | It feels designed for the phone. |
+
+Fix every line under 4, then inspect and score again. Stop after two rounds and report the
+final scores to the user, with what is still below 4 and why. Update `design-dna.md` if a
+deliberate decision changed.

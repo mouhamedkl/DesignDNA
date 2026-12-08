@@ -6,7 +6,7 @@ import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
 import { renderComponentGuide } from "./components.js";
 import { inspectPage, inspectSite, pageName } from "./inspect.js";
-import { computeSeed } from "./seed.js";
+import { computeSeed, hueName } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
 import { isDirectory, runBench } from "./bench.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
@@ -101,7 +101,9 @@ export async function run(
       return 1;
     }
     const seed = computeSeed(files.join(" "));
-    out.write(`total:  ${seed.total}\nsource: ${seed.source}\nground: ${seed.ground}\ntype:   ${seed.type}\n`);
+    out.write(
+      `total:  ${seed.total}\nsource: ${seed.source}\nground: ${seed.ground}\nhue:    ${seed.hue} (${hueName(seed.hue)})\ntype:   ${seed.type}\nfonts:  ${seed.fonts.join(", ")}\n`,
+    );
     return 0;
   }
   if (command === "bench") {

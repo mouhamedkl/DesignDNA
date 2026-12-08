@@ -39,9 +39,9 @@ The seed also picks these for the first direction.
 
 | # | Ground (main page background) |
 |---|---|
-| 0 | Light: white or a pale tint |
-| 1 | Dark: near-black or a deep shade |
-| 2 | Color field: a strong, saturated hue as the main background |
+| 0 | Light: a pale tint of the seeded hue (the hue must be visible next to pure white) |
+| 1 | Dark: a deep shade of the seeded hue, not neutral black |
+| 2 | Color field: a strong, saturated version of the seeded hue as the main background |
 
 | # | Display type category |
 |---|---|

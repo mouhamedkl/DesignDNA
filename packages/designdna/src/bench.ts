@@ -191,7 +191,9 @@ export async function runBench(options: BenchOptions): Promise<BenchResult> {
     await browser.close();
   }
 
-  const scores = conditions.map((c) => scoreCondition(c, pages.filter((p) => p.condition === c)));
+  const scores = conditions
+    .filter((c) => pages.some((p) => p.condition === c))
+    .map((c) => scoreCondition(c, pages.filter((p) => p.condition === c)));
   const result: BenchResult = { scores, pages };
   if (options.outDir) {
     result.report = join(options.outDir, "report.md");

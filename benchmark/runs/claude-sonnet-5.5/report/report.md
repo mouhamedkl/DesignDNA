@@ -8,6 +8,7 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 | design-dna | 8 | **0.56** | 0.90 | 0.11 | 0.66 | **0.50** |
 | design-dna-v2 | 8 | **0.45** | 0.88 | 0.13 | 0.34 | **0.88** |
 | design-dna-v3 | 8 | **0.61** | 0.85 | 0.14 | 0.84 | **0.50** |
+| design-dna-v4 | 8 | **0.66** | 0.95 | 0.18 | 0.85 | **1.00** |
 
 ## Generic patterns (share of pages)
 
@@ -17,6 +18,7 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 | design-dna | 0% | 13% | 38% | 0% | 0% |
 | design-dna-v2 | 13% | 38% | 38% | 0% | 0% |
 | design-dna-v3 | 0% | 25% | 25% | 0% | 0% |
+| design-dna-v4 | 0% | 25% | 63% | 0% | 13% |
 
 ## Pages
 
@@ -243,4 +245,60 @@ Higher diversity is better; fewer generic patterns is better. See benchmark/READ
 
 - Fonts: Newsreader, Barlow Condensed
 - Generic patterns: gradient-background, card-row
+
+### design-dna-v4 / climbing-gym
+
+![design-dna-v4 climbing-gym](design-dna-v4--climbing-gym.png)
+
+- Fonts: Hanken Grotesk, IBM Plex Mono, Righteous
+- Generic patterns: purple-blue
+
+### design-dna-v4 / horror-podcast
+
+![design-dna-v4 horror-podcast](design-dna-v4--horror-podcast.png)
+
+- Fonts: Spectral, JetBrains Mono, Arvo
+- Generic patterns: none
+
+### design-dna-v4 / invoice-reconcile
+
+![design-dna-v4 invoice-reconcile](design-dna-v4--invoice-reconcile.png)
+
+- Fonts: Hanken Grotesk, IBM Plex Mono, Newsreader
+- Generic patterns: gradient-background
+
+### design-dna-v4 / kids-coding
+
+![design-dna-v4 kids-coding](design-dna-v4--kids-coding.png)
+
+- Fonts: Instrument Sans, Bricolage Grotesque, ui-monospace
+- Generic patterns: card-row
+
+### design-dna-v4 / recycling-schedule
+
+![design-dna-v4 recycling-schedule](design-dna-v4--recycling-schedule.png)
+
+- Fonts: Atkinson Hyperlegible, Gloock
+- Generic patterns: card-row
+
+### design-dna-v4 / seed-library
+
+![design-dna-v4 seed-library](design-dna-v4--seed-library.png)
+
+- Fonts: Atkinson Hyperlegible, Zilla Slab
+- Generic patterns: card-row
+
+### design-dna-v4 / tide-tables
+
+![design-dna-v4 tide-tables](design-dna-v4--tide-tables.png)
+
+- Fonts: Public Sans, Libre Caslon Text, IBM Plex Mono
+- Generic patterns: gradient-background, card-row
+
+### design-dna-v4 / watch-atelier
+
+![design-dna-v4 watch-atelier](design-dna-v4--watch-atelier.png)
+
+- Fonts: Newsreader, Barlow Condensed, DM Mono
+- Generic patterns: card-row
 
