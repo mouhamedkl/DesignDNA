@@ -227,7 +227,7 @@ We prefer a small, high-quality implementation over a large collection of unfini
 This repository currently contains the first building blocks:
 
 - [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `validate`, `tokens`, `inspect` and `bench`).
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `seed`, `detect`, `validate`, `tokens`, `inspect` and `bench`).
 - [`examples/`](examples): example Design DNA files.
 
 ### Install the skill into a project
@@ -275,7 +275,16 @@ node packages/designdna/dist/cli.js tokens design-dna.md --format css -o src/des
 |---|---|
 | `css` (default) | `:root` custom properties: `--color-*` (palette and roles), `--font-*`, `--text-*` (modular scale), `--space-*`, `--radius-base`, `--duration-base` |
 | `tailwind` | A Tailwind CSS v4 `@theme` block, so utilities like `bg-accent`, `font-display`, `text-2xl` and `p-3` follow the DNA. Numbered spacing utilities map to the DNA spacing scale steps. |
+| `shadcn` | The CSS variables shadcn/ui components read (`--background`, `--primary`, `--muted-foreground`, `--border`, `--radius`...), so existing components take on the DNA without being rewritten |
 | `json` | [Design Tokens Community Group](https://www.designtokens.org/) JSON, with role colors as aliases |
+
+### Read an existing project
+
+```bash
+node packages/designdna/dist/cli.js detect path/to/app
+```
+
+Lists what the project already decided: framework, styling (Tailwind v3/v4, CSS modules, CSS-in-JS), component and icon libraries (shadcn/ui, Radix, MUI, Chakra, Lucide...), fonts (`next/font`, Google Fonts, `@fontsource`, CSS), named colors (CSS variables, Tailwind theme), the most used hex colors, dark mode and RTL. Add `--json` for machine-readable output. The skill runs it in Step 1 so the DNA restyles what exists instead of replacing it.
 
 ### Check the real page
 
@@ -296,6 +305,14 @@ Opens the page in Chromium at 375px and 1280px (change with `--width`), saves fu
 | Text smaller than 12px | warning |
 
 The report ends with a checklist of the DNA's signature moves and avoid list for a human (or the agent) to review against the screenshots. The command exits with 1 when there are errors, or warnings with `--strict`.
+
+Pass several URLs to check a whole product:
+
+```bash
+node packages/designdna/dist/cli.js inspect http://localhost:3000 http://localhost:3000/pricing http://localhost:3000/settings
+```
+
+Each page gets its own report in `designdna-report/page-N/`, and `designdna-report/report.md` compares the pages at each width: H1, H2, H3 and body text styles, page background, the main button style, and how many corner radii buttons use. Differences are warnings, since a landing page can have a deliberately bigger heading.
 
 ### Benchmark
 
@@ -327,7 +344,7 @@ pnpm test
 - [x] Define layout and spacing principles.
 - [ ] Generate component guidelines.
 - [x] Generate structured design tokens.
-- [ ] Support existing design systems.
+- [x] Support existing design systems.
 
 ### Phase 3 — Universal Integration
 
@@ -341,7 +358,7 @@ pnpm test
 
 - [x] Browser-based inspection.
 - [x] Responsive validation.
-- [ ] Visual consistency checks.
+- [x] Visual consistency checks.
 - [x] Design quality reports.
 - [x] Before-and-after comparisons.
 

@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { DesignDna } from "./schema.js";
 import { collectInPage, type PageSnapshot } from "./collect.js";
+import { compareSnapshots, type NamedSnapshot } from "./consistency.js";
 import { analyzeSnapshot, dnaFamilies, type AnalyzeOptions, type Finding } from "./analyze.js";
 
 export interface InspectOptions extends AnalyzeOptions {
@@ -17,6 +18,8 @@ export interface ViewportResult {
   width: number;
   screenshot?: string;
   findings: Finding[];
+  /** Raw data, kept for cross-page checks; not written to report.json. */
+  snapshot?: PageSnapshot;
 }
 
 export interface InspectResult {
@@ -68,7 +71,7 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
           screenshot = `screenshot-${width}.png`;
           await page.screenshot({ path: join(options.outDir, screenshot), fullPage: true });
         }
-        viewports.push({ width, screenshot, findings: analyzeSnapshot(options.dna, snapshot, options) });
+        viewports.push({ width, screenshot, findings: analyzeSnapshot(options.dna, snapshot, options), snapshot });
       } finally {
         await page.close();
       }
@@ -87,9 +90,97 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
   if (options.outDir) {
     result.report = join(options.outDir, "report.md");
     await writeFile(result.report, renderReport(options.dna, result));
-    await writeFile(join(options.outDir, "report.json"), `${JSON.stringify(result, null, 2)}\n`);
+    await writeFile(join(options.outDir, "report.json"), `${JSON.stringify(result, withoutSnapshots, 2)}\n`);
   }
   return result;
+}
+
+const withoutSnapshots = (key: string, value: unknown) => (key === "snapshot" ? undefined : value);
+
+export interface SiteOptions extends Omit<InspectOptions, "url"> {
+  urls: string[];
+}
+
+export interface SiteResult {
+  pages: InspectResult[];
+  /** Cross-page findings per viewport width. */
+  consistency: Array<{ width: number; findings: Finding[] }>;
+  errors: number;
+  warnings: number;
+  report?: string;
+}
+
+/** A short, readable name for a page: its path, or the file name for file:// URLs. */
+export function pageName(url: string): string {
+  try {
+    const u = new URL(url);
+    if (u.protocol === "file:") return u.pathname.split("/").pop() || url;
+    return `${u.pathname}${u.search}` || "/";
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Inspects several pages of the same product, then checks that headings, body text, buttons
+ * and backgrounds look the same from page to page.
+ */
+export async function inspectSite(options: SiteOptions): Promise<SiteResult> {
+  const pages: InspectResult[] = [];
+  for (const [i, url] of options.urls.entries()) {
+    const outDir = options.outDir ? join(options.outDir, `page-${i + 1}`) : undefined;
+    pages.push(await inspectPage({ ...options, url, outDir }));
+  }
+  const widths = pages[0]?.viewports.map((v) => v.width) ?? [];
+  const consistency = widths.map((width) => {
+    const named: NamedSnapshot[] = [];
+    for (const p of pages) {
+      const snapshot = p.viewports.find((v) => v.width === width)?.snapshot;
+      if (snapshot) named.push({ name: pageName(p.url), snapshot });
+    }
+    return { width, findings: compareSnapshots(named) };
+  });
+  const consistencyWarnings = consistency.reduce((n, c) => n + c.findings.length, 0);
+  const result: SiteResult = {
+    pages,
+    consistency,
+    errors: pages.reduce((n, p) => n + p.errors, 0),
+    warnings: pages.reduce((n, p) => n + p.warnings, 0) + consistencyWarnings,
+  };
+  if (options.outDir) {
+    result.report = join(options.outDir, "report.md");
+    await writeFile(result.report, renderSiteReport(options.dna, result));
+    await writeFile(join(options.outDir, "report.json"), `${JSON.stringify(result, withoutSnapshots, 2)}\n`);
+  }
+  return result;
+}
+
+export function renderSiteReport(dna: DesignDna, result: SiteResult): string {
+  const lines = [
+    `# Design DNA site check: ${dna.product.name}`,
+    "",
+    `**${result.pages.length} pages, ${result.errors} error(s), ${result.warnings} warning(s)**`,
+    "",
+    "## Consistency across pages",
+    "",
+    "The same role should look the same on every page. A difference can be deliberate (a",
+    "landing page with a larger H1, for example): keep it only if the DNA explains it.",
+    "",
+  ];
+  for (const c of result.consistency) {
+    lines.push(`### ${c.width}px`, "");
+    if (!c.findings.length) lines.push("Consistent.", "");
+    for (const f of c.findings) {
+      lines.push(`- **${f.severity}** \`${f.rule}\`: ${f.message}`);
+      for (const e of f.examples) lines.push(`  - ${e}`);
+    }
+    lines.push("");
+  }
+  lines.push("## Pages", "");
+  for (const [i, p] of result.pages.entries()) {
+    lines.push(`- [${pageName(p.url)}](page-${i + 1}/report.md): ${p.errors} error(s), ${p.warnings} warning(s)`);
+  }
+  return `${lines.join("\n")}\n`;
 }
 
 export function renderReport(dna: DesignDna, result: InspectResult): string {

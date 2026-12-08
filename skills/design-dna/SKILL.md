@@ -20,6 +20,10 @@ Read before you ask. Look for:
 - The frontend stack: framework, CSS approach (Tailwind, CSS modules, CSS-in-JS), component library.
 - Existing visual decisions: fonts already loaded, CSS variables, theme files, logo, brand colors.
 
+If the `designdna` CLI is available, run `npx @medkl/designdna detect` first: it lists the
+framework, styling, component and icon libraries, loaded fonts, named colors and RTL/dark-mode
+support it finds in the repo. Check its findings against the code; it is a starting point.
+
 Write down what you found in 3 to 6 bullets. Note which decisions are fixed (an existing
 brand color, a component library the team relies on) and which are open.
 
@@ -100,8 +104,11 @@ every error. Treat warnings as things to fix unless you can say why they do not 
 - Turn the DNA into tokens first, then build components from those tokens. No raw hex
   values or font names in components. If the `designdna` CLI is available, generate them:
   `npx @medkl/designdna tokens --format css -o src/design-dna.css` (plain CSS variables),
-  `--format tailwind` (a Tailwind v4 `@theme` block) or `--format json` (DTCG tokens).
+  `--format tailwind` (a Tailwind v4 `@theme` block), `--format shadcn` (the variables
+  shadcn/ui components read) or `--format json` (DTCG tokens).
   Otherwise write the equivalent into the theme file the stack already uses.
+- If the project already uses a component library (shadcn/ui, MUI, Radix, etc.), restyle it
+  through its tokens and theme instead of replacing its components.
 - Apply the signature moves on the pages where users will notice them, not everywhere.
   Consistency without repetition: sections should share a language, not a template.
 - Before reaching for a pattern listed in `avoid`, stop and find the product-specific
@@ -120,7 +127,10 @@ npx @medkl/designdna inspect http://localhost:3000 --dna design-dna.md
 
 It opens the page at 375px and 1280px, saves screenshots and `designdna-report/report.md`,
 and reports DNA fonts that fail to load, fonts and colors outside the DNA, text below WCAG
-AA contrast, sideways scrolling, and text under 12px. Fix every error. Then look at the
+AA contrast, sideways scrolling, and text under 12px. If you built or changed more than one
+page, pass every URL (`inspect http://localhost:3000 http://localhost:3000/pricing`): the
+report then also compares heading, body text, button and background styles across pages.
+Fix every error, and every consistency warning the DNA does not explain. Then look at the
 screenshots yourself, because no script can judge the art direction:
 
 - Would someone recognise this product with the logo removed?

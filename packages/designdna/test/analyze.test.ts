@@ -10,6 +10,7 @@ const dna = validateDesignDna(
 
 const sample = (over: Partial<TextSample> = {}): TextSample => ({
   selector: "p",
+  tag: "p",
   text: "Hello",
   fontFamily: '"Atkinson Hyperlegible", system-ui',
   fontSize: 17,
@@ -22,7 +23,9 @@ const snap = (samples: TextSample[], over: Partial<PageSnapshot> = {}): PageSnap
   url: "x",
   width: 375,
   scrollWidth: 375,
+  pageBackground: "rgb(246, 240, 228)",
   samples,
+  controls: [],
   fontsAvailable: { Fraunces: true, "Atkinson Hyperlegible": true },
   ...over,
 });
