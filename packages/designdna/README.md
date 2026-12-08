@@ -29,6 +29,7 @@ After `npm i -D @medkl/designdna`, run them as `npx designdna <command>`.
 | `designdna tokens [file]` | Generate tokens: `--format css` (default), `tailwind` (v4 `@theme`), `shadcn` (shadcn/ui variables) or `json` (DTCG), `-o` to write a file |
 | `designdna components [file]` | Write component guidelines (colors, tokens, contrast, states, do/avoid) from the DNA, `-o` to write a file |
 | `designdna inspect <url...>` | Render pages with Playwright at 375px and 1280px and check fonts, palette, contrast, overflow and text size against the DNA. Several URLs also compare headings, body text, buttons and backgrounds across pages |
+| `designdna mcp` | Run an MCP server (stdio) exposing detect, seed, validate, tokens, components and inspect as agent tools, e.g. `claude mcp add designdna -- npx -y @medkl/designdna mcp` |
 | `designdna bench <runs-dir>` | Score a set of pages for visual diversity and generic patterns |
 
 `inspect` and `bench` need Playwright:

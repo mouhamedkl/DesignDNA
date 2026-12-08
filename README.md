@@ -14,6 +14,14 @@
   <img src="https://img.shields.io/badge/focus-Design%20Intelligence-purple" />
 </p>
 
+<p align="center">
+  <img src="benchmark/gallery/before-after.png" alt="The same brief built by the same AI agent, without and with Design DNA" width="900" />
+</p>
+
+<p align="center">
+  Same agent, same brief, without and with Design DNA. <a href="benchmark/gallery/index.html">See all eight</a>.
+</p>
+
 ---
 
 ## The Vision
@@ -227,7 +235,7 @@ We prefer a small, high-quality implementation over a large collection of unfini
 This repository currently contains the first building blocks:
 
 - [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `seed`, `detect`, `validate`, `tokens`, `components`, `inspect` and `bench`).
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `seed`, `detect`, `validate`, `tokens`, `components`, `inspect`, `bench` and `mcp`).
 - [`examples/`](examples): example Design DNA files.
 
 ### Install the skill into a project
@@ -322,9 +330,22 @@ node packages/designdna/dist/cli.js inspect http://localhost:3000 http://localho
 
 Each page gets its own report in `designdna-report/page-N/`, and `designdna-report/report.md` compares the pages at each width: H1, H2, H3 and body text styles, page background, the main button style, and how many corner radii buttons use. Differences are warnings, since a landing page can have a deliberately bigger heading.
 
+### Use it as an MCP server
+
+`designdna mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio, so the agent calls Design DNA as tools instead of shelling out. Tools: `designdna_detect`, `designdna_seed`, `designdna_validate`, `designdna_tokens`, `designdna_components` and `designdna_inspect` (which returns the findings and the screenshots, so the agent can look at its own page).
+
+| Agent | Setup |
+|---|---|
+| Claude Code | `claude mcp add designdna -- npx -y @medkl/designdna mcp` |
+| Codex | `codex mcp add designdna -- npx -y @medkl/designdna mcp` |
+| Gemini CLI | `gemini mcp add designdna npx -y @medkl/designdna mcp` |
+| Cursor | Add to `.cursor/mcp.json`: `{"mcpServers": {"designdna": {"command": "npx", "args": ["-y", "@medkl/designdna", "mcp"]}}}` |
+
+Start the agent from the project folder: tools read `design-dna.md` there. `designdna_inspect` needs Playwright installed in the project.
+
 ### Benchmark
 
-[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md). First results: [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md).
+[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md) and the [before/after gallery](benchmark/gallery/index.html) (rebuild it with `node benchmark/gallery/build.mjs`). First results: [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md).
 
 ### Develop
 
