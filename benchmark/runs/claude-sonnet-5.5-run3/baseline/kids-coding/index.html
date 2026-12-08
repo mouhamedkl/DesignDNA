@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loop Club – Free after-school coding club for ages 8 to 12</title>
+<meta name="description" content="Loop Club is a free after-school coding club for children aged 8 to 12, run by volunteers at three neighbourhood community centres. See what kids do, check the schedule, and register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF4DE; --paper:#FFFFFF; --ink:#1F2340; --muted:#4A4F70;
+  --blue:#2F3DD6; --blue-d:#222CA8; --coral:#FF5C39; --yellow:#FFC933; --mint:#2BB58A; --line:#E6D9BC;
+  --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.125rem/1.65 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,7vw,4.8rem);font-weight:800}
+h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+h3{font-size:1.4rem;font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+section{padding:72px 0}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:8px;z-index:9}
+.skip:focus{left:8px}
+header.top{padding:18px 0}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font:800 1.6rem var(--display);color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:34px;height:34px}
+nav{display:flex;gap:6px 22px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--ink);font-weight:700;text-decoration:none;padding:6px 2px}
+nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.btn{display:inline-block;background:var(--coral);color:#1F2340;font:700 1.15rem var(--body);padding:15px 28px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;box-shadow:0 4px 0 #B23A1E;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #B23A1E}
+.btn.sm{padding:9px 20px;font-size:1rem}
+.hero{padding:40px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.lede{font-size:1.3rem;max-width:34em;margin:22px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.chips li{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:5px 16px;font-weight:700;font-size:1rem}
+.cta-row{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.code{background:var(--ink);color:#E9EBFF;border-radius:20px;padding:22px 24px;font:700 1.05rem/1.9 ui-monospace,Menlo,Consolas,monospace;box-shadow:10px 10px 0 var(--yellow);transform:rotate(1.5deg)}
+.code .dots{display:flex;gap:7px;margin-bottom:12px}
+.code .dots i{width:12px;height:12px;border-radius:50%;background:var(--coral)}
+.code .dots i:nth-child(2){background:var(--yellow)}.code .dots i:nth-child(3){background:var(--mint)}
+.k{color:#FFC933}.s{color:#6EE0B8}.c{color:#9CA3D6;font-weight:400}
+.cap{font-size:.95rem;color:var(--muted);margin:22px 0 0;text-align:center}
+.band{background:var(--paper);border-block:2px solid var(--line)}
+.intro{max-width:44rem}
+.intro p{color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:26px}
+.band .card{background:var(--bg)}
+.card .ico{width:54px;height:54px;border-radius:14px;display:grid;place-items:center;font:800 1.6rem var(--display);margin-bottom:14px;border:2px solid var(--ink)}
+.card p{margin:8px 0 0;color:var(--muted)}
+.steps{list-style:none;padding:0;margin:40px 0 0;display:grid;gap:18px}
+.steps li{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;background:var(--bg);border:2px solid var(--ink);border-radius:20px;padding:20px 24px}
+.steps .n{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:800 1.7rem var(--display)}
+.steps p{margin:4px 0 0;color:var(--muted)}
+.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.sched .card h3{margin-bottom:4px}
+.sched dl{margin:16px 0 0}
+.sched dt{font-weight:700;font-size:.9rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-top:12px}
+.sched dd{margin:0;font-size:1.2rem;font-weight:700}
+.sched .tag{display:inline-block;background:var(--yellow);border-radius:8px;padding:2px 10px;font-weight:700;font-size:.95rem;margin-top:14px}
+.note{margin-top:28px;font-size:1rem;color:var(--muted)}
+.faq{max-width:46rem;margin-top:32px}
+details{background:var(--paper);border:2px solid var(--ink);border-radius:16px;margin-bottom:14px}
+summary{cursor:pointer;font:700 1.15rem var(--body);padding:18px 22px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:800 1.6rem/1 var(--display);color:var(--blue)}
+details[open] summary::after{content:"–"}
+details p{padding:0 22px;margin:0 0 18px;color:var(--muted)}
+.reg{background:var(--blue);color:#fff}
+.reg h2{color:#fff}
+.reg .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.reg p{color:#E4E7FF}
+form{background:var(--paper);color:var(--ink);border-radius:24px;padding:30px;display:grid;gap:18px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--yellow)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+label,legend{font-weight:700;display:block;margin-bottom:6px;padding:0}
+.hint{font-weight:400;color:var(--muted);font-size:.95rem}
+input,select,textarea{width:100%;font:inherit;padding:13px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+fieldset{border:0;margin:0;padding:0}
+.check{display:flex;gap:12px;align-items:flex-start;font-weight:400}
+.check input{width:24px;height:24px;margin-top:3px;flex:none;accent-color:var(--blue)}
+.ok{display:none;background:#D9F5EA;border:2px solid var(--mint);border-radius:14px;padding:16px 18px;color:#0E4F3A;font-weight:700}
+.ok:focus{outline:3px solid var(--ink)}
+footer{padding:40px 0;font-size:1rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:860px){
+  section{padding:54px 0}
+  .hero .wrap,.reg .wrap{grid-template-columns:1fr}
+  .grid3,.sched{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .code{transform:none}
+  nav .btn{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#register">Skip to registration</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Loop Club home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15" fill="none" stroke="#2F3DD6" stroke-width="6"/><circle cx="32" cy="12" r="6" fill="#FF5C39" stroke="#1F2340" stroke-width="2"/></svg>
+      Loop Club
+    </a>
+    <nav aria-label="Main">
+      <a href="#what">What kids do</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#faq">Questions</a>
+      <a class="btn sm" href="#register">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Learn to code. <em>Make things.</em> Have fun.</h1>
+      <p class="lede">Loop Club is a free after-school coding club for children aged 8 to 12. Friendly volunteers help every child build their own games and animations, one small step at a time.</p>
+      <ul class="chips" aria-label="Key facts">
+        <li>Free, always</li>
+        <li>Ages 8 to 12</li>
+        <li>No computer needed at home</li>
+        <li>3 community centres</li>
+      </ul>
+      <div class="cta-row">
+        <a class="btn" href="#register">Register your child</a>
+        <a href="#schedule">See days and times</a>
+      </div>
+    </div>
+    <div>
+      <div class="code" role="img" aria-label="Example of a simple block of code that makes a cat say hello three times">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <span class="c">// Your first loop</span><br>
+        <span class="k">repeat</span> 3 times {<br>
+        &nbsp;&nbsp;cat.<span class="k">say</span>(<span class="s">"Hello!"</span>)<br>
+        &nbsp;&nbsp;cat.<span class="k">jump</span>()<br>
+        }
+      </div>
+      <p class="cap">A loop tells the computer to do something again and again. That is where our name comes from.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="what">
+  <div class="wrap">
+    <div class="intro">
+      <h2>What will my child do?</h2>
+      <p>Each session lasts 90 minutes. Children work on a computer in small groups of up to 6, with a volunteer sitting beside them. They never sit through a lecture. They make something every week and take it home to show you.</p>
+    </div>
+    <div class="grid3">
+      <div class="card"><div class="ico" style="background:var(--yellow)" aria-hidden="true">1</div><h3>Build games</h3><p>Children make simple games with moving characters, scores and sounds, using colourful blocks that snap together.</p></div>
+      <div class="card"><div class="ico" style="background:#BDEBDA" aria-hidden="true">2</div><h3>Solve puzzles</h3><p>Short challenges teach how to break a big problem into small steps. This helps in maths and reading too.</p></div>
+      <div class="card"><div class="ico" style="background:#FFC2B3" aria-hidden="true">3</div><h3>Share and show</h3><p>At the end of every session, children show their work to friends. Mistakes are normal and nobody is judged.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="intro">
+      <h2>How a term works</h2>
+      <p>Children start with colourful blocks. When they feel ready, volunteers help them move on to real text code.</p>
+    </div>
+    <ol class="steps">
+      <li><span class="n" aria-hidden="true">1</span><div><h3>Weeks 1 to 3: Blocks</h3><p>Move a character, make it talk, and learn what a loop is.</p></div></li>
+      <li><span class="n" aria-hidden="true">2</span><div><h3>Weeks 4 to 7: Games</h3><p>Build a game with rules, points and levels. Children choose the theme.</p></div></li>
+      <li><span class="n" aria-hidden="true">3</span><div><h3>Weeks 8 to 10: Own project</h3><p>Each child makes their own project, then shows it at a family afternoon.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="schedule">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Days, times and places</h2>
+      <p>Pick the centre closest to your home. Each club runs every week during school term.</p>
+    </div>
+    <div class="sched">
+      <article class="card"><h3>Riverside Community Centre</h3>
+        <dl><dt>Day</dt><dd>Monday</dd><dt>Time</dt><dd>3:45 pm to 5:15 pm</dd><dt>Room</dt><dd>Library annexe</dd></dl>
+        <span class="tag">Spaces available</span></article>
+      <article class="card"><h3>Oakfield Community Centre</h3>
+        <dl><dt>Day</dt><dd>Wednesday</dd><dt>Time</dt><dd>3:45 pm to 5:15 pm</dd><dt>Room</dt><dd>Hall B</dd></dl>
+        <span class="tag">Spaces available</span></article>
+      <article class="card"><h3>Millbrook Community Centre</h3>
+        <dl><dt>Day</dt><dd>Thursday</dd><dt>Time</dt><dd>4:00 pm to 5:30 pm</dd><dt>Room</dt><dd>Computer room</dd></dl>
+        <span class="tag">Few spaces left</span></article>
+    </div>
+    <p class="note">Clubs do not run in school holidays. We will send you the dates by message before each term starts.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions parents ask</h2>
+    <div class="faq">
+      <details><summary>Does it really cost nothing?</summary><p>Yes. Loop Club is free. There are no hidden fees, and we never ask you to buy anything.</p></details>
+      <details><summary>Does my child need experience or a computer?</summary><p>No. Beginners are very welcome. We provide the computers at the centre. Children can also use the free tools at home, but they do not have to.</p></details>
+      <details><summary>Who looks after the children?</summary><p>Trained volunteers. Every volunteer has a background check and has completed child safeguarding training. There is always more than one adult in the room.</p></details>
+      <details><summary>Do I need to stay?</summary><p>No. You can drop your child off and collect them at the end. You are always welcome to stay and watch. Please tell a volunteer who will collect your child.</p></details>
+      <details><summary>I do not speak English well. Is that a problem?</summary><p>No. You can write to us in simple English, and we will do our best to find a volunteer who speaks your language. Please tell us in the form below.</p></details>
+      <details><summary>What if my child does not like it?</summary><p>They can stop at any time. There is no cost and no need to explain.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="reg" id="register">
+  <div class="wrap">
+    <div>
+      <h2>Register your child</h2>
+      <p>It takes about two minutes. A volunteer will contact you within 3 days to confirm a place. If the club is full, we will put your child on a waiting list.</p>
+      <p>You can also write to us: <a href="mailto:hello@loopclub.example" style="color:#fff">hello@loopclub.example</a></p>
+    </div>
+    <form id="regform" novalidate aria-labelledby="formtitle">
+      <h3 id="formtitle" style="font-size:1.5rem">Registration form</h3>
+      <div class="row2">
+        <div><label for="child">Child's first name</label><input id="child" name="child" required autocomplete="off"></div>
+        <div><label for="age">Child's age</label>
+          <select id="age" name="age" required><option value="">Choose age</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option></select></div>
+      </div>
+      <div><label for="centre">Which centre?</label>
+        <select id="centre" name="centre" required><option value="">Choose a centre</option><option>Riverside, Monday</option><option>Oakfield, Wednesday</option><option>Millbrook, Thursday</option></select></div>
+      <div class="row2">
+        <div><label for="parent">Your name</label><input id="parent" name="parent" required autocomplete="name"></div>
+        <div><label for="email">Your email <span class="hint">(or phone below)</span></label><input id="email" name="email" type="email" autocomplete="email"></div>
+      </div>
+      <div><label for="phone">Your phone <span class="hint">(optional if you gave email)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div><label for="lang">Language you prefer <span class="hint">(optional)</span></label><input id="lang" name="lang" placeholder="For example: Arabic, Polish, Somali"></div>
+      <div><label for="needs">Anything we should know? <span class="hint">(optional)</span></label><textarea id="needs" name="needs" rows="3"></textarea></div>
+      <label class="check"><input type="checkbox" id="consent" required><span>I am the parent or guardian, and I agree that Loop Club may contact me about this registration.</span></label>
+      <div class="ok" id="ok" tabindex="-1" role="status"></div>
+      <p id="err" role="alert" style="color:#B3261E;font-weight:700;margin:0"></p>
+      <button class="btn" type="submit">Send registration</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><strong>Loop Club</strong> – a free volunteer-run coding club for ages 8 to 12.</span>
+    <span>We only use your details to contact you about Loop Club.</span>
+  </div>
+</footer>
+
+<script>
+const f=document.getElementById('regform'),err=document.getElementById('err'),ok=document.getElementById('ok');
+f.addEventListener('submit',e=>{
+  e.preventDefault();err.textContent='';
+  const g=n=>f.elements[n].value.trim();
+  if(!g('child')||!g('age')||!g('centre')||!g('parent')){err.textContent='Please fill in the child, age, centre and your name.';return}
+  if(!g('email')&&!g('phone')){err.textContent='Please give an email or a phone number so we can reach you.';return}
+  if(g('email')&&!f.elements.email.checkValidity()){err.textContent='That email does not look right. Please check it.';return}
+  if(!f.elements.consent.checked){err.textContent='Please tick the box to confirm you are the parent or guardian.';return}
+  const body=['Child: '+g('child'),'Age: '+g('age'),'Centre: '+g('centre'),'Parent: '+g('parent'),'Email: '+g('email'),'Phone: '+g('phone'),'Language: '+g('lang'),'Notes: '+g('needs')].join('\n');
+  ok.style.display='block';
+  ok.innerHTML='Thank you! Your email app should open with your details. Please press send there. If it does not open, email us at hello@loopclub.example.';
+  ok.focus();
+  location.href='mailto:hello@loopclub.example?subject='+encodeURIComponent('Loop Club registration: '+g('child'))+'&body='+encodeURIComponent(body);
+});
+</script>
+</body>
+</html>

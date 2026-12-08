@@ -13,7 +13,7 @@ const require = createRequire(join(root, "packages", "designdna", "package.json"
 const { chromium } = require("playwright");
 const runDir = join(root, process.argv[2] ?? "benchmark/runs/claude-sonnet-5.5");
 const before = process.argv[3] ?? "baseline";
-const after = process.argv[4] ?? "design-dna-v4";
+const after = process.argv[4] ?? "design-dna-v4.1";
 const report = JSON.parse(readFileSync(join(runDir, "report", "report.json"), "utf8"));
 const briefs = [...new Set(report.pages.filter((p) => p.condition === after).map((p) => p.brief))].sort();
 

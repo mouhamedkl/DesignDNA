@@ -11,7 +11,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 const runDir = join(root, process.argv[2] ?? "benchmark/runs/claude-sonnet-5.5");
 const a = process.argv[3] ?? "baseline";
-const b = process.argv[4] ?? "design-dna-v4";
+const b = process.argv[4] ?? "design-dna-v4.1";
 const report = JSON.parse(readFileSync(join(runDir, "report", "report.json"), "utf8"));
 const rel = (p) => relative(here, p).split("\\").join("/");
 

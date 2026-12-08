@@ -70,6 +70,9 @@ describe("inspectSite (real browser)", () => {
     expect(report).toContain("[about.html](page-3/report.md)");
     expect(readFileSync(join(outDir, "page-1", "report.md"), "utf8")).toContain("## 1280px");
     expect(readFileSync(join(outDir, "report.json"), "utf8")).not.toContain('"snapshot"');
+    const summary = readFileSync(join(outDir, "summary.md"), "utf8");
+    expect(summary).toContain("3 page(s)");
+    expect(summary).toContain("<summary>Consistency across pages</summary>");
   }, 60_000);
 
   it("runs from the CLI with several URLs", async () => {

@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Club: free after-school coding club for ages 8 to 12</title>
+<meta name="description" content="Loop Club is a free after-school coding club for children aged 8 to 12. Run by volunteers at three neighbourhood community centres. See the times and sign up.">
+<meta name="theme-color" content="#fbf0f7">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf0f7; --sheet:#ffffff; --ink:#2b1230; --ink-soft:#6a4670;
+  --loop-magenta:#b0157f; --marker-yellow:#ffd84a; --pin-teal:#0b6b6b; --cut-line:#c9a3c6;
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,monospace;
+  --radius:6px;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; --s6:64px; --s7:96px;
+  --t-sm:.889rem; --t-base:1rem; --t-md:1.25rem; --t-lg:1.563rem; --t-xl:1.953rem; --t-2xl:clamp(2.4rem,6vw,3.815rem);
+  --dur:180ms;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.65 var(--font-body);-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:1.1;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:var(--t-2xl)}
+h2{font-size:clamp(1.9rem,4.4vw,2.8rem)}
+h3{font-size:var(--t-lg);font-weight:700}
+p{margin:0 0 var(--s3);max-width:62ch}
+a{color:var(--loop-magenta);text-underline-offset:3px;text-decoration-thickness:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 6px var(--marker-yellow)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--s4)}
+.skip{position:absolute;left:var(--s3);top:-80px;background:var(--ink);color:#fff;padding:var(--s2) var(--s3);border-radius:var(--radius);z-index:20}
+.skip:focus{top:var(--s3);color:#fff}
+.hl{background:linear-gradient(transparent 58%,var(--marker-yellow) 58% 92%,transparent 92%);padding:0 .08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.eyebrow{font:700 var(--t-sm)/1.2 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--pin-teal);margin:0 0 var(--s3)}
+
+/* header */
+header.top{padding:var(--s3) 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:var(--s2);font:800 1.5rem/1 var(--font-display);color:var(--ink);text-decoration:none}
+.brand:hover{color:var(--ink)}
+.brand svg{width:38px;height:38px}
+nav ul{display:flex;gap:var(--s4);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--ink);font-weight:700;text-decoration:none;padding:var(--s2) 0;display:inline-block;border-bottom:3px solid transparent}
+nav a:hover{border-bottom-color:var(--loop-magenta);color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--s4);font:700 1.0625rem/1 var(--font-body);border-radius:var(--radius);border:2px solid var(--ink);text-decoration:none;cursor:pointer;background:var(--loop-magenta);color:#fff;box-shadow:3px 3px 0 var(--ink);transition:transform var(--dur),box-shadow var(--dur)}
+.btn:hover{color:#fff;transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.btn.plain{background:transparent;color:var(--ink);box-shadow:none;border-color:var(--ink)}
+.btn.plain:hover{background:var(--sheet);color:var(--ink);transform:none}
+.btn[disabled]{background:var(--paper);color:var(--ink-soft);box-shadow:none;cursor:not-allowed}
+
+/* hero */
+.hero{padding:var(--s5) 0 var(--s6)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s5);align-items:center}
+.hero p.lead{font-size:var(--t-md);line-height:1.5;margin:var(--s4) 0}
+.hero .facts{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);list-style:none;padding:0;margin:0 0 var(--s4);font-weight:700}
+.hero .facts li::before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:50%;background:var(--pin-teal);margin-right:.5em}
+.cta{display:flex;gap:var(--s3);flex-wrap:wrap}
+.note{position:relative;background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius);padding:var(--s5) var(--s4) var(--s4);transform:rotate(2deg);box-shadow:6px 8px 0 rgba(43,18,48,.14);transition:transform .3s}
+.note:hover{transform:rotate(0)}
+.pin{position:absolute;top:-12px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--marker-yellow);border:2px solid var(--ink)}
+.blk{font:500 1rem/1 var(--font-mono);color:#fff;padding:14px 16px;border-radius:var(--radius);margin:0 0 4px}
+.blk.t{background:var(--pin-teal)} .blk.m{background:var(--loop-magenta)}
+.blk.i{margin-left:28px;background:var(--pin-teal)}
+.blk.start{border-radius:24px 24px var(--radius) var(--radius);padding-top:18px}
+.note figcaption{font-size:var(--t-sm);color:var(--ink-soft);margin-top:var(--s3);line-height:1.4}
+
+/* loop divider */
+.loopline{height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='44' viewBox='0 0 120 44'%3E%3Cpath d='M0 30 C22 30 30 30 42 24 C58 16 62 2 50 3 C38 4 38 28 56 32 C72 36 90 30 120 30' fill='none' stroke='%23b0157f' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center/120px 44px;opacity:.95}
+
+section{padding:var(--s6) 0}
+.sec-head{margin-bottom:var(--s5)}
+.sec-head p{font-size:var(--t-md);line-height:1.5;margin-top:var(--s3)}
+
+/* what kids do: varied sizes */
+.do{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3)}
+.do article{background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius);padding:var(--s4)}
+.do article p{margin:var(--s2) 0 0}
+.do .a{grid-column:span 7;background:var(--marker-yellow)}
+.do .b{grid-column:span 5}
+.do .c{grid-column:span 4}
+.do .d{grid-column:span 8;display:grid;grid-template-columns:auto 1fr;gap:var(--s4);align-items:center}
+.do .num{font:800 4.5rem/1 var(--font-display);color:var(--loop-magenta)}
+.do .a .tag{display:inline-block;font:700 var(--t-sm)/1 var(--font-body);background:var(--ink);color:#fff;padding:6px 10px;border-radius:var(--radius);margin-bottom:var(--s3)}
+
+/* afternoon */
+.day{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:start}
+.day ol{list-style:none;margin:0;padding:0;border-left:3px dashed var(--cut-line)}
+.day li{position:relative;padding:0 0 var(--s4) var(--s4)}
+.day li::before{content:"";position:absolute;left:-11px;top:.45em;width:19px;height:19px;border-radius:50%;background:var(--paper);border:3px solid var(--loop-magenta)}
+.day li b{font:800 var(--t-md)/1.2 var(--font-display);display:block}
+.day li span{color:var(--ink-soft)}
+.day li p{margin:0;font-size:var(--t-base)}
+
+/* schedule */
+.flyer{background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius) var(--radius) 0 0;box-shadow:6px 8px 0 rgba(43,18,48,.14);transform:rotate(-.6deg)}
+.flyer-band{background:var(--ink);color:#fff;padding:var(--s3) var(--s4);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;align-items:baseline}
+.flyer-band h3{color:#fff}
+.flyer-band span{color:#fff;font-weight:700}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,5fr);gap:var(--s3) var(--s4);padding:var(--s4);border-bottom:1px solid var(--cut-line);transition:background var(--dur)}
+.rows li:hover{background:var(--paper)}
+.rows .name{font:800 var(--t-lg)/1.15 var(--font-display)}
+.rows .when{font:800 var(--t-md)/1.2 var(--font-display);color:var(--loop-magenta)}
+.rows .when small{display:block;font:400 var(--t-base)/1.4 var(--font-body);color:var(--ink)}
+.rows .where{font-size:var(--t-base);line-height:1.5}
+.rows .where small{display:block;color:var(--ink-soft);font-size:var(--t-sm)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);transform:rotate(-.6deg);margin-top:0}
+.tab{display:flex;flex-direction:column;gap:2px;background:var(--sheet);color:var(--ink);text-decoration:none;padding:var(--s3);border:2px solid var(--ink);border-top:2px dashed var(--ink);border-left-style:dashed;border-radius:0 0 var(--radius) var(--radius);margin-right:-2px;font-weight:700;line-height:1.3;transition:transform var(--dur),background var(--dur)}
+.tab:first-child{border-left-style:solid}
+.tab:hover{background:var(--marker-yellow);transform:translateY(4px);color:var(--ink)}
+.tab .s{font-size:var(--t-sm);font-weight:400}
+.tab .go{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.cut{font-size:var(--t-sm);color:var(--ink-soft);margin:var(--s4) 0 0}
+
+/* grown-ups */
+.grown{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:start}
+.grown .stick{position:sticky;top:var(--s4)}
+details{border-top:2px solid var(--ink);padding:0}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;list-style:none;padding:var(--s3) 40px var(--s3) 0;font:700 var(--t-md)/1.3 var(--font-display);position:relative;min-height:52px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font:800 1.8rem/1 var(--font-display);color:var(--loop-magenta)}
+details[open] summary::after{content:"\2212"}
+details > div{padding:0 0 var(--s3)}
+details p:last-child{margin-bottom:0}
+
+/* join */
+.join{background:var(--ink);color:#fff;margin-top:var(--s5)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s6);align-items:start}
+.join h2{color:#fff}
+.join .hl{background:linear-gradient(transparent 58%,var(--loop-magenta) 58% 92%,transparent 92%)}
+.join p{color:#fff}
+.join ul{padding-left:1.2em}
+.slip{background:var(--sheet);color:var(--ink);border-radius:var(--radius);padding:var(--s4);border-top:4px dashed var(--cut-line)}
+.field{margin-bottom:var(--s3)}
+.slip label,.slip legend{display:block;font-weight:700;margin-bottom:4px}
+.slip .help{font-size:var(--t-sm);color:var(--ink-soft);margin:0 0 6px;line-height:1.4}
+.slip input,.slip select{width:100%;min-height:52px;font:400 1.0625rem/1.2 var(--font-body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:var(--radius);padding:0 var(--s3)}
+.slip input::placeholder{color:var(--ink-soft)}
+.slip input:focus-visible,.slip select:focus-visible{outline:3px solid var(--loop-magenta);outline-offset:1px;box-shadow:0 0 0 6px var(--marker-yellow)}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:var(--s3)}
+.err{display:none;color:var(--loop-magenta);font-weight:700;font-size:var(--t-sm);margin:4px 0 0}
+.invalid input,.invalid select{border-color:var(--loop-magenta)}
+.invalid .err{display:block}
+.check{display:flex;gap:var(--s2);align-items:flex-start}
+.check input{width:26px;min-height:26px;height:26px;flex:none;margin-top:3px;accent-color:var(--loop-magenta)}
+.check label{font-weight:400;margin:0}
+.thanks{display:none;background:var(--marker-yellow);border:2px solid var(--ink);border-radius:var(--radius);padding:var(--s3);margin-top:var(--s3);font-weight:700}
+.thanks.show{display:block}
+
+footer{padding:var(--s5) 0;background:var(--ink);color:#fff;border-top:1px solid #5a3a60}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:var(--t-sm)}
+footer p{margin:0;color:#fff}
+footer a{color:#fff}
+
+@media (max-width:900px){
+  .hero .wrap,.day,.grown,.join .wrap{grid-template-columns:1fr;gap:var(--s5)}
+  .grown .stick{position:static}
+  .do .a,.do .b,.do .c,.do .d{grid-column:span 12}
+}
+@media (max-width:720px){
+  .rows li{grid-template-columns:1fr;gap:var(--s2)}
+  .tabs{grid-template-columns:1fr;transform:none}
+  .tab{margin:0;border-top:2px dashed var(--ink);border-left-style:solid;border-radius:0}
+  .tab:last-child{border-radius:0 0 var(--radius) var(--radius)}
+  .flyer{transform:none}
+}
+@media (max-width:600px){
+  body{font-size:17px}
+  .wrap{padding:0 var(--s3)}
+  .note{transform:none}
+  .row2{grid-template-columns:1fr}
+  .do .d{grid-template-columns:1fr;gap:var(--s2)}
+  .do .num{font-size:3.5rem}
+  .cta .btn{flex:1 1 100%}
+  nav ul{gap:var(--s3)}
+  section{padding:var(--s5) 0}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Loop Club, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ffd84a" stroke="#2b1230" stroke-width="2.5"/><path d="M9 24c4 0 7-1 9-5 2-4 1-8-2-7-3 1-3 9 3 12 4 2 8 1 11-2" fill="none" stroke="#b0157f" stroke-width="3.5" stroke-linecap="round"/></svg>
+      Loop Club
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#what">What kids do</a></li>
+        <li><a href="#times">Times and places</a></li>
+        <li><a href="#grown-ups">For parents</a></li>
+        <li><a href="#join">Sign up</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero" id="top">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">After-school coding club</p>
+        <h1>Free coding club for children <span class="hl">aged 8 to 12</span></h1>
+        <p class="lead">Once a week, after school, your child makes games, art and music with code. Friendly volunteers help. It costs nothing, and your child does not need a computer at home.</p>
+        <ul class="facts">
+          <li>Always free</li>
+          <li>No experience needed</li>
+          <li>3 community centres</li>
+        </ul>
+        <div class="cta">
+          <a class="btn" href="#join">Sign up your child</a>
+          <a class="btn plain" href="#times">See times and places</a>
+        </div>
+      </div>
+      <figure class="note" style="margin:0">
+        <span class="pin" aria-hidden="true"></span>
+        <div role="img" aria-label="Four code blocks stacked: when club starts, say Hello, repeat 10 times, make something new.">
+          <div class="blk t start">when club starts</div>
+          <div class="blk m">say "Hello!"</div>
+          <div class="blk t">repeat 10 times</div>
+          <div class="blk i">make something new</div>
+        </div>
+        <figcaption>Children snap blocks like these together. Later they try real text code.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="loopline" role="presentation"></div>
+
+  <section id="what">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">What your child will do</p>
+        <h2>They make things. <span class="hl">Then they show them.</span></h2>
+        <p>Every week has one small project. Children work alone or with a friend, and finish with something they can play, hear or show to their family.</p>
+      </div>
+      <div class="do">
+        <article class="a">
+          <span class="tag">Most popular</span>
+          <h3>Make a game</h3>
+          <p>Build a simple game with a character, points and a goal. Then change the rules and play it with friends.</p>
+        </article>
+        <article class="b">
+          <h3>Draw with code</h3>
+          <p>Tell the computer to draw shapes, colours and patterns. Loops make big pictures from a few steps.</p>
+        </article>
+        <article class="c">
+          <h3>Make music</h3>
+          <p>Write beats and tunes with blocks, then play them back.</p>
+        </article>
+        <article class="d">
+          <div class="num" aria-hidden="true">1</div>
+          <div>
+            <h3>Fix a bug, together</h3>
+            <p>When code does not work, we do not say "wrong". We say "let us find the bug". Children learn to try again and ask for help.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="loopline" role="presentation"></div>
+
+  <section id="day">
+    <div class="wrap day">
+      <div>
+        <p class="eyebrow">One afternoon</p>
+        <h2>A club session lasts <span class="hl">90 minutes</span></h2>
+        <p style="margin-top:16px">It is the same every week, so children know what comes next. Parents can leave their child at the door and collect at the end.</p>
+      </div>
+      <ol>
+        <li><b>Welcome and snack</b><span>First 15 minutes</span><p>Children arrive, sit down and have a healthy snack. Please tell us about any allergies when you sign up.</p></li>
+        <li><b>Warm-up game</b><span>10 minutes</span><p>A short game away from the screen to practise an idea, like a loop or an if.</p></li>
+        <li><b>Make and build</b><span>45 minutes</span><p>The main project. Volunteers walk around and help. One volunteer for every four children.</p></li>
+        <li><b>Show and share</b><span>Last 20 minutes</span><p>Children show what they made. Clapping is required.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="loopline" role="presentation"></div>
+
+  <section id="times">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Times and places</p>
+        <h2>Pick the centre <span class="hl">closest to home</span></h2>
+        <p>Each club meets once a week during school term. Tear off a tab at the bottom to sign up for that centre.</p>
+      </div>
+      <div class="flyer">
+        <div class="flyer-band">
+          <h3>Loop Club this term</h3>
+          <span>Ages 8 to 12 &middot; Free</span>
+        </div>
+        <ul class="rows">
+          <li>
+            <div class="name">Elm Street Community Centre</div>
+            <div class="when">Tuesdays<small>3:45 to 5:15 pm</small></div>
+            <div class="where">Main hall, ground floor<small>12 Elm Street. Step-free entrance. 16 places.</small></div>
+          </li>
+          <li>
+            <div class="name">Riverside Hall</div>
+            <div class="when">Thursdays<small>3:45 to 5:15 pm</small></div>
+            <div class="where">Room 2, next to the library<small>40 Riverside Road. Step-free entrance. 12 places.</small></div>
+          </li>
+          <li>
+            <div class="name">St Anne's Neighbourhood Hub</div>
+            <div class="when">Saturdays<small>10:00 to 11:30 am</small></div>
+            <div class="where">Back room, through the garden<small>7 Church Lane. Step-free entrance. 14 places.</small></div>
+          </li>
+        </ul>
+      </div>
+      <div class="tabs">
+        <a class="tab" href="#join" data-centre="elm"><span>Elm Street</span><span class="s">Tuesdays</span><span class="go">Sign up here</span></a>
+        <a class="tab" href="#join" data-centre="riverside"><span>Riverside Hall</span><span class="s">Thursdays</span><span class="go">Sign up here</span></a>
+        <a class="tab" href="#join" data-centre="stanne"><span>St Anne's Hub</span><span class="s">Saturdays</span><span class="go">Sign up here</span></a>
+      </div>
+      <p class="cut">&#9986; The dashed lines are cut lines. On a real flyer you would tear here.</p>
+    </div>
+  </section>
+
+  <div class="loopline" role="presentation"></div>
+
+  <section id="grown-ups">
+    <div class="wrap grown">
+      <div class="stick">
+        <p class="eyebrow">For parents and carers</p>
+        <h2>Questions <span class="hl">you may have</span></h2>
+        <p style="margin-top:16px">If your question is not here, write to <a href="mailto:hello@loopclub.example">hello@loopclub.example</a>. You can write in your own language. We will find someone to help.</p>
+      </div>
+      <div>
+        <details open>
+          <summary>Does it cost anything?</summary>
+          <div><p>No. Loop Club is free. There are no fees, no equipment to buy and no hidden costs. We use computers owned by the centres.</p></div>
+        </details>
+        <details>
+          <summary>Who teaches the children?</summary>
+          <div><p>Volunteers from the neighbourhood: students, programmers, teachers and parents. They are not paid, and they like it. There is one volunteer for every four children, and a lead volunteer in every room.</p></div>
+        </details>
+        <details>
+          <summary>Does my child need to know code already?</summary>
+          <div><p>No. Most children start with no experience. Children who already code get harder projects.</p></div>
+        </details>
+        <details>
+          <summary>Do I need to speak English well?</summary>
+          <div><p>No. Please write or call in any language you like. Many projects use pictures and blocks, so children can follow even when English is new to them.</p></div>
+        </details>
+        <details>
+          <summary>What should my child bring?</summary>
+          <div><p>Only a water bottle. We give a snack. Please tell us about allergies or other needs when you sign up.</p></div>
+        </details>
+        <details>
+          <summary>How do I collect my child?</summary>
+          <div><p>An adult you name on the sign-up form comes to the door at the end. We only let children go with a named adult.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="join" id="join">
+    <div class="loopline" role="presentation" style="background-color:var(--paper);height:44px"></div>
+    <section>
+      <div class="wrap">
+        <div>
+          <p class="eyebrow" style="color:#ffd84a">Sign up</p>
+          <h2>Save a place for <span class="hl">your child</span></h2>
+          <p style="margin-top:16px">It takes 2 minutes. A volunteer will write to you within 3 days to confirm.</p>
+          <ul>
+            <li>Free, always</li>
+            <li>One place per child</li>
+            <li>We keep your details private and use them only for the club</li>
+          </ul>
+        </div>
+        <form class="slip" id="signup" novalidate aria-labelledby="form-title">
+          <h3 id="form-title" style="margin-bottom:16px">Sign-up slip</h3>
+          <div class="field" data-f>
+            <label for="centre">Which centre?</label>
+            <select id="centre" name="centre" required>
+              <option value="">Choose one</option>
+              <option value="elm">Elm Street Community Centre, Tuesdays</option>
+              <option value="riverside">Riverside Hall, Thursdays</option>
+              <option value="stanne">St Anne's Neighbourhood Hub, Saturdays</option>
+            </select>
+            <p class="err">Please choose a centre.</p>
+          </div>
+          <div class="row2">
+            <div class="field" data-f>
+              <label for="child">Child's name</label>
+              <input id="child" name="child" type="text" autocomplete="off" required>
+              <p class="err">Please write your child's name.</p>
+            </div>
+            <div class="field" data-f>
+              <label for="age">Age</label>
+              <input id="age" name="age" type="number" min="8" max="12" inputmode="numeric" required>
+              <p class="err">Age must be 8 to 12.</p>
+            </div>
+          </div>
+          <div class="field" data-f>
+            <label for="parent">Your name</label>
+            <input id="parent" name="parent" type="text" autocomplete="name" required>
+            <p class="err">Please write your name.</p>
+          </div>
+          <div class="field" data-f>
+            <label for="contact">Email or phone number</label>
+            <p class="help" id="contact-help">We will use this to confirm the place.</p>
+            <input id="contact" name="contact" type="text" autocomplete="email" aria-describedby="contact-help" required>
+            <p class="err">Please write an email or phone number.</p>
+          </div>
+          <div class="field">
+            <label for="notes">Allergies or other things we should know <span style="font-weight:400">(optional)</span></label>
+            <input id="notes" name="notes" type="text">
+          </div>
+          <div class="field check" data-f>
+            <input id="ok" name="ok" type="checkbox" required>
+            <div>
+              <label for="ok">I am this child's parent or carer, and I agree to the club using these details to contact me.</label>
+              <p class="err">Please tick this box to continue.</p>
+            </div>
+          </div>
+          <button class="btn" type="submit">Send sign-up slip</button>
+          <div class="thanks" id="thanks" role="status" tabindex="-1"></div>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Loop Club</b>. A free coding club, run by volunteers.</p>
+    <p>Questions? <a href="mailto:hello@loopclub.example">hello@loopclub.example</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('signup'),sel=document.getElementById('centre'),thanks=document.getElementById('thanks');
+  document.querySelectorAll('.tab').forEach(function(t){
+    t.addEventListener('click',function(){sel.value=t.getAttribute('data-centre')});
+  });
+  function valid(el){
+    if(el.type==='checkbox')return el.checked;
+    var v=el.value.trim();
+    if(!v)return false;
+    if(el.id==='age'){var n=Number(v);return n>=8&&n<=12}
+    return true;
+  }
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var first=null;
+    form.querySelectorAll('[data-f]').forEach(function(f){
+      var el=f.querySelector('input,select');
+      var ok=valid(el);
+      f.classList.toggle('invalid',!ok);
+      el.setAttribute('aria-invalid',ok?'false':'true');
+      if(!ok&&!first)first=el;
+    });
+    if(first){first.focus();return}
+    var name=document.getElementById('child').value.trim();
+    var centre=sel.options[sel.selectedIndex].text;
+    thanks.textContent='Thank you! We saved a place request for '+name+' at '+centre+'. A volunteer will write to you within 3 days.';
+    thanks.classList.add('show');thanks.focus();
+  });
+})();
+</script>
+</body>
+</html>

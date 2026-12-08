@@ -330,6 +330,33 @@ node packages/designdna/dist/cli.js inspect http://localhost:3000 http://localho
 
 Each page gets its own report in `designdna-report/page-N/`, and `designdna-report/report.md` compares the pages at each width: H1, H2, H3 and body text styles, page background, the main button style, and how many corner radii buttons use. Differences are warnings, since a landing page can have a deliberately bigger heading.
 
+### Check every pull request
+
+The repository is also a GitHub Action. It starts your app, checks the pages against `design-dna.md`, uploads the screenshots and reports, and keeps one comment on the pull request up to date:
+
+```yaml
+# .github/workflows/design-dna.yml
+name: Design DNA
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci && npm run build
+      - uses: mouhamedkl/DesignDNA@main
+        with:
+          start: npm run start
+          urls: http://localhost:3000 http://localhost:3000/pricing
+```
+
+Inputs: `urls` (required), `dna` (default `design-dna.md`), `start`, `wait-timeout` (seconds, default 120), `widths` (default `375,1280`), `fail-on` (`error`, `warning` or `never`), `comment` (default `true`) and `version` (npm version of `@medkl/designdna`, default `latest`). Outputs: `errors` and `warnings`. It needs `@medkl/designdna` 0.5.0 or later.
+
 ### Use it as an MCP server
 
 `designdna mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server over stdio, so the agent calls Design DNA as tools instead of shelling out. Tools: `designdna_detect`, `designdna_seed`, `designdna_validate`, `designdna_tokens`, `designdna_components` and `designdna_inspect` (which returns the findings and the screenshots, so the agent can look at its own page).
@@ -345,7 +372,7 @@ Start the agent from the project folder: tools read `design-dna.md` there. `desi
 
 ### Benchmark
 
-[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md) and the [before/after gallery](benchmark/gallery/index.html) (rebuild it with `node benchmark/gallery/build.mjs`, and the demo video with `node benchmark/gallery/video.mjs`). To rate designs yourself, open the [blind A/B page](benchmark/eval/index.html): it shows each brief's two pages unlabelled and in random order, and lets you download your votes (`node benchmark/eval/tally.mjs votes/*.json` sums them). First results: [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md).
+[`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md) and the [before/after gallery](benchmark/gallery/index.html) (rebuild it with `node benchmark/gallery/build.mjs`, and the demo video with `node benchmark/gallery/video.mjs`). To rate designs yourself, open the [blind A/B page](benchmark/eval/index.html): it shows each brief's two pages unlabelled and in random order, and lets you download your votes (`node benchmark/eval/tally.mjs votes/*.json` sums them). Latest results, three runs per brief: generic patterns per page **1.58 → 0.21**, visual diversity **0.57 → 0.65** ([details](benchmark/runs/THREE-RUNS.md); history in [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md)).
 
 ### Develop
 

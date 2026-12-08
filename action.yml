@@ -1,0 +1,141 @@
+name: Design DNA inspect
+description: Render your pages in Chromium and check them against design-dna.md (fonts, palette, contrast, overflow, consistency across pages). Comments the result on pull requests.
+author: Design DNA contributors
+branding:
+  icon: eye
+  color: orange
+
+inputs:
+  urls:
+    description: Page URLs to check, separated by spaces or new lines (e.g. http://localhost:3000 http://localhost:3000/pricing).
+    required: true
+  dna:
+    description: Path to design-dna.md.
+    default: design-dna.md
+  start:
+    description: Optional command that starts the app in the background (e.g. "npm run start"). The action waits for the first URL to answer.
+    default: ""
+  wait-timeout:
+    description: Seconds to wait for the first URL when start is set.
+    default: "120"
+  widths:
+    description: Viewport widths, comma-separated.
+    default: "375,1280"
+  fail-on:
+    description: "error (default), warning, or never."
+    default: error
+  comment:
+    description: "Post or update a comment on the pull request (true or false). Needs the pull-requests write permission."
+    default: "true"
+  version:
+    description: Version of @medkl/designdna to run.
+    default: latest
+  cli:
+    description: Path to a local designdna cli.js to run instead of the npm package (used to test this repository).
+    default: ""
+  github-token:
+    description: Token used to comment.
+    default: ${{ github.token }}
+
+outputs:
+  errors:
+    description: Number of errors.
+    value: ${{ steps.inspect.outputs.errors }}
+  warnings:
+    description: Number of warnings.
+    value: ${{ steps.inspect.outputs.warnings }}
+  report:
+    description: Folder with the report and screenshots.
+    value: designdna-report
+
+runs:
+  using: composite
+  steps:
+    - name: Install Design DNA and Chromium
+      shell: bash
+      env:
+        DNA_VERSION: ${{ inputs.version }}
+        DNA_CLI: ${{ inputs.cli }}
+      run: |
+        set -euo pipefail
+        if [ -n "$DNA_CLI" ]; then
+          echo "DESIGNDNA=node $(realpath "$DNA_CLI")" >> "$GITHUB_ENV"
+          dir="$(dirname "$(realpath "$DNA_CLI")")/.."
+          (cd "$dir" && npx --no-install playwright install --with-deps chromium)
+        else
+          prefix="$RUNNER_TEMP/designdna"
+          npm install --no-audit --no-fund --prefix "$prefix" "@medkl/designdna@$DNA_VERSION" playwright
+          echo "DESIGNDNA=$prefix/node_modules/.bin/designdna" >> "$GITHUB_ENV"
+          (cd "$prefix" && npx --no-install playwright install --with-deps chromium)
+        fi
+
+    - name: Start the app
+      if: inputs.start != ''
+      shell: bash
+      env:
+        START: ${{ inputs.start }}
+        URLS: ${{ inputs.urls }}
+        TIMEOUT: ${{ inputs.wait-timeout }}
+      run: |
+        set -euo pipefail
+        nohup bash -c "$START" > "$RUNNER_TEMP/designdna-app.log" 2>&1 &
+        first=$(echo $URLS | awk '{print $1}')
+        for i in $(seq 1 "$TIMEOUT"); do
+          if curl -fsS -o /dev/null "$first"; then echo "App is up after ${i}s"; exit 0; fi
+          sleep 1
+        done
+        echo "::error::$first did not answer within ${TIMEOUT}s"; tail -50 "$RUNNER_TEMP/designdna-app.log"; exit 1
+
+    - name: Inspect
+      id: inspect
+      shell: bash
+      env:
+        URLS: ${{ inputs.urls }}
+        DNA: ${{ inputs.dna }}
+        WIDTHS: ${{ inputs.widths }}
+      run: |
+        set -uo pipefail
+        # inspect exits 1 when it finds errors; the last step decides whether that fails the job.
+        $DESIGNDNA inspect $URLS --dna "$DNA" --width "$WIDTHS" --out designdna-report || echo "inspect exited with $?"
+        node -e '
+          const r = require(process.cwd() + "/designdna-report/report.json");
+          const fs = require("fs");
+          fs.appendFileSync(process.env.GITHUB_OUTPUT, `errors=${r.errors}\nwarnings=${r.warnings}\n`);
+        '
+        cat designdna-report/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: designdna-report
+        path: designdna-report
+        if-no-files-found: ignore
+
+    - name: Comment on the pull request
+      if: inputs.comment == 'true' && github.event_name == 'pull_request'
+      uses: actions/github-script@v7
+      with:
+        github-token: ${{ inputs.github-token }}
+        script: |
+          const fs = require("fs");
+          const marker = "<!-- designdna-inspect -->";
+          const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+          const body = `${marker}\n${fs.readFileSync("designdna-report/summary.md", "utf8").replace("workflow run's", `[workflow run](${runUrl})'s`)}`;
+          const { owner, repo } = context.repo;
+          const issue_number = context.payload.pull_request.number;
+          const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number, per_page: 100 });
+          const mine = comments.find((c) => c.body && c.body.startsWith(marker));
+          if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+          else await github.rest.issues.createComment({ owner, repo, issue_number, body });
+
+    - name: Fail on findings
+      shell: bash
+      env:
+        FAIL_ON: ${{ inputs.fail-on }}
+        ERRORS: ${{ steps.inspect.outputs.errors }}
+        WARNINGS: ${{ steps.inspect.outputs.warnings }}
+      run: |
+        if [ "$FAIL_ON" = "error" ] && [ "$ERRORS" != "0" ]; then echo "::error::Design DNA check found $ERRORS error(s)"; exit 1; fi
+        if [ "$FAIL_ON" = "warning" ] && { [ "$ERRORS" != "0" ] || [ "$WARNINGS" != "0" ]; }; then echo "::error::Design DNA check found $ERRORS error(s) and $WARNINGS warning(s)"; exit 1; fi
+        exit 0

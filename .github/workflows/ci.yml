@@ -21,3 +21,33 @@ jobs:
       - run: pnpm --filter @medkl/designdna exec playwright install --with-deps chromium
       - run: pnpm test
       - run: pnpm validate:examples
+
+  action:
+    # Runs this repository's GitHub Action (action.yml) against the test fixtures.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - id: dna
+        uses: ./
+        with:
+          cli: packages/designdna/dist/cli.js
+          dna: examples/bakery.design-dna.md
+          start: python3 -m http.server 8080 --directory packages/designdna/test/fixtures/site
+          urls: http://localhost:8080/home.html http://localhost:8080/hours.html http://localhost:8080/about.html
+          widths: "1280"
+          fail-on: never
+          comment: "false"
+      - name: Check the action's outputs
+        env:
+          WARNINGS: ${{ steps.dna.outputs.warnings }}
+        run: |
+          test -f designdna-report/summary.md
+          grep -q "Consistency across pages" designdna-report/summary.md
+          test "$WARNINGS" -gt 0

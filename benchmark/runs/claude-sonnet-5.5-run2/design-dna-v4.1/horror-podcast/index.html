@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Between Stations — ghost stories, found on the late-night dial</title>
+<meta name="description" content="An independent fiction podcast. Each episode is a ghost story told as a found late-night radio broadcast. Listen, meet the cast, and reserve a cassette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&family=JetBrains+Mono:wght@400;700&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --safelight:#9e1f10; --deep-red:#6e1409; --ink:#1a0805;
+  --paper:#f8ead8; --peach:#f2c7ad; --amber:#ffd27a;
+  --font-display:"Arvo",Rockwell,Georgia,serif;
+  --font-body:"Literata",Georgia,serif;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:72px;--s7:120px;
+  --radius:2px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--safelight);color:var(--paper);font:400 1.0625rem/1.65 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--amber);color:var(--ink);padding:8px 16px;font-family:var(--font-mono);z-index:20}
+.skip:focus{left:8px}
+.mono{font-family:var(--font-mono);letter-spacing:.04em}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+
+/* dial strip */
+.dial{position:sticky;top:0;z-index:10;background:var(--ink);border-bottom:1px solid #3a120a}
+.dial .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px}
+.dial .brand{font:700 .8rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.dial ul{list-style:none;padding:0;display:flex;gap:4px;position:relative}
+.dial a.l{display:block;padding:14px 12px 12px;font:400 .78rem var(--font-mono);text-decoration:none;color:var(--paper);letter-spacing:.06em}
+.dial a.l:hover{color:var(--amber)}
+.dial a.l small{display:block;font-size:.75rem;color:var(--peach);line-height:1}
+.ticks{position:absolute;left:0;right:0;bottom:0;height:7px;background:repeating-linear-gradient(90deg,#7b3a2e 0 1px,transparent 1px 12px);opacity:.8;pointer-events:none}
+.needle{position:absolute;bottom:0;left:0;width:2px;height:100%;background:var(--amber);box-shadow:0 0 8px var(--amber);transition:transform .6s cubic-bezier(.5,0,.2,1);pointer-events:none}
+@media(max-width:720px){.dial ul a small{display:none}.dial a.l{padding:14px 7px 12px;font-size:.75rem}.dial .brand{display:none}.dial .wrap{justify-content:center}}
+
+/* hero */
+.hero{padding:var(--s6) 0 var(--s6);position:relative}
+.hero .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4);align-items:end}
+.freq{grid-column:1/-1;font:400 .85rem var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--peach);margin-bottom:var(--s3)}
+h1{grid-column:1/9;font:700 clamp(3rem,9.5vw,8.2rem)/.92 var(--font-display);letter-spacing:-.02em}
+h1 span{display:block;font-weight:400;font-size:.42em;letter-spacing:0;margin:.15em 0 .1em .08em;color:var(--peach);font-style:italic}
+.hero-copy{grid-column:9/-1;padding-bottom:12px}
+.hero-copy p{font-size:1.1rem;margin-bottom:var(--s4)}
+.btn{display:inline-block;background:var(--paper);color:var(--ink);font:700 .85rem var(--font-mono);letter-spacing:.1em;text-transform:uppercase;padding:14px 22px;border:0;border-radius:var(--radius);text-decoration:none;cursor:pointer;min-height:44px;transition:background .2s}
+.btn:hover{background:var(--amber)}
+.btn[disabled]{background:transparent;color:var(--paper);outline:1px solid var(--paper);opacity:.6;cursor:default}
+@media(max-width:900px){h1,.hero-copy{grid-column:1/-1}.hero{padding-top:var(--s5)}}
+
+/* sections */
+section{padding:var(--s6) 0}
+.kicker{font:700 .8rem var(--font-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:var(--s3)}
+h2{font:700 clamp(2rem,5vw,3.6rem)/1.05 var(--font-display);margin-bottom:var(--s4);max-width:16ch}
+
+/* player */
+.player-sec{padding-top:0}
+.deck{position:relative;background:var(--deep-red);padding:var(--s4);border-radius:var(--radius);display:grid;grid-template-columns:auto 1fr;gap:var(--s4);align-items:center;overflow:hidden;isolation:isolate}
+.deck canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.14}
+.play{width:76px;height:76px;background:var(--paper);color:var(--ink);border:0;border-radius:var(--radius);cursor:pointer;display:grid;place-items:center}
+.play:hover{background:var(--amber)}
+.play svg{width:30px;height:30px;fill:currentColor}
+.deck .meta .on{font:400 .78rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--peach)}
+.deck .meta h3{font:700 clamp(1.3rem,3vw,2rem)/1.15 var(--font-display);margin:4px 0 var(--s3)}
+.scrub{display:grid;grid-template-columns:auto 1fr auto;gap:var(--s3);align-items:center;font:400 .85rem var(--font-mono)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer;--p:0%}
+input[type=range]::-webkit-slider-runnable-track{height:14px;background:repeating-linear-gradient(90deg,var(--peach) 0 1px,transparent 1px 10px) bottom/100% 8px no-repeat,linear-gradient(var(--amber),var(--amber)) left bottom/var(--p) 2px no-repeat,linear-gradient(#a9482f,#a9482f) left bottom/100% 2px no-repeat}
+input[type=range]::-moz-range-track{height:14px;background:repeating-linear-gradient(90deg,var(--peach) 0 1px,transparent 1px 10px) bottom/100% 8px no-repeat,linear-gradient(#a9482f,#a9482f) left bottom/100% 2px no-repeat}
+input[type=range]::-moz-range-progress{height:2px;background:var(--amber);margin-top:12px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:26px;background:var(--amber);margin-top:-12px;box-shadow:0 0 8px var(--amber)}
+input[type=range]::-moz-range-thumb{width:3px;height:26px;background:var(--amber);border:0;border-radius:0}
+.status{grid-column:1/-1;font:400 .8rem var(--font-mono);color:var(--peach);min-height:1.4em}
+@media(max-width:560px){.deck{grid-template-columns:1fr}.play{width:100%;height:60px}}
+
+/* log */
+.log{list-style:none;padding:0;border-top:1px solid var(--peach)}
+.log li{border-bottom:1px solid #c8604a}
+.row{display:grid;grid-template-columns:minmax(120px,190px) 1fr auto;gap:var(--s4);align-items:center;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:var(--s4) var(--s3);cursor:pointer;transition:background .25s}
+.row:hover{background:var(--deep-red)}
+.row .f{font:700 clamp(2.2rem,5vw,4rem)/1 var(--font-mono);letter-spacing:-.04em;color:var(--paper)}
+.row .f small{font-size:.75rem;letter-spacing:.1em;margin-left:6px;color:var(--peach)}
+.row h3{font:700 clamp(1.2rem,2.4vw,1.7rem)/1.2 var(--font-display);transition:transform .3s}
+.row:hover h3{transform:translateX(8px)}
+.row p{color:var(--peach);margin-top:4px;max-width:52ch;font-size:1rem;color:var(--peach)}
+.row .rt{font:400 .85rem var(--font-mono);color:var(--peach);text-align:right;white-space:nowrap}
+.log li.playing .f{color:var(--amber)}
+.log li.playing .rt::before{content:"ON AIR ";color:var(--amber);font-weight:700}
+.log li.feature .row{padding-block:var(--s5);background:var(--deep-red)}
+.log li.feature .row h3{font-size:clamp(1.6rem,3.5vw,2.6rem)}
+.log li:nth-child(4) .row{padding-left:calc(var(--s3) + 5%)}
+@media(max-width:640px){.row{grid-template-columns:1fr;gap:6px}.row .rt{text-align:left}.log li:nth-child(4) .row{padding-left:var(--s3)}}
+
+/* cast */
+.cast{background:var(--deep-red)}
+.cast-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s5) var(--s4)}
+.cast-grid .voice{grid-column:span 4;border-top:2px solid var(--amber);padding-top:var(--s3)}
+.cast-grid .voice:nth-child(1){grid-column:span 6}
+.cast-grid .voice:nth-child(2){grid-column:span 6;margin-top:var(--s5)}
+.voice .role{font:400 .78rem var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--peach)}
+.voice h3{font:700 1.5rem/1.2 var(--font-display);margin:6px 0}
+.voice:nth-child(-n+2) h3{font-size:2.2rem}
+.voice p{font-size:1rem;max-width:44ch}
+.voice .ep{font:400 .8rem var(--font-mono);color:var(--amber);margin-top:8px}
+@media(max-width:800px){.cast-grid .voice,.cast-grid .voice:nth-child(1),.cast-grid .voice:nth-child(2){grid-column:1/-1;margin-top:0}}
+
+/* tapes */
+.tapes{display:flex;flex-wrap:wrap;gap:var(--s5) var(--s5);align-items:flex-end}
+.tape{flex:1 1 300px;max-width:100%;transition:transform .3s}
+.tape.big{flex:2 1 420px}
+.tape:hover,.tape:focus-within{transform:rotate(-1.5deg)}
+.cas{background:var(--ink);border-radius:8px;padding:14px 14px 22px;position:relative;box-shadow:0 14px 0 -6px #4d0f06}
+.cas .lab{background:var(--paper);color:var(--ink);padding:14px 16px 10px;border-radius:2px;position:relative}
+.cas .cat{font:700 .78rem var(--font-mono);letter-spacing:.14em}
+.cas .lab h3{font:700 clamp(1.3rem,2.6vw,1.9rem)/1.1 var(--font-display);margin:2px 0 8px}
+.cas .lab .hand{font:italic 400 1rem var(--font-body);border-bottom:1px solid #b9a68e;padding-bottom:2px;margin-bottom:6px;color:var(--ink)}
+.cas .win{display:flex;justify-content:space-between;align-items:center;background:#2a0f0a;margin:14px 18% 0;border-radius:30px;height:44px;padding:0 14px}
+.cas .win i{width:30px;height:30px;border-radius:50%;border:5px dotted var(--peach);opacity:.9;animation:spin 8s linear infinite}
+.cas .win b{height:2px;flex:1;margin:0 10px;background:#7a3a2c}
+@keyframes spin{to{transform:rotate(360deg)}}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s4);gap:var(--s3);flex-wrap:wrap}
+.price{font:700 1.6rem var(--font-display)}
+.price small{display:block;font:400 .75rem var(--font-mono);color:var(--peach)}
+.note{margin-top:var(--s5);font:400 .85rem var(--font-mono);color:var(--peach);max-width:70ch}
+.cart{margin-top:var(--s4);padding:var(--s3) var(--s4);background:var(--ink);font:400 .9rem var(--font-mono);border-radius:var(--radius);display:none}
+.cart.show{display:block}
+
+/* footer */
+footer{background:var(--ink);padding:var(--s6) 0 var(--s5);font-size:.95rem}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s5)}
+footer h2{font-size:1.8rem;max-width:none;margin-bottom:var(--s3)}
+footer h3{font:700 .75rem var(--font-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:var(--s3)}
+footer ul{list-style:none;padding:0}footer li{margin-bottom:6px}
+footer .fine{grid-column:1/-1;font:400 .78rem var(--font-mono);color:var(--peach);border-top:1px solid #4d1d13;padding-top:var(--s4)}
+@media(max-width:720px){footer .wrap{grid-template-columns:1fr}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#log">Skip to episodes</a>
+
+<header class="dial">
+  <div class="wrap">
+    <a class="brand" href="#top">Static Between Stations</a>
+    <nav aria-label="Main">
+      <ul id="dialnav">
+        <li><a class="l" href="#top">Tune in<small>88.1</small></a></li>
+        <li><a class="l" href="#log">Episodes<small>91.7</small></a></li>
+        <li><a class="l" href="#cast">Voices<small>96.3</small></a></li>
+        <li><a class="l" href="#tapes">Cassettes<small>101.9</small></a></li>
+      </ul>
+    </nav>
+    <span class="ticks" aria-hidden="true"></span>
+    <span class="needle" id="needle" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <p class="freq">Broadcasting after midnight &middot; found, not made</p>
+    <h1>Static Between Stations <span>ghost stories for the hours when only the radio is awake</span></h1>
+    <div class="hero-copy">
+      <p>Each episode is a recovered late-night broadcast: a host, a signal that slips, and something listening back. Slow stories for adults. No gore, only the quiet that comes after.</p>
+      <a class="btn" href="#player">Play the latest</a>
+    </div>
+  </div>
+</div>
+
+<section class="player-sec" id="player" aria-label="Player">
+  <div class="wrap">
+    <div class="deck">
+      <canvas id="snow" aria-hidden="true"></canvas>
+      <button class="play" id="play" aria-label="Play episode"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ico" d="M6 4l14 8-14 8z"/></svg></button>
+      <div class="meta">
+        <div class="on" id="onair">Tuned to 91.7 &middot; Episode 4</div>
+        <h3 id="title">The Lighthouse Keeper Calls In</h3>
+        <div class="scrub">
+          <span id="cur">00:00</span>
+          <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+          <span id="dur">41:12</span>
+        </div>
+      </div>
+      <p class="status" id="status" role="status">Press play. Headphones recommended, lights low.</p>
+    </div>
+    <audio id="audio" preload="none"></audio>
+  </div>
+</section>
+
+<section id="log">
+  <div class="wrap">
+    <p class="kicker">The log</p>
+    <h2>Six broadcasts recovered so far</h2>
+    <ol class="log" id="list"></ol>
+  </div>
+</section>
+
+<section class="cast" id="cast">
+  <div class="wrap">
+    <p class="kicker">The voices</p>
+    <h2>Who is on the air</h2>
+    <div class="cast-grid">
+      <article class="voice"><p class="role">Host, Night Desk</p><h3>Marguerite Okonkwo-Hale</h3><p>The voice that opens every broadcast and never quite says where the studio is. Twenty years of stage and radio drama.</p><p class="ep">Episodes 1 to 6</p></article>
+      <article class="voice"><p class="role">The Caller</p><h3>Tobias Wren</h3><p>Rings in from places that should have no telephone. Records every line alone in a wardrobe, for the dead room sound.</p><p class="ep">Episodes 2, 4, 5</p></article>
+      <article class="voice"><p class="role">Keeper Alder</p><h3>Ines Varga</h3><p>The lighthouse keeper of episode four, in her first leading role.</p><p class="ep">Episode 4</p></article>
+      <article class="voice"><p class="role">The Sister</p><h3>Dara Fenwick</h3><p>Plays the voice on the wrong side of the wall in The Salt Road.</p><p class="ep">Episode 3</p></article>
+      <article class="voice"><p class="role">Sound and static</p><h3>Jun Aoyama</h3><p>Designs every hiss, hum and dropout from real recorded shortwave.</p><p class="ep">Every episode</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="tapes">
+  <div class="wrap">
+    <p class="kicker">A small run</p>
+    <h2>Hold the broadcast in your hand</h2>
+    <div class="tapes">
+      <article class="tape big">
+        <div class="cas"><div class="lab"><span class="cat">SBS-001 &middot; SIDE A/B</span><h3>Season One, Complete</h3><div class="hand">Eps. 1 to 6, 3 hrs 40 min, recorded live to tape</div><div class="hand">Includes a lyric-sheet style J-card</div></div><div class="win"><i></i><b></b><i></i></div></div>
+        <div class="buy"><div class="price">$24<small>edition of 150, numbered</small></div><button class="btn" data-tape="Season One, Complete" data-price="24">Reserve</button></div>
+      </article>
+      <article class="tape">
+        <div class="cas"><div class="lab"><span class="cat">SBS-004</span><h3>The Lighthouse Keeper Calls In</h3><div class="hand">Ep. 4, one side, one side blank for you</div></div><div class="win"><i></i><b></b><i></i></div></div>
+        <div class="buy"><div class="price">$9<small>edition of 80</small></div><button class="btn" data-tape="The Lighthouse Keeper Calls In" data-price="9">Reserve</button></div>
+      </article>
+      <article class="tape" style="flex-basis:240px">
+        <div class="cas"><div class="lab"><span class="cat">SBS-000</span><h3>Test Pattern</h3><div class="hand">Nine minutes of static, no story</div></div><div class="win"><i></i><b></b><i></i></div></div>
+        <div class="buy"><div class="price">$5<small>sold out soon</small></div><button class="btn" data-tape="Test Pattern" data-price="5">Reserve</button></div>
+      </article>
+    </div>
+    <div class="cart" id="cart" role="status" aria-live="polite"></div>
+    <p class="note">Reservations are held for 7 days. We email you a payment link when your tape is pulled from the shelf. Ships worldwide, 3 to 6 weeks. Tapes play on any cassette deck; a download code is included.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h2>Keep the dial warm</h2><p>A new broadcast surfaces on the first Friday of each month, a little after midnight. Subscribe wherever you find your podcasts, or leave your radio on.</p></div>
+    <div><h3>Listen</h3><ul><li><a href="#log">All episodes</a></li><li><a href="#">RSS feed</a></li><li><a href="#">Transcripts</a></li></ul></div>
+    <div><h3>Contact</h3><ul><li><a href="mailto:night@staticbetweenstations.example">Write to the desk</a></li><li><a href="#">Press kit</a></li></ul></div>
+    <p class="fine">&copy; 2026 Static Between Stations. All voices are fictional. Any resemblance to the dead is coincidence.</p>
+  </div>
+</footer>
+
+<script>
+const EPS=[
+ {f:'88.1',t:'Dead Air at Marrow Bay',b:'A coastal station keeps broadcasting after its last engineer has gone home.',d:'38:04'},
+ {f:'90.5',t:'Requests for the Empty House',b:'Every night, the same song is dedicated to a number that has been disconnected.',d:'33:50'},
+ {f:'94.2',t:'The Salt Road',b:'A long drive, a thinning signal, and a sister speaking from the wrong side of the wall.',d:'44:21'},
+ {f:'91.7',t:'The Lighthouse Keeper Calls In',b:'Keeper Alder reports ships that the harbour records say sank in 1931.',d:'41:12',feature:1},
+ {f:'97.9',t:'Weather for Tomorrow',b:'The forecast is correct, in every detail, for a day that has not come.',d:'36:40'},
+ {f:'103.3',t:'Last Call, Station Nine',b:'The season closer. Someone has been answering the phones.',d:'52:08'}
+];
+const $=s=>document.querySelector(s);
+const list=$('#list'),audio=$('#audio'),seek=$('#seek'),status=$('#status');
+let cur=3;
+EPS.forEach((e,i)=>{
+  const li=document.createElement('li');
+  if(e.feature)li.className='feature';
+  li.innerHTML=`<button class="row" type="button" data-i="${i}"><span class="f">${e.f}<small>FM</small></span><span><h3>${e.t}</h3><p>${e.b}</p></span><span class="rt">Ep. ${i+1} &middot; ${e.d}</span></button>`;
+  list.appendChild(li);
+});
+function load(i,autoplay){
+  cur=i;const e=EPS[i];
+  $('#title').textContent=e.t;$('#onair').textContent=`Tuned to ${e.f} · Episode ${i+1}`;$('#dur').textContent=e.d;
+  audio.src=`audio/episode-${String(i+1).padStart(2,'0')}.mp3`;seek.value=0;seek.style.setProperty('--p','0%');$('#cur').textContent='00:00';
+  status.textContent='Tuning...';
+  [...list.children].forEach((li,k)=>li.classList.toggle('playing',k===i));
+  if(autoplay)audio.play().catch(()=>{});
+}
+const fmt=s=>isFinite(s)?String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0'):'00:00';
+const ico=$('#ico');
+function setIcon(p){ico.setAttribute('d',p?'M5 4h5v16H5zM14 4h5v16h-5z':'M6 4l14 8-14 8z');$('#play').setAttribute('aria-label',p?'Pause episode':'Play episode')}
+$('#play').onclick=()=>{ if(!audio.src)load(cur,false); audio.paused?audio.play().catch(()=>{}):audio.pause() };
+list.addEventListener('click',ev=>{const b=ev.target.closest('.row');if(!b)return;load(+b.dataset.i,true);$('#player').scrollIntoView({behavior:'smooth'})});
+audio.onplay=()=>{setIcon(true);status.textContent='On air. Do not adjust your set.'};
+audio.onpause=()=>setIcon(false);
+audio.onended=()=>{setIcon(false);status.textContent='Broadcast ended. Static follows.'};
+audio.onerror=()=>{setIcon(false);status.textContent='Signal lost. This broadcast file has not been uploaded yet.'};
+audio.ontimeupdate=()=>{if(!audio.duration)return;const p=audio.currentTime/audio.duration*1000;seek.value=p;seek.style.setProperty('--p',p/10+'%');$('#cur').textContent=fmt(audio.currentTime);$('#dur').textContent=fmt(audio.duration)};
+seek.oninput=()=>{if(audio.duration)audio.currentTime=seek.value/1000*audio.duration;seek.style.setProperty('--p',seek.value/10+'%')};
+[...list.children][cur].classList.add('playing');
+
+/* cassette reservations */
+let reserved=[];
+document.querySelectorAll('[data-tape]').forEach(b=>b.onclick=()=>{
+  reserved.push({n:b.dataset.tape,p:+b.dataset.price});
+  const tot=reserved.reduce((a,x)=>a+x.p,0);
+  const c=$('#cart');c.classList.add('show');
+  c.textContent=`Reserved: ${reserved.map(x=>x.n).join(' / ')}. Total $${tot} + shipping. We will email your payment link.`;
+});
+
+/* dial needle follows section */
+const nav=[...document.querySelectorAll('#dialnav a')],needle=$('#needle');
+function moveNeedle(a){const w=a.closest('.wrap').getBoundingClientRect(),r=a.getBoundingClientRect();needle.style.transform=`translateX(${r.left-w.left+r.width/2}px)`}
+const secs=['top','log','cast','tapes'].map(id=>document.getElementById(id));
+function onScroll(){let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<window.innerHeight*.4)k=i});moveNeedle(nav[k])}
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+addEventListener('load',onScroll);onScroll();
+
+/* faint static in the player */
+const cv=$('#snow'),cx=cv.getContext('2d');
+cv.width=160;cv.height=60;
+function snow(){const im=cx.createImageData(160,60);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}cx.putImageData(im,0,0)}
+snow();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(()=>{if(!audio.paused)snow()},90);
+</script>
+</body>
+</html>

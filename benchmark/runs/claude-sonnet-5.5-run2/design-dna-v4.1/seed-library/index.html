@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Seed Commons | Borrow heirloom seeds, return saved seeds</title>
+<meta name="description" content="A community seed library in your public library branch. Borrow heirloom seeds in spring, return saved seeds in autumn, and join the monthly seed swap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=DM+Mono:wght@400;500&family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --color-new-leaf: #c2d935;
+  --color-envelope: #f8f4e1;
+  --color-soil: #1d2711;
+  --color-moss: #3b4a1a;
+  --color-rust: #8a2f0f;
+  --color-sun: #f2b632;
+  --color-background: var(--color-new-leaf);
+  --color-surface: var(--color-envelope);
+  --color-text: var(--color-soil);
+  --color-muted: var(--color-moss);
+  --color-accent: var(--color-rust);
+  --color-highlight: var(--color-sun);
+  --font-display: "Zilla Slab", Georgia, serif;
+  --font-body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --text-xs: 0.76rem;
+  --text-sm: 0.95rem;
+  --text-base: 1.1875rem;
+  --text-lg: 1.4844rem;
+  --text-xl: 1.8555rem;
+  --text-2xl: 2.3193rem;
+  --text-3xl: 2.8992rem;
+  --text-4xl: 3.624rem;
+  --spacing: 0.5rem;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: 4rem;
+  --space-6: 6.5rem;
+  --radius-base: 3px;
+  --duration-base: 500ms;
+}
+
+:root{--paper-shadow:0 2px 0 rgba(29,39,17,.25),0 10px 22px -10px rgba(29,39,17,.45);}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--color-background);color:var(--color-text);font:400 var(--text-base)/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+p{margin:0 0 var(--space-2)}
+a{color:var(--color-accent);text-underline-offset:.2em;text-decoration-thickness:2px}
+a:hover{color:var(--color-soil)}
+:focus-visible{outline:4px solid var(--color-accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--color-soil);color:var(--color-envelope);padding:var(--space-2);z-index:10}
+.skip:focus{left:var(--space-2);top:var(--space-2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--space-3)}
+.mono{font-family:var(--font-mono);font-size:var(--text-sm);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);padding:var(--space-3) 0;flex-wrap:wrap}
+.logo{font:700 var(--text-lg)/1 var(--font-display);text-decoration:none;color:var(--color-soil);display:flex;align-items:center;gap:.6rem}
+.logo svg{width:34px;height:34px}
+nav ul{display:flex;gap:var(--space-3);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--color-soil);font-weight:700;text-decoration:none;border-bottom:3px solid transparent;padding:.4rem 0;display:inline-block}
+nav a:hover{border-color:var(--color-accent);color:var(--color-soil)}
+.btn{display:inline-flex;align-items:center;gap:.7rem;min-height:56px;padding:0 var(--space-3);background:var(--color-soil);color:var(--color-envelope);font:700 1.25rem var(--font-display);text-decoration:none;border-radius:var(--radius-base);border:2px solid var(--color-soil);transition:background var(--duration-base),transform .15s}
+.btn:hover{background:var(--color-moss);color:var(--color-envelope)}
+.btn:active{transform:translateY(2px)}
+.btn.alt{background:transparent;color:var(--color-soil)}
+.btn.alt:hover{background:var(--color-soil);color:var(--color-envelope)}
+.dark .btn{background:var(--color-sun);border-color:var(--color-sun);color:var(--color-soil)}
+.dark .btn:hover{background:var(--color-envelope);border-color:var(--color-envelope);color:var(--color-soil)}
+.dark :focus-visible{outline-color:var(--color-sun)}
+/* hero */
+.hero{padding:var(--space-4) 0 var(--space-6);display:grid;grid-template-columns:1.25fr .75fr;gap:var(--space-5);align-items:end}
+.hero h1{font-size:clamp(3rem,8.2vw,6.6rem);line-height:.95}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--color-sun) 62% 92%,transparent 92%);}
+.lede{font-size:var(--text-lg);max-width:34ch;margin:var(--space-3) 0 var(--space-4);line-height:1.5}
+.cta{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.slip{background:var(--color-envelope);border:2px solid var(--color-soil);padding:var(--space-3);box-shadow:var(--paper-shadow);transform:rotate(1.6deg);position:relative}
+.slip::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(90deg,var(--color-soil) 0 12px,transparent 12px 20px);opacity:.9}
+.slip h2{font-size:var(--text-xl);margin:var(--space-2) 0}
+.slip dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:.35rem var(--space-2)}
+.slip dt{font:500 var(--text-sm) var(--font-mono);color:var(--color-moss);text-transform:uppercase;letter-spacing:.06em}
+.slip dd{margin:0;font-weight:700}
+.slip .due{color:var(--color-accent)}
+.slip .stamp-r{display:inline-block;margin-top:var(--space-2);border:3px solid var(--color-accent);color:var(--color-accent);padding:.2rem .7rem;font:500 var(--text-sm) var(--font-mono);letter-spacing:.1em;transform:rotate(-4deg);border-radius:3px}
+/* sections */
+section{padding:var(--space-6) 0}
+.eyebrow{display:block;margin-bottom:var(--space-2)}
+h2.big{font-size:clamp(2.2rem,5vw,3.6rem);max-width:18ch}
+.intro{max-width:62ch;font-size:var(--text-lg);margin-top:var(--space-3)}
+/* arc */
+.arc-wrap{margin-top:var(--space-5);position:relative}
+.arc-wrap svg.path{width:100%;height:auto;display:block;overflow:visible}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-3)}
+.stops li{border-top:4px solid var(--color-soil);padding-top:var(--space-2)}
+.stops li:nth-child(2){margin-top:-24px}
+.stops li:nth-child(3){margin-top:-24px}
+.stops li:nth-child(4){margin-top:0}
+.stops .when{color:var(--color-accent);display:block}
+.stops h3{font-size:var(--text-xl);margin:.3rem 0 var(--space-1)}
+.stops p{font-size:1.05rem;margin:0}
+.sun{fill:var(--color-sun);stroke:var(--color-soil);stroke-width:3}
+/* stock */
+.stock-head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-4);flex-wrap:wrap}
+.filters{display:flex;gap:var(--space-1);flex-wrap:wrap;margin:var(--space-4) 0 var(--space-4)}
+.filters button{min-height:48px;padding:0 var(--space-2);border:2px solid var(--color-soil);background:var(--color-envelope);color:var(--color-soil);font:700 1.05rem var(--font-body);border-radius:var(--radius-base);cursor:pointer}
+.filters button:hover{text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:3px;text-underline-offset:.25em}
+.filters button[aria-pressed=true]{background:var(--color-soil);color:var(--color-envelope)}
+.shelf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:var(--space-3);align-items:start}
+.env{grid-column:span 2;transform:rotate(var(--tilt));transition:transform var(--duration-base) ease}
+.env.w3{grid-column:span 3}
+.env:nth-child(5n+1){margin-top:var(--space-3)}
+.env:nth-child(4n+3){margin-top:var(--space-4)}
+.env article{background:var(--color-envelope);border:2px solid var(--color-soil);box-shadow:var(--paper-shadow);padding:var(--space-4) var(--space-3) var(--space-3);position:relative;border-radius:var(--radius-base);transition:transform .25s,box-shadow .25s;height:100%}
+.env article:hover{transform:translateY(-4px)}
+.env article:focus-visible{outline:3px solid var(--color-soil);box-shadow:0 0 0 6px var(--color-sun)}
+.flap{position:absolute;left:-2px;right:-2px;top:-2px;height:30px;border:2px solid var(--color-soil);border-bottom:0;background:var(--color-envelope);clip-path:polygon(0 0,100% 0,100% 100%,50% 40%,0 100%);}
+.flap::after{content:"";position:absolute;inset:0}
+.env .meta{display:flex;gap:var(--space-2);color:var(--color-moss);font:500 var(--text-sm) var(--font-mono);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6rem}
+.env h3{font-size:var(--text-xl)}
+.env.w3 h3{font-size:var(--text-2xl)}
+.latin{font-style:italic;color:var(--color-moss);margin:.2rem 0 var(--space-1)}
+.env article>p:not(.meta):not(.latin):not(.stamp){font-size:1.05rem}
+.stamp{display:inline-block;margin:var(--space-1) 0 0;border:3px solid var(--color-accent);color:var(--color-accent);padding:.15rem .6rem;font:500 .9rem var(--font-mono);letter-spacing:.08em;border-radius:3px;transform:rotate(-2deg)}
+.env.out article{box-shadow:none;border-style:dashed}
+.env.out h3,.env.out .latin{opacity:.85}
+.env[hidden]{display:none}
+.count{font-family:var(--font-mono);margin-top:var(--space-3)}
+/* dark */
+.dark{background:var(--color-soil);color:var(--color-envelope)}
+.dark a{color:var(--color-sun)}
+.dark .eyebrow{color:var(--color-sun)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);margin-top:var(--space-5)}
+.rules ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.rules li{counter-increment:s;display:grid;grid-template-columns:3.4rem 1fr;gap:var(--space-2);padding:var(--space-3) 0;border-top:1px solid rgba(248,244,225,.35)}
+.rules li::before{content:counter(s);font:700 var(--text-3xl)/1 var(--font-display);color:var(--color-sun)}
+.rules h3{font-size:var(--text-lg);margin-bottom:.3rem}
+.rules p{margin:0}
+.rules h2{font-size:var(--text-2xl);margin-bottom:var(--space-2)}
+details{border-top:1px solid rgba(248,244,225,.35);padding:var(--space-2) 0}
+details:last-child{border-bottom:1px solid rgba(248,244,225,.35)}
+summary{font:700 var(--text-lg) var(--font-display);cursor:pointer;padding:.3rem 0;min-height:44px}
+summary:hover{color:var(--color-sun)}
+details p{margin:var(--space-1) 0 0;max-width:56ch}
+/* swap */
+.swap{display:grid;grid-template-columns:.8fr 1.2fr;gap:var(--space-5);align-items:center}
+.ticket{background:var(--color-envelope);border:2px solid var(--color-soil);box-shadow:var(--paper-shadow);padding:var(--space-4);position:relative;transform:rotate(-1.5deg);text-align:left}
+.ticket::after{content:"";position:absolute;right:28%;top:0;bottom:0;border-right:3px dotted var(--color-soil);display:none}
+.ticket .day{font:700 clamp(4rem,9vw,7rem)/.9 var(--font-display);margin:var(--space-1) 0}
+.ticket .stamp{margin:0}
+.swap ul{padding-left:1.2rem}
+.swap li{margin-bottom:.5rem}
+footer{padding:var(--space-5) 0;font-size:1rem}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+footer p{margin:0;max-width:50ch}
+.rise{}
+.rise.in{opacity:1;transform:none}
+@media (max-width:900px){
+ .hero,.rules,.swap{grid-template-columns:1fr}
+ .hero{gap:var(--space-4)}
+ .shelf{grid-template-columns:repeat(2,1fr)}
+ .env,.env.w3{grid-column:span 1}
+ .stops{grid-template-columns:1fr 1fr}
+ .stops li:nth-child(n){margin-top:0}
+ section{padding:var(--space-5) 0}
+}
+@media (max-width:620px){
+ :root{--text-base:1.125rem}
+ .wrap{padding:0 var(--space-2)}
+ .shelf{grid-template-columns:1fr}
+ .env,.env.w3{grid-column:span 1}
+ .env:nth-child(n){margin-top:0}
+ .env:nth-child(even){margin-left:var(--space-2)}
+ .env:nth-child(odd){margin-right:var(--space-2)}
+ .stops{grid-template-columns:1fr}
+ .arc-wrap svg.path{display:none}
+ .stops li{margin-top:0}
+ .btn{width:100%;justify-content:space-between}
+ nav ul{gap:var(--space-2)}
+ .ticket{padding:var(--space-3)}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *{transition:none!important;animation:none!important}
+ .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+ <a class="logo" href="#top" aria-label="The Seed Commons, home">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#1d2711"/><path d="M20 32V18M20 20c0-6 4-9 10-9 0 6-4 9-10 9zM20 24c0-5-3-7-8-7 0 5 3 7 8 7z" fill="none" stroke="#c2d935" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  The Seed Commons
+ </a>
+ <nav aria-label="Main"><ul>
+  <li><a href="#how">How it works</a></li>
+  <li><a href="#stock">In stock</a></li>
+  <li><a href="#borrowing">Borrowing</a></li>
+  <li><a href="#swap">Seed swap</a></li>
+ </ul></nav>
+</header>
+
+<main id="main">
+<div class="hero" id="top">
+ <div>
+  <p class="mono eyebrow">Free to join &middot; Inside your library branch</p>
+  <h1>Borrow seeds in spring. <em>Bring seeds back</em> in autumn.</h1>
+  <p class="lede">A shelf of heirloom seeds you can take home for free. Grow them, save the best, and return some next autumn so the shelf stays full.</p>
+  <div class="cta">
+   <a class="btn" href="#stock">See what is in stock <span aria-hidden="true">&rarr;</span></a>
+   <a class="btn alt" href="#how">How it works</a>
+  </div>
+ </div>
+ <aside class="slip" aria-label="Season dates">
+  <p class="mono" style="margin:var(--space-1) 0 0">Library slip &middot; Season 2027</p>
+  <h2>Your seed card</h2>
+  <dl>
+   <dt>Borrow from</dt><dd>March, at the front desk</dd>
+   <dt>Grow</dt><dd>April to September</dd>
+   <dt>Return by</dt><dd class="due">31 October</dd>
+   <dt>Cost</dt><dd>Nothing</dd>
+  </dl>
+  <span class="stamp-r">NO LATE FEES</span>
+ </aside>
+</div>
+
+<section id="how" aria-labelledby="how-h">
+ <p class="mono eyebrow">The season, in four stops</p>
+ <h2 class="big" id="how-h">One sun, one year, one loan.</h2>
+ <p class="intro">You do not need to know anything to start. Pick a few packets, plant them, and tell us how they went.</p>
+ <div class="arc-wrap rise">
+  <svg class="path" viewBox="0 0 1100 200" role="img" aria-label="Arc of the sun across the growing year, from March borrowing to October returning" preserveAspectRatio="xMidYMid meet">
+   <path d="M20 190 C 250 -40, 850 -40, 1080 190" fill="none" stroke="#1d2711" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
+   <circle class="sun" cx="105" cy="110" r="22"/><circle class="sun" cx="400" cy="38" r="12" fill-opacity=".6"/>
+   <circle cx="700" cy="38" r="12" fill="#1d2711"/><circle cx="995" cy="110" r="12" fill="#1d2711"/>
+  </svg>
+  <ol class="stops">
+   <li><span class="mono when">March</span><h3>Borrow</h3><p>Choose up to five packets. Each has growing notes inside.</p></li>
+   <li><span class="mono when">April &ndash; June</span><h3>Grow</h3><p>Sow, water, and watch. Ask a volunteer anything, big or small.</p></li>
+   <li><span class="mono when">July &ndash; September</span><h3>Save</h3><p>Let your best plant go to seed. We show you how, step by step.</p></li>
+   <li><span class="mono when">By 31 October</span><h3>Return</h3><p>Bring back a small envelope of saved seed, labelled with your name.</p></li>
+  </ol>
+ </div>
+</section>
+</div>
+
+<section id="stock" aria-labelledby="stock-h" style="padding-top:var(--space-4)">
+<div class="wrap">
+ <div class="stock-head">
+  <div>
+   <p class="mono eyebrow">On the shelf this season</p>
+   <h2 class="big" id="stock-h">Twelve heirlooms, ready to borrow.</h2>
+  </div>
+  <p style="max-width:34ch">Counts are packets left today. Each packet holds enough seed for a small bed or a few pots.</p>
+ </div>
+ <div class="filters" role="group" aria-label="Filter the stock">
+  <button type="button" aria-pressed="true" data-f="all">Everything</button>
+  <button type="button" aria-pressed="false" data-f="Easy">Easy for first-timers</button>
+  <button type="button" aria-pressed="false" data-f="Vegetable">Vegetables</button>
+  <button type="button" aria-pressed="false" data-f="Flower">Flowers</button>
+  <button type="button" aria-pressed="false" data-f="Herb">Herbs</button>
+ </div>
+ <ul class="shelf" id="shelf">
+<li class="env w3" data-diff="Easy" data-type="Vegetable" style="--tilt:-1.2deg">
+<article tabindex="0" aria-label="Cherokee Purple tomato, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Vegetable</span><span>Easy</span></p>
+<h3>Cherokee Purple tomato</h3>
+<p class="latin">Solanum lycopersicum</p>
+<p>Dusky, rich slicing tomato. Needs a stake and sun.</p>
+<p class="stamp">IN STOCK &middot; 14 packets</p>
+</article></li>
+<li class="env w2" data-diff="Easy" data-type="Vegetable" style="--tilt:0.8deg">
+<article tabindex="0" aria-label="Provider bush bean, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Vegetable</span><span>Easy</span></p>
+<h3>Provider bush bean</h3>
+<p class="latin">Phaseolus vulgaris</p>
+<p>Crops fast and forgives beginners. A good first seed.</p>
+<p class="stamp">IN STOCK &middot; 30 packets</p>
+</article></li>
+<li class="env w2" data-diff="Medium" data-type="Vegetable" style="--tilt:-0.5deg">
+<article tabindex="0" aria-label="Moon and Stars watermelon, last few">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Vegetable</span><span>Medium</span></p>
+<h3>Moon and Stars watermelon</h3>
+<p class="latin">Citrullus lanatus</p>
+<p>Dark green rind, yellow speckles. Wants room and warmth.</p>
+<p class="stamp">LAST FEW &middot; 6 packets</p>
+</article></li>
+<li class="env w2" data-diff="Easy" data-type="Vegetable" style="--tilt:1.1deg">
+<article tabindex="0" aria-label="Lettuce, Merveille des Quatre Saisons, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Vegetable</span><span>Easy</span></p>
+<h3>Lettuce, Merveille des Quatre Saisons</h3>
+<p class="latin">Lactuca sativa</p>
+<p>Red-edged butterhead that grows in cool weather.</p>
+<p class="stamp">IN STOCK &middot; 22 packets</p>
+</article></li>
+<li class="env w3" data-diff="Easy" data-type="Flower" style="--tilt:-0.9deg">
+<article tabindex="0" aria-label="Calendula, Pacific Beauty, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Flower</span><span>Easy</span></p>
+<h3>Calendula, Pacific Beauty</h3>
+<p class="latin">Calendula officinalis</p>
+<p>Orange and gold petals you can eat. Self-sows.</p>
+<p class="stamp">IN STOCK &middot; 40 packets</p>
+</article></li>
+<li class="env w2" data-diff="Easy" data-type="Flower" style="--tilt:0.6deg">
+<article tabindex="0" aria-label="Scarlet runner bean, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Flower</span><span>Easy</span></p>
+<h3>Scarlet runner bean</h3>
+<p class="latin">Phaseolus coccineus</p>
+<p>Climbs fast, red blossoms, loved by bumblebees.</p>
+<p class="stamp">IN STOCK &middot; 18 packets</p>
+</article></li>
+<li class="env w2" data-diff="Medium" data-type="Flower" style="--tilt:-1.2deg">
+<article tabindex="0" aria-label="Hopi sunflower, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Flower</span><span>Medium</span></p>
+<h3>Hopi sunflower</h3>
+<p class="latin">Helianthus annuus</p>
+<p>Tall, purple-black seeds once used as dye.</p>
+<p class="stamp">IN STOCK &middot; 9 packets</p>
+</article></li>
+<li class="env w2" data-diff="Easy" data-type="Herb" style="--tilt:0.8deg">
+<article tabindex="0" aria-label="Lemon balm, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Herb</span><span>Easy</span></p>
+<h3>Lemon balm</h3>
+<p class="latin">Melissa officinalis</p>
+<p>Pick a leaf for tea. Spreads, so give it a corner.</p>
+<p class="stamp">IN STOCK &middot; 25 packets</p>
+</article></li>
+<li class="env w2" data-diff="Medium" data-type="Herb" style="--tilt:-0.5deg">
+<article tabindex="0" aria-label="Genovese basil, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Herb</span><span>Medium</span></p>
+<h3>Genovese basil</h3>
+<p class="latin">Ocimum basilicum</p>
+<p>Classic pesto leaf. Sow after the last frost.</p>
+<p class="stamp">IN STOCK &middot; 11 packets</p>
+</article></li>
+<li class="env w2 out" data-diff="Easy" data-type="Vegetable" style="--tilt:1.1deg">
+<article tabindex="0" aria-label="Blue Lake pole bean, borrowed out">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Vegetable</span><span>Easy</span></p>
+<h3>Blue Lake pole bean</h3>
+<p class="latin">Phaseolus vulgaris</p>
+<p>Reliable climber. Back in stock after autumn returns.</p>
+<p class="stamp">BORROWED OUT</p>
+</article></li>
+<li class="env w3" data-diff="Medium" data-type="Vegetable" style="--tilt:-0.9deg">
+<article tabindex="0" aria-label="Lacinato kale, in stock">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Vegetable</span><span>Medium</span></p>
+<h3>Lacinato kale</h3>
+<p class="latin">Brassica oleracea</p>
+<p>Dark, bumpy leaves. Sweeter after a frost.</p>
+<p class="stamp">IN STOCK &middot; 16 packets</p>
+</article></li>
+<li class="env w2" data-diff="Hard" data-type="Vegetable" style="--tilt:0.6deg">
+<article tabindex="0" aria-label="Painted Mountain corn, last few">
+<span class="flap" aria-hidden="true"></span>
+<p class="meta"><span>Vegetable</span><span>Hard</span></p>
+<h3>Painted Mountain corn</h3>
+<p class="latin">Zea mays</p>
+<p>Flour corn in every colour. Needs a block of plants to cross-pollinate.</p>
+<p class="stamp">LAST FEW &middot; 4 packets</p>
+</article></li>
+</ul>
+ <p class="count" id="count" role="status" aria-live="polite">Showing all 12 varieties</p>
+</div>
+</section>
+
+<section id="borrowing" class="dark" aria-labelledby="b-h">
+<div class="wrap">
+ <p class="mono eyebrow">Borrowing and returning</p>
+ <h2 class="big" id="b-h">Plain rules, kindly kept.</h2>
+ <div class="rules">
+  <div>
+   <h2>To borrow</h2>
+   <ol>
+    <li><div><h3>Join at the front desk</h3><p>Bring your library card, or we will help you get one. It takes about two minutes.</p></div></li>
+    <li><div><h3>Choose up to five packets</h3><p>Take what you will really plant. Volunteers can point you to easy ones.</p></div></li>
+    <li><div><h3>Sign your seed card</h3><p>We write down what you took so we can say thank you in autumn.</p></div></li>
+   </ol>
+  </div>
+  <div>
+   <h2>To return</h2>
+   <ol>
+    <li><div><h3>Choose your best plant</h3><p>Seeds from the strongest, healthiest plant grow best next year.</p></div></li>
+    <li><div><h3>Dry and pack the seed</h3><p>Let it dry for two weeks on paper. Put it in a paper envelope, never plastic.</p></div></li>
+    <li><div><h3>Label and hand it in</h3><p>Write the name, the year and your own name. Even a small pinch is welcome.</p></div></li>
+   </ol>
+  </div>
+ </div>
+ <div style="margin-top:var(--space-5);max-width:760px">
+  <h2 style="font-size:var(--text-2xl);margin-bottom:var(--space-2)">Questions people ask</h2>
+  <details><summary>What if my plants fail?</summary><p>Then you have still helped us learn. Tell us what happened and keep your seed card. You can borrow again next spring, and nobody will mind.</p></details>
+  <details><summary>I have never grown anything. Can I join?</summary><p>Yes, you are who we hoped for. Choose anything marked Easy and ask a volunteer for a one-page growing guide.</p></details>
+  <details><summary>What if I cannot return seed in autumn?</summary><p>Come to a swap, bring a packet bought from a shop, or bring a note about how it grew. Some years are hard, and the library is not strict.</p></details>
+  <details><summary>Do I need a garden?</summary><p>No. Most of our beans, herbs and flowers do well in pots on a sunny windowsill or balcony.</p></details>
+ </div>
+</div>
+</section>
+
+<section id="swap" aria-labelledby="s-h">
+<div class="wrap swap">
+ <div class="ticket rise">
+  <p class="mono" style="margin:0">Admit one gardener</p>
+  <div class="day">1st<br>Sat</div>
+  <p style="font:700 var(--text-lg) var(--font-display);margin-bottom:var(--space-2)">of every month, 10am to 1pm</p>
+  <span class="stamp">FREE &middot; ALL WELCOME</span>
+ </div>
+ <div>
+  <p class="mono eyebrow">Monthly seed swap</p>
+  <h2 class="big" id="s-h">Come with a pocketful. Leave with a different one.</h2>
+  <p class="intro" style="font-size:var(--text-base)">Swap saved seed, cuttings and stories in the library community room. Tea is on, chairs are plentiful, and there is always someone happy to explain.</p>
+  <ul>
+   <li>Bring seed, or bring nothing and just browse.</li>
+   <li>Volunteers help you label and sort what you take home.</li>
+   <li>Step-free access, with seats near every table.</li>
+  </ul>
+  <a class="btn" href="#top" style="margin-top:var(--space-2)">Ask at the front desk <span aria-hidden="true">&rarr;</span></a>
+ </div>
+</div>
+</section>
+</main>
+
+<footer class="dark">
+ <div class="wrap">
+  <p><strong>The Seed Commons</strong><br>A community seed library, run by volunteers at your public library branch. Free for everyone.</p>
+  <p>Ask any desk volunteer, or leave a note in the seed drawer. Seed saved here stays free to share.</p>
+ </div>
+</footer>
+<script>
+(function(){
+ var btns=document.querySelectorAll('.filters button'),items=document.querySelectorAll('#shelf .env'),count=document.getElementById('count');
+ btns.forEach(function(b){b.addEventListener('click',function(){
+  btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  var f=b.dataset.f,n=0;
+  items.forEach(function(it){var show=f==='all'||it.dataset.diff===f||it.dataset.type===f;it.hidden=!show;if(show)n++});
+  count.textContent=f==='all'?'Showing all '+n+' varieties':'Showing '+n+' of '+items.length+' varieties';
+ })});
+ var r=document.querySelectorAll('.rise');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});r.forEach(function(el){io.observe(el)})}else r.forEach(function(el){el.classList.add('in')});
+})();
+</script>
+</body>
+</html>

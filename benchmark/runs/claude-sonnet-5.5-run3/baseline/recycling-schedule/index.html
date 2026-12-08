@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bin Day – Which bins go out this week</title>
+<meta name="description" content="Enter your street to see which bins go out this week, search what goes in each bin, and check holiday schedule changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4EFE3;--ink:#1D2A24;--muted:#4A564F;--card:#FFFDF8;--line:#CFC7B2;--accent:#1F5F46;--accent-ink:#fff;--trash:#2B2B2B;--recy:#1B5FA8;--food:#2E7D32;--warn:#FFE9A8;
+--display:"Bricolage Grotesque","Trebuchet MS",Arial,sans-serif;--body:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+*{box-sizing:border-box}
+html{font-size:112.5%;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+a{color:var(--accent)}
+:focus-visible{outline:4px solid #E08A00;outline-offset:2px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.1rem}
+.skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:.7rem 1rem;z-index:9}
+.skip:focus{left:0}
+header.top{border-bottom:2px solid var(--ink)}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;align-items:center;padding-top:.8rem;padding-bottom:.8rem}
+.logo{font-family:var(--display);font-weight:800;font-size:1.6rem;text-decoration:none;color:var(--ink)}
+nav a{display:inline-block;padding:.5rem .7rem;color:var(--ink);font-weight:700}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,4.5vw,2.3rem);font-weight:800;margin-bottom:.4rem}
+h3{font-size:1.3rem}
+.hero{padding:2.2rem 0 1.5rem}
+.hero p.lead{font-size:1.2rem;max-width:38rem;margin:.8rem 0 1.4rem}
+section{padding:1.8rem 0}
+form.street{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end;background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:1.1rem}
+.field{flex:1 1 16rem}
+label{display:block;font-weight:700;margin-bottom:.35rem}
+input,select{width:100%;font:inherit;font-size:1.1rem;padding:.8rem .9rem;border:2px solid var(--ink);border-radius:10px;background:#fff;color:var(--ink);min-height:3.2rem}
+button,.btn{font:inherit;font-weight:700;font-size:1.1rem;min-height:3.2rem;padding:.7rem 1.4rem;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button:hover{background:#174a37}
+button.ghost{background:transparent;color:var(--accent)}
+.hint{color:var(--muted);margin:.5rem 0 0;font-size:.95rem}
+#results[hidden]{display:none}
+.banner{background:var(--warn);border:2px solid #8a6a00;border-radius:12px;padding:.8rem 1rem;margin:0 0 1rem;font-weight:700}
+.where{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.pick{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));list-style:none;margin:0;padding:0}
+.pick li{background:var(--card);border:2px solid var(--ink);border-radius:14px;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem}
+.pick .date{font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1.1}
+.tag{display:inline-block;align-self:flex-start;background:var(--ink);color:#fff;border-radius:99px;padding:.15rem .7rem;font-weight:700;font-size:.9rem}
+.tag.today{background:#9A3B00}
+.bin{display:flex;gap:.8rem;align-items:center}
+.bin svg{flex:none}
+.bin b{display:block;font-size:1.15rem}
+.swatch-t{--c:var(--trash)}.swatch-r{--c:var(--recy)}.swatch-f{--c:var(--food)}
+.chip{display:inline-flex;align-items:center;gap:.4rem;font-weight:700}
+.chip i{width:1rem;height:1rem;border-radius:3px;background:var(--c);display:inline-block}
+.upcoming{margin-top:1.4rem}
+table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#E7E0CC}
+.search{display:flex;gap:.7rem;flex-wrap:wrap;margin:1rem 0}
+.search .field{flex:1 1 18rem}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin:0 0 1rem}
+.filters button{background:var(--card);color:var(--ink);border-color:var(--ink);min-height:2.8rem;padding:.4rem 1rem}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+#items{list-style:none;margin:0;padding:0;display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr))}
+#items li{background:var(--card);border:2px solid var(--line);border-left:10px solid var(--c);border-radius:10px;padding:.7rem .9rem}
+#items li strong{display:block;font-size:1.1rem}
+#items li span{color:var(--muted);font-size:.95rem}
+#items li .chip{margin-top:.25rem;color:var(--ink);font-size:.95rem}
+.empty{background:var(--card);border:2px dashed var(--ink);border-radius:12px;padding:1rem}
+.rules{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.2rem}
+.rules div{background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:1rem}
+.rules h3{margin-bottom:.4rem;border-left:10px solid var(--c);padding-left:.6rem}
+footer{border-top:2px solid var(--ink);margin-top:2rem;padding:1.5rem 0 2.5rem;color:var(--muted)}
+footer strong{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media print{header nav,form,.filters,.search{display:none}body{background:#fff}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="#top">Bin Day</a>
+<nav aria-label="Main"><a href="#pickups">My pickups</a><a href="#guide">Where does this go?</a><a href="#holidays">Holidays</a></nav>
+</div></header>
+
+<main id="main"><div class="wrap" id="top">
+<div class="hero">
+<h1>Which bins go out this week?</h1>
+<p class="lead">Tell us your street once. We will remember it on this device and show you what to put out, and when.</p>
+<form class="street" id="streetForm" aria-labelledby="pickups-h">
+<div class="field">
+<label for="street">Your street</label>
+<input id="street" name="street" list="streetList" autocomplete="off" placeholder="Start typing, for example Maple" required>
+<datalist id="streetList"></datalist>
+</div>
+<button type="submit">Show my bins</button>
+<p class="hint" id="streetHint" style="flex-basis:100%;margin:0">Pick your street from the list. Streets in the demo list only.</p>
+<p role="alert" id="streetErr" style="flex-basis:100%;margin:0;font-weight:700;color:#9A1B1B" hidden></p>
+</form>
+</div>
+
+<section id="pickups" aria-labelledby="pickups-h">
+<h2 id="pickups-h">Your next pickups</h2>
+<div id="empty" class="empty">Enter your street above and your pickup dates will appear here.</div>
+<div id="results" hidden>
+<div class="where"><p style="margin:0">Street: <strong id="whereName"></strong> &middot; Collection day: <strong id="whereDay"></strong></p><button class="ghost" id="change" type="button">Change street</button></div>
+<div id="alert"></div>
+<ul class="pick" id="next" aria-live="polite"></ul>
+<div class="upcoming"><h3 style="margin-bottom:.6rem">The next six weeks</h3>
+<table><caption class="sr">Pickup dates for the next six weeks</caption><thead><tr><th scope="col">Date</th><th scope="col">Put out</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="hint">Put bins out by 6:30 am. Leave space around them so the truck arm can reach.</p></div>
+</div>
+</section>
+
+<section id="guide" aria-labelledby="guide-h">
+<h2 id="guide-h">Where does this go?</h2>
+<p style="margin:0">Type an item, such as "pizza box" or "batteries".</p>
+<div class="search" role="search"><div class="field"><label for="q">Search items</label><input id="q" type="search" autocomplete="off" placeholder="Item name"></div></div>
+<div class="filters" role="group" aria-label="Filter by bin">
+<button type="button" aria-pressed="true" data-f="all">All</button>
+<button type="button" aria-pressed="false" data-f="r">Blue recycling</button>
+<button type="button" aria-pressed="false" data-f="f">Green food &amp; yard</button>
+<button type="button" aria-pressed="false" data-f="t">Black trash</button>
+<button type="button" aria-pressed="false" data-f="x">Special drop-off</button>
+</div>
+<p class="hint" id="count" role="status" aria-live="polite"></p>
+<ul id="items"></ul>
+<div class="rules">
+<div class="swatch-r" style="--c:var(--recy)"><h3>Blue: recycling</h3><p style="margin:0">Empty, loose items. No bags. A quick rinse is enough.</p></div>
+<div style="--c:var(--food)"><h3>Green: food &amp; yard</h3><p style="margin:0">Food scraps, leaves, grass. Paper or compostable bags only.</p></div>
+<div style="--c:var(--trash)"><h3>Black: trash</h3><p style="margin:0">Everything else. Bag it and tie it shut.</p></div>
+</div>
+</section>
+
+<section id="holidays" aria-labelledby="hol-h">
+<h2 id="hol-h">Holiday schedule changes</h2>
+<p style="margin:0 0 .8rem">When a holiday falls on a weekday, pickups on that day and later that week move one day later.</p>
+<table><caption class="sr">Holidays that change collection</caption><thead><tr><th scope="col">Holiday</th><th scope="col">Date</th><th scope="col">What changes</th></tr></thead><tbody id="holRows"></tbody></table>
+</section>
+</div></main>
+
+<footer><div class="wrap">
+<p><strong>Bin Day</strong> &middot; City Public Works</p>
+<p>Questions or missed pickup? Call 311 (weekdays 8 am to 5 pm). Schedule shown is sample data for demonstration.</p>
+</div></footer>
+
+<script>
+(function(){
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+// day: weekday number, rw: recycling on weeks where (week index %2)==rw
+var STREETS={"Maple Street":{d:1,rw:0},"Oak Avenue":{d:1,rw:1},"Cedar Lane":{d:2,rw:0},"Elm Court":{d:2,rw:1},"Main Street":{d:3,rw:0},"River Road":{d:3,rw:1},"Park Boulevard":{d:4,rw:0},"Lakeview Drive":{d:4,rw:1},"Hillcrest Road":{d:5,rw:0},"Station Road":{d:5,rw:1}};
+var HOLS=[["Christmas Day","2026-12-25"],["New Year's Day","2027-01-01"],["Martin Luther King Jr. Day","2027-01-18"],["Presidents' Day","2027-02-15"],["Memorial Day","2027-05-31"]];
+var BINS={t:["Black trash","Black bin"],r:["Blue recycling","Blue bin"],f:["Green food & yard","Green bin"]};
+var ITEMS=[
+["Pizza box (clean)","r","Greasy parts go in green"],["Greasy pizza box","f","Tear off the clean lid for blue"],["Cardboard boxes","r","Flatten them"],["Newspaper and mail","r","Remove plastic sleeves"],["Glass bottles and jars","r","Lids off"],["Metal cans","r","Steel and aluminium"],["Aluminium foil (clean)","r","Scrunch into a ball"],["Plastic bottles and tubs","r","Numbers 1, 2 and 5"],["Milk and juice cartons","r","Empty and rinse"],["Plastic bags","x","Return to store drop-off bins"],["Bagged recycling","t","Loose items only in blue"],["Food scraps","f","Meat, bones and dairy accepted"],["Coffee grounds and filters","f",""],["Eggshells","f",""],["Leaves and grass","f","In paper yard bags or open bin"],["Branches","f","Under 1 metre, tied in bundles"],["Flowers and plants","f",""],["Paper towels and napkins","f","If not used with chemicals"],["Styrofoam","t","Not recyclable here"],["Chip and snack bags","t",""],["Disposable diapers","t","Bag and tie"],["Pet waste","t","Bagged"],["Broken ceramics and mugs","t","Wrap sharp pieces"],["Light bulbs (LED, CFL)","x","Hardware store drop-off"],["Batteries","x","Library or hardware store drop-off. Never in bins."],["Paint","x","Household hazardous waste depot"],["Electronics","x","Free drop-off at the depot"],["Clothing and textiles","x","Donate or textile drop-off"],["Motor oil","x","Household hazardous waste depot"],["Mattresses and furniture","x","Book a bulky pickup on 311"],["Medications","x","Pharmacy take-back"],["Pizza grease and cooking oil","x","Cool, seal, take to depot"],["Plastic wrap and cling film","t",""],["Paper cups (coffee)","t","Plastic lining; lid goes in blue"],["Shredded paper","r","Place in a paper bag, folded shut"]];
+var LABELS={r:"Blue recycling",f:"Green food & yard",t:"Black trash",x:"Special drop-off"};
+var $=function(i){return document.getElementById(i)};
+function pd(s){var p=s.split("-");return new Date(+p[0],p[1]-1,+p[2])}
+function addD(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function fmt(d){return DAYS[d.getDay()]+", "+MONTHS[d.getMonth()]+" "+d.getDate()}
+function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x}
+function weekIdx(d){return Math.round((monday(d)-new Date(2024,0,1))/(7*864e5))}
+var holDates=HOLS.map(function(h){return pd(h[1])});
+function shifted(d){ // returns actual date and holiday name if moved
+ for(var i=0;i<holDates.length;i++){var h=holDates[i];
+  if(monday(h).getTime()===monday(d).getTime()&&h.getDay()>=1&&h.getDay()<=5&&h<=d)return{date:addD(d,1),why:HOLS[i][0]}}
+ return{date:d,why:null}}
+function today(){var n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())}
+function pickups(st,weeks){
+ var out=[],t=today(),m=monday(t);
+ for(var w=-1;w<weeks;w++){var base=addD(m,w*7+(st.d-1)),s=shifted(base);
+  if(s.date<t)continue;
+  var bins=["t","f"];if(weekIdx(base)%2===st.rw)bins.splice(1,0,"r");
+  out.push({date:s.date,orig:base,why:s.why,bins:bins})}
+ return out}
+function icon(c){return '<svg width="38" height="46" viewBox="0 0 38 46" aria-hidden="true"><rect x="3" y="2" width="32" height="7" rx="2" fill="'+c+'"/><path d="M6 11h26l-3 33H9z" fill="'+c+'"/><path d="M14 18v20M19 18v20M24 18v20" stroke="#fff" stroke-width="2" opacity=".6"/></svg>'}
+var COL={t:"#2B2B2B",r:"#1B5FA8",f:"#2E7D32"};
+function binHtml(k){return '<span class="bin"><span aria-hidden="true">'+icon(COL[k])+'</span><span><b>'+BINS[k][0]+'</b></span></span>'}
+function names(b){return b.map(function(k){return BINS[k][0]}).join(", ")}
+function show(name){
+ var st=STREETS[name];if(!st)return false;
+ $("empty").hidden=true;$("results").hidden=false;
+ $("whereName").textContent=name;$("whereDay").textContent=DAYS[st.d]+"s";
+ var list=pickups(st,7),t=today();
+ var n=list.slice(0,2);
+ $("next").innerHTML=n.map(function(p,i){
+  var diff=Math.round((p.date-t)/864e5);
+  var tag=diff===0?'<span class="tag today">Today</span>':diff===1?'<span class="tag">Tomorrow</span>':i===0?'<span class="tag">Next pickup</span>':'<span class="tag">Following</span>';
+  return '<li>'+tag+'<span class="date">'+fmt(p.date)+'</span>'+(p.why?'<span>Moved one day later for '+p.why+'</span>':'')+p.bins.map(binHtml).join("")+'</li>'}).join("");
+ var a=list.filter(function(p){return p.why})[0];
+ $("alert").innerHTML=a?'<p class="banner">Holiday change: your pickup moves to '+fmt(a.date)+' because of '+a.why+'.</p>':"";
+ $("rows").innerHTML=list.slice(0,6).map(function(p){return '<tr><th scope="row" style="background:none">'+fmt(p.date)+(p.why?'<br><small>Holiday change</small>':'')+'</th><td>'+names(p.bins)+'</td></tr>'}).join("");
+ return true}
+// street list
+$("streetList").innerHTML=Object.keys(STREETS).map(function(s){return '<option value="'+s+'">'}).join("");
+function match(v){v=v.trim().toLowerCase();if(!v)return null;var ks=Object.keys(STREETS);
+ for(var i=0;i<ks.length;i++)if(ks[i].toLowerCase()===v)return ks[i];
+ var m=ks.filter(function(k){return k.toLowerCase().indexOf(v)===0||k.toLowerCase().split(" ")[0]===v});return m.length===1?m[0]:null}
+$("streetForm").addEventListener("submit",function(e){e.preventDefault();
+ var n=match($("street").value),er=$("streetErr");
+ if(!n){er.hidden=false;er.textContent="We could not find that street. Choose one from the list: "+Object.keys(STREETS).join(", ")+".";$("street").focus();return}
+ er.hidden=true;try{localStorage.setItem("binday-street",n)}catch(x){}
+ $("street").value=n;show(n);$("pickups-h").scrollIntoView();$("pickups-h").setAttribute("tabindex","-1");$("pickups-h").focus({preventScroll:true})});
+$("change").addEventListener("click",function(){try{localStorage.removeItem("binday-street")}catch(x){}
+ $("results").hidden=true;$("empty").hidden=false;$("street").value="";$("street").focus();window.scrollTo(0,0)});
+try{var saved=localStorage.getItem("binday-street");if(saved&&show(saved))$("street").value=saved}catch(x){}
+// guide
+var filter="all";
+function renderItems(){
+ var q=$("q").value.trim().toLowerCase();
+ var r=ITEMS.filter(function(i){return(filter==="all"||i[1]===filter)&&(!q||i[0].toLowerCase().indexOf(q)>-1||i[2].toLowerCase().indexOf(q)>-1)});
+ $("items").innerHTML=r.map(function(i){var c={r:"var(--recy)",f:"var(--food)",t:"var(--trash)",x:"#8A5A00"}[i[1]];
+  return '<li style="--c:'+c+'"><strong>'+i[0]+'</strong><span class="chip"><i style="background:'+c+'"></i>'+LABELS[i[1]]+'</span>'+(i[2]?'<br><span>'+i[2]+'</span>':'')+'</li>'}).join("");
+ $("count").textContent=r.length?r.length+" item"+(r.length>1?"s":"")+" shown":"";
+ if(!r.length)$("items").innerHTML='<li class="empty" style="grid-column:1/-1">Nothing found for "'+q.replace(/[<>&"]/g,"")+'". If unsure, put it in black trash and never put batteries or hazardous items in any bin. Call 311 for help.</li>'}
+$("q").addEventListener("input",renderItems);
+document.querySelectorAll(".filters button").forEach(function(b){b.addEventListener("click",function(){
+ filter=b.dataset.f;document.querySelectorAll(".filters button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});renderItems()})});
+renderItems();
+// holidays
+var t0=today();
+$("holRows").innerHTML=HOLS.filter(function(h){return addD(pd(h[1]),7)>=t0}).map(function(h){var d=pd(h[1]);
+ return '<tr><th scope="row" style="background:none">'+h[0]+'</th><td>'+fmt(d)+', '+d.getFullYear()+'</td><td>Pickups from '+DAYS[d.getDay()]+' onward that week move one day later (Saturday for Friday routes).</td></tr>'}).join("");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: should you launch today?</title>
+<meta name="description" content="Free tide and weather windows for small open boats on rocky coasts. Today's safe launch windows, a 7-day outlook and a saved home harbour. No ads.">
+<meta name="theme-color" content="#e9edcf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@500;600&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-almanac-paper:#e9edcf; --color-page-white:#f6f8e4; --color-ink:#1b2514;
+  --color-faded-ink:#4a5636; --color-oxblood:#8a2a10; --color-kelp-green:#2c5a1e; --color-brine:#cfd8a8;
+  --color-background:var(--color-almanac-paper); --color-surface:var(--color-page-white);
+  --color-text:var(--color-ink); --color-muted:var(--color-faded-ink); --color-accent:var(--color-oxblood);
+  --color-go:var(--color-kelp-green); --color-tint:var(--color-brine);
+  --font-display:"Libre Caslon Text",Georgia,serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --text-xs:.8rem; --text-sm:.9rem; --text-base:1.125rem; --text-lg:1.4063rem; --text-xl:1.7578rem;
+  --text-2xl:2.1973rem; --text-3xl:2.7466rem; --text-4xl:3.4332rem;
+  --space-1:.25rem; --space-2:.5rem; --space-3:1rem; --space-4:1.5rem; --space-5:2.5rem; --space-6:4rem; --space-7:6rem;
+  --radius-base:2px; --duration-base:400ms;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-background);color:var(--color-text);font:400 var(--text-base)/1.55 var(--font-body);
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(74,86,54,.07) 31px 32px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--color-accent);outline-offset:3px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 var(--space-3)}
+.skip{position:absolute;left:-999px;top:0;background:var(--color-ink);color:var(--color-surface);padding:var(--space-3);z-index:9}
+.skip:focus{left:var(--space-3);top:var(--space-3)}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+.mono{font-family:var(--font-mono);font-weight:500;font-variant-numeric:tabular-nums}
+.label{font-size:var(--text-xs);letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--color-muted)}
+
+/* masthead */
+.mast{border-bottom:3px double var(--color-ink);padding:var(--space-3) 0}
+.mast .wrap{display:flex;justify-content:space-between;align-items:baseline;gap:var(--space-3);flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-weight:700;font-size:var(--text-xl);text-decoration:none;letter-spacing:-.02em}
+.brand i{font-style:italic;font-weight:400;color:var(--color-accent)}
+.mast nav{display:flex;gap:var(--space-4)}
+.mast nav a{display:inline-flex;align-items:center;min-height:48px;font-weight:700;text-underline-offset:5px}
+
+/* hero */
+.hero{padding:var(--space-5) 0 var(--space-4)}
+.issue{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin-bottom:var(--space-3)}
+h1{font-size:clamp(2.4rem,9vw,var(--text-4xl));max-width:16ch}
+h1 em{font-weight:400;font-style:italic}
+.lede{max-width:34rem;margin:var(--space-3) 0 0;font-size:var(--text-lg);line-height:1.45}
+
+/* verdict */
+.verdict{display:inline-flex;align-items:center;gap:.5rem;border:2px solid var(--color-ink);padding:.2rem .7rem .25rem;
+  font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:var(--text-base);
+  transform:rotate(-1deg);background:var(--color-surface);white-space:nowrap}
+.verdict svg{width:1.1em;height:1.1em;flex:none}
+.v-go{color:var(--color-go);border-color:var(--color-go)}
+.v-caution{color:var(--color-ink)}
+.v-no{color:var(--color-surface);background:var(--color-accent);border-color:var(--color-accent)}
+
+/* today */
+.today{background:var(--color-surface);border:2px solid var(--color-ink);margin-top:var(--space-4)}
+.today-head{display:flex;justify-content:space-between;align-items:end;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-3);border-bottom:2px solid var(--color-ink)}
+.today-head h2{font-size:var(--text-xl)}
+.sample{font-size:var(--text-sm);color:var(--color-muted);margin:0}
+.curve{padding:var(--space-3) var(--space-3) 0}
+.curve{min-width:0}.curve svg{display:block;max-width:100%;height:auto;overflow:visible}
+.curve text{font-family:var(--font-mono);font-size:12px;fill:var(--color-muted);font-weight:500}
+.curve .bt{font-family:var(--font-display);font-weight:700;font-size:13px;fill:var(--color-ink);letter-spacing:.08em}
+.curve .path{fill:none;stroke:var(--color-ink);stroke-width:2.5;stroke-dasharray:var(--len);stroke-dashoffset:0}
+.drawn .path{animation:draw 1.4s ease-out both}
+@keyframes draw{from{stroke-dashoffset:var(--len)}}
+
+.rows{list-style:none;margin:0;padding:0}
+.win{display:grid;grid-template-columns:11rem 11rem 1fr;gap:var(--space-2) var(--space-4);align-items:center;
+  padding:var(--space-3);border-top:1px solid var(--color-ink);min-height:72px;border-left:6px solid transparent;transition:background var(--duration-base)}
+.win:hover{background:var(--color-tint)}
+.win.go{background:rgba(207,216,168,.45)}
+.win.no{border-left-color:var(--color-accent)}
+.win .t{font-family:var(--font-mono);font-weight:600;font-size:var(--text-lg);white-space:nowrap}
+.win .why{margin:0}
+.leaders{display:flex;flex-wrap:wrap;gap:.1rem var(--space-4);margin:.3rem 0 0;padding:0;list-style:none;font-size:var(--text-sm);color:var(--color-muted)}
+.leaders b{color:var(--color-text);font-family:var(--font-mono);font-weight:600}
+.call{padding:var(--space-3);border-top:2px solid var(--color-ink);display:flex;gap:var(--space-3);align-items:center;flex-wrap:wrap}
+.call strong{font-family:var(--font-display);font-size:var(--text-lg)}
+
+/* sections */
+section.pg{padding:var(--space-6) 0 0}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2);margin-bottom:var(--space-4);max-width:40rem}
+.sechead h2{font-size:clamp(1.9rem,6vw,var(--text-3xl))}
+.sechead p{margin:0;font-size:var(--text-lg);line-height:1.45}
+.num{font-family:var(--font-display);font-style:italic;color:var(--color-accent);font-size:var(--text-lg)}
+
+/* outlook */
+.outlook{list-style:none;margin:0;padding:0;border-top:3px double var(--color-ink);background:var(--color-surface)}
+.day{display:grid;grid-template-columns:8rem 10rem 1fr 11rem;gap:var(--space-2) var(--space-4);align-items:center;padding:var(--space-3) var(--space-3);border-bottom:1px solid var(--color-faded-ink);min-height:68px}
+.day .d{font-family:var(--font-display);font-weight:700;font-size:var(--text-lg)}
+.day .d small{display:block;font-family:var(--font-body);font-weight:400;font-size:var(--text-sm);color:var(--color-muted)}
+.day .w{font-family:var(--font-mono);font-weight:500}
+.day .sum{grid-column:2 / 4;font-size:var(--text-sm);color:var(--color-muted);margin:-.4rem 0 0}
+.strip{position:relative;height:18px;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),rgba(27,37,20,.35) calc(12.5% - 1px) 12.5%);border:1px solid var(--color-faded-ink);border-width:1px 0}
+.strip i{position:absolute;top:2px;bottom:2px;background:var(--color-go);left:var(--l);width:var(--w)}
+.strip.cau i{background:repeating-linear-gradient(135deg,var(--color-ink) 0 2px,transparent 2px 6px)}
+.day.today-row{background:var(--color-tint);border:2px solid var(--color-ink);min-height:92px}
+.scale{display:flex;justify-content:space-between;margin-left:calc(8rem + 10rem + 3rem);margin-right:calc(11rem + 1.5rem);padding:0 !important;font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-muted);padding:0 var(--space-3);margin-top:var(--space-2)}
+.day .vc{justify-self:end}
+
+/* harbour */
+.harbour{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--space-5);align-items:start}
+.card{background:var(--color-surface);border:2px solid var(--color-ink);padding:var(--space-4)}
+form label{display:block;margin-bottom:var(--space-2)}
+input[type=text]{width:100%;height:56px;font:inherit;font-size:var(--text-lg);padding:0 var(--space-3);background:var(--color-surface);color:var(--color-text);border:2px solid var(--color-ink);border-radius:var(--radius-base)}
+input::placeholder{color:var(--color-muted);opacity:1}
+input:focus-visible{outline:3px solid var(--color-accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;min-width:160px;padding:0 var(--space-4);
+  font-family:var(--font-display);font-weight:700;font-size:var(--text-base);background:var(--color-accent);color:var(--color-surface);
+  border:2px solid var(--color-ink);border-radius:var(--radius-base);box-shadow:3px 3px 0 var(--color-ink);text-decoration:none;cursor:pointer;
+  transition:transform 120ms,box-shadow 120ms}
+.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--color-ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn:focus-visible{outline:3px solid var(--color-ink);outline-offset:4px}
+.btn.quiet{background:transparent;color:var(--color-text);box-shadow:none}
+.row{display:flex;gap:var(--space-3);margin-top:var(--space-3);flex-wrap:wrap}
+.msg{min-height:1.6em;margin:var(--space-2) 0 0;font-weight:700}
+.msg.err{color:var(--color-accent)}
+.fine{font-size:var(--text-sm);color:var(--color-muted);margin:var(--space-3) 0 0}
+.saved{display:none}
+.has-saved .saved{display:block}.has-saved .unsaved{display:none}
+.saved .name{font-family:var(--font-display);font-size:var(--text-2xl);font-weight:700;margin:var(--space-2) 0 var(--space-3);overflow-wrap:anywhere}
+.stamp{animation:press .4s ease-out both}
+@keyframes press{from{transform:scale(1.15) rotate(-3deg);opacity:0}}
+.harbour ol{margin:0;padding-left:1.2rem}
+.harbour li{margin-bottom:var(--space-2)}
+
+/* makers */
+.makers{margin-top:var(--space-6);border-top:3px double var(--color-ink);padding:var(--space-5) 0 var(--space-6)}
+.makers .grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.makers h2{font-size:clamp(1.9rem,6vw,var(--text-3xl))}
+.makers p{margin:var(--space-3) 0 0;max-width:34rem}
+.makers .dropcap::first-letter{font-family:var(--font-display);font-weight:700;float:left;font-size:3.6rem;line-height:.8;padding:.3rem .5rem 0 0;color:var(--color-accent)}
+.ledger{list-style:none;margin:var(--space-3) 0;padding:0}
+.ledger li{display:flex;gap:var(--space-2);align-items:baseline;padding:var(--space-1) 0}
+.ledger li::after{content:"";order:1;flex:1;border-bottom:2px dotted var(--color-faded-ink);transform:translateY(-4px)}
+.ledger span{order:0}.ledger b{order:2;font-family:var(--font-mono)}
+footer{border-top:2px solid var(--color-ink);padding:var(--space-4) 0 var(--space-5);font-size:var(--text-sm);color:var(--color-muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap}
+
+@media (max-width:820px){
+  .win{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t v" "why why"}
+  .win>*{min-width:0}.win .t{grid-area:t}.win .vc{grid-area:v;justify-self:end}.win .body{grid-area:why}
+  .day{grid-template-columns:1fr auto;grid-template-areas:"d v" "w w" "s s" "sum sum";padding:var(--space-3) var(--space-3)}
+  .day .d{grid-area:d}.day .vc{grid-area:v}.day .w{grid-area:w}.day .strip{grid-area:s}.day .sum{grid-area:sum;grid-column:auto;margin:0}
+  .harbour,.makers .grid{grid-template-columns:1fr}
+  .scale{display:none}
+  .hero{padding-top:var(--space-4)}
+}
+@media (max-width:480px){
+  .win .t{font-size:1.05rem}.win .verdict{font-size:.95rem;padding:.15rem .5rem}
+  .day .verdict{font-size:.95rem}
+  .mast nav{gap:var(--space-3)}
+  .btn{width:100%}
+  .row .btn{flex:1 1 100%}
+  .today-head,.curve{padding-left:var(--space-2);padding-right:var(--space-2)}
+  .win{padding:var(--space-3) var(--space-2)}
+  .scale{padding:0 var(--space-2)}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to today's windows</a>
+
+<header class="mast">
+  <div class="wrap">
+    <a class="brand" href="#top">Tide<i>well</i></a>
+    <nav aria-label="Sections">
+      <a href="#today">Today</a>
+      <a href="#outlook">7 days</a>
+      <a href="#harbour">Harbour</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="issue label"><span id="datestr">Today's table</span><span>Free, no ads</span></div>
+    <h1>Should you launch <em>today?</em></h1>
+    <p class="lede">The safe windows for small open boats, set out the way a tide table is: times, tide, wind and swell, with a plain verdict for each.</p>
+
+    <div class="today" id="today">
+      <div class="today-head">
+        <div>
+          <p class="label" style="margin:0 0 .25rem">Today's launch windows</p>
+          <h2 id="hname">Skerry Cove</h2>
+        </div>
+        <p class="sample">Example harbour and figures. <a href="#harbour">Save yours</a>.</p>
+      </div>
+      <div class="curve">
+        <div id="curve" role="img" aria-label="Tide height from 04:00 to 20:00. Low water 05:50, high water 12:05 at 3.1 metres, low water 18:15. Go from 06:10 to 10:30, caution until 14:30, no launch after."></div>
+      </div>
+      <ol class="rows">
+        <li class="win go">
+          <span class="t">06:10–10:30</span>
+          <span class="vc"><span class="verdict v-go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Go</span></span>
+          <div class="body">
+            <p class="why"><strong>Flat and light. Best of the day.</strong></p>
+            <ul class="leaders"><li>Wind <b>6–9 kn W</b></li><li>Swell <b>0.5 m</b></li><li>Tide <b>rising</b></li></ul>
+          </div>
+        </li>
+        <li class="win">
+          <span class="t">10:30–14:30</span>
+          <span class="vc"><span class="verdict v-caution"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5L18.5 17h-17z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 8v4.5M10 14.2v.8" stroke="currentColor" stroke-width="2.4"/></svg>Caution</span></span>
+          <div class="body">
+            <p class="why"><strong>Wind builds. Stay close to the rocks and be ashore by 14:30.</strong></p>
+            <ul class="leaders"><li>Wind <b>10–16 kn SW</b></li><li>Swell <b>0.9 m</b></li><li>Tide <b>high 12:05</b></li></ul>
+          </div>
+        </li>
+        <li class="win no">
+          <span class="t">14:30–20:00</span>
+          <span class="vc"><span class="verdict v-no"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="3"/></svg>No launch</span></span>
+          <div class="body">
+            <p class="why"><strong>Gusts over 20 knots and a short steep swell on the ebb.</strong></p>
+            <ul class="leaders"><li>Wind <b>18–25 kn SW</b></li><li>Swell <b>1.4 m</b></li><li>Tide <b>falling</b></li></ul>
+          </div>
+        </li>
+      </ol>
+      <div class="call">
+        <span class="verdict v-go"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5l4.5 4.5L17 5" fill="none" stroke="currentColor" stroke-width="3"/></svg>Launch</span>
+        <strong>Go early, be back before half past two.</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="outlook" aria-labelledby="oh">
+  <div class="wrap">
+    <div class="sechead">
+      <span class="num">The week</span>
+      <h2 id="oh">Seven days, one line each</h2>
+      <p>Each strip runs from 04:00 to 20:00. The solid bar is the safe window; the hatched bar means take care.</p>
+    </div>
+    <ol class="outlook" id="days">
+      <li class="day today-row"><span class="d" data-off="0">Today</span><span class="w mono">06:10–10:30</span><div class="strip" style="--l:13.1%;--w:27%"><i></i></div><span class="vc"><span class="verdict v-go">Go</span></span><p class="sum">W 6–9 kn, swell 0.5 m, rising tide</p></li>
+      <li class="day"><span class="d" data-off="1">Day 2</span><span class="w mono">06:40–12:00</span><div class="strip" style="--l:16.3%;--w:33.8%"><i></i></div><span class="vc"><span class="verdict v-go">Go</span></span><p class="sum">NW 5–8 kn, swell 0.4 m</p></li>
+      <li class="day"><span class="d" data-off="2">Day 3</span><span class="w mono">08:30–11:00</span><div class="strip cau" style="--l:28%;--w:15.6%"><i></i></div><span class="vc"><span class="verdict v-caution">Caution</span></span><p class="sum">Rain from noon, SW 12–15 kn, swell 1.0 m</p></li>
+      <li class="day"><span class="d" data-off="3">Day 4</span><span class="w mono">None</span><div class="strip"></div><span class="vc"><span class="verdict v-no">No launch</span></span><p class="sum">Gale SW 28 kn, swell 2.8 m</p></li>
+      <li class="day"><span class="d" data-off="4">Day 5</span><span class="w mono">None</span><div class="strip"></div><span class="vc"><span class="verdict v-no">No launch</span></span><p class="sum">Swell still 2.2 m on the rocks</p></li>
+      <li class="day"><span class="d" data-off="5">Day 6</span><span class="w mono">07:00–13:30</span><div class="strip" style="--l:18.8%;--w:40.6%"><i></i></div><span class="vc"><span class="verdict v-go">Go</span></span><p class="sum">N 4–7 kn, swell 0.6 m, cold</p></li>
+      <li class="day"><span class="d" data-off="6">Day 7</span><span class="w mono">06:30–10:00</span><div class="strip" style="--l:15.6%;--w:21.9%"><i></i></div><span class="vc"><span class="verdict v-go">Go</span></span><p class="sum">NE 6–10 kn, swell 0.7 m</p></li>
+    </ol>
+    <div class="scale mono" aria-hidden="true"><span>04</span><span>08</span><span>12</span><span>16</span><span>20</span></div>
+  </div>
+</section>
+
+<section class="pg" id="harbour" aria-labelledby="hh">
+  <div class="wrap harbour">
+    <div>
+      <div class="sechead">
+        <span class="num">Home harbour</span>
+        <h2 id="hh">Open it already set</h2>
+        <p>Save your harbour once. Tidewell opens on it next time, before you have your gloves off.</p>
+      </div>
+      <ol>
+        <li>Type the name of your harbour or nearest slip.</li>
+        <li>Press Save. It is kept on this phone only.</li>
+        <li>No account, no email, no password.</li>
+      </ol>
+    </div>
+    <div class="card" id="harbourcard">
+      <form id="hform" class="unsaved" novalidate>
+        <label for="hin" class="label">Harbour or slipway</label>
+        <input id="hin" type="text" name="harbour" placeholder="e.g. Skerry Cove" autocomplete="off" aria-describedby="hmsg">
+        <div class="row"><button class="btn" type="submit">Save harbour</button></div>
+        <p class="msg" id="hmsg" role="status" aria-live="polite"></p>
+        <p class="fine">Stored in this browser. Clearing site data removes it.</p>
+      </form>
+      <div class="saved" aria-live="polite">
+        <p class="label" style="margin:0">Home harbour</p>
+        <p class="name stamp" id="hsaved"></p>
+        <div class="row"><a class="btn" href="#today">Show today</a><button class="btn quiet" id="hchange" type="button">Change harbour</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="makers" id="about">
+  <div class="wrap grid">
+    <div>
+      <p class="label" style="margin:0 0 .5rem">Colophon</p>
+      <h2>Made by two retired fishers</h2>
+      <p class="dropcap">We spent our working lives reading the sky from small boats and guessing at forecasts written for ships. We built the page we wanted on the slip at five in the morning. It has no ads, no trackers and no paywall, and it never will.</p>
+    </div>
+    <div>
+      <p class="label" style="margin:0 0 .5rem">How it is paid for</p>
+      <h2>Donations, and nothing else</h2>
+      <p>If Tidewell kept you ashore on a bad day or got you out on a good one, a donation keeps the forecasts running.</p>
+      <ul class="ledger" aria-label="What donations cover">
+        <li><span>Weather and tide data</span></li>
+        <li><span>Servers</span></li>
+        <li><span>Two flasks of tea</span></li>
+      </ul>
+      <a class="btn" href="#about">Donate to Tidewell</a>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="wrap">
+    <span>Tidewell. Forecasts are guidance, not a promise. The sea has the final say; use your own judgement and carry a VHF.</span>
+    <span>No ads. No tracking.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var d=new Date(), D=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var full=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  document.getElementById('datestr').textContent=full[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()];
+  document.querySelectorAll('[data-off]').forEach(function(el){
+    var o=+el.dataset.off; if(!o) return;
+    var x=new Date(d.getTime()+o*864e5);
+    el.innerHTML=D[x.getDay()]+'<small>'+x.getDate()+' '+M[x.getMonth()]+'</small>';
+  });
+
+  /* tide curve */
+  var host=document.getElementById('curve');
+  function h(t){return 1.75+1.35*Math.cos(2*Math.PI*(t-12.08)/12.42)}
+  function draw(){
+    var W=host.clientWidth||700, narrow=W<520, H=narrow?190:250;
+    var L=narrow?30:38,R=narrow?22:10,T=34,B=28, pw=W-L-R, ph=H-T-B;
+    var X=function(t){return L+(t-4)/16*pw}, Y=function(m){return T+ph-(m/3.5)*ph};
+    var s='<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" aria-hidden="true" focusable="false"><defs>'+
+      '<pattern id="hc" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1b2514" stroke-width="1.5"/></pattern>'+
+      '<pattern id="hn" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#8a2a10" stroke-width="2"/></pattern></defs>';
+    function band(a,b,fill,op,lab,tc){
+      s+='<rect x="'+X(a)+'" y="'+T+'" width="'+(X(b)-X(a))+'" height="'+ph+'" fill="'+fill+'" opacity="'+op+'"/>';
+      s+='<text class="bt" x="'+(X(a)+6)+'" y="'+(T-9)+'" style="fill:'+tc+'">'+lab+'</text>';
+    }
+    band(6.17,10.5,'#cfd8a8',1,'GO','#2c5a1e');
+    band(10.5,14.5,'url(#hc)',.28,narrow?'CARE':'CAUTION','#1b2514');
+    band(14.5,20,'url(#hn)',.3,narrow?'NO':'NO LAUNCH','#8a2a10');
+    for(var m=0;m<=3;m++){s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(m)+'" y2="'+Y(m)+'" stroke="#4a5636" stroke-opacity=".35"/><text x="'+(L-6)+'" y="'+(Y(m)+4)+'" text-anchor="end">'+m+'m</text>'}
+    for(var t=4;t<=20;t+=narrow?4:2){s+='<line x1="'+X(t)+'" x2="'+X(t)+'" y1="'+(T+ph)+'" y2="'+(T+ph+6)+'" stroke="#1b2514" stroke-width="1.5"/><text x="'+X(t)+'" y="'+(H-6)+'" text-anchor="middle">'+(t<10?'0':'')+t+':00</text>'}
+    s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ph)+'" y2="'+(T+ph)+'" stroke="#1b2514" stroke-width="2"/>';
+    var p='',len=0,px,py;
+    for(var q=4;q<=20.001;q+=.1){var x=X(q),y=Y(h(q));p+=(p?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);if(px!==undefined)len+=Math.hypot(x-px,y-py);px=x;py=y}
+    s+='<path class="path" d="'+p+'" style="--len:'+Math.ceil(len)+'"/>';
+    s+='<circle cx="'+X(12.08)+'" cy="'+Y(3.1)+'" r="5" fill="#1b2514"/>';
+    if(!narrow)s+='<text x="'+(X(12.08)+10)+'" y="'+(Y(3.1)+4)+'" style="fill:#1b2514;font-weight:600">HW 12:05 3.1m</text>';
+    s+='</svg>';
+    host.innerHTML=s; host.classList.remove('drawn'); void host.offsetWidth; host.classList.add('drawn');
+  }
+  var lw=0; draw(); lw=host.clientWidth;
+  window.addEventListener('resize',function(){if(host.clientWidth!==lw){lw=host.clientWidth;draw()}});
+
+  /* harbour */
+  var KEY='tidewell.harbour', card=document.getElementById('harbourcard'),
+      form=document.getElementById('hform'), inp=document.getElementById('hin'), msg=document.getElementById('hmsg'),
+      out=document.getElementById('hsaved'), hn=document.getElementById('hname');
+  function get(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+  function show(name){
+    if(name){card.classList.add('has-saved');out.textContent=name;hn.textContent=name;form.classList.remove('unsaved')}
+    else{card.classList.remove('has-saved');form.classList.add('unsaved');hn.textContent='Skerry Cove'}
+  }
+  show(get());
+  form.addEventListener('submit',function(e){
+    e.preventDefault(); var v=inp.value.trim();
+    msg.className='msg';
+    if(!v){msg.textContent='Type a harbour name first.';msg.classList.add('err');inp.focus();return}
+    try{localStorage.setItem(KEY,v)}catch(x){msg.textContent='This browser will not let us save. Your harbour is shown for now.';msg.classList.add('err')}
+    show(v); out.classList.remove('stamp'); void out.offsetWidth; out.classList.add('stamp');
+  });
+  document.getElementById('hchange').addEventListener('click',function(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    show(null); inp.value=''; msg.textContent=''; inp.focus();
+  });
+})();
+</script>
+</body>
+</html>
