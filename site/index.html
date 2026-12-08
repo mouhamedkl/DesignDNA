@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design DNA: give every AI-built product its own visual identity</title>
+<meta name="claude:search" content="The Design DNA website: a magenta landing page for an open-source toolkit that gives AI coding agents a product-specific art direction. It shows a gel illustration of benchmark pages, before and after numbers, the workflow and install commands.">
+<meta name="description" content="An open-source Agent Skill, CLI and MCP server that gives AI coding agents a product-specific art direction before they write UI code, then checks the rendered page.">
+<meta property="og:title" content="Design DNA">
+<meta property="og:description" content="Same agent, same brief. Without Design DNA, rows of equal cards on 88% of pages. With it, 0%.">
+<meta property="og:image" content="assets/before-after.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 20'%3E%3Crect width='16' height='20' fill='%23a30d55'/%3E%3Crect x='3' y='4' width='10' height='2' fill='%23fff4f9'/%3E%3Crect x='3' y='9' width='10' height='3' fill='%23fff4f9'/%3E%3Crect x='3' y='15' width='10' height='1.5' fill='%23fff4f9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@600;700&family=JetBrains+Mono:wght@400;700&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="gel-bg">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="index.html" aria-label="Design DNA home">
+      <svg viewBox="0 0 16 20" aria-hidden="true"><rect width="16" height="20" fill="#1c0611"/><rect x="3" y="4" width="10" height="2" fill="#fff4f9"/><rect x="3" y="9" width="10" height="3" fill="#fff4f9"/><rect x="3" y="15" width="10" height="1.5" fill="#fff4f9"/></svg>
+      Design DNA
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="docs/index.html">Docs</a></li>
+        <li><a href="#evidence">Benchmark</a></li>
+        <li><a href="https://github.com/mouhamedkl/DesignDNA">GitHub</a></li>
+        <li><a href="https://www.npmjs.com/package/@medkl/designdna">npm</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero wrap">
+    <div class="lanes">
+      <div class="copy">
+        <p class="label">Open source · Agent Skill · CLI · MCP</p>
+        <h1>Same agent.<br>Different DNA.</h1>
+        <p class="lede">AI coding agents give every product the same cream page, the same serif and the same row of cards. Design DNA makes them pick an art direction for <em>this</em> product first, write it down, and check the real page against it.</p>
+        <div class="cta">
+          <button class="btn copy-btn" type="button" data-copy="npx @medkl/designdna init">
+            <code>npx @medkl/designdna init</code>
+            <span class="idle" aria-hidden="true">⧉</span><span class="done">Copied</span>
+          </button>
+          <a class="btn ghost" href="docs/index.html">Read the docs</a>
+        </div>
+      </div>
+    <figure class="gel" aria-labelledby="gel-cap">
+        <div class="gel-tray">
+          <div class="gel-half">
+            <h3><span>Without</span> <b>1.63 generic / page</b></h3>
+            <svg viewBox="0 0 400 300" data-gel="baseline" role="img" aria-label="Gel of the eight baseline pages: most lanes share the same bands"></svg>
+          </div>
+          <div class="gel-half">
+            <h3><span>With Design DNA</span> <b>0.25 generic / page</b></h3>
+            <svg viewBox="0 0 400 300" data-gel="design-dna" role="img" aria-label="Gel of the eight Design DNA pages: the bands differ from lane to lane"></svg>
+          </div>
+        </div>
+        <figcaption id="gel-cap">Each lane is one product page from benchmark run 2, built by Claude Sonnet 5.5 from the same brief. Bands are the page's real fingerprint: fonts at the top, colors in the middle, generic layout patterns at the bottom. The same ingredient always lands at the same height, so shared defaults line up across lanes.</figcaption>
+        <details>
+          <summary>Read the gel as a table</summary>
+          <table>
+            <thead><tr><th scope="col">Brief</th><th scope="col">Without</th><th scope="col">With Design DNA</th></tr></thead>
+            <tbody data-gel-table></tbody>
+          </table>
+        </details>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap"><div class="ladder" role="presentation"></div></div>
+  <section id="evidence" class="wrap">
+    <div class="lanes">
+      <div class="section-head">
+        <span class="label">01 · Evidence</span>
+        <h2>We measured it.</h2>
+      </div>
+      <div class="section-body">
+        <p>Eight product briefs, from a climbing gym to a watch atelier. One fresh agent per page, three runs each: 48 pages, half with Design DNA. The <code>designdna bench</code> command scores every page.</p>
+      </div>
+    </div>
+    <div class="readouts">
+      <div class="readout">
+        <p class="label">Rows of equal cards · share of pages</p>
+        <div class="num"><span class="from">88%</span><span>0%</span></div>
+        <p>The single most common AI layout disappeared from all 24 Design DNA pages.</p>
+      </div>
+      <div class="readout">
+        <p class="label">Generic patterns per page</p>
+        <div class="num"><span class="from">1.58</span><span>0.21</span></div>
+        <p>Centered heroes, gradient backgrounds, card rows, default fonts and purple-blue palettes, counted per page.</p>
+      </div>
+      <div class="readout">
+        <p class="label">Visual diversity across products</p>
+        <div class="num"><span class="from">0.57</span><span>0.65</span></div>
+        <p>Fonts, colors and layout compared between products. Design DNA won on every metric in every run; the ranges do not overlap.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ladder" role="presentation"></div></div>
+  <section id="how" class="wrap">
+    <div class="lanes">
+      <div class="section-head">
+        <span class="label">02 · Workflow</span>
+        <h2>Product before pixels.</h2>
+      </div>
+      <div class="section-body">
+        <ol class="steps">
+          <li><h3>Discover the project</h3><p><code>designdna detect</code> reads what already exists: framework, styling, component library, fonts and colors, so the DNA restyles your app instead of replacing it.</p></li>
+          <li><h3>Understand the product</h3><p>Who uses it, when, and what it should feel like. Personality is written as specific traits, not "modern and clean".</p></li>
+          <li><h3>Take a seed</h3><p><code>designdna seed "Your Product"</code> turns the name into a concept source, ground, hue and type category, so two products never start from the same place.</p></li>
+          <li><h3>Explore three directions</h3><p>One seeded, two free, each differing in ground and concept. You pick; the losers are kept with the reason they lost.</p></li>
+          <li><h3>Write design-dna.md</h3><p>Typography, palette with roles, layout, motion, components and signature moves in YAML the CLI can check, plus a written rationale.</p></li>
+          <li><h3>Build from tokens</h3><p><code>designdna tokens</code> outputs CSS variables, a Tailwind v4 theme, shadcn/ui variables or DTCG JSON. Components follow the DNA, not raw hex values.</p></li>
+          <li><h3>Check the real page</h3><p><code>designdna inspect</code> opens it in Chromium at phone and desktop widths, flags fonts that fail to load, colors off the palette, low contrast and sideways scroll, then the agent critiques its own screenshots.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ladder" role="presentation"></div></div>
+  <section id="kit" class="wrap">
+    <div class="lanes">
+      <div class="section-head">
+        <span class="label">03 · What you get</span>
+        <h2>One toolkit, any agent.</h2>
+      </div>
+      <div class="section-body">
+        <ul class="kit">
+          <li><h3>The Agent Skill</h3><p>A <code>SKILL.md</code> that walks Claude Code, Codex, Cursor or Gemini CLI through the seven steps before it writes any UI code. <code>init</code> installs it where each agent looks.</p></li>
+          <li><h3>The CLI</h3><p><code>init</code>, <code>detect</code>, <code>seed</code>, <code>validate</code>, <code>tokens</code>, <code>components</code>, <code>inspect</code> and <code>bench</code>. Node 20 or later, no account, no API key.</p></li>
+          <li><h3>The MCP server</h3><p><code>designdna mcp</code> exposes the same commands as tools, so the agent can inspect its own page and look at the screenshots.</p></li>
+          <li><h3>The GitHub Action</h3><p>Starts your app on every pull request, checks the pages against <code>design-dna.md</code>, and keeps one comment up to date with the findings.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ladder" role="presentation"></div></div>
+  <section id="try" class="wrap">
+    <div class="lanes">
+      <div class="section-head">
+        <span class="label">04 · Try it</span>
+        <h2>Two minutes.</h2>
+      </div>
+      <div class="section-body">
+        <p>In any project folder, install the skill, then ask your agent for the design as you normally would. It will stop to propose three directions before it writes code.</p>
+        <div class="terminal" style="margin-top: var(--space-7)">
+          <span class="tab">your-project</span>
+<pre><code><span class="p">$ </span>npx @medkl/designdna init
+<span class="p">$ </span>claude
+<span class="c"># "Design and build the landing page for this product."</span>
+
+<span class="c"># then check what it built</span>
+<span class="p">$ </span>npx @medkl/designdna validate design-dna.md
+<span class="p">$ </span>npx @medkl/designdna inspect http://localhost:3000</code></pre>
+        </div>
+        <p style="margin-top: var(--space-5)">Prefer tools to shell commands? <code>claude mcp add designdna -- npx -y @medkl/designdna mcp</code>. Setup for Codex, Cursor and Gemini CLI is in the <a href="docs/index.html#mcp">docs</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap demo" aria-labelledby="demo-cap">
+    <figure style="margin:0">
+      <img src="assets/demo.gif" width="800" height="533" loading="lazy" alt="Eight product briefs built by the same AI agent, each shown first without and then with Design DNA">
+      <figcaption id="demo-cap">Same agent, same brief: each page without, then with Design DNA.</figcaption>
+    </figure>
+  </section>
+
+  <section class="end wrap">
+    <h2>Every product deserves its own DNA.</h2>
+    <div class="cta">
+      <a class="btn" href="docs/index.html">Start with the docs</a>
+      <a class="btn ghost" href="https://github.com/mouhamedkl/DesignDNA">Star on GitHub</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MIT licensed · <a href="https://github.com/mouhamedkl/DesignDNA/blob/main/CONTRIBUTING.md">Contribute</a></span>
+    <span>This site was designed with Design DNA: <a href="design-dna.md">read its design-dna.md</a></span>
+  </div>
+</footer>
+<script src="assets/gel-data.js"></script>
+<script src="gel.js"></script>
+</body>
+</html>

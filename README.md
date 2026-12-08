@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  <a href="https://mouhamedkl.github.io/DesignDNA/"><strong>Website</strong></a> · <a href="https://mouhamedkl.github.io/DesignDNA/docs/"><strong>Docs</strong></a>
+</p>
+
+<p align="center">
   <a href="https://www.npmjs.com/package/@medkl/designdna"><img src="https://img.shields.io/npm/v/@medkl/designdna?color=cb3837" alt="npm version" /></a>
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license" />
   <img src="https://img.shields.io/badge/agents-Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Cursor%20%C2%B7%20Gemini%20CLI-purple" alt="Supported agents" />
