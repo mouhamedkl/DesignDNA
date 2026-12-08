@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design DNA: before and after</title>
+<meta name="description" content="The same eight product briefs built by an AI coding agent, without and with Design DNA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;600&family=Hanken+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0f1012; --panel: #17191c; --line: #2a2d32; --paper: #eef0f2; --dim: #9aa1aa;
+    --flag: #ff6a3d; --ok: #7be0a6;
+    --display: "Instrument Serif", Georgia, serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+    --body: "Hanken Grotesk", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 17px/1.5 var(--body); }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--paper); outline-offset: 3px; }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+  .masthead { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .kicker { font: 600 13px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+  h1 { font: 400 clamp(44px, 8vw, 112px)/.95 var(--display); margin: 18px 0 24px; letter-spacing: -.01em; }
+  h1 em { color: var(--flag); }
+  .lede { max-width: 46rem; color: var(--dim); margin: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--line); margin: 40px 0 0; border: 1px solid var(--line); }
+  .stat { background: var(--ink); padding: 20px; }
+  .stat b { display: block; font: 400 52px/1 var(--display); }
+  .stat span { font: 13px/1.4 var(--mono); color: var(--dim); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; padding: 56px 0; border-bottom: 1px solid var(--line); }
+  .brief { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-items: baseline; }
+  .num { font: 600 14px var(--mono); color: var(--dim); grid-row: span 2; }
+  .brief h2 { font: 400 40px/1.05 var(--display); margin: 0; }
+  .brief p { margin: 6px 0 0; color: var(--dim); max-width: 60rem; }
+  figure { margin: 0; }
+  figcaption { display: flex; justify-content: space-between; gap: 12px; font: 13px var(--mono); margin-bottom: 10px; }
+  .label { text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+  .before .label { color: var(--dim); }
+  .after .label { color: var(--ok); }
+  .fonts { color: var(--dim); text-align: right; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--panel); }
+  .before img { filter: saturate(.85); }
+  .tags { list-style: none; padding: 0; margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 8px; font: 12px var(--mono); }
+  .tags li { padding: 4px 8px; border: 1px solid currentColor; }
+  .flag { color: var(--flag); }
+  .clean { color: var(--ok); }
+  .direction { margin: 14px 0 0; font-size: 15px; color: var(--dim); }
+  .direction b { color: var(--paper); font-weight: 600; }
+  footer { padding: 48px 0 80px; color: var(--dim); font-size: 15px; }
+  footer code { font: 14px var(--mono); color: var(--paper); }
+  @media (max-width: 760px) {
+    .pair { grid-template-columns: 1fr; }
+    .brief h2 { font-size: 32px; }
+  }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+</style>
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <div class="kicker">Design DNA benchmark · claude-sonnet-5.5</div>
+  <h1>Same agent. Same briefs.<br><em>Different products.</em></h1>
+  <p class="lede">Eight product briefs, each built twice by the same AI coding agent: once with a plain prompt, once with the Design DNA skill. Screenshots at 1280px. Click any image to open the page.</p>
+  <div class="stats">
+    <div class="stat"><b>1.50 → 0.50</b><span>generic patterns per page (centered hero, card rows, default fonts…)</span></div>
+    <div class="stat"><b>0.78 → 0.84</b><span>layout diversity across the eight pages (0 = identical, 1 = all different)</span></div>
+    <div class="stat"><b>0.60 → 0.61</b><span>overall visual diversity (fonts, colors, layout)</span></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <article class="pair" id="climbing-gym">
+    <header class="brief">
+      <span class="num">01</span>
+      <h2>Crux Yard</h2>
+      <p>A bouldering gym in a converted rail depot.</p>
+    </header>
+    <figure class="side before">
+      <figcaption><span class="label">Without</span><span class="fonts">Archivo + JetBrains Mono</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/baseline/climbing-gym/index.html"><img src="../runs/claude-sonnet-5.5/report/baseline--climbing-gym.png" alt="Crux Yard built without Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">row of cards</li></ul>
+    </figure>
+    <figure class="side after">
+      <figcaption><span class="label">With Design DNA</span><span class="fonts">Figtree + DM Mono + Baloo 2</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/design-dna-v3/climbing-gym/index.html"><img src="../runs/claude-sonnet-5.5/report/design-dna-v3--climbing-gym.png" alt="Crux Yard built with Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="clean">no generic patterns found</li></ul>
+      <p class="direction"><b>Platform Board</b> The depot's own signage language. Enamel platform signs, departure boards and paper tickets, on a warm timetable-paper ground. Occupancy is a split-flap board, new problems are timetable rows with route-tape grade chips, passes are perforated tickets, events are departures.</p>
+    </figure>
+  </article>
+  <article class="pair" id="horror-podcast">
+    <header class="brief">
+      <span class="num">02</span>
+      <h2>Static Between Stations</h2>
+      <p>An independent fiction podcast: each episode is a ghost story told as a found late-night radio broadcast.</p>
+    </header>
+    <figure class="side before">
+      <figcaption><span class="label">Without</span><span class="fonts">Source Serif 4 + Fraunces + IBM Plex Mono</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/baseline/horror-podcast/index.html"><img src="../runs/claude-sonnet-5.5/report/baseline--horror-podcast.png" alt="Static Between Stations built without Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">row of cards</li></ul>
+    </figure>
+    <figure class="side after">
+      <figcaption><span class="label">With Design DNA</span><span class="fonts">Source Serif 4 + IBM Plex Mono + Zilla Slab</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/design-dna-v3/horror-podcast/index.html"><img src="../runs/claude-sonnet-5.5/report/design-dna-v3--horror-podcast.png" alt="Static Between Stations built with Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="clean">no generic patterns found</li></ul>
+      <p class="direction"><b>Skywave</b> AM radio only carries far at night, when signals bounce off the ionosphere and strangers' stations arrive from places that should be out of range. The site is that sky - a deep green night field, a dial lit amber, arcs of signal skipping overhead - and each episode is a station you tune to.</p>
+    </figure>
+  </article>
+  <article class="pair" id="invoice-reconcile">
+    <header class="brief">
+      <span class="num">03</span>
+      <h2>Tally</h2>
+      <p>Invoice reconciliation software for accounting firms that handle hundreds of small-business clients.</p>
+    </header>
+    <figure class="side before">
+      <figcaption><span class="label">Without</span><span class="fonts">Inter + JetBrains Mono + Fraunces</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/baseline/invoice-reconcile/index.html"><img src="../runs/claude-sonnet-5.5/report/baseline--invoice-reconcile.png" alt="Tally built without Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">row of cards</li><li class="flag">default font</li></ul>
+    </figure>
+    <figure class="side after">
+      <figcaption><span class="label">With Design DNA</span><span class="fonts">Hanken Grotesk + IBM Plex Mono + Fraunces</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/design-dna-v3/invoice-reconcile/index.html"><img src="../runs/claude-sonnet-5.5/report/design-dna-v3--invoice-reconcile.png" alt="Tally built with Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="clean">no generic patterns found</li></ul>
+      <p class="direction"><b>Split Stick</b> Medieval tally sticks were notched, then split lengthwise; invoice and payment were proven by the two halves fitting together. Tally treats every reconciliation as a split stick, so a match is two halves that fit and a mismatch is a pair whose notches are visibly offset.</p>
+    </figure>
+  </article>
+  <article class="pair" id="kids-coding">
+    <header class="brief">
+      <span class="num">04</span>
+      <h2>Loop Club</h2>
+      <p>Free after-school coding club for children aged 8 to 12, run by volunteers at three neighbourhood community centres.</p>
+    </header>
+    <figure class="side before">
+      <figcaption><span class="label">Without</span><span class="fonts">Nunito + Fredoka</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/baseline/kids-coding/index.html"><img src="../runs/claude-sonnet-5.5/report/baseline--kids-coding.png" alt="Loop Club built without Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">row of cards</li></ul>
+    </figure>
+    <figure class="side after">
+      <figcaption><span class="label">With Design DNA</span><span class="fonts">Atkinson Hyperlegible + Bricolage Grotesque</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/design-dna-v3/kids-coding/index.html"><img src="../runs/claude-sonnet-5.5/report/design-dna-v3--kids-coding.png" alt="Loop Club built with Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="clean">no generic patterns found</li></ul>
+      <p class="direction"><b>Noticeboard</b> The community centre noticeboard. Photocopied flyers on bright paper, tape, marker highlights and tear-off phone-number tabs, one tab per centre. It looks like something a neighbour made, which is the truth, and it is easy to read at a glance.</p>
+    </figure>
+  </article>
+  <article class="pair" id="recycling-schedule">
+    <header class="brief">
+      <span class="num">05</span>
+      <h2>Bin Day</h2>
+      <p>A city service that tells residents which bins go out this week and what goes in each one.</p>
+    </header>
+    <figure class="side before">
+      <figcaption><span class="label">Without</span><span class="fonts">system-ui</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/baseline/recycling-schedule/index.html"><img src="../runs/claude-sonnet-5.5/report/baseline--recycling-schedule.png" alt="Bin Day built without Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">centered hero</li><li class="flag">default font</li></ul>
+    </figure>
+    <figure class="side after">
+      <figcaption><span class="label">With Design DNA</span><span class="fonts">Atkinson Hyperlegible + Fraunces</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/design-dna-v3/recycling-schedule/index.html"><img src="../runs/claude-sonnet-5.5/report/design-dna-v3--recycling-schedule.png" alt="Bin Day built with Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="clean">no generic patterns found</li></ul>
+      <p class="direction"><b>Lid Stamp and Hang Tag</b> The page is the dark green plastic body of a wheelie bin. Headings are embossed into it like moulded lettering, and each pickup is a cream paper hang tag, the kind a collection crew ties to a bin handle, with a punched hole, string and big printed type.</p>
+    </figure>
+  </article>
+  <article class="pair" id="seed-library">
+    <header class="brief">
+      <span class="num">06</span>
+      <h2>The Seed Commons</h2>
+      <p>A community seed library run out of a public library branch.</p>
+    </header>
+    <figure class="side before">
+      <figcaption><span class="label">Without</span><span class="fonts">Atkinson Hyperlegible + Fraunces</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/baseline/seed-library/index.html"><img src="../runs/claude-sonnet-5.5/report/baseline--seed-library.png" alt="The Seed Commons built without Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">gradient background</li><li class="flag">row of cards</li></ul>
+    </figure>
+    <figure class="side after">
+      <figcaption><span class="label">With Design DNA</span><span class="fonts">Atkinson Hyperlegible + IBM Plex Mono + Zilla Slab</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/design-dna-v3/seed-library/index.html"><img src="../runs/claude-sonnet-5.5/report/design-dna-v3--seed-library.png" alt="The Seed Commons built with Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">gradient background</li><li class="flag">row of cards</li></ul>
+      <p class="direction"><b>Late Light Catalogue</b> The low gold light of a September afternoon on a seed-saving table, filtered through the language of the old library card catalogue. The page is a marigold field; every variety is a typed index card; the borrowing year is drawn as the sun's arc across the sky.</p>
+    </figure>
+  </article>
+  <article class="pair" id="tide-tables">
+    <header class="brief">
+      <span class="num">07</span>
+      <h2>Tidewell</h2>
+      <p>Free tide and weather windows for people who fish from small open boats along rocky coasts.</p>
+    </header>
+    <figure class="side before">
+      <figcaption><span class="label">Without</span><span class="fonts">Atkinson Hyperlegible</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/baseline/tide-tables/index.html"><img src="../runs/claude-sonnet-5.5/report/baseline--tide-tables.png" alt="Tidewell built without Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">centered hero</li></ul>
+    </figure>
+    <figure class="side after">
+      <figcaption><span class="label">With Design DNA</span><span class="fonts">Atkinson Hyperlegible + IBM Plex Mono + Fraunces</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/design-dna-v3/tide-tables/index.html"><img src="../runs/claude-sonnet-5.5/report/design-dna-v3--tide-tables.png" alt="Tidewell built with Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="clean">no generic patterns found</li></ul>
+      <p class="direction"><b>Pocket Tide Table</b> A printed harbour tide-table booklet, the kind kept in a coat pocket and annotated in pencil, rebuilt for a phone. Ruled columns, tabular figures, a serif that reads like almanac type, and one buoy-red ink for the word that matters.</p>
+    </figure>
+  </article>
+  <article class="pair" id="watch-atelier">
+    <header class="brief">
+      <span class="num">08</span>
+      <h2>Maison Ferrand</h2>
+      <p>A three-generation watch repair and restoration atelier.</p>
+    </header>
+    <figure class="side before">
+      <figcaption><span class="label">Without</span><span class="fonts">Inter + Cormorant Garamond</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/baseline/watch-atelier/index.html"><img src="../runs/claude-sonnet-5.5/report/baseline--watch-atelier.png" alt="Maison Ferrand built without Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">row of cards</li><li class="flag">default font</li></ul>
+    </figure>
+    <figure class="side after">
+      <figcaption><span class="label">With Design DNA</span><span class="fonts">Newsreader + Barlow Condensed</span></figcaption>
+      <a href="../runs/claude-sonnet-5.5/design-dna-v3/watch-atelier/index.html"><img src="../runs/claude-sonnet-5.5/report/design-dna-v3--watch-atelier.png" alt="Maison Ferrand built with Design DNA" loading="lazy" width="1280" height="800"></a>
+      <ul class="tags"><li class="flag">gradient background</li><li class="flag">row of cards</li></ul>
+      <p class="direction"><b>North Light</b> Watchmakers set their benches at north-facing windows because the light is steady and shadowless. The site is that room - a deep enamel-green wall, a slow patch of daylight crossing it, brass catching the sun - and the page follows one working day from first light to the last regulation check.</p>
+    </figure>
+  </article>
+</main>
+<footer class="wrap">
+  Pages, prompts and scoring: <a href="../README.md">benchmark/README.md</a>. Try it on your project: <code>npx @medkl/designdna init</code>
+</footer>
+</body>
+</html>

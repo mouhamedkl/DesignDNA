@@ -20,7 +20,9 @@ Read before you ask. Look for:
 - The frontend stack: framework, CSS approach (Tailwind, CSS modules, CSS-in-JS), component library.
 - Existing visual decisions: fonts already loaded, CSS variables, theme files, logo, brand colors.
 
-If the `designdna` CLI is available, run `npx @medkl/designdna detect` first: it lists the
+If the `designdna_*` MCP tools are available, use them instead of the CLI commands below
+(`designdna_detect`, `designdna_validate`, `designdna_tokens`, `designdna_components`,
+`designdna_inspect`). Otherwise, if the `designdna` CLI is available, run `npx @medkl/designdna detect` first: it lists the
 framework, styling, component and icon libraries, loaded fonts, named colors and RTL/dark-mode
 support it finds in the repo. Check its findings against the code; it is a starting point.
 

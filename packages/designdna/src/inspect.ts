@@ -1,5 +1,6 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { createRequire } from "node:module";
 import type { DesignDna } from "./schema.js";
 import { collectInPage, type PageSnapshot } from "./collect.js";
 import { compareSnapshots, type NamedSnapshot } from "./consistency.js";
@@ -12,6 +13,8 @@ export interface InspectOptions extends AnalyzeOptions {
   outDir?: string;
   /** Max text elements sampled per page. */
   limit?: number;
+  /** Reuse an open browser (it is left open). By default one is launched and closed. */
+  browser?: Browserish;
 }
 
 export interface ViewportResult {
@@ -41,13 +44,19 @@ export interface Browserish {
 }
 
 export async function launchBrowser(): Promise<Browserish> {
-  let mod: { chromium: { launch(): Promise<Browserish> } };
+  type Mod = { chromium: { launch(): Promise<Browserish> } };
+  let mod: Mod;
   try {
-    mod = (await import("playwright")) as unknown as typeof mod;
+    mod = (await import("playwright")) as unknown as Mod;
   } catch {
-    throw new Error(
-      "designdna inspect needs Playwright. Install it with: npm i -D playwright && npx playwright install chromium",
-    );
+    // Run through npx, designdna lives in a cache folder: look for the project's own Playwright.
+    try {
+      mod = createRequire(join(process.cwd(), "package.json"))("playwright") as Mod;
+    } catch {
+      throw new Error(
+        "designdna inspect needs Playwright. Install it in the project with: npm i -D playwright && npx playwright install chromium",
+      );
+    }
   }
   return mod.chromium.launch();
 }
@@ -57,7 +66,7 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
   const families = dnaFamilies(options.dna);
   if (options.outDir) await mkdir(options.outDir, { recursive: true });
 
-  const browser = await launchBrowser();
+  const browser = options.browser ?? (await launchBrowser());
   const viewports: ViewportResult[] = [];
   try {
     for (const width of widths) {
@@ -77,7 +86,7 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
       }
     }
   } finally {
-    await browser.close();
+    if (!options.browser) await browser.close();
   }
 
   const all = viewports.flatMap((v) => v.findings);
@@ -127,9 +136,14 @@ export function pageName(url: string): string {
  */
 export async function inspectSite(options: SiteOptions): Promise<SiteResult> {
   const pages: InspectResult[] = [];
-  for (const [i, url] of options.urls.entries()) {
-    const outDir = options.outDir ? join(options.outDir, `page-${i + 1}`) : undefined;
-    pages.push(await inspectPage({ ...options, url, outDir }));
+  const browser = options.browser ?? (await launchBrowser());
+  try {
+    for (const [i, url] of options.urls.entries()) {
+      const outDir = options.outDir ? join(options.outDir, `page-${i + 1}`) : undefined;
+      pages.push(await inspectPage({ ...options, url, outDir, browser }));
+    }
+  } finally {
+    if (!options.browser) await browser.close();
   }
   const widths = pages[0]?.viewports.map((v) => v.width) ?? [];
   const consistency = widths.map((width) => {

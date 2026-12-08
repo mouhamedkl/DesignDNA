@@ -81,3 +81,4 @@ export {
 } from "./bench.js";
 export { computeSeed, conceptSources, grounds, typeCategories, type Seed } from "./seed.js";
 export { detectProject, renderDetection, type ProjectDesign } from "./detect.js";
+export { handleMessage as handleMcpMessage, tools as mcpTools, serveStdio, supportedProtocolVersions } from "./mcp.js";

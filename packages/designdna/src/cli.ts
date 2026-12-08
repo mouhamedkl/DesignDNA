@@ -24,6 +24,7 @@ Usage:
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
   designdna inspect <url...>      Check rendered pages against design-dna.md with Playwright
                                   (several URLs also compare the pages with each other)
+  designdna mcp                   Run an MCP server (stdio) exposing these commands as agent tools
   designdna bench <runs-dir>      Score how diverse and generic benchmark pages are (see benchmark/)
   designdna tokens [file]         Generate design tokens from a Design DNA file (default: design-dna.md)
   designdna components [file]     Write component guidelines (Markdown) from a Design DNA file
@@ -79,6 +80,11 @@ export async function run(
   }
   if (command === "init") {
     return runInit(files, values.agent, values.force, out, err);
+  }
+  if (command === "mcp") {
+    const { serveStdio } = await import("./mcp.js");
+    await serveStdio();
+    return 0;
   }
   if (command === "detect") {
     if (files.length > 1) {
