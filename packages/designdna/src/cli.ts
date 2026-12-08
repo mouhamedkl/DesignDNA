@@ -4,6 +4,7 @@ import { readFileSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
+import { renderComponentGuide } from "./components.js";
 import { inspectPage, inspectSite, pageName } from "./inspect.js";
 import { computeSeed } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
@@ -25,6 +26,7 @@ Usage:
                                   (several URLs also compare the pages with each other)
   designdna bench <runs-dir>      Score how diverse and generic benchmark pages are (see benchmark/)
   designdna tokens [file]         Generate design tokens from a Design DNA file (default: design-dna.md)
+  designdna components [file]     Write component guidelines (Markdown) from a Design DNA file
 
 Options:
   --agent <name>  init: claude, codex, cursor, gemini or all (repeatable, default: all)
@@ -32,7 +34,7 @@ Options:
   --strict        validate: treat warnings as errors
   --format <f>    tokens: css, tailwind, json or shadcn (default: css)
   --json          detect: print JSON instead of Markdown
-  -o, --out <p>   tokens: write to a file instead of stdout
+  -o, --out <p>   tokens, components: write to a file instead of stdout
                   inspect, bench: report folder (default: designdna-report, bench-report)
   --dna <file>    inspect: Design DNA file (default: design-dna.md)
   --width <px>    inspect: viewport width (repeatable, default: 375 and 1280)
@@ -112,6 +114,22 @@ export async function run(
   }
   if (command === "inspect") {
     return runInspect(files, values.dna, values.width, values.out, values.strict, out, err);
+  }
+  if (command === "components") {
+    if (files.length > 1) {
+      err.write("components takes one Design DNA file\n");
+      return 1;
+    }
+    const dna = await loadDna(files[0] ?? "design-dna.md", err);
+    if (!dna) return 1;
+    const guide = renderComponentGuide(dna);
+    if (values.out) {
+      await writeFile(values.out, guide);
+      out.write(`✓ wrote ${values.out}\n`);
+    } else {
+      out.write(guide);
+    }
+    return 0;
   }
   if (command === "tokens") {
     return runTokens(files, values.format, values.out, out, err);

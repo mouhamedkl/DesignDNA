@@ -41,6 +41,17 @@ layout:
   radius: string                  # optional, e.g. "0" or "6px"
   spacing: { base: number, scale: [number] }   # optional
 motion: { style: string, durationMs?: number } # optional
+components:                       # optional; kebab-case names
+  name:
+    kind: string                  # optional: button, input, card, nav, table...
+    purpose: string               # optional: where the product uses it
+    look: string                  # required: how it looks, specific enough to build
+    fill: palette-name            # optional, must be in color.palette
+    text: palette-name            # optional
+    border: palette-name          # optional
+    states: { state: string }     # optional: hover, focus, disabled, error, empty...
+    do: [string]                  # optional
+    avoid: [string]               # optional
 signatures: [string]              # at least 1 concrete, recognisable move
 avoid: [string]                   # at least 1 generic pattern to stay away from
 ---
@@ -57,12 +68,14 @@ Errors (the file fails):
 
 - Missing or malformed frontmatter, missing required fields, wrong types.
 - Colors that are not hex values.
-- A color role that names a palette entry that does not exist.
+- A color role, or a component `fill`/`text`/`border`, that names a palette entry that does not exist.
 
 Warnings (fail only with `--strict`):
 
 - `text` on `background` or `surface` below 4.5:1 contrast; `muted` or `accent` on
   `background` below 3:1.
+- A component's `text` on its `fill` below 4.5:1 contrast.
+- An interactive component (button, link, input, tab, nav...) with no `focus` state.
 - No `direction.explored` entries.
 - No `## Rationale` section.
 

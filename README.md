@@ -227,7 +227,7 @@ We prefer a small, high-quality implementation over a large collection of unfini
 This repository currently contains the first building blocks:
 
 - [`skills/design-dna`](skills/design-dna/SKILL.md): an Agent Skill that walks an AI coding agent through project discovery, product understanding, three contrasting art directions, and writing a `design-dna.md` before any UI code.
-- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `seed`, `detect`, `validate`, `tokens`, `inspect` and `bench`).
+- [`packages/designdna`](packages/designdna): the `design-dna.md` schema (Zod) and the `designdna` CLI (`init`, `seed`, `detect`, `validate`, `tokens`, `components`, `inspect` and `bench`).
 - [`examples/`](examples): example Design DNA files.
 
 ### Install the skill into a project
@@ -277,6 +277,14 @@ node packages/designdna/dist/cli.js tokens design-dna.md --format css -o src/des
 | `tailwind` | A Tailwind CSS v4 `@theme` block, so utilities like `bg-accent`, `font-display`, `text-2xl` and `p-3` follow the DNA. Numbered spacing utilities map to the DNA spacing scale steps. |
 | `shadcn` | The CSS variables shadcn/ui components read (`--background`, `--primary`, `--muted-foreground`, `--border`, `--radius`...), so existing components take on the DNA without being rewritten |
 | `json` | [Design Tokens Community Group](https://www.designtokens.org/) JSON, with role colors as aliases |
+
+### Component guidelines
+
+```bash
+node packages/designdna/dist/cli.js components design-dna.md -o design-components.md
+```
+
+Writes Markdown guidelines from the DNA's optional `components` section: for each component its purpose, look, colors with their tokens and contrast, states (hover, focus, disabled, error...), and do/avoid lists, plus the shared type, corner and product-wide rules. Without a `components` section it derives a primary button, text input and card from the color roles as a starting point. `validate` checks that component colors exist in the palette, that their text contrast reaches 4.5:1 and that interactive components define a focus state.
 
 ### Read an existing project
 
@@ -342,7 +350,7 @@ pnpm test
 - [x] Generate typography systems.
 - [x] Generate color systems.
 - [x] Define layout and spacing principles.
-- [ ] Generate component guidelines.
+- [x] Generate component guidelines.
 - [x] Generate structured design tokens.
 - [x] Support existing design systems.
 

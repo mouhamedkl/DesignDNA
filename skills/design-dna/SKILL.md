@@ -95,6 +95,9 @@ Rules:
   not adjectives.
 - `avoid` names the specific generic patterns this product will not use.
 - Body text must reach 4.5:1 contrast against background and surface.
+- `components` covers the 3 to 6 components this product leans on most (its main action,
+  the object it shows most, its main input), not a generic kit. Name them in the product's
+  words (`order-slip`, not `card-2`), and give every interactive one a `focus` state.
 
 If the `designdna` CLI is available, run `npx @medkl/designdna validate design-dna.md` and fix
 every error. Treat warnings as things to fix unless you can say why they do not apply.
@@ -107,6 +110,9 @@ every error. Treat warnings as things to fix unless you can say why they do not 
   `--format tailwind` (a Tailwind v4 `@theme` block), `--format shadcn` (the variables
   shadcn/ui components read) or `--format json` (DTCG tokens).
   Otherwise write the equivalent into the theme file the stack already uses.
+- Build components from the `components` section. If the CLI is available,
+  `npx @medkl/designdna components -o design-components.md` writes a guide with colors,
+  tokens, contrast and states for each one.
 - If the project already uses a component library (shadcn/ui, MUI, Radix, etc.), restyle it
   through its tokens and theme instead of replacing its components.
 - Apply the signature moves on the pages where users will notice them, not everywhere.

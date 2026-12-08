@@ -57,6 +57,34 @@ layout:
 motion:
   style: Almost none; a slow fade when today's batch count changes.
   durationMs: 400
+components:
+  order-button:
+    kind: button
+    purpose: Reserve a loaf for tomorrow; the only filled button on any screen.
+    look: Ember fill, crust text, 2px corners, Atkinson Hyperlegible 700, full width on phones.
+    fill: ember
+    text: crust
+    states:
+      hover: Fill darkens toward char.
+      focus: 2px char outline, offset 3px, like a pencil circle.
+      disabled: Stamped "Sold out" in ember on flour, no fill.
+    avoid:
+      - Pill shapes or drop shadows.
+  batch-counter:
+    kind: indicator
+    purpose: Loaves left in today's batch.
+    look: Tally marks drawn in char, crossed through in ember as loaves sell, with the number in Fraunces beside them.
+    text: char
+    do:
+      - Announce the number to screen readers; the tally marks are decoration.
+  order-slip:
+    kind: card
+    purpose: Order summary before checkout.
+    look: Crust paper slip with a torn top edge, ruled lines in flour, item names in Atkinson, total in Fraunces.
+    fill: crust
+    text: char
+    avoid:
+      - Rounded corners or a floating shadow.
 signatures:
   - Daily batch counts shown as tally marks that fill as loaves sell.
   - Order summary styled as a torn receipt slip.

@@ -1,4 +1,12 @@
-export { designDnaSchema, fontSchema, colorRoleNames, type DesignDna } from "./schema.js";
+export {
+  designDnaSchema,
+  fontSchema,
+  componentSchema,
+  colorRoleNames,
+  type DesignDna,
+  type ComponentGuideline,
+} from "./schema.js";
+export { renderComponentGuide, defaultComponents } from "./components.js";
 export { parseFrontmatter, type Frontmatter } from "./parse.js";
 export { contrastRatio, relativeLuminance, hexToRgb } from "./contrast.js";
 export {
