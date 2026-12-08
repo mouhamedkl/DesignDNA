@@ -7,6 +7,17 @@ export const conceptSources = [
   "Place and culture",
   "Printed artifacts of the domain",
 ] as const;
+/** First-screen and page compositions, in the same order as references/layout.md. */
+export const compositions = [
+  "Object first",
+  "Poster",
+  "Index",
+  "Rail",
+  "Long column",
+  "Bands",
+  "Uneven modules",
+  "Overlap",
+] as const;
 export const grounds = ["Light", "Dark", "Color field"] as const;
 export const typeCategories = [
   "Serif",
@@ -53,6 +64,8 @@ export interface Seed {
   hue: number;
   /** Three display face candidates from the type catalog. */
   fonts: string[];
+  /** Composition for the first direction, from references/layout.md. */
+  composition: (typeof compositions)[number];
 }
 
 /** (S × 37) mod 360, moved 60° on when it lands in the violet band AI interfaces overuse. */
@@ -84,5 +97,6 @@ export function computeSeed(name: string): Seed {
     type,
     hue: seedHue(total),
     fonts: [0, 1, 2].map((i) => catalog[(start + i * 5) % catalog.length]!),
+    composition: compositions[Math.floor(total / 7) % compositions.length]!,
   };
 }

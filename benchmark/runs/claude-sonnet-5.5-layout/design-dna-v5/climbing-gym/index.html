@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux Yard | Bouldering in the old rail depot</title>
+<meta name="description" content="Crux Yard is a bouldering gym in a converted rail depot. See how busy it is right now, check this week's new problems and buy a day pass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Hanken+Grotesk:wght@400;600;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --platform:#f7ecf3; --ticket:#fffafd; --board:#2b1226; --board-soft:#4a2a42;
+  --signal:#b0125f; --lamp:#ffc83d; --mute:#6b4a60; --rule:#d9bfd0;
+  --display:"Righteous","Trebuchet MS",sans-serif;
+  --body:"Hanken Grotesk",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:96px;
+  --t0:.8125rem;--t1:1rem;--t2:1.25rem;--t3:1.5625rem;--t4:1.95rem;--t5:2.44rem;--t6:3.8rem;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--platform);color:var(--board);font:400 var(--t1)/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--lamp)}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;letter-spacing:.01em}
+.mono{font-family:var(--mono)}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--lamp);padding:8px;z-index:9}
+
+/* top bar */
+.bar{display:flex;align-items:center;gap:var(--s4);padding:var(--s3) clamp(16px,4vw,48px);background:var(--board);color:var(--ticket)}
+.logo{font:400 var(--t3)/1 var(--display);text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo i{width:14px;height:14px;background:var(--lamp);display:inline-block;transform:rotate(45deg)}
+.bar nav{margin-left:auto;display:flex;gap:var(--s4);font:500 var(--t0)/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.bar nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:var(--lamp)}
+.bar .dark :focus-visible,.bar :focus-visible{outline-color:var(--lamp)}
+
+/* buttons */
+.btn{display:inline-block;background:var(--lamp);color:var(--board);font:800 var(--t1)/1 var(--body);padding:16px 24px;border:2px solid var(--board);border-radius:4px;text-decoration:none;box-shadow:4px 4px 0 var(--signal);transition:transform .15s,box-shadow .15s;min-height:48px}
+.btn:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--signal)}
+.btn.ghost{background:transparent;color:var(--ticket);border-color:var(--ticket);box-shadow:none}
+.btn.ghost:hover{background:var(--board-soft);transform:none}
+
+/* DEPARTURE BOARD (first screen) */
+.board{background:var(--board);color:var(--ticket);padding:var(--s5) clamp(16px,4vw,48px) var(--s6);position:relative}
+.board::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,var(--lamp) 0 32px,var(--board) 32px 64px)}
+.board-top{display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font:500 var(--t0)/1.4 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:#e9d3e1}
+.board h1{font-size:var(--t4);margin-top:var(--s2);color:var(--ticket)}
+.board h1 span{color:var(--lamp)}
+.count-row{display:grid;grid-template-columns:auto 1fr;gap:var(--s5);align-items:end;margin-top:var(--s5)}
+.flaps{display:flex;gap:8px;align-items:flex-end}
+.flap{position:relative;width:clamp(58px,12vw,150px);height:clamp(84px,17vw,220px);background:var(--board-soft);border-radius:4px;display:grid;place-items:center;font:400 clamp(3.4rem,11vw,10rem)/1 var(--display);color:var(--ticket);overflow:hidden;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25)}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--board);}
+.flap.flip{animation:flip .6s ease-out}
+@keyframes flip{0%{transform:scaleY(.05)}60%{transform:scaleY(1.04)}100%{transform:scaleY(1)}}
+.of{font:400 var(--t3)/1 var(--display);color:#e9d3e1;padding-bottom:12px}
+.of b{color:var(--ticket);font-weight:400}
+.status{display:flex;flex-direction:column;gap:var(--s3);padding-bottom:12px}
+.status .word{display:inline-flex;align-items:center;gap:12px;font:400 var(--t4)/1 var(--display);color:var(--lamp)}
+.status .lamp{width:18px;height:18px;border-radius:50%;background:var(--lamp);box-shadow:0 0 0 5px rgba(255,200,61,.25)}
+.status p{max-width:34ch;color:#f1e0ea}
+.meter{height:14px;background:var(--board-soft);border-radius:2px;overflow:hidden;max-width:420px}
+.meter i{display:block;height:100%;background:var(--lamp);width:50%;transition:width .8s}
+.today{margin-top:var(--s6)}
+.today-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s3)}
+.today-head h2{font-size:var(--t2);color:var(--ticket)}
+.today-head .cap{font:400 var(--t0)/1.4 var(--mono);color:#e9d3e1;min-height:1.4em}
+.hours{display:grid;grid-template-columns:repeat(17,1fr);gap:6px;align-items:end;height:160px;list-style:none;padding:0}
+.hours li{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.hours button{all:unset;cursor:pointer;display:block;width:100%;background:var(--board-soft);border-radius:2px 2px 0 0;transition:background .15s;min-height:6px}
+.hours button:hover,.hours button:focus-visible{background:#8a4f7b}
+.hours button:focus-visible{outline:3px solid var(--lamp);outline-offset:2px}
+.hours .now button{background:var(--lamp)}
+.hours small{display:block;text-align:center;font:400 .75rem/1 var(--mono);color:#e9d3e1;margin-top:8px;height:12px}
+.board-cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5);align-items:center}
+.board-cta span{font:400 var(--t0)/1.4 var(--mono);color:#e9d3e1}
+
+/* NEW PROBLEMS */
+.sets{padding:var(--s7) clamp(16px,4vw,48px) var(--s6)}
+.sec-head{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5);align-items:end;margin-bottom:var(--s5)}
+.sec-head h2{font-size:var(--t6)}
+.sec-head p{color:var(--mute);max-width:44ch}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--s4)}
+.filters button{font:500 var(--t0)/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:12px 16px;min-height:44px;background:transparent;border:2px solid var(--board);border-radius:4px;color:var(--board);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--board);color:var(--ticket)}
+.filters button:hover{background:var(--rule)}
+.filters button[aria-pressed=true]:hover{background:var(--board-soft)}
+.services{list-style:none;padding:0;border-top:3px solid var(--board)}
+.svc{display:grid;grid-template-columns:96px 1.2fr 1fr 1fr 130px;gap:var(--s3);align-items:center;padding:var(--s3) var(--s2);border-bottom:1px solid var(--rule);min-height:72px}
+.svc:hover{background:var(--ticket)}
+.svc.new{padding:var(--s4) var(--s2);min-height:110px}
+.svc.new .name{font-size:var(--t3)}
+.svc time,.svc .setter,.svc .wall{font:400 var(--t0)/1.4 var(--mono)}
+.svc .name{font:400 var(--t2)/1.15 var(--display)}
+.svc .setter{color:var(--mute)}
+.grade{display:grid;place-items:center;width:64px;height:64px;border-radius:4px;font:400 var(--t3)/1 var(--display);color:var(--board)}
+.new .grade{width:80px;height:80px;font-size:var(--t4)}
+.g0{background:#e9d3e1}.g1{background:#ffc83d}.g2{background:#ff9d6e}.g3{background:#f07fb0}.g4{background:#c9a7f0}.g5{background:#8fd0c4}
+.lamp-s{display:inline-flex;align-items:center;gap:8px;font:500 var(--t0)/1 var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.lamp-s::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--signal)}
+.lamp-s.fresh::before{background:var(--lamp);outline:2px solid var(--board)}
+.svc-note{margin-top:var(--s3);font:400 var(--t0)/1.5 var(--mono);color:var(--mute)}
+
+/* PASSES */
+.passes{background:var(--ticket);border-top:2px solid var(--board);border-bottom:2px solid var(--board);padding:var(--s7) clamp(16px,4vw,48px)}
+.passes-in{max-width:1100px;margin-left:auto;margin-right:clamp(0px,8vw,120px)}
+.passes h2{font-size:var(--t5);margin-bottom:var(--s2)}
+.passes .lead{color:var(--mute);max-width:52ch;margin-bottom:var(--s5)}
+.tickets{display:grid;grid-template-columns:1fr 1.7fr .9fr;gap:var(--s4);align-items:stretch}
+.t{position:relative;background:var(--platform);border:2px solid var(--board);border-radius:4px;padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);-webkit-mask:radial-gradient(circle 10px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 62%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 62%,#0000 98%,#000) right/51% 100% no-repeat}
+.t h3{font-size:var(--t2)}
+.t .price{font:400 var(--t5)/1 var(--display)}
+.t .price small{font:400 var(--t0)/1 var(--mono);color:var(--mute);margin-left:6px}
+.t ul{padding:0;list-style:none;display:grid;gap:6px;font-size:.9375rem}
+.t ul li::before{content:"\2192\00a0";color:var(--signal);font-weight:800}
+.t .perf{border-top:3px dotted var(--board);margin:0 -4px}
+.t a.buy{margin-top:auto;font-weight:800;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px;padding:12px 0;min-height:44px}
+.t a.buy:hover{color:var(--signal)}
+.t.big{background:var(--lamp)}
+.t.big .price{font-size:var(--t6)}
+.t.big a.buy{align-self:flex-start;text-decoration:none;background:var(--board);color:var(--ticket);padding:14px 20px;border-radius:4px}
+.t.big a.buy:hover{background:var(--signal);color:var(--ticket)}
+.t.big a.buy:focus-visible{outline-color:var(--signal)}
+.t.big .tag{font:500 var(--t0)/1 var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.t.big ul li::before{color:var(--board)}
+.fine{margin-top:var(--s4);font:400 var(--t0)/1.5 var(--mono);color:var(--mute)}
+
+/* EVENTS */
+.events{padding:var(--s7) clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:var(--s6)}
+.events .rail{position:sticky;top:24px;align-self:start}
+.events h2{font-size:var(--t5);margin-bottom:var(--s3)}
+.events .rail p{color:var(--mute)}
+.line{list-style:none;padding:0 0 0 var(--s5);border-left:4px solid var(--board);position:relative;max-width:760px}
+.ev{position:relative;padding-bottom:var(--s5);display:grid;grid-template-columns:110px 1fr;gap:var(--s3)}
+.ev::before{content:"";position:absolute;left:calc(-1 * var(--s5) - 12px);top:6px;width:20px;height:20px;background:var(--platform);border:4px solid var(--board);border-radius:50%}
+.ev:first-child::before{background:var(--lamp)}
+.ev .d{font:400 var(--t3)/1 var(--display);color:var(--signal)}
+.ev .d small{display:block;font:400 var(--t0)/1.4 var(--mono);color:var(--mute);margin-top:6px}
+.ev h3{font-size:var(--t2);margin-bottom:6px}
+.ev p{color:var(--mute);max-width:52ch}
+.ev.major h3{font-size:var(--t4)}
+.ev .chip{display:inline-block;margin-top:10px;font:500 var(--t0)/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;background:var(--board);color:var(--ticket);padding:6px 10px;border-radius:2px}
+
+/* VISIT */
+.visit{background:var(--board);color:var(--ticket);padding:var(--s6) clamp(16px,4vw,48px) var(--s5)}
+.visit-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--s5)}
+.visit h2{font-size:var(--t5)}
+.visit h3{font:500 var(--t0)/1 var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--lamp);margin-bottom:var(--s3)}
+.visit p,.visit li{color:#f1e0ea}
+.visit ul{list-style:none;padding:0;display:grid;gap:6px;font:400 var(--t0)/1.5 var(--mono)}
+.visit li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dotted var(--board-soft);padding-bottom:6px}
+.visit .base{margin-top:var(--s6);font:400 var(--t0)/1.5 var(--mono);color:#d9bfd0;display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap}
+
+@media (max-width:900px){
+  .sec-head{grid-template-columns:1fr}
+  .svc{grid-template-columns:72px 1fr auto;grid-template-areas:"g n l" "g w l" "g s t"}
+  .svc .grade{grid-area:g;width:56px;height:56px}
+  .svc .name{grid-area:n}.svc .wall{grid-area:w}.svc .setter{grid-area:s}.svc time{grid-area:t;text-align:right}.svc .lamp-s{grid-area:l}
+  .svc.new .grade{width:64px;height:64px}
+  .tickets{grid-template-columns:1fr}
+  .t{-webkit-mask:none;mask:none}
+  .t.big{order:-1}
+  .events{grid-template-columns:1fr;gap:var(--s4)}
+  .events .rail{position:sticky;top:0;z-index:2;background:var(--platform);padding:12px 0;border-bottom:2px solid var(--board);margin:0 calc(-1*clamp(16px,4vw,48px));padding-inline:clamp(16px,4vw,48px)}
+  .events .rail p{display:none}.events h2{margin:0;font-size:var(--t3)}
+  .visit-grid{grid-template-columns:1fr}
+  .passes-in{margin-right:0}
+}
+@media (max-width:560px){
+  .bar nav a:not(:last-child){display:none}
+  .count-row{grid-template-columns:1fr;gap:var(--s4)}
+  .hours{gap:3px;height:120px}
+  .hours small{font-size:.75rem}
+  .hours li:nth-child(even) small{visibility:hidden}
+  .ev{grid-template-columns:1fr;gap:6px}
+  .sec-head h2{font-size:var(--t5)}
+  .svc .setter{font-size:.75rem}
+  .board h1{font-size:var(--t3)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sets">Skip to new problems</a>
+<header class="bar dark">
+  <a class="logo" href="#top" aria-label="Crux Yard home"><i></i>Crux Yard</a>
+  <nav aria-label="Main">
+    <a href="#sets">New sets</a><a href="#passes">Passes</a><a href="#events">Events</a><a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="board dark" aria-labelledby="h1">
+  <div class="board-top"><span>Platform 1 &middot; Boulder hall</span><span id="clock" class="mono">Now boarding</span></div>
+  <h1 id="h1">On the wall <span>right now</span></h1>
+  <div class="count-row">
+    <div class="flaps" role="img" aria-label="Climbers in the gym" id="flaps">
+      <div class="flap" data-d="0">3</div><div class="flap" data-d="1">8</div>
+    </div>
+    <div class="status">
+      <span class="word"><span class="lamp" aria-hidden="true"></span><span id="word">Steady</span></span>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <p id="advice">Good time to come. Most walls have a free mat.</p>
+      <div class="of mono" style="font-family:var(--mono);font-size:.8125rem;padding:0"><span id="of">of 80 allowed on the mats</span></div>
+    </div>
+  </div>
+
+  <div class="today">
+    <div class="today-head">
+      <h2>Today's timetable</h2>
+      <span class="cap" id="cap" aria-live="polite">Tap an hour for the usual crowd.</span>
+    </div>
+    <ol class="hours" id="hours" aria-label="Expected crowd by hour"></ol>
+    <div class="board-cta">
+      <a class="btn" href="#passes">Buy a day pass &middot; $22</a>
+      <span>Skip the desk queue. Scan the code at the turnstile.</span>
+    </div>
+  </div>
+</section>
+
+<section class="sets" id="sets" aria-labelledby="sets-h">
+  <div class="sec-head">
+    <h2 id="sets-h">New problems</h2>
+    <p>Fresh sets go up Tuesday to Thursday mornings. The newest service sits at the top. Grades are our own, set conservatively, so a V3 here is a V3.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter by grade band">
+    <button type="button" aria-pressed="true" data-f="all">All</button>
+    <button type="button" aria-pressed="false" data-f="easy">V0 to V2</button>
+    <button type="button" aria-pressed="false" data-f="mid">V3 to V5</button>
+    <button type="button" aria-pressed="false" data-f="hard">V6 and up</button>
+  </div>
+  <ol class="services" id="services">
+    <li class="svc new" data-band="mid"><span class="grade g3" aria-label="Grade V4">V4</span><span class="name">Switchman's Lantern</span><span class="wall">Signal Wall &middot; 38&deg;</span><span class="setter">Set by Ines</span><span class="lamp-s fresh">Set today</span></li>
+    <li class="svc" data-band="easy"><span class="grade g1" aria-label="Grade V1">V1</span><span class="name">Coal Tender</span><span class="wall">Loading Dock &middot; slab</span><span class="setter">Set by Tomas</span><span class="lamp-s fresh">Set today</span></li>
+    <li class="svc" data-band="hard"><span class="grade g5" aria-label="Grade V7">V7</span><span class="name">Last Train Out</span><span class="wall">The Turntable &middot; 55&deg;</span><span class="setter">Set by Ines</span><span class="lamp-s">2 days</span></li>
+    <li class="svc" data-band="mid"><span class="grade g2" aria-label="Grade V3">V3</span><span class="name">Ticket Hall Crimps</span><span class="wall">Signal Wall &middot; 20&deg;</span><span class="setter">Set by Priya</span><span class="lamp-s">2 days</span></li>
+    <li class="svc" data-band="easy"><span class="grade g0" aria-label="Grade V0">V0</span><span class="name">Gentle Gradient</span><span class="wall">Loading Dock &middot; slab</span><span class="setter">Set by Tomas</span><span class="lamp-s">3 days</span></li>
+    <li class="svc" data-band="mid"><span class="grade g4" aria-label="Grade V5">V5</span><span class="name">Rolling Stock</span><span class="wall">The Turntable &middot; 45&deg;</span><span class="setter">Set by Priya</span><span class="lamp-s">3 days</span></li>
+    <li class="svc" data-band="easy"><span class="grade g1" aria-label="Grade V2">V2</span><span class="name">Porter's Rest</span><span class="wall">Goods Shed &middot; vertical</span><span class="setter">Set by Ines</span><span class="lamp-s">4 days</span></li>
+  </ol>
+  <p class="svc-note">47 problems live across 6 walls. Stripped and reset every Tuesday.</p>
+</section>
+
+<section class="passes" id="passes" aria-labelledby="passes-h">
+  <div class="passes-in">
+    <h2 id="passes-h">Pick your ticket</h2>
+    <p class="lead">Shoes, chalk and a locker are all on the shelf. Your first visit includes a ten minute wall tour with a staff member.</p>
+    <div class="tickets">
+      <article class="t">
+        <h3>Day pass</h3>
+        <div class="price">$22<small>one visit</small></div>
+        <div class="perf"></div>
+        <ul><li>Open mats all day</li><li>Shoe hire $5</li></ul>
+        <a class="buy" href="#visit" aria-label="Buy a day pass for 22 dollars">Buy day pass</a>
+      </article>
+      <article class="t big">
+        <span class="tag">Most regulars ride this one</span>
+        <h3>Annual membership</h3>
+        <div class="price">$59<small>a month</small></div>
+        <div class="perf"></div>
+        <ul><li>Unlimited climbing, 6am to 11pm</li><li>Two guest passes a month</li><li>Free shoe hire and Tuesday set preview</li><li>Pause for up to 60 days</li></ul>
+        <a class="buy" href="#visit" aria-label="Join as a member for 59 dollars a month">Join the yard</a>
+      </article>
+      <article class="t">
+        <h3>Ten visits</h3>
+        <div class="price">$180<small>no expiry</small></div>
+        <div class="perf"></div>
+        <ul><li>Share with friends</li></ul>
+        <a class="buy" href="#visit" aria-label="Buy ten visits for 180 dollars">Buy ten</a>
+      </article>
+    </div>
+    <p class="fine">Under 16s climb with an adult. Students and under 18s get $4 off every day pass.</p>
+  </div>
+</section>
+
+<section class="events" id="events" aria-labelledby="events-h">
+  <div class="rail">
+    <h2 id="events-h">Next departures</h2>
+    <p>Competitions, beginner nights and set parties. Doors for each are the time shown.</p>
+  </div>
+  <ol class="line">
+    <li class="ev major"><div class="d">14 Jan<small>Fri &middot; 18:00</small></div><div><h3>Depot Open</h3><p>Our winter comp. Twenty fresh problems, qualifying then a final on the Turntable. Men's, women's and open, with a youth category.</p><span class="chip">Registration open</span></div></li>
+    <li class="ev"><div class="d">20 Jan<small>Thu &middot; 19:00</small></div><div><h3>First Timers' Night</h3><p>Free coached session for people who have never climbed. Shoes included.</p><span class="chip">Free</span></div></li>
+    <li class="ev"><div class="d">28 Jan<small>Fri &middot; 20:00</small></div><div><h3>Set Party</h3><p>The setters strip the Signal Wall live. Music, soft drinks, first go at everything.</p></div></li>
+    <li class="ev"><div class="d">04 Feb<small>Fri &middot; 18:30</small></div><div><h3>Youth Sunday Session</h3><p>Ages 10 to 16, two hours, small groups by grade.</p></div></li>
+  </ol>
+</section>
+</main>
+
+<footer class="visit dark" id="visit">
+  <div class="visit-grid">
+    <div>
+      <h2>Under the arches, behind the old signal box</h2>
+      <p style="margin-top:16px;max-width:46ch">14 Goods Yard Lane. Five minutes from the station, bike racks at the gate, showers inside. Step-free entrance on the east side.</p>
+      <p style="margin-top:24px"><a class="btn" href="#passes">Buy a day pass</a></p>
+    </div>
+    <div>
+      <h3>Hours</h3>
+      <ul><li><span>Mon to Fri</span><span>06:00 to 23:00</span></li><li><span>Sat</span><span>08:00 to 21:00</span></li><li><span>Sun</span><span>09:00 to 20:00</span></li></ul>
+    </div>
+    <div>
+      <h3>Talk to us</h3>
+      <ul><li><span>Desk</span><span>desk@cruxyard.example</span></li><li><span>Phone</span><span>555 0142</span></li></ul>
+    </div>
+  </div>
+  <div class="base"><span>Crux Yard &middot; Bouldering in the old rail depot</span><span>Climb at your own risk. Mind the gap between mats.</span></div>
+</footer>
+
+<script>
+(function(){
+  var CAP=80, HOURS=[];
+  for(var h=6;h<=22;h++)HOURS.push(h);
+  // typical weekday curve, share of capacity
+  var curve={6:.22,7:.3,8:.25,9:.2,10:.2,11:.24,12:.34,13:.3,14:.25,15:.3,16:.5,17:.78,18:.95,19:.92,20:.74,21:.48,22:.25};
+  function level(p){return p<.4?["Quiet","Plenty of room. Walk straight onto any wall."]:p<.7?["Steady","Good time to come. Most walls have a free mat."]:p<.9?["Busy","Expect a short wait on the popular problems."]:["Packed","Peak hour. Try the Goods Shed or come back after 21:00."]}
+  var now=new Date(), nh=now.getHours(), nm=now.getMinutes();
+  var cur=Math.max(6,Math.min(22,nh));
+  var hoursEl=document.getElementById('hours'), cap=document.getElementById('cap');
+  HOURS.forEach(function(h){
+    var p=curve[h], li=document.createElement('li'); if(h===cur)li.className='now';
+    var b=document.createElement('button'); b.type='button'; b.style.height=Math.round(p*100)+'%';
+    var n=Math.round(p*CAP), lab=(h<10?'0':'')+h+':00';
+    b.setAttribute('aria-label',lab+', '+level(p)[0]+', about '+n+' climbers');
+    function say(){cap.textContent=lab+' → '+level(p)[0]+', about '+n+' climbers'}
+    b.addEventListener('mouseenter',say);b.addEventListener('focus',say);b.addEventListener('click',say);
+    var s=document.createElement('small'); s.textContent=(h<10?'0':'')+h;
+    li.appendChild(b);li.appendChild(s);hoursEl.appendChild(li);
+  });
+  function show(n){
+    var str=String(n); if(str.length<2)str='0'+str;
+    var f=document.querySelectorAll('.flap');
+    for(var i=0;i<2;i++){ if(f[i].textContent!==str[i]||!f[i].dataset.s){f[i].textContent=str[i];f[i].dataset.s=1;f[i].classList.remove('flip');void f[i].offsetWidth;f[i].classList.add('flip');} }
+    document.getElementById('flaps').setAttribute('aria-label',n+' climbers in the gym');
+    var p=n/CAP,l=level(p);
+    document.getElementById('word').textContent=l[0];
+    document.getElementById('advice').textContent=l[1];
+    document.getElementById('meter').style.width=Math.min(100,Math.round(p*100))+'%';
+  }
+  var base=Math.round(curve[cur]*CAP);
+  var count=(nh<6||nh>22)?0:Math.max(0,base+Math.round((Math.random()-.5)*6));
+  if(nh<6||nh>22){document.getElementById('word').textContent='Closed'}
+  show(count);
+  if(nh<6||nh>22){document.getElementById('advice').textContent='The depot is shut. Doors open at 06:00.';document.getElementById('meter').style.width='0%'}
+  else setInterval(function(){count=Math.max(0,Math.min(CAP,count+Math.round((Math.random()-.5)*5)));show(count)},9000);
+  var pad=function(x){return x<10?'0'+x:x};
+  document.getElementById('clock').textContent='Updated '+pad(nh)+':'+pad(nm);
+  // filters
+  var btns=document.querySelectorAll('.filters button'),rows=document.querySelectorAll('.svc');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+    var f=b.dataset.f;rows.forEach(function(r){r.hidden=!(f==='all'||r.dataset.band===f)});
+  })});
+})();
+</script>
+</body>
+</html>

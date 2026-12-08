@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tidewell: safe launch windows for small boats</title>
+<meta name="description" content="Free tide and weather windows for people who fish from small open boats along rocky coasts. Today's safe launch windows, a 7-day outlook, and your home harbour saved. No ads.">
+<meta name="theme-color" content="#0c1a22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c1a22;--panel:#13262f;--panel2:#1a313c;--line:#2c4753;
+  --text:#f1f5f4;--muted:#a9bec6;
+  --go:#7fe0a4;--go-bg:#103b27;
+  --care:#ffcf5c;--care-bg:#473a0c;
+  --stay:#ff9b8a;--stay-bg:#4a1d18;
+  --accent:#ffb84d;
+  --r:16px;
+  --serif:"Fraunces",Georgia,serif;
+  --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:light){
+  :root.auto{--bg:#f4f1ea;--panel:#fff;--panel2:#ebe6da;--line:#c9c2b0;--text:#10222b;--muted:#47585f;
+  --go:#0d6b3a;--go-bg:#d9f1e2;--care:#7a5600;--care-bg:#fbefc4;--stay:#a1291a;--stay-bg:#fbdcd6;--accent:#a85a00}
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 var(--sans);padding-bottom:env(safe-area-inset-bottom)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--accent);color:#000;padding:10px 14px;border-radius:8px;z-index:9}
+.skip:focus{left:8px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{font:800 26px/1 var(--serif);letter-spacing:-.01em;display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.brand svg{width:30px;height:30px}
+nav a{color:var(--muted);text-decoration:none;font-weight:700;padding:12px 10px;display:inline-block}
+nav a:hover{color:var(--text)}
+h1,h2{font-family:var(--serif);letter-spacing:-.01em;line-height:1.1;margin:0}
+h2{font-size:30px;margin-bottom:6px}
+.sub{color:var(--muted);margin:0 0 20px}
+section{padding:30px 0}
+label{display:block;font-weight:700;margin-bottom:6px;color:var(--muted);font-size:16px}
+select,button,.btn{font:inherit;min-height:56px;border-radius:12px}
+select{width:100%;background:var(--panel2);color:var(--text);border:2px solid var(--line);padding:0 14px}
+.btn,button{background:var(--accent);color:#1a1000;border:0;font-weight:700;padding:0 20px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn.ghost,button.ghost{background:transparent;color:var(--text);border:2px solid var(--line)}
+button:active,.btn:active{transform:scale(.98)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.picker{display:grid;gap:12px;grid-template-columns:1fr auto;align-items:end}
+.picker .save{min-width:150px}
+.status{font-size:16px;color:var(--muted);min-height:1.5em;margin:8px 0 0}
+/* verdict */
+.verdict{margin-top:18px;border-radius:var(--r);padding:22px 20px;border:2px solid}
+.verdict.go{background:var(--go-bg);border-color:var(--go)}
+.verdict.care{background:var(--care-bg);border-color:var(--care)}
+.verdict.stay{background:var(--stay-bg);border-color:var(--stay)}
+.verdict .tag{font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:15px}
+.go .tag{color:var(--go)}.care .tag{color:var(--care)}.stay .tag{color:var(--stay)}
+.verdict .big{font:800 clamp(34px,9vw,52px)/1.05 var(--serif);margin:6px 0 8px}
+.verdict p{margin:0}
+.windows{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.windows li{background:rgba(0,0,0,.25);border-radius:12px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;font-size:22px}
+.windows li span{font-weight:400;font-size:16px;color:var(--muted)}
+.timeline{margin-top:20px}
+.bar{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;height:44px}
+.bar i{border-radius:4px;background:var(--stay-bg);border:1px solid var(--stay)}
+.bar i.ok{background:var(--go-bg);border-color:var(--go);background-image:repeating-linear-gradient(45deg,transparent 0 5px,rgba(127,224,164,.25) 5px 7px)}
+.bar i.mid{background:var(--care-bg);border-color:var(--care)}
+.ticks{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:4px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:8px}
+.legend b{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px;border:1px solid}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat small{display:block;color:var(--muted);font-size:15px}
+.stat strong{font-size:26px;font-weight:700}
+.stat em{font-style:normal;color:var(--muted);font-size:15px;display:block}
+/* outlook */
+.days{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.day button{width:100%;text-align:left;background:var(--panel);color:var(--text);border:1px solid var(--line);border-left-width:8px;min-height:72px;padding:12px 16px;display:grid;grid-template-columns:84px 1fr auto;gap:12px;align-items:center;font-weight:400}
+.day.go button{border-left-color:var(--go)}.day.care button{border-left-color:var(--care)}.day.stay button{border-left-color:var(--stay)}
+.day button[aria-expanded=true]{background:var(--panel2)}
+.day b{font-size:19px}
+.day .meta{color:var(--muted);font-size:15px}
+.pill{font-weight:700;font-size:15px;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.go .pill{background:var(--go-bg);color:var(--go)}.care .pill{background:var(--care-bg);color:var(--care)}.stay .pill{background:var(--stay-bg);color:var(--stay)}
+.detail{background:var(--panel2);border:1px solid var(--line);border-radius:0 0 14px 14px;padding:14px 16px;margin-top:-6px;font-size:16px}
+.detail[hidden]{display:none}
+/* about */
+.about{display:grid;gap:18px}
+.about p{margin:0;max-width:60ch}
+.note{font-size:15px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:15px}
+.warn{background:var(--panel);border-left:6px solid var(--care);padding:14px 16px;border-radius:10px;font-size:16px;margin-top:18px}
+@media(max-width:480px){.picker{grid-template-columns:1fr}.day button{grid-template-columns:70px 1fr}.day .pill{grid-column:1/-1;justify-self:start}nav a{padding:12px 6px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button:active{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to today</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Tidewell home">
+      <svg viewBox="0 0 32 32" fill="none" stroke="#ffb84d" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M2 12c4-4 7 4 11 0s7 4 11 0 5 0 6 0M2 22c4-4 7 4 11 0s7 4 11 0 5 0 6 0"/></svg>
+      Tidewell
+    </a>
+    <nav aria-label="Sections"><a href="#today">Today</a><a href="#outlook">7 days</a><a href="#about">About</a></nav>
+  </header>
+
+  <main id="top">
+    <section id="today" aria-labelledby="t-h" style="padding-top:8px">
+      <h1 id="t-h" style="font-size:clamp(32px,8vw,46px);margin-bottom:8px">Can you launch today?</h1>
+      <p class="sub" id="dateline">Safe launch windows for your harbour.</p>
+
+      <div class="card">
+        <div class="picker">
+          <div>
+            <label for="harbour">Harbour</label>
+            <select id="harbour"></select>
+          </div>
+          <button class="save" id="saveBtn" type="button" aria-pressed="false">Save as home</button>
+        </div>
+        <p class="status" id="saveStatus" role="status" aria-live="polite"></p>
+      </div>
+
+      <div id="verdict" class="verdict go" aria-live="polite"></div>
+
+      <div class="timeline" aria-hidden="true">
+        <div class="bar" id="bar"></div>
+        <div class="ticks"><span>03:00</span><span>09:00</span><span>15:00</span><span>21:00</span></div>
+      </div>
+      <div class="legend" aria-hidden="true"><span><b style="background:var(--go-bg);border-color:var(--go)"></b>Go</span><span><b style="background:var(--care-bg);border-color:var(--care)"></b>Marginal</span><span><b style="background:var(--stay-bg);border-color:var(--stay)"></b>Stay in</span></div>
+
+      <div class="grid" id="stats"></div>
+
+      <p class="warn"><strong>You make the call.</strong> Tidewell is a planning aid, not a promise. Check the marine forecast, look at the water, and tell someone ashore when you go out.</p>
+    </section>
+
+    <section id="outlook" aria-labelledby="o-h">
+      <h2 id="o-h">7-day outlook</h2>
+      <p class="sub">Tap a day for the windows and conditions.</p>
+      <ul class="days" id="days"></ul>
+    </section>
+
+    <section id="about" aria-labelledby="a-h">
+      <h2 id="a-h">Made by two retired fishers</h2>
+      <div class="about">
+        <p>We fished small open boats off rocky coasts for most of our lives, and we got tired of apps built for yachts and surfers. Tidewell answers one question before dawn: is there a safe window to launch, and when does it close?</p>
+        <p>A window is only marked <strong>Go</strong> when wind is under 15 knots, swell under 1.2 m, there is daylight, and the tide leaves enough water at the ramp. Anything close to those limits shows as <strong>Marginal</strong>.</p>
+        <p>No ads, no accounts, no tracking. Your home harbour is saved on your own phone. We run on donations.</p>
+        <p><a class="btn" href="#donate" id="donate">Chip in for the running costs</a></p>
+        <p class="note">Preview note: the conditions shown on this page are illustrative sample data, not a live forecast. Do not use them to decide whether to go to sea.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Tidewell. Free, ad-free, and funded by donations. Built for cold hands and bad light.</footer>
+</div>
+
+<script>
+(function(){
+  var HARBOURS=[
+    {id:'portreath',name:'Port Reath',range:5.2},
+    {id:'kelp-cove',name:'Kelp Cove',range:3.4},
+    {id:'stony-head',name:'Stony Head',range:4.1},
+    {id:'gull-rock',name:'Gull Rock Slip',range:2.6},
+    {id:'wren-bay',name:'Wren Bay',range:6.0}
+  ];
+  var LIM={wind:15,mWind:19,swell:1.2,mSwell:1.6,depth:0.8};
+  var $=function(i){return document.getElementById(i)};
+  var sel=$('harbour'),saveBtn=$('saveBtn'),saveStatus=$('saveStatus');
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+
+  HARBOURS.forEach(function(h){var o=document.createElement('option');o.value=h.id;o.textContent=h.name;sel.appendChild(o)});
+  var home=store.get('tidewell.home');
+  if(!HARBOURS.some(function(h){return h.id===home}))home=null;
+  sel.value=home||HARBOURS[0].id;
+
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function rnd(seed){var a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function pad(n){return n<10?'0'+n:''+n}
+  function hh(h){return pad(h)+':00'}
+  function ymd(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+
+  function dayData(h,date,offset){
+    var r=rnd(hash(h.id+ymd(date)));
+    var baseWind=6+r()*14, baseSwell=0.4+r()*1.5;
+    var peakH=11+Math.floor(r()*6), phase=r()*12.4;
+    var hours=[];
+    var sunrise=7+Math.round(r()), sunset=16+Math.round(r()); // winter-ish
+    for(var hr=3;hr<21;hr++){
+      var wind=baseWind+Math.sin((hr-6)/24*Math.PI*2)*-3*(peakH>13?1:.6)+ (hr>peakH?2:0);
+      wind=Math.max(2,wind);
+      var swell=baseSwell+0.15*Math.sin(hr/5);
+      var tide=h.range/2*(1+Math.sin((hr+phase)/12.42*Math.PI*2)); // 0..range
+      var dark=hr<sunrise||hr>=sunset;
+      var level='stay';
+      var okTide=tide>=LIM.depth+0.4;
+      if(!dark&&okTide&&wind<LIM.wind&&swell<LIM.swell)level='go';
+      else if(!dark&&tide>=LIM.depth&&wind<LIM.mWind&&swell<LIM.mSwell)level='mid';
+      hours.push({h:hr,wind:wind,swell:swell,tide:tide,level:level,dark:dark});
+    }
+    var runs=[],cur=null;
+    hours.forEach(function(x){
+      if(x.level==='go'){if(cur&&cur.end===x.h)cur.end=x.h+1;else{cur={start:x.h,end:x.h+1};runs.push(cur)}}
+    });
+    var goHrs=hours.filter(function(x){return x.level==='go'}).length;
+    var midHrs=hours.filter(function(x){return x.level==='mid'}).length;
+    var verdict=goHrs>=3?'go':(goHrs+midHrs>=2?'care':'stay');
+    var pk=hours.reduce(function(a,b){return b.wind>a.wind?b:a});
+    var sw=hours.reduce(function(a,b){return b.swell>a.swell?b:a});
+    var highs=[],lows=[];
+    for(var k=-1;k<3;k++){
+      var th=(12.42/4)*(1+4*k)-phase; // sine peak at (hr+phase)=3.105+12.42k
+      var hi=3.105+12.42*k-phase, lo=hi+6.21;
+      [[hi,highs],[lo,lows]].forEach(function(p){var t=p[0];if(t>=0&&t<24)p[1].push(t)});
+    }
+    return {date:date,offset:offset,hours:hours,runs:runs,verdict:verdict,sunrise:sunrise,sunset:sunset,
+      maxWind:pk.wind,maxSwell:sw.swell,highs:highs,lows:lows,range:h.range,goHrs:goHrs,
+      dir:['N','NE','E','SE','S','SW','W','NW'][Math.floor(r()*8)],temp:Math.round(3+r()*8)};
+  }
+  function clock(t){var m=Math.round(t*60);return pad(Math.floor(m/60)%24)+':'+pad(m%60)}
+  var LABEL={go:'Go',care:'Marginal',stay:'Stay in'};
+  function runsText(d){return d.runs.length?d.runs.map(function(r){return hh(r.start)+' to '+hh(r.end)}).join(', '):'No safe window'}
+  function dayName(d,off){if(off===0)return 'Today';if(off===1)return 'Tomorrow';return d.toLocaleDateString(undefined,{weekday:'short'})}
+
+  function renderToday(h){
+    var d=dayData(h,new Date(),0);
+    $('dateline').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})+' · '+h.name+' · sunrise '+hh(d.sunrise)+', sunset '+hh(d.sunset);
+    var v=$('verdict');v.className='verdict '+d.verdict;
+    var heads={go:'Good to launch',care:'Tight. Think twice',stay:'Stay ashore today'};
+    var sub={go:'Best window is the first one below. Be back before it closes.',
+      care:'Only short or marginal gaps. Stay close to the ramp and keep an eye on the wind.',
+      stay:'Wind, swell, tide or daylight rule out a safe launch today.'};
+    var html='<div class="tag">'+LABEL[d.verdict]+'</div><div class="big">'+heads[d.verdict]+'</div><p>'+sub[d.verdict]+'</p>';
+    if(d.runs.length){html+='<ul class="windows">'+d.runs.map(function(r){
+      var n=r.end-r.start;return '<li>'+hh(r.start)+' to '+hh(r.end)+'<span>'+n+' hour'+(n>1?'s':'')+' safe</span></li>'}).join('')+'</ul>'}
+    v.innerHTML=html;
+    var bar=$('bar');bar.innerHTML='';
+    d.hours.forEach(function(x){var i=document.createElement('i');i.className=x.level==='go'?'ok':x.level==='mid'?'mid':'';bar.appendChild(i)});
+    $('stats').innerHTML=
+      stat('Wind','up to '+Math.round(d.maxWind)+' kt','from the '+d.dir)+
+      stat('Swell','up to '+d.maxSwell.toFixed(1)+' m','limit '+LIM.swell+' m')+
+      stat('High tide',clock(d.highs[0]||0),(d.range-0.2).toFixed(1)+' m')+
+      stat('Low tide',clock(d.lows[0]||0),'0.2 m')+
+      stat('Water temp',d.temp+' °C','cold shock risk below 15 °C');
+  }
+  function stat(a,b,c){return '<div class="stat"><small>'+a+'</small><strong>'+b+'</strong><em>'+c+'</em></div>'}
+
+  function renderDays(h){
+    var ul=$('days');ul.innerHTML='';
+    for(var i=0;i<7;i++){
+      var dt=new Date();dt.setDate(dt.getDate()+i);
+      var d=dayData(h,dt,i);
+      var li=document.createElement('li');li.className='day '+d.verdict;
+      var id='det'+i;
+      li.innerHTML='<button type="button" aria-expanded="false" aria-controls="'+id+'"><b>'+dayName(dt,i)+'<span class="meta" style="display:block;font-weight:400">'+dt.getDate()+' '+dt.toLocaleDateString(undefined,{month:'short'})+'</span></b>'+
+        '<span>'+(d.runs.length?'<strong>'+hh(d.runs[0].start)+' to '+hh(d.runs[0].end)+'</strong>':'<strong>No safe window</strong>')+'<span class="meta" style="display:block">Wind to '+Math.round(d.maxWind)+' kt · swell '+d.maxSwell.toFixed(1)+' m</span></span>'+
+        '<span class="pill">'+LABEL[d.verdict]+'</span></button>'+
+        '<div class="detail" id="'+id+'" hidden><strong>Windows:</strong> '+runsText(d)+'<br><strong>High tide:</strong> '+d.highs.map(clock).join(', ')+' · <strong>Low:</strong> '+d.lows.map(clock).join(', ')+'<br><strong>Wind:</strong> '+d.dir+', gusting near '+Math.round(d.maxWind+4)+' kt · <strong>Light:</strong> '+hh(d.sunrise)+' to '+hh(d.sunset)+'</div>';
+      ul.appendChild(li);
+    }
+    ul.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){
+      var open=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded',String(!open));
+      document.getElementById(b.getAttribute('aria-controls')).hidden=open;
+    })});
+  }
+
+  function syncSave(){
+    var isHome=home===sel.value;
+    saveBtn.textContent=isHome?'Home harbour ✓':'Save as home';
+    saveBtn.setAttribute('aria-pressed',String(isHome));
+    saveBtn.className='save'+(isHome?' ghost':'');
+    saveStatus.textContent=isHome?'Saved. Tidewell opens on this harbour.':(home?'Home is '+(HARBOURS.filter(function(x){return x.id===home})[0].name)+'.':'No home harbour saved yet.');
+  }
+  function render(){var h=HARBOURS.filter(function(x){return x.id===sel.value})[0];renderToday(h);renderDays(h);syncSave()}
+  sel.addEventListener('change',render);
+  saveBtn.addEventListener('click',function(){
+    if(home===sel.value){home=null;try{localStorage.removeItem('tidewell.home')}catch(e){}}
+    else{home=sel.value;if(!store.set('tidewell.home',home)){saveStatus.textContent='Could not save on this browser. Private mode may block it.';return}}
+    syncSave();
+  });
+  document.getElementById('donate').addEventListener('click',function(e){e.preventDefault();alert('Donation page coming soon. Thank you for asking.')});
+  render();
+})();
+</script>
+</body>
+</html>

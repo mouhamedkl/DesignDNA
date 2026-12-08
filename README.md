@@ -48,6 +48,8 @@ We built eight product briefs with the same agent, with and without Design DNA, 
 | Visual diversity across products | 0.57 | **0.65** |
 | Pages built around a row of equal cards | 88% | **0%** |
 
+A [layout run](benchmark/runs/claude-sonnet-5.5-layout/RESULTS.md) with skill v5, which also seeds the page composition, took "headline left, panel right" first screens from 50% of pages to 0%.
+
 See the [before/after gallery](benchmark/gallery/index.html), the [three-run results](benchmark/runs/THREE-RUNS.md), or rate the pages yourself on the [blind A/B page](benchmark/eval/index.html).
 
 ## How it works
@@ -56,7 +58,7 @@ The Agent Skill walks the agent through seven steps:
 
 1. **Read the project.** Detect what already exists: framework, styling, component library, fonts, colors.
 2. **Understand the product.** Its purpose, users, context and personality.
-3. **Seed the direction.** A seed computed from the product name picks a concept, a ground, a hue and three typefaces to start from, so two products never begin from the same place.
+3. **Seed the direction.** A seed computed from the product name picks a concept, a ground, a hue, three typefaces and a page composition to start from, so two products never begin from the same place.
 4. **Explore three art directions.** Contrasting directions, each with a reason, before choosing one.
 5. **Write the Design DNA.** Typography, color roles, spacing, layout, motion, signature moves, an avoid list and component rules, saved as `design-dna.md`.
 6. **Implement.** Generate tokens (CSS, Tailwind, shadcn/ui or JSON) and component guidelines, and restyle what exists instead of replacing it.

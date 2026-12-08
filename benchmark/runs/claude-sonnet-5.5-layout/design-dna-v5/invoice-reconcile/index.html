@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tally: invoice reconciliation for accounting firms</title>
+<meta name="description" content="Tally matches bank transactions to invoices across hundreds of client books and flags only the mismatches. Book a demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oiled-wood:#14160a; --ledger-green:#1c1f0f; --rule:#3a3d22; --chalk:#efebd6; --dust:#a8a68a;
+  --brass:#d8b650; --lichen:#a9c46a; --rust:#e8825a;
+  --f-display:"Newsreader",Georgia,serif; --f-body:"Instrument Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:40px;--s6:64px;--s7:96px;
+  --step-0:1.0625rem;--step-1:1.33rem;--step-2:1.66rem;--step-3:2.08rem;--step-4:2.6rem;--step-5:3.25rem;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;background:var(--oiled-wood)}
+body{background:var(--oiled-wood);color:var(--chalk);font:400 var(--step-0)/1.6 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.mono{font-family:var(--f-mono)}
+.eyebrow{font:500 .78rem/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dust)}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.08;letter-spacing:-.01em}
+.skip{position:absolute;left:-999px;top:8px;background:var(--brass);color:var(--oiled-wood);padding:8px 14px;z-index:9}
+.skip:focus{left:8px}
+
+/* top bar */
+.bar{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) clamp(16px,4vw,56px);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px;font:600 1.5rem/1 var(--f-display);text-decoration:none;letter-spacing:-.01em}
+.brand svg{width:34px;height:auto;color:var(--brass)}
+.bar nav{display:flex;gap:var(--s4);align-items:center;font-size:.9rem}
+.bar nav a{text-decoration:none;color:var(--dust)}
+.bar nav a:hover{color:var(--chalk)}
+.bar nav a.cta{color:var(--brass);border-bottom:1px solid var(--brass);padding-bottom:2px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--brass);color:var(--oiled-wood);font:600 1rem/1 var(--f-body);padding:18px 26px;border:0;border-radius:0;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--chalk)}
+.btn:focus-visible{outline:2px solid var(--chalk);outline-offset:3px}
+.btn svg{width:26px;height:auto}
+
+/* hero index */
+.hero{padding:var(--s6) clamp(16px,4vw,56px) 0}
+.hero-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:var(--s5);align-items:end;padding-bottom:var(--s5)}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4.6rem);max-width:15ch}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.hero-head p{color:var(--dust);max-width:36ch;margin-bottom:var(--s3)}
+.hero-head .btn{margin-top:var(--s2)}
+
+.ledger{list-style:none;padding:0;border-top:2px solid var(--chalk)}
+.ledger-cols,.row{display:grid;grid-template-columns:7ch minmax(0,2.4fr) 150px 150px minmax(0,1.5fr) 110px;column-gap:var(--s4);align-items:center}
+.ledger-cols{padding:10px 0;border-bottom:1px solid var(--rule);color:var(--dust);font:500 .78rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
+.ledger-cols span:nth-child(3){text-align:right}
+.row{position:relative;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none;transition:background .2s}
+.row:hover{background:var(--ledger-green)}
+.row .date{font:400 .85rem/1.2 var(--f-mono);color:var(--dust)}
+.row .payer{font:500 var(--step-1)/1.15 var(--f-display)}
+.row .payer small{display:block;font:400 .78rem/1.4 var(--f-mono);color:var(--dust);margin-top:4px;letter-spacing:.02em}
+.amt{font:italic 400 var(--step-2)/1 var(--f-display);text-align:right;white-space:nowrap}
+.amt i{font:400 .85rem/1 var(--f-mono);font-style:normal;color:var(--dust)}
+.stick{width:132px;height:20px;color:var(--lichen);overflow:visible}
+.stick .b{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .stick .b{transform:translate(var(--from,0),0)}
+.js .in .stick .b,.js .stick.in .b{transform:translate(var(--to,0),0)}
+.row:hover .stick .b{transform:translate(calc(var(--to,0px) - 4px),0)}
+.row.flag .stick,.row.flag .st{color:var(--rust)}
+.row .st{font:500 .78rem/1.2 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--lichen);text-align:right}
+.row.flag{padding:28px 0 30px;background:linear-gradient(90deg,rgba(232,130,90,.12),transparent 55%);box-shadow:inset 3px 0 0 var(--rust)}
+.row.flag>*{position:relative}
+.row.flag .date,.row.flag .payer{padding-left:var(--s3)}
+.row.flag .date{padding-left:var(--s3)}
+.diff{grid-column:2 / 6;margin-top:var(--s3);display:grid;grid-template-columns:repeat(3,auto) 1fr;gap:var(--s4);align-items:baseline;font:400 .88rem/1.4 var(--f-mono);color:var(--dust);border-top:1px dashed var(--rule);padding-top:var(--s3)}
+.diff b{display:block;font:500 1.1rem/1.3 var(--f-mono);color:var(--chalk)}
+.diff b.neg{color:var(--rust)}
+.diff p{font:400 .92rem/1.5 var(--f-body);color:var(--chalk);max-width:46ch}
+.row.flag .date,.row.flag .payer,.row.flag .amt,.row.flag .stick,.row.flag .st{align-self:start}
+.row.flag.tall{padding-bottom:34px}
+.ledger-foot{display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;padding:var(--s3) 0 var(--s6);color:var(--dust);font:400 .82rem/1.5 var(--f-mono)}
+.ledger-foot strong{color:var(--chalk);font-weight:500}
+
+/* shared section row headings (index entries) */
+.entry{display:grid;grid-template-columns:7ch 1fr;column-gap:var(--s4);padding:var(--s3) 0;border-top:2px solid var(--chalk);align-items:baseline}
+.entry .eyebrow{color:var(--brass)}
+.entry h2{font-size:clamp(1.9rem,3.6vw,var(--step-4))}
+section{scroll-margin-top:16px}
+
+/* matching: narrow left-hung */
+#matching{padding:var(--s6) clamp(16px,4vw,56px) var(--s7)}
+.match-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s6);margin-top:var(--s5)}
+.match-wrap>p{font:400 var(--step-1)/1.5 var(--f-display);color:var(--chalk);max-width:30ch;position:sticky;top:var(--s4);align-self:start}
+.cases{list-style:none;padding:0}
+.case{padding:var(--s4) 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:var(--s2) var(--s4)}
+.case h3{font-size:var(--step-2);grid-column:1}
+.case p{color:var(--dust);grid-column:1;max-width:48ch}
+.case .stick{grid-column:2;grid-row:1 / span 2;align-self:center}
+.case.big{padding:var(--s5) 0}
+.case.big h3{font-size:var(--step-3)}
+.case.big p{font-size:1.05rem}
+.case.small h3{font-size:var(--step-1)}
+
+/* exceptions band: full-bleed, lighter ground */
+#exceptions{background:var(--ledger-green);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:var(--s6) clamp(16px,4vw,56px)}
+#exceptions .entry{border-top-color:var(--rust)}
+#exceptions .entry .eyebrow{color:var(--rust)}
+.queue{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:var(--s6);margin-top:var(--s5);align-items:start}
+.queue .lede{font:400 clamp(1.5rem,2.6vw,2.2rem)/1.2 var(--f-display);max-width:22ch}
+.queue .lede em{color:var(--rust)}
+.queue .copy{margin-top:var(--s4);color:var(--dust);max-width:46ch}
+.keys{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.keys li{display:flex;justify-content:space-between;gap:var(--s3);padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.keys kbd{font:500 .85rem/1 var(--f-mono);border:1px solid var(--dust);padding:5px 9px;color:var(--chalk);min-width:2.2em;text-align:center}
+.keys span{color:var(--dust);text-align:right}
+.keys li:first-child span{color:var(--chalk)}
+
+/* speed: poster-ish number runs, right-hung */
+#speed{padding:var(--s7) clamp(16px,4vw,56px) var(--s6)}
+.speed-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s4);margin-top:var(--s5)}
+.speed-grid .one{grid-column:1 / span 7;font:italic 400 clamp(3rem,8vw,7.2rem)/.95 var(--f-display);letter-spacing:-.02em}
+.speed-grid .one small{display:block;font:400 var(--step-0)/1.5 var(--f-body);font-style:normal;color:var(--dust);letter-spacing:0;margin-top:var(--s3);max-width:34ch}
+.speed-grid .facts{grid-column:9 / span 4;display:grid;gap:var(--s4);align-self:end}
+.fact{border-top:1px solid var(--rule);padding-top:var(--s3)}
+.fact b{display:block;font:500 var(--step-1)/1.2 var(--f-display);margin-bottom:6px}
+.fact span{color:var(--dust);font-size:.95rem}
+
+/* trust: long column */
+#trust{padding:var(--s6) clamp(16px,4vw,56px) var(--s7)}
+.trust-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,6fr);gap:var(--s6);margin-top:var(--s5)}
+.trust-cols aside{font:400 .85rem/1.6 var(--f-mono);color:var(--dust);border-left:1px solid var(--rule);padding-left:var(--s3);align-self:start}
+.trust-cols aside b{color:var(--brass);font-weight:500}
+.trust-cols dl{max-width:60ch}
+.trust-cols dt{font:500 var(--step-2)/1.15 var(--f-display);margin-top:var(--s5)}
+.trust-cols dt:first-child{margin-top:0}
+.trust-cols dd{color:var(--dust);margin-top:var(--s2)}
+
+/* demo */
+#demo{background:var(--brass);color:var(--oiled-wood);padding:var(--s7) clamp(16px,4vw,56px)}
+.demo-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s6);align-items:start}
+#demo h2{font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:12ch}
+#demo h2 em{font-style:italic}
+#demo .sub{margin-top:var(--s4);max-width:38ch;font-size:var(--step-1);font-family:var(--f-display);line-height:1.35}
+form{display:grid;gap:var(--s4)}
+label{display:block;font:500 .78rem/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+input,select{width:100%;background:transparent;border:0;border-bottom:2px solid rgba(20,22,10,.55);color:var(--oiled-wood);font:400 1.05rem/1.4 var(--f-mono);padding:8px 0 10px;border-radius:0;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--oiled-wood) 50%),linear-gradient(135deg,var(--oiled-wood) 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 8px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+input:focus,select:focus{outline:none;border-bottom-color:var(--oiled-wood);box-shadow:0 3px 0 var(--oiled-wood)}
+input:focus-visible,select:focus-visible{outline:none}
+input[aria-invalid=true]{border-bottom-color:#8a2a0c}
+.err{color:#7a1f05;font:500 .8rem/1.3 var(--f-mono);margin-top:6px;min-height:0}
+#demo .btn{background:var(--oiled-wood);color:var(--chalk);justify-self:start}
+#demo .btn:hover{background:var(--chalk);color:var(--oiled-wood)}
+#demo .btn:focus-visible{outline-color:var(--oiled-wood)}
+.fine{font:400 .8rem/1.5 var(--f-mono)}
+.done{display:none;border-top:2px solid var(--oiled-wood);padding-top:var(--s4)}
+.done h3{font-size:var(--step-3)}
+.done p{margin-top:var(--s2)}
+.sent form{display:none}.sent .done{display:block}
+
+footer{padding:var(--s5) clamp(16px,4vw,56px);display:flex;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;color:var(--dust);font:400 .82rem/1.5 var(--f-mono);border-top:1px solid var(--rule)}
+
+/* reveal */
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .stick .b{transform:translate(var(--to,0),0)!important}}
+
+/* tablet */
+@media (max-width:980px){
+  .hero-head,.match-wrap,.queue,.trust-cols,.demo-grid{grid-template-columns:1fr}
+  .match-wrap>p{position:static}
+  .row,.ledger-cols{grid-template-columns:6ch minmax(0,1.8fr) 130px 120px 0 90px}
+  .ledger-cols span:nth-child(5){display:none}
+  .row .ref{display:none}
+  .speed-grid .one{grid-column:1 / -1}
+  .speed-grid .facts{grid-column:1 / -1}
+  .diff{grid-column:2 / -1}
+}
+/* phone: rows become two-line slips */
+@media (max-width:640px){
+  body{font-size:1rem}
+  .bar nav a:not(.cta){display:none}
+  .hero{padding-top:var(--s5)}
+  .ledger-cols{display:none}
+  .row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"payer amt" "date st" "stick stick";row-gap:8px;padding:18px 0}
+  .row .date{grid-area:date;padding:0}
+  .row .payer{grid-area:payer;font-size:1.2rem}
+  .row .amt{grid-area:amt;font-size:1.35rem}
+  .row .stick{grid-area:stick;width:100%;max-width:200px}
+  .row .st{grid-area:st}
+  .row .ref{display:none}
+  .row.flag{padding:20px 0 22px}
+  .row.flag .date,.row.flag .payer{padding-left:var(--s3)}
+  .row.flag .amt{padding-right:0}
+  .diff{grid-area:auto;grid-column:1 / -1;grid-template-columns:1fr 1fr;gap:var(--s3);padding-left:var(--s3)}
+  .diff p{grid-column:1 / -1}
+  .row.flag{grid-template-areas:"payer amt" "date st" "stick stick" "diff diff"}
+  .entry{grid-template-columns:1fr;row-gap:var(--s2)}
+  .case{grid-template-columns:1fr}
+  .case .stick{grid-column:1;grid-row:auto;width:100%;max-width:200px;order:-1}
+  .speed-grid .one{font-size:clamp(3.4rem,17vw,5rem)}
+  #demo{padding:var(--s6) clamp(16px,4vw,56px)}
+  .btn{width:100%;justify-content:space-between}
+  #demo .btn{justify-self:stretch}
+  .keys li{flex-direction:column;gap:6px}.keys span{text-align:left}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- split stick: two halves, same notches -->
+    <symbol id="st-top" viewBox="0 0 132 20" overflow="visible"><path fill="currentColor" d="M0 0h12v8H0zM17 0h19v8H17zM41 0h19v8H41zM65 0h19v8H65zM89 0h43v8H89z"/></symbol>
+    <symbol id="st-bot" viewBox="0 0 132 20" overflow="visible"><path fill="currentColor" d="M0 12h12v8H0zM17 12h19v8H17zM41 12h19v8H41zM65 12h19v8H65zM89 12h43v8H89z"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#demo">Skip to demo booking</a>
+
+<header class="bar">
+  <a class="brand" href="#" aria-label="Tally, home">
+    <svg viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>Tally
+  </a>
+  <nav aria-label="Sections">
+    <a href="#matching">Matching</a>
+    <a href="#exceptions">Exceptions</a>
+    <a href="#speed">Speed</a>
+    <a href="#trust">Trust</a>
+    <a class="cta" href="#demo">Book a demo</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-head">
+    <h1 id="h1">Every bank line, matched to <em>its&nbsp;invoice.</em></h1>
+    <div>
+      <p>Tally reconciles hundreds of client books at once and brings you only the lines that do not fit. Partners get a month-end close they can sign. Bookkeepers get their hours back.</p>
+      <a class="btn" href="#demo"><svg viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>Book a demo</a>
+    </div>
+  </div>
+
+  <p class="eyebrow" style="margin-bottom:12px">Sample ledger &middot; Harbour &amp; Lane clients &middot; December</p>
+  <div class="ledger" role="table" aria-label="Sample reconciliation ledger">
+    <div class="ledger-cols" role="row"><span role="columnheader">Date</span><span role="columnheader">Payer</span><span role="columnheader">Bank amount</span><span role="columnheader">Fit</span><span role="columnheader" class="ref">Invoice</span><span role="columnheader" style="text-align:right">Status</span></div>
+    <ul style="list-style:none;padding:0" role="rowgroup">
+      <li role="row"><a class="row" href="#matching">
+        <span class="date">03 Dec</span>
+        <span class="payer">Harlow &amp; Pike Joinery<small>INV-2291</small></span>
+        <span class="amt">$4,280<i>.00</i></span>
+        <svg class="stick" style="--from:10px;--to:0px" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+        <span class="ref"></span>
+        <span class="st">Matched</span>
+      </a></li>
+      <li role="row"><a class="row" href="#matching">
+        <span class="date">03 Dec</span>
+        <span class="payer">Merrow Dental Group<small>INV-2287, 2288, 2290 &middot; one payment</small></span>
+        <span class="amt">$12,960<i>.00</i></span>
+        <svg class="stick" style="--from:-14px;--to:0px" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+        <span class="ref"></span>
+        <span class="st">Matched</span>
+      </a></li>
+      <li role="row"><a class="row flag" href="#exceptions">
+        <span class="date">02 Dec</span>
+        <span class="payer">Okafor Fresh Produce<small>INV-2279</small></span>
+        <span class="amt">$1,184<i>.50</i></span>
+        <svg class="stick off" style="--from:0px;--to:9px" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+        <span class="ref"></span>
+        <span class="st">For review</span>
+        <span class="diff">
+          <span>Invoice<b>$1,200.00</b></span>
+          <span>Bank<b>$1,184.50</b></span>
+          <span>Difference<b class="neg">&minus;$15.50</b></span>
+          <p>Short by the wire fee this payer has deducted in each of the last three months. Approve as fee, or send back.</p>
+        </span>
+      </a></li>
+      <li role="row"><a class="row" href="#matching">
+        <span class="date">02 Dec</span>
+        <span class="payer">Lindqvist Studio<small>INV-2274</small></span>
+        <span class="amt">$760<i>.00</i></span>
+        <svg class="stick" style="--from:6px;--to:0px" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+        <span class="ref"></span>
+        <span class="st">Matched</span>
+      </a></li>
+      <li role="row"><a class="row" href="#matching">
+        <span class="date">01 Dec</span>
+        <span class="payer">Bell Row Bakery<small>INV-2268 &middot; found in memo</small></span>
+        <span class="amt">$2,415<i>.00</i></span>
+        <svg class="stick" style="--from:-8px;--to:0px" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+        <span class="ref"></span>
+        <span class="st">Matched</span>
+      </a></li>
+      <li role="row"><a class="row flag" href="#exceptions">
+        <span class="date">01 Dec</span>
+        <span class="payer">No payer on record<small>Ref &ldquo;TFR 88213&rdquo;</small></span>
+        <span class="amt">$9,000<i>.00</i></span>
+        <svg class="stick off" style="--from:30px;--to:30px" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+        <span class="ref"></span>
+        <span class="st">No invoice</span>
+      </a></li>
+    </ul>
+  </div>
+  <div class="ledger-foot"><span><strong>Sample data.</strong> 4 matched, 2 for review.</span><span>Each row is a split stick: halves that line up are a match.</span></div>
+</section>
+
+<section id="matching" aria-labelledby="h-matching">
+  <div class="entry"><span class="eyebrow">01</span><h2 id="h-matching">How a line finds its invoice</h2></div>
+  <div class="match-wrap">
+    <p>Real payments are rarely clean. Tally reads the amount, the date, the payer, and whatever the client typed in the memo, then shows you why it paired two things.</p>
+    <ul class="cases">
+      <li class="case big">
+        <h3>One payment, three invoices</h3>
+        <p>A client pays for a quarter in one transfer. Tally finds the combination of open invoices that adds up exactly, and pairs all of them to the one bank line.</p>
+        <svg class="stick" style="--from:-16px;--to:0px;color:var(--lichen)" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+      </li>
+      <li class="case small">
+        <h3>Reference in the memo</h3>
+        <p>&ldquo;Inv 2268 thx&rdquo; counts as evidence, even when the amount is off.</p>
+        <svg class="stick" style="--from:8px;--to:0px;color:var(--lichen)" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+      </li>
+      <li class="case">
+        <h3>Short pay, over pay</h3>
+        <p>Differences are measured and learned per payer, so a recurring bank fee stops being a surprise and starts being a rule you approve once.</p>
+        <svg class="stick" style="--from:0px;--to:9px;color:var(--rust)" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+      </li>
+      <li class="case small">
+        <h3>The same amount twice</h3>
+        <p>Two $760 invoices, one $760 payment. Tally will not guess; it asks.</p>
+        <svg class="stick" style="--from:0px;--to:9px;color:var(--rust)" viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="exceptions" aria-labelledby="h-exc">
+  <div class="entry"><span class="eyebrow">02</span><h2 id="h-exc">What you look at is what does not fit</h2></div>
+  <div class="queue">
+    <div>
+      <p class="lede">Your bookkeepers should spend the day on the <em>few lines</em> that need a decision, not on the many that do not.</p>
+      <p class="copy">Each exception arrives with the difference, the closest candidates and the reason it was held back. Approve, split, or send it to the client without leaving the keyboard. Every decision is saved with who made it.</p>
+    </div>
+    <ul class="keys" aria-label="Review shortcuts">
+      <li><kbd>A</kbd><span>Approve the suggested match</span></li>
+      <li><kbd>F</kbd><span>Post the difference as a fee</span></li>
+      <li><kbd>S</kbd><span>Split across invoices</span></li>
+      <li><kbd>Q</kbd><span>Query the client</span></li>
+      <li><kbd>J</kbd><span>Next exception</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="speed" aria-labelledby="h-speed">
+  <div class="entry"><span class="eyebrow">03</span><h2 id="h-speed">Built for the four-hundredth client</h2></div>
+  <div class="speed-grid">
+    <p class="one" id="h-speed-big">One pass,<br>every book.<small>Tally works through all your clients together, so month-end is a queue to clear, not a list of files to open one by one.</small></p>
+    <div class="facts">
+      <div class="fact"><b>Connect once</b><span>Bank feeds and your accounting ledgers stay in sync. No monthly CSV exports.</span></div>
+      <div class="fact"><b>Rules carry over</b><span>What you teach Tally about a payer applies on every future month.</span></div>
+      <div class="fact"><b>Close by client, or by firm</b><span>See which books are clean and which are waiting on someone.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="trust" aria-labelledby="h-trust">
+  <div class="entry"><span class="eyebrow">04</span><h2 id="h-trust">A match you can sign</h2></div>
+  <div class="trust-cols">
+    <aside><b>Principle</b><br>A reconciliation is only worth something if someone else can check it. The old tally stick was split so that neither party could lie.</aside>
+    <dl>
+      <dt>Every match shows its reasons</dt>
+      <dd>Amount, date, payer and reference, each scored, in plain words. A reviewer can disagree with a match in ten seconds.</dd>
+      <dt>Nothing is changed silently</dt>
+      <dd>Approvals, overrides and rules are logged with the person and the time. Export the trail per client for your file.</dd>
+      <dt>Read-only on the bank</dt>
+      <dd>Tally reads transactions. It cannot move money. Each client&rsquo;s books stay separate from every other client&rsquo;s.</dd>
+      <dt>Partners see the same numbers</dt>
+      <dd>The figure a bookkeeper closes on is the figure a partner reviews. There is no second report.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="demo" aria-labelledby="h-demo">
+  <div class="demo-grid">
+    <div>
+      <p class="eyebrow" style="color:var(--oiled-wood)">05 &middot; Demo</p>
+      <h2 id="h-demo" style="margin-top:16px">See your own books <em>fit.</em></h2>
+      <p class="sub">Thirty minutes. Bring a messy client and we will reconcile it live, on a copy.</p>
+    </div>
+    <div id="demo-box">
+      <form novalidate id="demo-form" aria-label="Book a demo">
+        <div><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><div class="err" id="e-name" role="alert"></div></div>
+        <div><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><div class="err" id="e-email" role="alert"></div></div>
+        <div><label for="size">Clients you reconcile for</label>
+          <select id="size" name="size"><option>Under 100</option><option selected>100 to 300</option><option>300 to 600</option><option>More than 600</option></select></div>
+        <button class="btn" type="submit"><svg viewBox="0 0 132 20" aria-hidden="true"><use href="#st-top"/><use class="b" href="#st-bot"/></svg>Book a demo</button>
+        <p class="fine">We reply within one working day with times. No sales sequence.</p>
+      </form>
+      <div class="done" id="done" role="status" tabindex="-1"><h3>The halves fit.</h3><p>Thanks, <span id="who"></span>. We will email times to <span id="where" class="mono"></span> within one working day.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span>Tally &middot; invoice reconciliation for accounting firms</span><span>Sample figures on this page are illustrative.</span></footer>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.stick');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.6});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+  var f=document.getElementById('demo-form');
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var n=f.name,m=f.email,ok=true;
+    function chk(el,id,bad,msg){var e=document.getElementById(id);if(bad){el.setAttribute('aria-invalid','true');e.textContent=msg;ok=false}else{el.removeAttribute('aria-invalid');e.textContent=''}}
+    chk(n,'e-name',!n.value.trim(),'Please add your name.');
+    chk(m,'e-email',!/^\S+@\S+\.\S+$/.test(m.value),'Please use a valid work email.');
+    if(!ok){(f.querySelector('[aria-invalid]')||n).focus();return}
+    document.getElementById('who').textContent=n.value.trim().split(' ')[0];
+    document.getElementById('where').textContent=m.value.trim();
+    document.getElementById('demo-box').classList.add('sent');
+    document.getElementById('done').focus();
+  });
+})();
+</script>
+</body>
+</html>

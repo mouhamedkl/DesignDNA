@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidewell: launch windows for small open boats</title>
+<meta name="description" content="Free tide and weather launch windows for people who fish from small open boats along rocky coasts. No ads. Built by two retired fishers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f0efd9; --paper-deep:#e3e2c2; --ink:#1c2214; --pencil:#555b3b; --tide:#1b5163; --flag:#a2351c;
+  --display:"Libre Caslon Text",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:40px; --s6:64px; --s7:96px;
+  --t-1:.8rem; --t0:1rem; --t1:1.25rem; --t2:1.56rem; --t3:1.95rem; --t4:2.44rem; --t5:3.05rem;
+}
+*{box-sizing:border-box}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.55;
+  background-image:radial-gradient(rgba(28,34,20,.045) 1px,transparent 1px);background-size:5px 5px}
+a{color:var(--tide);text-underline-offset:.2em;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--tide);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--paper);padding:var(--s3);z-index:9}
+.skip:focus{left:0}
+.wrap{width:min(100% - 2rem,64rem);margin-inline:auto}
+/* the long column: reading column off-centre, margin on the right */
+.page{display:grid;grid-template-columns:minmax(0,35rem) minmax(0,15rem);column-gap:var(--s5);margin-left:clamp(0rem,8vw,6rem)}
+.page>*{grid-column:1}
+.page>.wide{grid-column:1 / -1}
+.margin{grid-column:2;font-family:var(--mono);font-size:.82rem;line-height:1.5;color:var(--pencil);border-left:1px solid var(--pencil);padding-left:var(--s3);align-self:start}
+.margin b{display:block;color:var(--ink);font-weight:500;font-size:1.05rem}
+.margin p{margin:0 0 var(--s3)}
+.mrow{display:contents}
+@media (max-width:860px){
+  .page{display:block;margin-left:0}
+  .margin{border-left:0;border-top:1px dashed var(--pencil);padding:var(--s2) 0 0;margin:var(--s3) 0;display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4)}
+  .margin p{margin:0}
+}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;margin:0}
+h1{font-size:clamp(2.2rem,8.5vw,var(--t5));letter-spacing:-.01em}
+h2{font-size:var(--t3)}
+p{margin:0 0 var(--s3)}
+.label{font-family:var(--mono);font-size:var(--t-1);letter-spacing:.08em;text-transform:uppercase;color:var(--pencil)}
+header.mast{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:var(--s3) 0;border-bottom:3px double var(--ink)}
+.brand{font-family:var(--display);font-weight:700;font-size:var(--t1);color:var(--ink);text-decoration:none}
+.mast nav{display:flex;gap:var(--s4);font-size:.95rem}
+.mast nav a{color:var(--ink);padding:var(--s2) 0;min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:520px){.mast nav a:nth-child(3){display:none}}
+/* first screen */
+.first{padding-top:var(--s5)}
+.first .label{margin:0 0 var(--s2)}
+.lead{font-size:var(--t1);line-height:1.4;margin:var(--s3) 0 var(--s4);max-width:30rem}
+.stamp{display:inline-block;font-family:var(--display);font-weight:700;font-size:var(--t2);letter-spacing:.14em;color:var(--tide);
+  border:2px solid var(--tide);outline:2px solid var(--tide);outline-offset:3px;padding:var(--s1) var(--s3);transform:rotate(-2deg);margin:var(--s2) 0 var(--s4);line-height:1.3}
+.stamp.no{color:var(--flag);border-color:var(--flag);outline-color:var(--flag)}
+/* window rows */
+table.win{width:100%;border-collapse:collapse;border-top:2px solid var(--ink);margin:var(--s3) 0}
+table.win caption{text-align:left;padding:var(--s2) 0}
+table.win th,table.win td{text-align:left;padding:var(--s3) var(--s2) var(--s3) 0;border-bottom:1px solid var(--ink);vertical-align:top}
+table.win thead th{font-family:var(--mono);font-weight:400;font-size:var(--t-1);color:var(--pencil);padding-block:var(--s2);text-transform:uppercase;letter-spacing:.06em}
+table.win tbody th{font-family:var(--mono);font-weight:500;font-size:1rem;white-space:nowrap}
+table.win td{font-family:var(--mono);font-size:.95rem}
+table.win tbody tr:hover{background:var(--paper-deep)}
+.v{font-family:var(--display);font-variant:small-caps;font-weight:700;letter-spacing:.06em;font-size:1.05rem}
+.v.go{color:var(--tide)} .v.care{color:var(--ink)} .v.no{color:var(--flag)}
+.v.care::before{content:"";}
+.rowgo{background:linear-gradient(90deg,rgba(27,81,99,.10),transparent)}
+@media(max-width:520px){
+  table.win thead{display:none}
+  table.win tr{display:grid;grid-template-columns:auto 1fr;gap:2px var(--s3);padding:var(--s3) 0;border-bottom:1px solid var(--ink)}
+  table.win th,table.win td{border:0;padding:0}
+  table.win tbody th{grid-row:1 / span 4}
+  table.win td[data-k]::before{content:attr(data-k) " ";color:var(--pencil)}
+}
+/* curve */
+.curve{margin:var(--s5) 0 var(--s4)}
+.curve svg{width:100%;height:auto;display:block;overflow:visible}
+.curve .ax{font-family:var(--mono);font-size:15px;fill:var(--pencil)}
+.curve .ln{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.2s .2s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.curve figcaption{font-size:.92rem;color:var(--pencil);margin-top:var(--s2)}
+/* outlook */
+.outlook{background:var(--paper-deep);margin-top:var(--s6);padding:var(--s6) 0;border-block:3px double var(--ink)}
+.outlook .inner{width:min(100% - 2rem,64rem);margin-inline:auto}
+.outlook h2{margin-bottom:var(--s2)}
+.days{list-style:none;margin:var(--s5) 0 0;padding:0;border-top:2px solid var(--ink)}
+.days li{display:grid;grid-template-columns:7.5rem 7rem 1fr 11rem;gap:var(--s3);align-items:center;padding:var(--s3) 0;border-bottom:1px solid var(--ink)}
+.days .d{font-family:var(--display);font-weight:700;font-size:var(--t1)}
+.days .d small{display:block;font-family:var(--mono);font-weight:400;font-size:.75rem;color:var(--pencil)}
+.days .w{font-family:var(--mono);font-size:.9rem}
+.bar{height:10px;background:repeating-linear-gradient(90deg,var(--pencil) 0 1px,transparent 1px 12px);position:relative}
+.bar i{position:absolute;top:0;bottom:0;background:var(--tide)}
+.days li.big{padding-block:var(--s5)}
+.days li.big .d{font-size:var(--t3)}
+.days li.big .bar{height:16px}
+@media(max-width:700px){
+  .days li{grid-template-columns:auto 1fr;gap:var(--s2) var(--s3)}
+  .days .d{grid-row:1 / span 2}
+  .days .bar{grid-column:1 / -1}
+}
+/* harbour */
+.harbour{padding:var(--s6) 0 var(--s5)}
+form{margin:var(--s4) 0 var(--s2)}
+label{display:block;font-family:var(--mono);font-size:var(--t-1);letter-spacing:.06em;text-transform:uppercase;color:var(--pencil);margin-bottom:var(--s2)}
+.field{display:flex;gap:var(--s3);flex-wrap:wrap}
+input[type=text]{flex:1 1 14rem;min-height:56px;font:inherit;font-size:1.15rem;color:var(--ink);background:var(--paper-deep);border:0;border-bottom:3px solid var(--ink);padding:0 var(--s3);border-radius:2px 2px 0 0}
+button,.btn{min-height:56px;padding:0 var(--s4);font:600 1.05rem var(--body);color:var(--paper);background:var(--tide);border:2px solid var(--tide);border-radius:2px;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+button:hover,.btn:hover{background:var(--ink);border-color:var(--ink)}
+.btn.alt{background:transparent;color:var(--tide)}
+.btn.alt:hover{color:var(--paper)}
+#msg{min-height:1.6em;font-weight:600;margin-top:var(--s2)}
+#msg.err{color:var(--flag)}
+.saved{font-family:var(--mono);font-size:.9rem;color:var(--pencil)}
+/* about */
+.about{padding:var(--s5) 0 var(--s6)}
+.about blockquote{margin:var(--s4) 0;padding:0;font-family:var(--display);font-style:italic;font-size:var(--t2);line-height:1.3}
+.pledge{list-style:none;padding:0;margin:var(--s4) 0;border-top:1px solid var(--ink)}
+.pledge li{padding:var(--s2) 0;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:.92rem}
+footer{border-top:3px double var(--ink);padding:var(--s4) 0 var(--s6);font-size:.9rem;color:var(--pencil)}
+@media (prefers-reduced-motion:reduce){.curve .ln{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<a class="skip" href="#today">Skip to today's windows</a>
+<div class="wrap">
+<header class="mast">
+  <a class="brand" href="#top" id="top">Tidewell</a>
+  <nav aria-label="Sections"><a href="#today">Today</a><a href="#week">Seven days</a><a href="#harbour">My harbour</a><a href="#about">About</a></nav>
+</header>
+
+<main class="page">
+  <section class="first" id="today" aria-labelledby="h-today">
+    <p class="label" id="date">Tue 8 Dec 2026 &middot; <span class="hname">Carrick Slip</span> &middot; sample day</p>
+    <h1 id="h-today">Launch early. Be ashore by half past ten.</h1>
+    <div class="stamp" role="status">GO &middot; BEFORE 10:30</div>
+    <p class="lead">Light westerly and a flat sea until mid-morning, then the wind turns south-west and builds. The slip dries from noon.</p>
+  </section>
+  <aside class="margin" aria-label="Tide times today">
+    <p><b>HW 03:42</b>4.9 m</p>
+    <p><b>LW 09:55</b>1.1 m</p>
+    <p><b>HW 16:08</b>5.0 m</p>
+    <p><b>LW 22:20</b>0.9 m</p>
+  </aside>
+
+  <div style="grid-column:1">
+  <table class="win">
+    <caption class="label">Today in blocks &middot; slip usable above 1.5 m</caption>
+    <thead><tr><th scope="col">Time</th><th scope="col">Call</th><th scope="col">Wind</th><th scope="col">Swell</th><th scope="col">Tide</th></tr></thead>
+    <tbody>
+      <tr class="rowgo"><th scope="row">07:15&ndash;10:30</th><td data-k="Call"><span class="v go">Go</span></td><td data-k="Wind">W 6&ndash;9 kn</td><td data-k="Swell">0.5 m</td><td data-k="Tide">2.6 &rarr; 1.2 m</td></tr>
+      <tr><th scope="row">10:30&ndash;13:00</th><td data-k="Call"><span class="v care">Take care</span></td><td data-k="Wind">SW 14 kn rising</td><td data-k="Swell">0.9 m</td><td data-k="Tide">1.2 &rarr; 3.0 m</td></tr>
+      <tr><th scope="row">13:00&ndash;18:00</th><td data-k="Call"><span class="v no">Stay in</span></td><td data-k="Wind">SW 22, gusts 30</td><td data-k="Swell">1.6 m</td><td data-k="Tide">3.0 &rarr; 5.0 m</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <aside class="margin" aria-label="Light">
+    <p><b>07:20</b>first light</p>
+    <p><b>08:02</b>sunrise</p>
+    <p><b>15:53</b>sunset</p>
+  </aside>
+
+  <figure class="curve" style="grid-column:1">
+    <svg viewBox="0 0 600 240" role="img" aria-label="Tide height through the day: high water 03:42 at 4.9 metres, low water 09:55 at 1.1 metres, high water 16:08 at 5.0 metres. The safe window 07:15 to 10:30 is shaded.">
+      <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#1b5163" stroke-width="1.6"/></pattern></defs>
+      <rect x="189" y="20" width="76" height="180" fill="url(#hatch)" opacity=".5"/>
+      <rect x="265" y="20" width="62" height="180" fill="#555b3b" opacity=".12"/>
+      <line x1="20" y1="200" x2="580" y2="200" stroke="#1c2214" stroke-width="1"/>
+      <line x1="20" y1="136" x2="580" y2="136" stroke="#555b3b" stroke-width="1" stroke-dasharray="3 4"/>
+      <text class="ax" x="22" y="130">1.5 m slip line</text>
+      <path class="ln" d="M20.0 117.1L25.8 110.2L31.7 103.3L37.5 96.4L43.3 89.7L49.2 83.2L55.0 77.1L60.8 71.4L66.7 66.2L72.5 61.6L78.3 57.6L84.2 54.3L90.0 51.7L95.8 49.8L101.7 48.8L107.5 48.6L113.3 49.2L119.2 50.8L125.0 53.3L130.8 56.7L136.7 60.8L142.5 65.7L148.3 71.3L154.2 77.5L160.0 84.1L165.8 91.1L171.7 98.4L177.5 105.8L183.3 113.2L189.2 120.5L195.0 127.7L200.8 134.5L206.7 140.8L212.5 146.6L218.3 151.8L224.2 156.3L230.0 160.0L235.8 162.8L241.7 164.8L247.5 165.8L253.3 165.9L259.2 165.1L265.0 163.2L270.8 160.5L276.7 156.9L282.5 152.4L288.3 147.3L294.2 141.4L300.0 135.0L305.8 128.1L311.7 120.8L317.5 113.3L323.3 105.7L329.2 98.1L335.0 90.6L340.8 83.4L346.7 76.5L352.5 70.1L358.3 64.2L364.2 59.0L370.0 54.6L375.8 51.0L381.7 48.2L387.5 46.4L393.3 45.5L399.2 45.6L405.0 46.8L410.8 48.9L416.7 51.9L422.5 55.9L428.3 60.7L434.2 66.3L440.0 72.6L445.8 79.5L451.7 86.8L457.5 94.5L463.3 102.4L469.2 110.4L475.0 118.4L480.8 126.2L486.7 133.8L492.5 141.0L498.3 147.6L504.2 153.6L510.0 158.9L515.8 163.4L521.7 167.0L527.5 169.7L533.3 171.5L539.2 172.2L545.0 171.9L550.8 170.6L556.7 168.3L562.5 165.2L568.3 161.1L574.2 156.2L580.0 150.6"/>
+      <text class="ax" x="20" y="218">00</text><text class="ax" x="113" y="218">04</text><text class="ax" x="207" y="218">08</text><text class="ax" x="300" y="218">12</text><text class="ax" x="393" y="218">16</text><text class="ax" x="487" y="218">20</text><text class="ax" x="568" y="218">24</text>
+      <text class="ax" x="193" y="36" fill="#1b5163" style="fill:#1b5163">GO</text>
+    </svg>
+    <figcaption>Tide height, midnight to midnight. Hatched: the launch window. Grey: take care.</figcaption>
+  </figure>
+  <aside class="margin" aria-label="How to read">
+    <p>Heights are metres above chart datum. Wind is the mean over the block, gusts noted where they matter.</p>
+  </aside>
+</main>
+</div>
+
+<section class="outlook" id="week" aria-labelledby="h-week">
+  <div class="inner">
+    <p class="label">Seven days &middot; sample</p>
+    <h2 id="h-week">Wednesday is the day. Friday is not.</h2>
+    <p style="max-width:34rem">Bars show tide range for the day: the longer the bar, the more the water moves, and the harder the slip and the moorings work.</p>
+    <ol class="days">
+      <li class="big"><span class="d">Wed 9<small>HW 04:25</small></span><span class="v go">Go all day</span><span class="w">W 5&ndash;8 kn &middot; swell 0.4 m</span><span class="bar" aria-label="Range 3.6 m"><i style="left:0;width:62%"></i></span></li>
+      <li><span class="d">Thu 10<small>HW 05:08</small></span><span class="v go">Go</span><span class="w">NW 8&ndash;12 kn &middot; 0.7 m</span><span class="bar" aria-label="Range 3.9 m"><i style="left:0;width:68%"></i></span></li>
+      <li><span class="d">Fri 11<small>HW 05:53</small></span><span class="v no">Stay in</span><span class="w">SW 25 g38 &middot; 2.4 m</span><span class="bar" aria-label="Range 4.3 m"><i style="left:0;width:76%"></i></span></li>
+      <li><span class="d">Sat 12<small>HW 06:41</small></span><span class="v no">Stay in</span><span class="w">W 20 g30 &middot; 1.9 m</span><span class="bar" aria-label="Range 4.5 m"><i style="left:0;width:80%"></i></span></li>
+      <li><span class="d">Sun 13<small>HW 07:34</small></span><span class="v care">Take care</span><span class="w">NW 14 &middot; 1.1 m</span><span class="bar" aria-label="Range 4.6 m"><i style="left:0;width:82%"></i></span></li>
+      <li><span class="d">Mon 14<small>HW 08:33</small></span><span class="v go">Go, mornings</span><span class="w">N 7&ndash;10 &middot; 0.6 m</span><span class="bar" aria-label="Range 4.4 m"><i style="left:0;width:78%"></i></span></li>
+      <li><span class="d">Tue 15<small>HW 09:39</small></span><span class="v care">Take care</span><span class="w">NE 15 &middot; 0.9 m</span><span class="bar" aria-label="Range 4.0 m"><i style="left:0;width:70%"></i></span></li>
+    </ol>
+  </div>
+</section>
+
+<div class="wrap">
+<main class="page" style="margin-top:0">
+  <section class="harbour" id="harbour" aria-labelledby="h-harbour">
+    <p class="label">Your harbour</p>
+    <h2 id="h-harbour">Keep one harbour on this phone.</h2>
+    <p>Type the name of your slip or harbour. It stays on your device, with no account and no email, and the page opens on it next time.</p>
+    <form id="hform" novalidate>
+      <label for="hin">Home harbour</label>
+      <div class="field"><input id="hin" type="text" autocomplete="off" placeholder="e.g. Carrick Slip"><button type="submit">Save harbour</button></div>
+      <div id="msg" role="status" aria-live="polite"></div>
+    </form>
+    <p class="saved" id="cur"></p>
+  </section>
+  <aside class="margin" aria-label="Privacy note"><p><b>Local only</b>Saved in this browser. Clear your data and it is gone.</p></aside>
+
+  <section class="about" id="about" aria-labelledby="h-about">
+    <p class="label">Who runs this</p>
+    <h2 id="h-about">Two retired fishers and a server.</h2>
+    <blockquote>We got tired of apps that buried the wind under adverts. So we wrote the one page we wanted at five in the morning.</blockquote>
+    <p>Tidewell is free. It is paid for by people who fish and who send a few pounds when it has saved them a wet, wasted morning, or worse. It is not a safety service: read the sky, tell someone ashore where you are going, and wear the lifejacket.</p>
+    <ul class="pledge"><li>No ads. No trackers.</li><li>No account to make a decision.</li><li>Every figure shown with its source time.</li></ul>
+    <p><a class="btn" href="#donate">Chip in for the server</a></p>
+  </section>
+  <aside class="margin" aria-label="Running costs"><p><b>Costs</b>Server, forecast data and the kettle. Any surplus goes to the lifeboat.</p></aside>
+</main>
+<footer>Tidewell &middot; sample figures shown on this page &middot; <a href="#top">Back to top</a><span id="donate"></span></footer>
+</div>
+
+<script>
+(function(){
+  var KEY="tidewell.harbour",cur=document.getElementById("cur"),msg=document.getElementById("msg"),
+      form=document.getElementById("hform"),input=document.getElementById("hin");
+  function show(n){
+    document.querySelectorAll(".hname").forEach(function(e){e.textContent=n});
+    cur.textContent=n?"Saved: "+n:"No harbour saved yet.";
+  }
+  var s=null;try{s=localStorage.getItem(KEY)}catch(e){}
+  show(s||"Carrick Slip"); if(!s)cur.textContent="No harbour saved yet.";
+  form.addEventListener("submit",function(e){
+    e.preventDefault();var v=input.value.trim();
+    if(!v){msg.className="err";msg.textContent="Type a harbour name first.";input.focus();return}
+    try{localStorage.setItem(KEY,v);msg.className="";msg.textContent="Saved. This page will open on "+v+".";show(v)}
+    catch(x){msg.className="err";msg.textContent="This browser would not let us save. Private mode?"}
+  });
+})();
+</script>
+</body>
+</html>

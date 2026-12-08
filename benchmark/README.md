@@ -48,11 +48,12 @@ Every page is rendered in Chromium at 1280x800. For each condition the command r
 
 | Metric | Meaning | Better |
 |---|---|---|
-| Diversity | Mean pairwise distance between the condition's pages (0 to 1), averaged over the three below | higher |
+| Diversity | Mean pairwise distance between the condition's pages (0 to 1), averaged over the four below | higher |
 | Font diversity | 1 minus the overlap of the main font families | higher |
 | Color diversity | How far apart the dominant colors are | higher |
 | Layout diversity | Difference between low-resolution grayscale thumbnails of the first screen | higher |
-| Generic patterns per page | Count of the default patterns below found on each page (0 to 5) | lower |
+| Composition diversity | Share of page pairs whose first screens fall in different composition classes (below) | higher |
+| Generic patterns per page | Count of the default patterns below found on each page (0 to 7) | lower |
 
 Generic patterns detected:
 
@@ -61,6 +62,16 @@ Generic patterns detected:
 - **card-row**: three or more equal-width boxed cards side by side.
 - **default-font**: the main font is Inter, Roboto, Arial, Helvetica or a system font.
 - **purple-blue**: a dominant color is a saturated blue-violet.
+- **split-hero**: the page's main heading on one side of the first screen, a panel, image or
+  mockup beside it on the other.
+- **uniform-sections**: four or more sections down the page, and nearly all share one text
+  left edge and the same vertical padding.
+
+The first screen is also put in one of these coarse composition classes: `centered`, `split`,
+`poster` (the heading alone fills much of the screen), `object-first` (a wide panel under a
+small heading), `rail` (a tall fixed column at one edge), `text-column` or `other`. The classes
+reliably catch split and centered heroes; other compositions such as bands, an index or
+overlapping layers mostly land in `text-column`, so composition diversity undercounts them.
 
 These are rough, automatic signals. Diversity alone does not mean quality: pair the
 numbers with a human review of the screenshots in the report (Phase 5 will add a
@@ -75,6 +86,7 @@ structured human evaluation form).
 | [Run 1c](runs/claude-sonnet-5.5/RESULTS.md#run-1c-seeded-starting-point-skill-v3) | Same, seeded skill v3 | 1.50 → 0.50 | 0.60 → 0.61 |
 | [Run 1d](runs/claude-sonnet-5.5/RESULTS.md#run-1d-seeded-hue-and-type-catalog-visual-self-critique-skill-v4) | Same, skill v4 (seeded hue and faces, self-critique, CLI) | 1.50 → 1.00 | 0.60 → 0.66 |
 | [**3 runs**](runs/THREE-RUNS.md) | Same, skill v4.1, 8 briefs × 3 runs, both conditions | **1.58 → 0.21** (mean) | **0.57 → 0.65** (mean) |
+| [Layout](runs/claude-sonnet-5.5-layout/RESULTS.md) | Same, skill v5 (seeded composition), 8 briefs × 1, scored with 7 patterns | 2.38 → 0.38 (v4.1: 0.88) | 0.60 → 0.64 (v4.1: 0.66) |
 
 Run 1 shows far fewer generic defaults with Design DNA, but no gain in diversity because the
 DNA pages converged on a warm-paper house style. Run 1b tried to fix that in the skill and
@@ -84,7 +96,9 @@ ground hue and three display faces and adds a visual self-critique: no more crea
 different display faces and the best diversity so far, but more rows of equal cards. Skill v4.1
 names that pattern in the critique; over three runs per brief it had no card rows at all, and
 it beat the baseline on every metric in every run.
-See the write-up for details.
+Skill v5 adds a seeded page composition and a layout reference; the bench gained the
+split-hero and uniform-sections patterns at the same time, so its numbers are not comparable
+with the rows above it (the layout write-up rescores the old pages). See the write-ups for details.
 
 Numbers measure difference, not quality. To compare quality, rate the pages blind with
 [eval/index.html](eval/index.html) and send your votes file.

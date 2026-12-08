@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bin Day: which bins go out this week</title>
+<meta name="description" content="Choose your street once. See your next bin pickups, search which bin an item goes in, and check holiday changes.">
+<meta name="theme-color" content="#0d1633">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Gloock&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d1633; --dusk:#17234a; --paper:#f3ecd9; --ink:#101938; --chalk:#eef1f8; --mist:#a9b5d3;
+  --lid-blue:#4a86f2; --lid-green:#3fa85f; --lid-grey:#8d96a8; --lid-brown:#b0763a; --marigold:#f4b73f;
+  --font-display:"Gloock",Georgia,serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --step--1:.85rem; --step-0:1rem; --step-1:1.25rem; --step-2:1.56rem; --step-3:1.95rem; --step-4:2.44rem; --step-5:3.05rem;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:96px;
+  --disc:var(--lid-blue);
+}
+*{box-sizing:border-box}
+html{font-size:19px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--chalk);font-family:var(--font-body);line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.05;margin:0}
+p{margin:0}
+a{color:var(--chalk);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{color:var(--marigold)}
+:focus-visible{outline:4px solid var(--marigold);outline-offset:3px;border-radius:2px}
+.skip{position:absolute;left:var(--s2);top:-100px;background:var(--marigold);color:var(--ink);padding:var(--s1) var(--s2);font-weight:700;z-index:10}
+.skip:focus{top:var(--s1)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* bin tags */
+.tag{display:inline-flex;align-items:center;gap:.45em;padding:.2em .7em .2em .5em;border:2px solid var(--mist);border-radius:999px;font-weight:700;font-size:var(--step--1);line-height:1.3;background:var(--dusk);color:var(--chalk);white-space:nowrap}
+.tag i{font-style:normal;width:1.15em;height:1.15em;border-radius:50%;display:grid;place-items:center;font-size:.9em;color:var(--night);background:var(--c)}
+.tag[data-bin=rec]{--c:var(--lid-blue);border-color:var(--lid-blue)}
+.tag[data-bin=gar]{--c:var(--lid-green);border-color:var(--lid-green)}
+.tag[data-bin=lan]{--c:var(--lid-grey);border-color:var(--lid-grey)}
+.tag[data-bin=food]{--c:var(--lid-brown);border-color:var(--lid-brown)}
+.tag[data-bin=depot]{--c:var(--marigold);border-color:var(--marigold)}
+
+.on-paper .tag{background:var(--paper);color:var(--ink)}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:center;padding:var(--s3) clamp(20px,5vw,72px);position:relative;z-index:3}
+.brand{font-family:var(--font-display);font-size:var(--step-2);text-decoration:none;display:flex;align-items:center;gap:.5em}
+.brand b{width:1.1em;height:1.1em;border-radius:50%;background:var(--disc);display:inline-block;transition:background .3s}
+.top nav{display:flex;gap:var(--s3);font-weight:700;font-size:var(--step--1)}
+.top nav a{padding:6px 0}
+
+/* hero: overlap */
+.hero{position:relative;overflow:clip;padding:var(--s4) clamp(20px,5vw,72px) var(--s6);min-height:min(100svh,920px)}
+.disc{position:absolute;z-index:0;right:-28vw;top:-14vw;width:min(78vw,980px);aspect-ratio:1;border-radius:50%;background:var(--disc);transition:background .35s}
+.disc::after{content:"";position:absolute;inset:7%;border-radius:50%;border:3px solid rgba(13,22,51,.28)}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--s3);max-width:1280px;margin:0 auto}
+.hero h1{grid-column:1/9;grid-row:1;font-size:clamp(2.7rem,7.2vw,6.4rem);letter-spacing:-.01em;text-shadow:0 2px 0 var(--night)}
+.hero h1 em{font-style:normal;color:var(--marigold)}
+.lede{grid-column:1/5;grid-row:2;margin-top:var(--s3);font-size:var(--step-1);color:var(--chalk);max-width:30ch}
+.picker{grid-column:1/6;grid-row:3;margin-top:var(--s4)}
+.picker label{display:block;font-weight:700;font-size:var(--step-1);margin-bottom:var(--s1)}
+select,input[type=search]{width:100%;min-height:58px;font:inherit;font-size:var(--step-1);color:var(--chalk);background:var(--dusk);border:2px solid var(--mist);border-radius:4px;padding:0 var(--s2)}
+select:hover,input[type=search]:hover{border-color:var(--chalk)}
+select:focus-visible,input[type=search]:focus-visible{outline:4px solid var(--marigold);outline-offset:3px}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--chalk) 50%),linear-gradient(135deg,var(--chalk) 50%,transparent 50%);background-position:calc(100% - 26px) 50%,calc(100% - 18px) 50%;background-size:8px 8px;background-repeat:no-repeat;padding-right:50px}
+.hint{font-size:var(--step--1);color:var(--mist);margin-top:var(--s1)}
+
+.slip{grid-column:6/13;grid-row:3/span 2;align-self:end;margin-top:var(--s4);background:var(--paper);color:var(--ink);border-radius:4px;padding:var(--s4) var(--s4) var(--s3) calc(var(--s5) + var(--s1));position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.2);transform:translateY(0)}
+.slip::before{content:"";position:absolute;left:20px;top:16px;bottom:16px;width:14px;background:radial-gradient(circle at 7px 7px,var(--night) 5px,transparent 5.5px) 0 0/14px 24px repeat-y}
+.slip::after{content:"";position:absolute;left:46px;top:16px;bottom:16px;border-left:2px dashed rgba(16,25,56,.35)}
+.slip.pop{animation:pop .22s ease-out}
+@keyframes pop{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
+.slip .kicker{font-size:var(--step--1);font-weight:700;text-transform:uppercase;letter-spacing:.09em}
+.slip .when{font-size:var(--step-1);font-weight:700;margin-top:var(--s1)}
+.slip .big{font-family:var(--font-display);font-size:clamp(3.1rem,7vw,6rem);line-height:1;margin:var(--s1) 0 var(--s2)}
+.slip .bins{display:flex;flex-wrap:wrap;gap:var(--s1)}
+.slip .note{margin-top:var(--s2);font-size:var(--step-0);max-width:44ch}
+.slip ol{list-style:none;margin:var(--s3) 0 0;padding:0;border-top:2px solid var(--ink)}
+.slip li{display:grid;grid-template-columns:9.5em 1fr;gap:var(--s2);align-items:center;padding:12px 0;border-bottom:1px solid rgba(16,25,56,.3)}
+.slip li strong{font-size:var(--step-0)}
+.slip li .bins{gap:6px}
+.moved{background:var(--ink);color:var(--paper);font-size:.75rem;font-weight:700;padding:1px 8px;border-radius:2px;margin-left:6px;white-space:nowrap}
+
+/* fortnight band */
+.band{background:var(--dusk);padding:var(--s5) clamp(20px,5vw,72px)}
+.band-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s3)}
+.band h2{font-size:clamp(2rem,4vw,var(--step-5))}
+.legend{display:flex;gap:var(--s1);flex-wrap:wrap}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:0;border-top:2px solid var(--mist);border-left:2px solid var(--mist)}
+.day{border-right:2px solid var(--mist);border-bottom:2px solid var(--mist);padding:var(--s2) 12px;min-height:150px;display:flex;flex-direction:column;gap:8px;background:transparent}
+.day .dn{font-size:var(--step--1);color:var(--mist);font-weight:700}
+.day .dd{font-family:var(--font-display);font-size:var(--step-3);line-height:1}
+.day.pick{background:var(--night)}
+.day.today{box-shadow:inset 0 0 0 4px var(--marigold)}
+.day.pick .dn{color:var(--chalk)}
+.day .tag{font-size:.78rem;align-self:flex-start}
+.day .mv{font-size:.78rem;font-weight:700;color:var(--marigold)}
+
+/* guide: long column */
+.guide{padding:var(--s6) clamp(20px,5vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px) minmax(0,1.1fr);column-gap:var(--s5);max-width:1500px;margin:0 auto}
+.guide .margin{grid-column:1;text-align:right;font-size:var(--step--1);color:var(--mist);align-self:start;padding-top:.6rem}
+.guide .margin strong{display:block;font-family:var(--font-display);font-weight:400;font-size:var(--step-4);color:var(--chalk);line-height:1;margin-bottom:var(--s1)}
+.guide .col{grid-column:2}
+.guide h2{font-size:clamp(2.1rem,4.4vw,var(--step-5));margin-bottom:var(--s2)}
+.guide .col>p{max-width:46ch;font-size:var(--step-1)}
+.search{margin:var(--s4) 0 var(--s2)}
+.search label{font-weight:700;font-size:var(--step-1);display:block;margin-bottom:var(--s1)}
+.results{list-style:none;margin:0;padding:0;border-top:2px solid var(--chalk)}
+.results li{display:grid;grid-template-columns:1fr auto;gap:var(--s2);align-items:center;padding:14px 0;border-bottom:1px solid rgba(169,181,211,.4)}
+.results .what{font-size:var(--step-1)}
+.results .what small{display:block;font-size:var(--step--1);color:var(--mist)}
+.results[hidden]{display:none}
+.empty{padding:var(--s3) 0;font-size:var(--step-1)}
+.margin-r{grid-column:3;align-self:start;padding-top:.6rem;font-size:var(--step--1);color:var(--mist);max-width:28ch}
+.margin-r p+p{margin-top:var(--s2)}
+
+/* holidays: index */
+.holidays{padding:var(--s5) clamp(20px,5vw,72px) var(--s6);background:var(--night)}
+.holidays-in{max-width:1280px;margin:0 auto}
+.holidays h2{font-size:clamp(2rem,4vw,var(--step-5));margin-bottom:var(--s3)}
+.hrow{display:grid;grid-template-columns:minmax(150px,1fr) 3fr;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--mist);align-items:baseline}
+.hrow:first-of-type{border-top:2px solid var(--chalk)}
+.hrow .hd{font-family:var(--font-display);font-size:var(--step-3);line-height:1.1}
+.hrow .hd small{display:block;font-family:var(--font-body);font-size:var(--step--1);color:var(--mist);margin-top:4px}
+.hrow p{font-size:var(--step-1);max-width:52ch}
+.hrow.big .hd{font-size:var(--step-4)}
+
+footer{background:var(--paper);color:var(--ink);padding:var(--s4) clamp(20px,5vw,72px);display:flex;gap:var(--s4);justify-content:space-between;flex-wrap:wrap}
+footer a{color:var(--ink)}
+footer a:hover{color:var(--lid-blue)}
+footer .ph{font-family:var(--font-display);font-size:var(--step-3)}
+footer p{max-width:44ch}
+noscript .ns{background:var(--paper);color:var(--ink);padding:var(--s2);margin:var(--s2) clamp(20px,5vw,72px)}
+
+@media (max-width:1000px){
+  .days{grid-template-columns:repeat(2,1fr)}
+  .day{min-height:0;flex-direction:row;align-items:center;flex-wrap:wrap}
+  .guide{grid-template-columns:1fr;}
+  .guide .margin,.guide .col,.margin-r{grid-column:1;text-align:left}
+  .guide .margin{display:flex;gap:var(--s2);align-items:baseline;margin-bottom:var(--s2)}
+  .guide .margin strong{margin:0}
+  .margin-r{margin-top:var(--s4)}
+}
+@media (max-width:760px){
+  html{font-size:18px}
+
+  .hero{padding-top:var(--s3);padding-bottom:var(--s5)}
+  .disc{right:-40vw;top:400px;width:120vw}
+  .slip .big{font-size:2.6rem}
+  .brand{white-space:nowrap}
+  .top nav a:nth-child(n+2){display:none}
+  .hero-grid{display:block}
+  .hero h1{font-size:clamp(2.5rem,13vw,3.6rem)}
+  .lede{max-width:none}
+  .picker{margin-top:var(--s3)}
+  .slip{margin:var(--s4) -4px 0;padding:var(--s3) var(--s2) var(--s2) 56px}
+  .slip::before{left:12px}
+  .slip::after{left:36px}
+  .slip li{grid-template-columns:1fr;gap:6px}
+  .days{grid-template-columns:1fr}
+  .hrow{grid-template-columns:1fr;gap:var(--s1)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#guide">Skip to the item guide</a>
+
+<header class="top">
+  <a class="brand" href="#top"><b aria-hidden="true"></b>Bin Day</a>
+  <nav aria-label="Sections">
+    <a href="#fortnight">Next 14 days</a>
+    <a href="#guide">Where does it go?</a>
+    <a href="#holidays">Holidays</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div class="disc" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <h1 id="h1">Which bin goes out <em>this week?</em></h1>
+    <p class="lede">Choose your street once. We will remember it on this phone.</p>
+    <form class="picker" onsubmit="return false">
+      <label for="street">Your street</label>
+      <select id="street" name="street" autocomplete="off"></select>
+      <p class="hint" id="hint">Showing a sample street. Pick yours from the list.</p>
+    </form>
+
+    <article class="slip" id="slip" aria-live="polite" aria-labelledby="slip-title">
+      <p class="kicker" id="slip-title">Your next pickup</p>
+      <p class="when" id="when">Loading</p>
+      <p class="big" id="big">&nbsp;</p>
+      <div class="bins" id="bins"></div>
+      <p class="note" id="note"></p>
+      <ol id="next" aria-label="Following pickups"></ol>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="fortnight" aria-labelledby="h-fort">
+  <div class="band-head">
+    <h2 id="h-fort">The next 14 days</h2>
+    <div class="legend" aria-label="Bin key">
+      <span class="tag" data-bin="rec"><i aria-hidden="true">●</i>Recycling</span>
+      <span class="tag" data-bin="lan"><i aria-hidden="true">▲</i>Landfill</span>
+      <span class="tag" data-bin="gar"><i aria-hidden="true">■</i>Garden</span>
+      <span class="tag" data-bin="food"><i aria-hidden="true">◆</i>Food</span>
+    </div>
+  </div>
+  <div class="days" id="days"></div>
+</section>
+
+<section class="guide" id="guide" aria-labelledby="h-guide">
+  <aside class="margin"><strong>38</strong>things people ask about most, in plain words.</aside>
+  <div class="col">
+    <h2 id="h-guide">Where does this go?</h2>
+    <p>Type what you are holding. Most mistakes are the same few, so look here before you guess.</p>
+    <div class="search">
+      <label for="q">Search an item</label>
+      <input id="q" type="search" placeholder="For example: pizza box" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+    <p class="sr" id="count" role="status" aria-live="polite"></p>
+    <ul class="results" id="results"></ul>
+    <p class="empty" id="none" hidden>Nothing found for that. Ask us on 0300 555 0142 and we will add it.</p>
+  </div>
+  <aside class="margin-r">
+    <p>Rinse, do not wash. Empty and dry is enough.</p>
+    <p>Put recycling in loose. Bags make it landfill.</p>
+    <p>Put bins out by 7am. Take them in by the evening.</p>
+  </aside>
+</section>
+
+<section class="holidays" id="holidays" aria-labelledby="h-hol">
+  <div class="holidays-in">
+    <h2 id="h-hol">Holiday changes</h2>
+    <div class="hrow big"><div class="hd">Fri 25 Dec<small>Christmas Day</small></div><p>No collections. Friday streets are collected on Saturday 26 December. Monday to Thursday streets are not changed.</p></div>
+    <div class="hrow"><div class="hd">Fri 1 Jan<small>New Year's Day</small></div><p>Friday streets are collected on Saturday 2 January. All other days stay the same.</p></div>
+    <div class="hrow"><div class="hd">Mon 4 Jan<small>Back to normal</small></div><p>Every street returns to its usual day. Your next-pickup slip above already shows any moved dates.</p></div>
+    <div class="hrow"><div class="hd">Garden bins<small>Winter break</small></div><p>Garden bins are not collected from December to February. They return in March.</p></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><p class="ph">0300 555 0142</p><p>Call Monday to Friday, 8am to 5pm. We can book a visit, replace a bin, or add a bag to a pickup.</p></div>
+  <p>Missed your bin? Leave it out and <a href="#top">tell us by the next working day</a>. Large items such as sofas go to the depot or can be booked for pickup.</p>
+</footer>
+
+<noscript><p class="ns">This page needs a little JavaScript to work out your dates. Zones: A Monday, B Tuesday, C Wednesday, D Thursday, E Friday. Recycling and food one week; landfill and food the next; garden with landfill from March to November.</p></noscript>
+
+<script>
+(function(){
+  var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday"];
+  var SHORT=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  var BINS={rec:{n:"Recycling",g:"●"},lan:{n:"Landfill",g:"▲"},gar:{n:"Garden",g:"■"},food:{n:"Food",g:"◆"},depot:{n:"Depot",g:"★"}};
+  var LID={rec:"var(--lid-blue)",lan:"var(--lid-grey)",gar:"var(--lid-green)",food:"var(--lid-brown)"};
+  var STREETS=[["Alder Road",0],["Bakers Row",0],["Canal Street",1],["Dunmore Avenue",1],["Elm Court",2],["Fairfield Lane",2],["Garrick Street",3],["Harbour View",3],["Ivy Walk",4],["Jubilee Terrace",4],["Kiln Hill",4]];
+  // holidays: [year, month0, day]
+  var HOL=[[2026,11,25],[2027,0,1],[2027,3,2],[2027,3,5],[2027,4,3],[2027,4,31],[2027,7,30],[2027,11,27]];
+  var DAY=864e5;
+  function utc(y,m,d){return Date.UTC(y,m,d)}
+  var now=new Date(), today=utc(now.getFullYear(),now.getMonth(),now.getDate());
+  var REF=utc(2026,0,5);
+  function monday(t){var d=new Date(t).getUTCDay();return t-((d+6)%7)*DAY}
+  function wk(t){return Math.round((monday(t)-REF)/(7*DAY))}
+  function binsFor(t){
+    var a=((wk(t)%2)+2)%2===0, m=new Date(t).getUTCMonth();
+    if(a) return ["rec","food"];
+    var b=["lan","food"]; if(m>=2&&m<=10) b.splice(1,0,"gar"); return b;
+  }
+  function shifted(t,zi){
+    var mon=monday(t), r=0;
+    HOL.forEach(function(h){var ht=utc(h[0],h[1],h[2]); if(monday(ht)===mon){var hi=Math.round((ht-mon)/DAY); if(hi<=zi) r=1}});
+    return r;
+  }
+  function pickupOn(t,zi){
+    var mon=monday(t), nominal=mon+zi*DAY, s=shifted(nominal,zi), actual=nominal+s*DAY;
+    return actual===t?{moved:!!s,bins:binsFor(mon)}:null;
+  }
+  function fmt(t,long){var d=new Date(t);return (long?["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][d.getUTCDay()]:SHORT[(d.getUTCDay()+6)%7])+" "+d.getUTCDate()+" "+MONTHS[d.getUTCMonth()]}
+  function rel(t){var n=Math.round((t-today)/DAY);return n===0?"Today":n===1?"Tomorrow":"In "+n+" days"}
+  function tagHtml(k){return '<span class="tag" data-bin="'+k+'"><i aria-hidden="true">'+BINS[k].g+'</i>'+BINS[k].n+'</span>'}
+  function list(zi,n){
+    var out=[],t=today-DAY*0;
+    for(var i=0;i<70&&out.length<n;i++,t+=DAY){var p=pickupOn(t,zi);if(p)out.push({t:t,moved:p.moved,bins:p.bins})}
+    return out;
+  }
+  var sel=document.getElementById("street");
+  STREETS.forEach(function(s,i){var o=document.createElement("option");o.value=i;o.textContent=s[0]+" ("+DAYS[s[1]]+")";sel.appendChild(o)});
+  var saved=null;try{saved=localStorage.getItem("binday-street")}catch(e){}
+  if(saved!==null&&STREETS[saved]){sel.value=saved;document.getElementById("hint").textContent="Saved on this phone. Change it any time."}
+  function render(){
+    var zi=STREETS[sel.value][1], l=list(zi,5), f=l[0];
+    document.getElementById("when").textContent=rel(f.t)+", "+STREETS[sel.value][0];
+    document.getElementById("big").textContent=fmt(f.t,true);
+    document.getElementById("bins").innerHTML=f.bins.map(tagHtml).join("");
+    document.getElementById("note").textContent=(f.moved?"Moved by a holiday. ":"")+"Out by 7am. Bins: "+f.bins.map(function(k){return BINS[k].n.toLowerCase()}).join(", ")+".";
+    document.querySelector(".disc").style.setProperty("--disc",LID[f.bins[0]]);
+    document.documentElement.style.setProperty("--disc",LID[f.bins[0]]);
+    document.getElementById("next").innerHTML=l.slice(1).map(function(p){
+      return '<li><strong>'+fmt(p.t)+(p.moved?'<span class="moved">Moved</span>':'')+'</strong><span class="bins">'+p.bins.map(tagHtml).join("")+'</span></li>';
+    }).join("");
+    var h="";
+    for(var i=0;i<14;i++){
+      var t=today+i*DAY, p=pickupOn(t,zi), d=new Date(t);
+      h+='<div class="day'+(p?" pick":"")+(i===0?" today":"")+'"><span class="dn">'+(i===0?"Today":SHORT[(d.getUTCDay()+6)%7])+'</span><span class="dd">'+d.getUTCDate()+' '+MONTHS[d.getUTCMonth()]+'</span>'+(p?p.bins.map(tagHtml).join("")+(p.moved?'<span class="mv">Moved by holiday</span>':''):'')+'</div>';
+    }
+    document.getElementById("days").innerHTML=h;
+    var s=document.getElementById("slip");s.classList.remove("pop");void s.offsetWidth;s.classList.add("pop");
+  }
+  sel.addEventListener("change",function(){try{localStorage.setItem("binday-street",sel.value)}catch(e){}document.getElementById("hint").textContent="Saved on this phone. Change it any time.";render()});
+  render();
+
+  var ITEMS=[
+    ["Plastic bottles","rec","Lids on, rinsed"],["Food tins and cans","rec","Rinsed"],["Drinks cans","rec",""],["Glass bottles and jars","rec","Lids off"],["Newspapers and magazines","rec",""],["Cardboard boxes","rec","Flatten them"],["Clean pizza box","rec","Only the clean lid"],["Greasy pizza box","food","Tear off the clean lid; the greasy part goes in food"],
+    ["Cartons (milk, juice)","rec",""],["Paper and envelopes","rec","Windows are fine"],["Aerosol cans","rec","Empty"],["Aluminium foil","rec","Scrunched into a ball"],["Yoghurt pots and margarine tubs","rec","Rinsed"],
+    ["Crisp packets","lan","Cannot be recycled"],["Plastic film and bags","lan","Take to a supermarket drop-off"],["Black plastic trays","lan",""],["Polystyrene","lan",""],["Nappies","lan","Bagged"],["Broken crockery","lan","Wrapped"],["Drinking glasses","lan","Not with bottles"],["Takeaway coffee cups","lan",""],["Pet waste","lan","Bagged"],["Cat litter","lan","Bagged"],["Kitchen roll and tissues","food","Or landfill; not recycling"],
+    ["Grass cuttings","gar",""],["Hedge trimmings","gar",""],["Leaves and weeds","gar",""],["Small branches","gar","Under 5cm thick"],["Flowers and plants","gar",""],["Soil and turf","depot","Take to the depot"],
+    ["Fruit and vegetable peelings","food",""],["Leftovers and cooked food","food",""],["Meat and fish bones","food",""],["Tea bags and coffee grounds","food",""],["Eggshells","food",""],["Bread and cakes","food",""],
+    ["Batteries","depot","Never in a bin; supermarket or depot"],["Light bulbs","depot","Depot"],["Old paint","depot","Depot, in its tin"],["Electrical items","depot","Depot or bulky pickup"],["Sofas and mattresses","depot","Book a bulky pickup"]
+  ];
+  var ul=document.getElementById("results"),none=document.getElementById("none"),q=document.getElementById("q"),cnt=document.getElementById("count");
+  ul.innerHTML=ITEMS.map(function(it,i){return '<li data-i="'+i+'"><span class="what">'+it[0]+(it[2]?'<small>'+it[2]+'</small>':'')+'</span>'+tagHtml(it[1])+'</li>'}).join("");
+  var lis=ul.children;
+  document.querySelector(".margin strong").textContent=ITEMS.length;
+  q.addEventListener("input",function(){
+    var v=q.value.trim().toLowerCase(),n=0;
+    for(var i=0;i<lis.length;i++){var it=ITEMS[i],hit=!v||(it[0]+" "+it[2]+" "+BINS[it[1]].n).toLowerCase().indexOf(v)>-1;lis[i].hidden=!hit;if(hit)n++}
+    none.hidden=n>0;cnt.textContent=n+" items shown";
+  });
+})();
+</script>
+</body>
+</html>

@@ -16,7 +16,7 @@ direction:
   concept: string
   references: [string]            # optional, non-website inspiration
   seed:                           # recommended: the Step 3a seed
-    { total: int, source: string, ground: string, hue?: int, type: string, font?: string }
+    { total: int, source: string, ground: string, hue?: int, type: string, font?: string, composition?: string }
   explored:                       # recommended: the directions that lost
     - { name: string, reason: string }
 typography:
@@ -36,6 +36,7 @@ color:
     accent: name
     # extra roles allowed
 layout:
+  composition: string             # optional: from references/layout.md, e.g. "Index"
   grid: string
   density: compact | balanced | airy
   radius: string                  # optional, e.g. "0" or "6px"

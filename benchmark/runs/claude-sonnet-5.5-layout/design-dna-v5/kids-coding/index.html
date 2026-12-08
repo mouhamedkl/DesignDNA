@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Club: free after-school coding for children aged 8 to 12</title>
+<meta name="description" content="Loop Club is a free after-school coding club for children aged 8 to 12 at three neighbourhood community centres. See the weekly schedule and register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-paper:#fbf0f8; --color-white:#ffffff; --color-ink:#2b1030; --color-plum:#6b4a73;
+  --color-magenta:#b3126c; --color-signal:#ffd02e; --color-mint:#bfeadb;
+  --font-display:"Bricolage Grotesque",Arial,sans-serif;
+  --font-body:"Instrument Sans",Arial,sans-serif;
+  --text-sm:.9rem; --text-base:1.0625rem; --text-lg:1.33rem; --text-xl:1.66rem; --text-2xl:2.08rem; --text-3xl:2.6rem; --text-4xl:3.24rem;
+  --space-1:.25rem; --space-2:.5rem; --space-3:1rem; --space-4:1.5rem; --space-5:2.5rem; --space-6:4rem; --space-7:6rem;
+  --radius:4px; --dur:200ms;
+  --rail:clamp(28px,5vw,64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-paper);color:var(--color-ink);font-family:var(--font-body);font-size:var(--text-base);line-height:1.6}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;margin:0;letter-spacing:-.015em}
+p{margin:0 0 var(--space-3)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--color-magenta);outline-offset:3px}
+.dark :focus-visible,.dark:focus-visible{outline-color:var(--color-signal)}
+.skip{position:absolute;left:-999px;top:0;background:var(--color-ink);color:#fff;padding:var(--space-2) var(--space-3);z-index:99}
+.skip:focus{left:0}
+
+/* Bands */
+.band{position:relative;padding:var(--space-6) var(--space-4) var(--space-6) calc(var(--rail) + var(--space-5));}
+.band::before{content:"";position:absolute;left:calc(var(--rail) - 3px);top:0;bottom:0;width:6px;background:var(--line,var(--color-magenta))}
+.band>*{max-width:1180px}
+.band.paper{background:var(--color-paper)}
+.band.signal{background:var(--color-signal);--line:var(--color-magenta)}
+.band.dark{background:var(--color-ink);color:#fff;--line:#ff7ac0}
+.band.mint{background:var(--color-mint)}
+.label{display:inline-flex;align-items:center;gap:var(--space-2);font-weight:600;font-size:var(--text-sm);letter-spacing:.08em;text-transform:uppercase;margin:0 0 var(--space-3);position:relative}
+.label::before{content:"";position:absolute;left:calc(-1 * (var(--space-5) + 14px));top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#fff;border:6px solid var(--line,var(--color-magenta))}
+.dark .label::before{background:var(--color-ink)}
+h2{font-size:clamp(var(--text-2xl),5vw,var(--text-4xl));font-weight:800;max-width:18ch}
+
+/* Header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);flex-wrap:wrap;padding:var(--space-3) var(--space-4) var(--space-3) calc(var(--rail) - 22px);background:var(--color-paper);border-bottom:2px solid var(--color-ink)}
+.logo{display:flex;align-items:center;gap:var(--space-2);font-family:var(--font-display);font-weight:800;font-size:var(--text-xl);text-decoration:none}
+.logo svg{width:44px;height:44px}
+.top nav{display:flex;gap:var(--space-4);flex-wrap:wrap;font-weight:600}
+.top nav a{text-decoration:none;padding:var(--space-1) 0;border-bottom:3px solid transparent}
+.top nav a:hover{border-color:var(--color-magenta)}
+
+/* Button */
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);background:var(--color-magenta);color:#fff;font-family:var(--font-display);font-weight:800;font-size:var(--text-lg);padding:.7em 1.2em;border-radius:var(--radius);border:0;text-decoration:none;cursor:pointer;transition:background var(--dur)}
+.btn:hover{background:var(--color-ink)}
+.btn:focus-visible{outline:3px solid var(--color-ink);box-shadow:0 0 0 6px var(--color-signal)}
+.dark .btn:hover{background:#fff;color:var(--color-ink)}
+.btn.small{font-size:var(--text-base);padding:.55em 1em}
+
+/* Hero band: the departure board */
+.hero{padding-top:var(--space-5);padding-bottom:var(--space-5)}
+.hero h1{font-size:clamp(var(--text-2xl),4.6vw,var(--text-3xl));font-weight:800;max-width:24ch}
+.hero .sub{max-width:52ch;font-size:var(--text-lg);margin:var(--space-3) 0 var(--space-4)}
+.board{list-style:none;margin:0;padding:0;border-top:4px solid var(--color-ink)}
+.dep{display:grid;grid-template-columns:minmax(150px,1.1fr) minmax(150px,.9fr) 2.4fr minmax(190px,1.3fr) auto;gap:var(--space-3) var(--space-4);align-items:center;padding:var(--space-3) var(--space-3);background:var(--color-white);border-bottom:2px solid var(--color-ink);position:relative}
+.dep.next{padding-block:var(--space-4);background:var(--color-signal)}
+.dep.full{padding-block:var(--space-2);background:transparent}
+.dep .day{font-family:var(--font-display);font-weight:800;font-size:var(--text-2xl);line-height:1}
+.dep.next .day{font-size:var(--text-3xl)}
+.dep .time{white-space:nowrap;font-family:var(--font-display);font-weight:600;font-size:var(--text-lg)}
+.dep .where b{display:block;font-family:var(--font-display);font-size:var(--text-lg);line-height:1.2}
+.dep .where span{font-size:var(--text-sm)}
+.seats{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px;max-width:150px}
+.seats i{width:11px;height:11px;border-radius:50%;border:2px solid var(--color-ink);background:var(--color-ink)}
+.seats i.free{background:transparent}
+.seatsnote{font-size:var(--text-sm);font-weight:600}
+.dep .flag{display:block;font-size:var(--text-sm);font-weight:600;margin-top:2px;color:var(--color-magenta)}
+.dep.next .flag{color:var(--color-ink)}
+.fine{margin:var(--space-3) 0 0;font-size:var(--text-sm);max-width:62ch}
+.hero .cta{display:flex;gap:var(--space-4);align-items:center;flex-wrap:wrap;margin-top:var(--space-4)}
+
+/* What kids do: uneven modules */
+.make{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--space-3);margin-top:var(--space-5)}
+.mod{background:var(--color-white);border:3px solid var(--color-ink);border-radius:var(--radius);padding:var(--space-4)}
+.mod h3{font-size:var(--text-xl);font-weight:800;margin-bottom:var(--space-2)}
+.mod p{margin:0 0 var(--space-3)}
+.mod.big{grid-column:1/5;grid-row:span 2;background:var(--color-ink);color:#fff;padding:var(--space-5)}
+.mod.big h3{font-size:var(--text-3xl)}
+.mod.b2{grid-column:5/7}
+.mod.b3{grid-column:5/7;background:var(--color-paper)}
+.mod.b4{grid-column:1/4}
+.mod.b5{grid-column:4/7;background:transparent;border-style:dashed}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:var(--text-sm);line-height:1.5;background:var(--color-paper);color:var(--color-ink);border-radius:var(--radius);padding:var(--space-2) var(--space-3);display:block;margin:var(--space-3) 0 0;width:fit-content;max-width:100%;white-space:pre-wrap}
+.mod.big .code{background:var(--color-signal);font-size:var(--text-base)}
+.path{display:flex;gap:6px;align-items:center;margin:var(--space-4) 0 var(--space-3);flex-wrap:wrap}
+.path i{width:22px;height:22px;border-radius:50%;background:var(--color-signal)}
+.path i:nth-child(n+2){opacity:.9}
+.path em{font-style:normal;font-size:var(--text-sm);font-weight:600;color:#fff;margin-left:var(--space-2)}
+.gloss{font-size:var(--text-sm);font-weight:600;color:var(--color-plum)}
+.mod.big .gloss{color:var(--color-mint)}
+
+/* Facts (dark) */
+.facts{display:grid;grid-template-columns:1.6fr 1fr;gap:var(--space-6) var(--space-6);margin-top:var(--space-5);align-items:start}
+.facts dl{margin:0;display:grid;gap:0}
+.facts dt{font-family:var(--font-display);font-weight:800;font-size:var(--text-xl);padding-top:var(--space-3);border-top:2px solid #ff7ac0}
+.facts dd{margin:var(--space-1) 0 var(--space-3);max-width:46ch}
+.big-free{font-family:var(--font-display);font-weight:800;font-size:clamp(5rem,16vw,11rem);line-height:.8;color:var(--color-signal);margin:0}
+.big-free+p{margin-top:var(--space-3);font-size:var(--text-lg)}
+
+/* FAQ */
+.faq{margin-top:var(--space-4);max-width:720px}
+.faq details{border-top:2px solid var(--color-ink)}
+.faq details:last-child{border-bottom:2px solid var(--color-ink)}
+.faq summary{cursor:pointer;font-family:var(--font-display);font-weight:800;font-size:var(--text-lg);padding:var(--space-3) var(--space-5) var(--space-3) 0;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:var(--text-2xl)}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{padding-bottom:var(--space-3);max-width:60ch}
+
+/* Registration ticket */
+.reg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--space-6);align-items:start}
+.reg .intro p{max-width:34ch}
+.ticket{position:relative;background:var(--color-white);border:3px solid var(--color-ink);border-radius:var(--radius);padding:var(--space-5)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:84px;width:28px;height:28px;border-radius:50%;background:var(--color-paper);border:3px solid var(--color-ink)}
+.ticket::before{left:-17px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-17px;clip-path:inset(0 50% 0 0)}
+.ticket h3{font-size:var(--text-xl);font-weight:800;padding-bottom:var(--space-3);margin-bottom:var(--space-4);border-bottom:3px dashed var(--color-ink)}
+.field{margin-bottom:var(--space-4)}
+.field label,.field legend{display:block;font-weight:600;margin-bottom:var(--space-1);padding:0}
+.field .hint{display:block;font-size:var(--text-sm);color:var(--color-plum);font-weight:400}
+input[type=text],input[type=email],select,textarea{width:100%;font:inherit;color:var(--color-ink);background:var(--color-paper);border:2px solid var(--color-ink);border-radius:var(--radius);padding:.65em .8em;min-height:48px}
+textarea{min-height:90px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--color-magenta);outline-offset:2px}
+fieldset{border:0;margin:0 0 var(--space-4);padding:0}
+.opts{display:grid;gap:var(--space-2)}
+.opt{display:flex;gap:var(--space-3);align-items:center;border:2px solid var(--color-ink);border-radius:var(--radius);padding:.6em .8em;cursor:pointer;min-height:48px}
+.opt input{width:22px;height:22px;accent-color:var(--color-magenta);flex:none}
+.opt:has(input:checked){background:var(--color-signal)}
+.opt:has(input:focus-visible){outline:3px solid var(--color-magenta);outline-offset:2px}
+.opt small{display:block;font-size:var(--text-sm)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+.err{display:none;font-weight:600;color:var(--color-magenta);margin-top:var(--space-1)}
+.invalid .err{display:block}
+.invalid input,.invalid select{border-color:var(--color-magenta);border-width:3px}
+.done{display:none;background:var(--color-mint);border:3px solid var(--color-ink);padding:var(--space-4);border-radius:var(--radius)}
+.done:focus{outline:3px solid var(--color-magenta)}
+.done h3{border:0;padding:0;margin-bottom:var(--space-2)}
+
+/* Footer */
+.foot{background:var(--color-magenta);color:#fff;padding:var(--space-5) var(--space-4) var(--space-5) calc(var(--rail) + var(--space-6));position:relative;display:flex;gap:var(--space-5);justify-content:space-between;flex-wrap:wrap;align-items:flex-end}
+.foot::before{content:"";position:absolute;left:calc(var(--rail) - 3px);top:0;height:50%;width:6px;background:#fff}
+.foot::after{content:"";position:absolute;left:calc(var(--rail) - 3px);top:50%;margin-top:-3px;width:calc(var(--space-5) + 3px);height:6px;background:#fff}
+.foot b{font-family:var(--font-display);font-size:var(--text-xl);display:block}
+.foot p{margin:0;max-width:44ch}
+.foot a{font-weight:600}
+
+@media (max-width:960px){
+  .dep{grid-template-columns:1fr 1fr;}
+  .dep .where{grid-column:1/-1}
+  .dep .btn{grid-column:1/-1;justify-content:center}
+  .facts,.reg{grid-template-columns:1fr}
+  .make{grid-template-columns:1fr 1fr}
+  .mod.big{grid-column:1/-1;grid-row:auto}
+  .mod.b2,.mod.b3,.mod.b4,.mod.b5{grid-column:auto}
+  .mod.b5{grid-column:1/-1}
+}
+@media (max-width:560px){
+  :root{--rail:20px}
+  .band{padding:var(--space-5) var(--space-3) var(--space-5) calc(var(--rail) + 30px)}
+  .label::before{left:-43px}
+  .top{padding-left:var(--space-3)}
+  .top nav{gap:var(--space-3);font-size:var(--text-sm)}
+  .top nav a:nth-child(1),.top nav a:nth-child(2){display:none}
+  .hero{padding-top:var(--space-4)}
+  .make{grid-template-columns:1fr}
+  .mod.big{padding:var(--space-4)}
+  .two{grid-template-columns:1fr}
+  .ticket{padding:var(--space-4)}
+  .ticket::before,.ticket::after{display:none}
+  .foot{padding-left:calc(var(--rail) + 48px)}
+  .foot::after{width:36px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="logo" href="#top" aria-label="Loop Club, home">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6a16 16 0 1 0 16 16" fill="none" stroke="#b3126c" stroke-width="6"/><path d="M30 2l10 10-12 4z" fill="#b3126c"/><circle cx="22" cy="38" r="5" fill="#fff" stroke="#2b1030" stroke-width="3"/></svg>
+    Loop Club
+  </a>
+  <nav aria-label="Main">
+    <a href="#schedule">Schedule</a>
+    <a href="#make">What kids do</a>
+    <a href="#questions">Questions</a>
+    <a href="#register">Sign up</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="band paper hero" id="schedule" aria-labelledby="h1">
+  <p class="label">Free coding club &middot; ages 8 to 12</p>
+  <h1 id="top">Three stops. One club. Pick the day that fits.</h1>
+  <p class="sub">Children learn to code, with friendly volunteers, after school. It costs nothing. Term starts <b>Monday 11 January</b> and runs 10 weeks.</p>
+
+  <ol class="board" aria-label="Weekly schedule at the three centres">
+    <li class="dep next">
+      <span class="day">Monday</span>
+      <span class="time">4:00 &ndash; 5:30 pm</span>
+      <span class="where"><b>Eastgate Library</b><span>Hall B, 14 Mill Lane</span><span class="flag">First session 11 January</span></span>
+      <span><span class="seats" role="img" aria-label="12 places, 4 free"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i></span><span class="seatsnote">4 places left</span></span>
+      <a class="btn small" href="#register" data-centre="Eastgate Library, Monday">Sign up <span aria-hidden="true">&rarr;</span></a>
+    </li>
+    <li class="dep">
+      <span class="day">Wednesday</span>
+      <span class="time">4:00 &ndash; 5:30 pm</span>
+      <span class="where"><b>St Brigid's Community Centre</b><span>Side door, 3 Hope Street</span></span>
+      <span><span class="seats" role="img" aria-label="12 places, 9 free"><i></i><i></i><i></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i><i class="free"></i></span><span class="seatsnote">9 places left</span></span>
+      <a class="btn small" href="#register" data-centre="St Brigid's Community Centre, Wednesday">Sign up <span aria-hidden="true">&rarr;</span></a>
+    </li>
+    <li class="dep full">
+      <span class="day">Thursday</span>
+      <span class="time">4:00 &ndash; 5:30 pm</span>
+      <span class="where"><b>Canal Street Youth Hub</b><span>Ground floor, 80 Canal Street</span></span>
+      <span><span class="seatsnote">Full. Join the waiting list.</span></span>
+      <a class="btn small" href="#register" data-centre="Canal Street Youth Hub, Thursday (waiting list)">Waiting list</a>
+    </li>
+  </ol>
+  <p class="fine">Each place is one child, once a week, for the whole term. Filled dots are taken places.</p>
+  <div class="cta"><a class="btn" href="#register">Register your child <span aria-hidden="true">&rarr;</span></a><a href="#make">What will my child do?</a></div>
+</section>
+
+<section class="band signal" id="make" aria-labelledby="h-make">
+  <p class="label">What children do</p>
+  <h2 id="h-make">They make things, then they fix them.</h2>
+  <div class="make">
+    <article class="mod big">
+      <h3>A loop: do it again</h3>
+      <p>This is the idea our club is named for. A computer does the same step again and again. Children use a loop to make a cat walk across the screen.</p>
+      <div class="path" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><em>10 steps</em></div>
+      <code class="code">repeat 10 times
+  move 10 steps</code>
+      <p class="gloss" style="margin-top:var(--space-3)">Week 2. No typing needed: children drag blocks on the screen.</p>
+    </article>
+    <article class="mod b2"><h3>Make a character</h3><p>Draw a character and make it dance.</p><span class="gloss">Weeks 1 and 2</span></article>
+    <article class="mod b3"><h3>Make a quiz</h3><p>Ask a question. Say if the answer is right.</p><span class="gloss">Weeks 4 to 6</span></article>
+    <article class="mod b4"><h3>Find the bug</h3><p>A bug is a mistake in a program. Children learn to find it and fix it, and that it is fine to get it wrong first.</p><span class="gloss">Every week</span></article>
+    <article class="mod b5"><h3>Show your game</h3><p>In week 10, families are invited. Children show what they made.</p><span class="gloss">Friday of week 10, 4:30 pm</span></article>
+  </div>
+</section>
+
+<section class="band dark" aria-labelledby="h-parents">
+  <p class="label">For parents</p>
+  <h2 id="h-parents">What you need to know.</h2>
+  <div class="facts">
+    <dl>
+      <dt>Your child needs nothing</dt>
+      <dd>We bring the computers. You do not need a computer at home. You do not need to know how to code.</dd>
+      <dt>Adults who are checked</dt>
+      <dd>All volunteers have a background check. There is 1 volunteer for every 4 children.</dd>
+      <dt>Pick-up at 5:30 pm</dt>
+      <dd>A volunteer waits with each child until their adult arrives. Please tell us if someone else will collect.</dd>
+      <dt>Your language is welcome</dt>
+      <dd>Write to us in the language you prefer. A volunteer will reply as soon as they can.</dd>
+    </dl>
+    <div><p class="big-free" aria-label="Free">Free.</p><p>No fee, now or later. We are run by volunteers and paid for by local donations.</p></div>
+  </div>
+</section>
+
+<section class="band mint" id="questions" aria-labelledby="h-q">
+  <p class="label">Questions</p>
+  <h2 id="h-q">Short answers.</h2>
+  <div class="faq">
+    <details><summary>My child has never used a computer. Is that OK?</summary><p>Yes. Most children start this way. We begin with the mouse and drag-and-drop blocks.</p></details>
+    <details><summary>What if my child misses a week?</summary><p>That is fine. Volunteers help them catch up at the next session.</p></details>
+    <details><summary>Can my child have extra help?</summary><p>Yes. Write what would help on the form, for example a quiet seat, a reading need or an allergy. We will contact you before the first session.</p></details>
+    <details><summary>Can I stay and watch?</summary><p>Parents are welcome in the last 15 minutes of each session, and at the week 10 show.</p></details>
+    <details><summary>What happens after I register?</summary><p>You get a message within 3 days. It confirms the place or tells you where you are on the waiting list.</p></details>
+  </div>
+</section>
+
+<section class="band paper" id="register" aria-labelledby="h-reg">
+  <div class="reg">
+    <div class="intro">
+      <p class="label">Register</p>
+      <h2 id="h-reg">Get your child a place.</h2>
+      <p style="margin-top:var(--space-3)">It takes 2 minutes. We only ask what we need. We will not share your details.</p>
+    </div>
+    <form class="ticket" id="form" novalidate>
+      <h3>Loop Club ticket &middot; Spring term</h3>
+      <div class="field" data-req>
+        <label for="child">Child's first name</label>
+        <input type="text" id="child" name="child" autocomplete="off" required>
+        <span class="err">Please write your child's name.</span>
+      </div>
+      <div class="field" data-req>
+        <label for="age">Child's age</label>
+        <select id="age" name="age" required>
+          <option value="">Choose</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+        </select>
+        <span class="err">Please choose an age from 8 to 12.</span>
+      </div>
+      <fieldset class="field">
+        <legend>Which stop?</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="centre" value="Eastgate Library, Monday" checked><span>Monday, Eastgate Library<small>4 places left</small></span></label>
+          <label class="opt"><input type="radio" name="centre" value="St Brigid's Community Centre, Wednesday"><span>Wednesday, St Brigid's Community Centre<small>9 places left</small></span></label>
+          <label class="opt"><input type="radio" name="centre" value="Canal Street Youth Hub, Thursday (waiting list)"><span>Thursday, Canal Street Youth Hub<small>Full. Waiting list.</small></span></label>
+        </div>
+      </fieldset>
+      <div class="field" data-req>
+        <label for="parent">Your name</label>
+        <input type="text" id="parent" name="parent" autocomplete="name" required>
+        <span class="err">Please write your name.</span>
+      </div>
+      <div class="field" data-req>
+        <label for="email">Your email <span class="hint">We will send your confirmation here.</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+        <span class="err">Please write an email like name@example.com.</span>
+      </div>
+      <div class="field">
+        <label for="notes">Anything we should know? <span class="hint">Optional. For example allergies or help your child needs.</span></label>
+        <textarea id="notes" name="notes"></textarea>
+      </div>
+      <button class="btn" type="submit">Send my registration <span aria-hidden="true">&rarr;</span></button>
+    </form>
+    <div class="done" id="done" tabindex="-1" role="status">
+      <h3>Thank you. We have your ticket.</h3>
+      <p id="doneText">We will write to you within 3 days.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div><b>Loop Club</b><p>Free coding for children aged 8 to 12. Run by volunteers in our neighbourhood.</p></div>
+  <p>Questions? <a href="mailto:hello@loopclub.example">hello@loopclub.example</a><br>See you Monday.</p>
+</footer>
+
+<script>
+(function(){
+  var form=document.getElementById('form'), done=document.getElementById('done');
+  document.querySelectorAll('[data-centre]').forEach(function(a){
+    a.addEventListener('click',function(){
+      var v=a.getAttribute('data-centre');
+      form.querySelectorAll('input[name=centre]').forEach(function(r){r.checked=(r.value===v)});
+    });
+  });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true, first=null;
+    form.querySelectorAll('[data-req]').forEach(function(f){
+      var i=f.querySelector('input,select'), good=i.value.trim()!==''&&(i.type!=='email'||/^\S+@\S+\.\S+$/.test(i.value));
+      f.classList.toggle('invalid',!good);
+      i.setAttribute('aria-invalid',String(!good));
+      if(!good){ok=false;if(!first)first=i}
+    });
+    if(!ok){first.focus();return}
+    // Demo: no backend is wired up. Replace with a POST to the club's registration endpoint.
+    var c=form.querySelector('input[name=centre]:checked').value;
+    document.getElementById('doneText').textContent='Place requested: '+c+'. We will write to '+form.email.value+' within 3 days.';
+    form.style.display='none';done.style.display='block';done.focus();
+  });
+})();
+</script>
+</body>
+</html>

@@ -34,6 +34,29 @@ describe("bench metrics", () => {
     );
   });
 
+  it("detects layout defaults", () => {
+    const layout = (composition: "split" | "poster", uniformSections = false) =>
+      fp({ layout: { composition, sections: 5, uniformSections } });
+    expect(detectPatterns(layout("poster"))).toEqual([]);
+    expect(detectPatterns(layout("split", true))).toEqual(["split-hero", "uniform-sections"]);
+  });
+
+  it("scores composition diversity as the share of page pairs with different compositions", () => {
+    const page = (brief: string, composition: "split" | "poster" | "rail"): PageResult => ({
+      condition: "x",
+      brief,
+      file: brief,
+      fingerprint: fp({ layout: { composition, sections: 3, uniformSections: false } }),
+      thumbnail: [10, 20, 30],
+      patterns: [],
+    });
+    const same = scoreCondition("x", [page("a", "split"), page("b", "split"), page("c", "split")]);
+    const mixed = scoreCondition("x", [page("a", "split"), page("b", "poster"), page("c", "rail")]);
+    expect(same.compositionDiversity).toBe(0);
+    expect(same.compositions).toEqual({ split: 3 });
+    expect(mixed.compositionDiversity).toBe(1);
+  });
+
   it("measures font, color and thumbnail distance", () => {
     expect(fontDistance(fp(), fp())).toBe(0);
     expect(fontDistance(fp(), fp({ fonts: [{ family: "Inter", weight: 1 }] }))).toBe(1);

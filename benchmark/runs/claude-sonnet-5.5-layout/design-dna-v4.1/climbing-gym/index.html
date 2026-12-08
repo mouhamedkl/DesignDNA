@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crux Yard | Bouldering in the old rail depot</title>
+<meta name="description" content="Crux Yard is a bouldering gym in a converted rail depot. Day passes from £14, memberships, live gym occupancy, newly set problems and events.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;700&family=Righteous&display=swap" rel="stylesheet">
+<style>
+/* Tokens generated from design-dna.md */
+:root{
+  --paper:#f8ebf3; --ticket:#fffafd; --ink:#2b0f22; --plum:#3a1030; --muted:#6b4a5f;
+  --magenta:#b3166f; --signal:#ffd23f;
+  --tape-green:#1e7a47; --tape-blue:#1f5fbf; --tape-orange:#c4540f; --tape-red:#c22525;
+  --font-display:Righteous,"Trebuchet MS",sans-serif;
+  --font-body:"Hanken Grotesk",system-ui,sans-serif;
+  --font-mono:"DM Mono",ui-monospace,monospace;
+  --text-sm:.875rem; --text-base:1.0625rem; --text-lg:1.33rem; --text-xl:1.66rem; --text-2xl:2.075rem; --text-3xl:2.59rem; --text-4xl:3.24rem;
+  --s1:.25rem; --s2:.5rem; --s3:1rem; --s4:1.5rem; --s5:2.5rem; --s6:4rem; --s7:6rem;
+  --radius:4px; --dur:300ms;
+  --rule:2px solid var(--ink);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 var(--text-base)/1.6 var(--font-body);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;line-height:1.05;margin:0;letter-spacing:.005em}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--magenta);outline-offset:3px}
+.wrap{width:min(1180px,100% - 2*var(--s3));margin-inline:auto}
+@media(min-width:720px){.wrap{width:min(1180px,100% - 2*var(--s5))}}
+.skip{position:absolute;left:var(--s3);top:-4rem;background:var(--ink);color:var(--ticket);padding:var(--s2) var(--s3);z-index:20}
+.skip:focus{top:var(--s2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);min-height:48px;padding:.6rem 1.4rem;background:var(--magenta);color:var(--ticket);font:700 1rem/1 var(--font-body);text-decoration:none;border:var(--rule);border-radius:var(--radius);box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:box-shadow var(--dur),transform var(--dur)}
+.btn:hover{box-shadow:5px 5px 0 var(--ink);transform:translate(-1px,-1px)}
+.btn:active{box-shadow:0 0 0 var(--ink);transform:translate(3px,3px)}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn--ghost{background:transparent;color:var(--ink)}
+.btn--ghost:focus-visible{outline-color:var(--magenta)}
+
+/* header */
+.top{border-bottom:var(--rule);background:var(--paper);position:sticky;top:0;z-index:10}
+.top__in{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);min-height:64px}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:400 1.35rem/1 var(--font-display);letter-spacing:.04em;text-transform:uppercase}
+.logo__sign{background:var(--plum);color:var(--signal);font-family:var(--font-mono);font-weight:500;font-size:.9rem;width:1.9rem;height:1.9rem;display:grid;place-items:center;border-radius:var(--radius)}
+.nav{display:none;gap:var(--s4)}
+.nav a{font-weight:500;text-decoration:none;padding:.4rem 0;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--magenta)}
+.top .btn{min-height:42px;padding:.4rem 1rem;font-size:.95rem}
+@media(min-width:860px){.nav{display:flex}}
+
+/* hero */
+.hero{padding:var(--s5) 0 var(--s6);position:relative}
+.hero__grid{display:grid;gap:var(--s5);align-items:start}
+@media(min-width:960px){.hero__grid{grid-template-columns:1fr minmax(0,500px);gap:var(--s6);padding-top:var(--s4)}}
+.kicker{font:500 .85rem/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:.7rem;margin-bottom:var(--s3)}
+.kicker::before{content:"";width:2.5rem;height:6px;background:var(--magenta)}
+h1{font-size:clamp(3.1rem,11.5vw,6.8rem);line-height:.92;text-transform:uppercase}
+h1 em{font-style:normal;color:var(--magenta);display:block}
+.lede{font-size:var(--text-lg);max-width:34ch;margin:var(--s4) 0;line-height:1.45}
+.hero__cta{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center}
+.hero__meta{margin-top:var(--s4);font:400 .9rem/1.5 var(--font-mono);color:var(--muted)}
+
+/* platform board */
+.board{background:var(--plum);color:var(--signal);border-radius:var(--radius);padding:var(--s4);border:var(--rule);box-shadow:8px 8px 0 var(--magenta);position:relative}
+.board__head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);font:500 .85rem/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;border-bottom:1px dashed rgba(255,210,63,.5);padding-bottom:var(--s2)}
+.board__head span:last-child{display:flex;align-items:center;gap:.5rem}
+.dot{width:.6rem;height:.6rem;border-radius:50%;background:var(--signal);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.board__count{display:flex;align-items:flex-end;gap:var(--s3);margin:var(--s4) 0 var(--s3);flex-wrap:wrap}
+.flaps{display:flex;gap:6px}
+.flap{position:relative;width:clamp(3.4rem,17vw,5rem);height:clamp(4.6rem,23vw,6.8rem);display:grid;place-items:center;background:#24081d;border-radius:4px;font:500 clamp(3rem,15vw,4.7rem)/1 var(--font-mono);color:var(--signal);overflow:hidden}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;background:var(--plum);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.flap.flip{animation:flip var(--dur) ease-in}
+@keyframes flip{0%{transform:scaleY(1)}50%{transform:scaleY(.1)}100%{transform:scaleY(1)}}
+.board__of{font:500 1rem/1.3 var(--font-mono);color:var(--paper);padding-bottom:.5rem}
+.board__of strong{display:block;font:400 1.5rem/1.1 var(--font-display);color:var(--signal);letter-spacing:.03em}
+.gauge{display:grid;grid-template-columns:repeat(20,1fr);gap:3px;height:20px;margin:var(--s3) 0 var(--s2)}
+.gauge i{background:rgba(255,210,63,.18);border-radius:1px}
+.gauge i.on{background:var(--signal)}
+.board__status{display:flex;justify-content:space-between;gap:var(--s3);font:500 .9rem/1.4 var(--font-mono);color:var(--paper);flex-wrap:wrap}
+.board__status b{color:var(--signal);font-weight:500}
+.hours{margin-top:var(--s4);border-top:1px dashed rgba(255,210,63,.5);padding-top:var(--s3)}
+.hours__label{font:500 .8rem/1.2 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper);margin-bottom:var(--s2);display:flex;justify-content:space-between}
+.bars{display:grid;grid-template-columns:repeat(16,1fr);gap:3px;align-items:end;height:44px}
+.bars i{background:rgba(255,210,63,.35);min-height:4px;border-radius:1px}
+.bars i.now{background:var(--signal)}
+.bars__axis{display:flex;justify-content:space-between;font:400 .8rem/1 var(--font-mono);color:var(--paper);margin-top:6px}
+
+/* sections */
+section{padding:var(--s6) 0;scroll-margin-top:64px}
+.sec-head{display:grid;gap:var(--s2);margin-bottom:var(--s5)}
+.platform{display:inline-flex;align-items:center;gap:.6rem;font:500 .85rem/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase}
+.platform b{background:var(--plum);color:var(--signal);font-weight:500;padding:.35rem .6rem;border-radius:var(--radius);font-size:1rem}
+h2{font-size:clamp(2.2rem,6vw,3.9rem);text-transform:uppercase}
+.sec-head p{max-width:46ch;color:var(--muted)}
+@media(min-width:960px){.sec-head{grid-template-columns:1fr 1fr;align-items:end}.sec-head .platform{grid-column:1/-1}}
+
+/* tickets */
+.tickets{display:grid;gap:var(--s4)}
+@media(min-width:960px){.tickets{grid-template-columns:1.15fr 1fr;grid-template-areas:"day member" "day card"}.t-day{grid-area:day}.t-member{grid-area:member}.t-card{grid-area:card}}
+.ticket{position:relative;background:var(--ticket);border:var(--rule);border-radius:var(--radius);padding:var(--s4) var(--s5) var(--s4);display:flex;flex-direction:column;gap:var(--s3);transition:transform var(--dur)}
+.ticket:hover{transform:translateY(-2px)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:26px;height:26px;margin-top:-13px;background:var(--paper);border:var(--rule);border-radius:50%}
+.ticket::before{left:-14px;clip-path:inset(0 0 0 50%)}
+.ticket::after{right:-14px;clip-path:inset(0 50% 0 0)}
+.ticket__top{display:flex;justify-content:space-between;gap:var(--s3);font:500 .85rem/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ticket h3{font-size:var(--text-2xl);text-transform:uppercase}
+.price{font:400 clamp(3.4rem,9vw,5.6rem)/.95 var(--font-display);color:var(--magenta)}
+.price small{font:500 1rem/1 var(--font-mono);color:var(--muted);margin-left:.4rem}
+.ticket ul{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.ticket li{padding-left:1.4rem;position:relative}
+.ticket li::before{content:"";position:absolute;left:0;top:.7em;width:.7rem;height:3px;background:var(--ink)}
+.tear{border:0;border-top:2px dashed var(--ink);margin:var(--s1) calc(-1*var(--s5));opacity:.5}
+.ticket .btn{align-self:flex-start}
+.t-member{background:var(--plum);color:var(--ticket)}
+.t-member .ticket__top{color:var(--paper)}
+.t-member .price{color:var(--signal)}
+.t-member .price small{color:var(--paper)}
+.t-member li::before{background:var(--signal)}
+.t-member::before,.t-member::after{border-color:var(--ink)}
+.t-member .tear{border-color:var(--signal)}
+.t-member .btn{background:var(--signal);color:var(--ink)}
+.t-card .price{font-size:clamp(2.6rem,6vw,3.6rem)}
+.t-card{padding-block:var(--s3)}
+.fine{margin-top:var(--s4);font-size:var(--text-sm);color:var(--muted);max-width:70ch}
+
+/* problems */
+.problems{background:var(--ticket);border-block:var(--rule)}
+.tabs{display:flex;flex-wrap:wrap;gap:var(--s2);margin-bottom:var(--s4)}
+.tab{font:700 .95rem/1 var(--font-body);min-height:44px;padding:.6rem 1rem;background:var(--ticket);color:var(--ink);border:var(--rule);border-radius:var(--radius);cursor:pointer;display:flex;align-items:center;gap:.55rem}
+.tab::before{content:"";width:1.2rem;height:.55rem;background:var(--c,var(--ink))}
+.tab[aria-selected=true]{background:var(--ink);color:var(--ticket)}
+.tab:hover{background:var(--paper)}
+.tab[aria-selected=true]:hover{background:var(--ink)}
+.timetable{list-style:none;margin:0;padding:0;border-top:var(--rule)}
+.row{display:grid;grid-template-columns:4.2rem 14px 3.4rem 1fr;grid-template-areas:"d t g n" ". . . w";column-gap:var(--s3);align-items:center;padding:.9rem .5rem;border-bottom:1px solid rgba(43,15,34,.25)}
+.row:hover{background:var(--paper)}
+.row[hidden]{display:none}
+.row__date{grid-area:d;font:500 .9rem var(--font-mono);color:var(--muted)}
+.tape{grid-area:t;align-self:stretch;min-height:2.4rem;background:var(--c);border-radius:1px}
+.tape--green{--c:var(--tape-green)}.tape--blue{--c:var(--tape-blue)}.tape--orange{--c:var(--tape-orange)}.tape--red{--c:var(--tape-red)}
+.row__grade{grid-area:g;font:400 var(--text-xl)/1 var(--font-display)}
+.row__name{grid-area:n;font:400 var(--text-lg)/1.2 var(--font-display);text-transform:uppercase;letter-spacing:.02em}
+.row__wall{grid-area:w;font-size:.95rem}
+.row__setter{display:none;color:var(--muted);font:400 .9rem var(--font-mono)}
+@media(min-width:760px){
+  .row{grid-template-columns:5rem 14px 4rem 1.4fr 1.2fr 9rem;grid-template-areas:"d t g n w s";padding:.7rem 1rem}
+  .row__setter{display:block;grid-area:s;text-align:right}
+}
+.count{margin-top:var(--s3);font:500 .9rem var(--font-mono);color:var(--muted)}
+
+/* events */
+.events{display:grid;gap:var(--s4)}
+@media(min-width:960px){.events{grid-template-columns:1.6fr 1fr 1fr;align-items:stretch}}
+.slip{background:var(--ticket);border:var(--rule);border-radius:var(--radius);padding:var(--s4);display:grid;gap:var(--s2);align-content:start;transition:transform var(--dur)}
+.slip:hover{transform:rotate(-1deg)}
+.slip__date{display:flex;align-items:baseline;gap:.6rem;font:500 .95rem var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.slip__date b{font:400 clamp(3.4rem,8vw,5rem)/.9 var(--font-display);color:var(--magenta);letter-spacing:0}
+.slip h3{font-size:var(--text-xl);text-transform:uppercase}
+.slip__time{font:500 .9rem var(--font-mono)}
+.slip a{font-weight:700;margin-top:var(--s1)}
+.slip--comp{background:var(--plum);color:var(--ticket);padding:var(--s5) var(--s4)}
+.slip--comp .slip__date{color:var(--paper)}
+.slip--comp .slip__date b{color:var(--signal)}
+.slip--comp h3{font-size:clamp(2.2rem,5vw,3.4rem)}
+.slip--comp a{color:var(--signal)}
+.slip--comp:focus-within,.slip a:focus-visible{outline-offset:3px}
+.slip--comp a:focus-visible{outline-color:var(--signal)}
+
+/* first time */
+.first{background:var(--magenta);color:var(--ticket);border-block:var(--rule)}
+.first .platform b{background:var(--ticket);color:var(--magenta)}
+.first__grid{display:grid;gap:var(--s5)}
+@media(min-width:960px){.first__grid{grid-template-columns:1fr 1.2fr;align-items:center}}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:var(--s3);counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3.4rem 1fr;gap:var(--s3);align-items:start;padding-bottom:var(--s3);border-bottom:2px dashed rgba(255,250,253,.55)}
+.steps li:last-child{border:0}
+.steps li::before{content:counter(s);font:400 2.6rem/1 var(--font-display);color:var(--signal)}
+.steps strong{display:block;font:400 var(--text-lg)/1.2 var(--font-display);text-transform:uppercase;margin-bottom:.15rem}
+.first .btn{background:var(--ticket);color:var(--ink);margin-top:var(--s4)}
+.first .btn:focus-visible{outline-color:var(--ticket)}
+.first p.lead{font-size:var(--text-lg);max-width:36ch;margin-top:var(--s3);line-height:1.45}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:var(--s6) 0 var(--s5)}
+.foot{display:grid;gap:var(--s5)}
+@media(min-width:860px){.foot{grid-template-columns:1.3fr 1fr 1fr}}
+footer h3{font:500 .85rem/1.2 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--signal);margin-bottom:var(--s2)}
+footer .logo{color:var(--ticket);font-size:2rem}
+footer table{border-collapse:collapse;font-family:var(--font-mono);font-size:.95rem}
+footer td{padding:.15rem var(--s3) .15rem 0}
+footer address{font-style:normal}
+footer a{text-underline-offset:3px}
+footer a:focus-visible{outline-color:var(--signal)}
+.legal{margin-top:var(--s5);padding-top:var(--s3);border-top:1px dashed rgba(241,217,233,.4);font-size:var(--text-sm);display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s2)}
+
+@media(max-width:560px){
+  .ticket{padding-inline:var(--s4)}
+  .tear{margin-inline:calc(-1*var(--s4))}
+  .hero{padding-top:var(--s4)}
+  .board{box-shadow:5px 5px 0 var(--magenta)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#top" aria-label="Crux Yard home"><span class="logo__sign" aria-hidden="true">1</span>Crux Yard</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#passes">Passes</a>
+      <a href="#problems">New problems</a>
+      <a href="#events">Events</a>
+      <a href="#first-time">First visit</a>
+    </nav>
+    <a class="btn" href="#passes">Buy a pass</a>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="kicker">Bouldering · Old Depot, Platform 1</p>
+      <h1>Chalk up in the <em>old rail depot.</em></h1>
+      <p class="lede">Six walls under the arches, a fresh set every week, and a board that tells you if it&rsquo;s busy before you leave the house.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#passes">Get a day pass &middot; £14</a>
+        <a class="btn btn--ghost" href="#first-time">First time? Start here</a>
+      </div>
+      <p class="hero__meta">Open daily 7:00 – 22:30 · Shoes and chalk to hire</p>
+    </div>
+
+    <aside class="board" aria-labelledby="board-title" id="board">
+      <div class="board__head"><span id="board-title">Now in the gym</span><span><i class="dot" aria-hidden="true"></i><span id="stamp">Live</span></span></div>
+      <div class="board__count">
+        <div class="flaps" id="flaps" role="img" aria-label="64 climbers in the gym right now">
+          <span class="flap" data-d="0">0</span><span class="flap" data-d="1">6</span><span class="flap" data-d="2">4</span>
+        </div>
+        <p class="board__of">of 120 <strong id="status">Steady</strong></p>
+      </div>
+      <div class="gauge" id="gauge" aria-hidden="true"></div>
+      <p class="board__status" id="advice"><span><b>Steady</b> · plenty of space on Walls 1–4</span><span id="pct">53% full</span></p>
+      <div class="hours">
+        <div class="hours__label"><span>Today, hour by hour</span><span>Typical</span></div>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <div class="bars__axis" aria-hidden="true"><span>7</span><span>11</span><span>15</span><span>19</span><span>22</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section id="passes">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="platform"><b>2</b> Tickets</p>
+      <h2>Pick your ticket</h2>
+      <p>No joining fee, no contract on day passes. Under-16s need an adult on the same ticket.</p>
+    </div>
+    <div class="tickets">
+      <article class="ticket t-day">
+        <div class="ticket__top"><span>Single journey</span><span>No. 0001</span></div>
+        <h3>Day pass</h3>
+        <p class="price">£14<small>per visit</small></p>
+        <hr class="tear">
+        <ul>
+          <li>All six walls, all day until close</li>
+          <li>£11 for students and under-18s</li>
+          <li>Shoe hire £3, chalk bag £2</li>
+          <li>Free intro to the walls if it&rsquo;s your first time</li>
+        </ul>
+        <a class="btn" href="#passes" aria-label="Buy a day pass for £14">Buy day pass</a>
+      </article>
+      <article class="ticket t-member">
+        <div class="ticket__top"><span>Season ticket</span><span>No. 0052</span></div>
+        <h3>Membership</h3>
+        <p class="price">£54<small>per month</small></p>
+        <hr class="tear">
+        <ul>
+          <li>Unlimited visits, 7:00 – 22:30</li>
+          <li>Two guest passes a month</li>
+          <li>Pause for up to two months a year</li>
+        </ul>
+        <a class="btn" href="#passes" aria-label="Join as a member for £54 a month">Join Crux Yard</a>
+      </article>
+      <article class="ticket t-card">
+        <div class="ticket__top"><span>Carnet</span><span>No. 0010</span></div>
+        <h3>10 visits</h3>
+        <p class="price">£120<small>£12 a climb</small></p>
+        <a class="btn btn--ghost" href="#passes" aria-label="Buy a 10 visit carnet for £120">Buy carnet</a>
+      </article>
+    </div>
+    <p class="fine">Prices include VAT. Memberships rolling monthly, cancel with 30 days&rsquo; notice. Concession ticket needs ID at the desk.</p>
+  </div>
+</section>
+
+<section id="problems" class="problems">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="platform"><b>3</b> Timetable</p>
+      <h2>Newly set problems</h2>
+      <p>Setters strip and reset a wall every few days. Tape colour is the grade band, so you can read the wall from across the room.</p>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Filter by grade">
+      <button class="tab" role="tab" aria-selected="true" data-f="all" type="button">All grades</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="green" style="--c:var(--tape-green)" type="button">V0–V2</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="blue" style="--c:var(--tape-blue)" type="button">V3–V4</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="orange" style="--c:var(--tape-orange)" type="button">V5–V6</button>
+      <button class="tab" role="tab" aria-selected="false" data-f="red" style="--c:var(--tape-red)" type="button">V7+</button>
+    </div>
+    <ul class="timetable" id="timetable" aria-live="polite">
+        <li class="row" data-band="green">
+          <time class="row__date">8 Dec</time>
+          <span class="tape tape--green" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V1</span>
+          <span class="row__name">Ticket Inspector</span>
+          <span class="row__wall">Wall 3 · Platform side</span>
+          <span class="row__setter">Set by Imo</span>
+        </li>
+        <li class="row" data-band="blue">
+          <time class="row__date">8 Dec</time>
+          <span class="tape tape--blue" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V4</span>
+          <span class="row__name">Signal Failure</span>
+          <span class="row__wall">Wall 1 · The Roundhouse</span>
+          <span class="row__setter">Set by Dani</span>
+        </li>
+        <li class="row" data-band="orange">
+          <time class="row__date">7 Dec</time>
+          <span class="tape tape--orange" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V5</span>
+          <span class="row__name">Coal Hopper</span>
+          <span class="row__wall">Wall 5 · Overhang</span>
+          <span class="row__setter">Set by Kofi</span>
+        </li>
+        <li class="row" data-band="green">
+          <time class="row__date">7 Dec</time>
+          <span class="tape tape--green" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V0</span>
+          <span class="row__name">Buffer Stop</span>
+          <span class="row__wall">Wall 3 · Platform side</span>
+          <span class="row__setter">Set by Imo</span>
+        </li>
+        <li class="row" data-band="red">
+          <time class="row__date">6 Dec</time>
+          <span class="tape tape--red" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V7</span>
+          <span class="row__name">Night Mail</span>
+          <span class="row__wall">Wall 6 · The Cave</span>
+          <span class="row__setter">Set by Kofi</span>
+        </li>
+        <li class="row" data-band="blue">
+          <time class="row__date">6 Dec</time>
+          <span class="tape tape--blue" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V3</span>
+          <span class="row__name">Branch Line</span>
+          <span class="row__wall">Wall 2 · Slab</span>
+          <span class="row__setter">Set by Dani</span>
+        </li>
+        <li class="row" data-band="green">
+          <time class="row__date">5 Dec</time>
+          <span class="tape tape--green" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V2</span>
+          <span class="row__name">Left Luggage</span>
+          <span class="row__wall">Wall 2 · Slab</span>
+          <span class="row__setter">Set by Mai</span>
+        </li>
+        <li class="row" data-band="orange">
+          <time class="row__date">5 Dec</time>
+          <span class="tape tape--orange" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V6</span>
+          <span class="row__name">Points Failure</span>
+          <span class="row__wall">Wall 5 · Overhang</span>
+          <span class="row__setter">Set by Mai</span>
+        </li>
+        <li class="row" data-band="blue">
+          <time class="row__date">4 Dec</time>
+          <span class="tape tape--blue" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V4</span>
+          <span class="row__name">Third Rail</span>
+          <span class="row__wall">Wall 4 · Arch</span>
+          <span class="row__setter">Set by Dani</span>
+        </li>
+        <li class="row" data-band="red">
+          <time class="row__date">4 Dec</time>
+          <span class="tape tape--red" aria-hidden="true"></span>
+          <span class="row__grade"><span class="sr">Grade </span>V8</span>
+          <span class="row__name">Express, No Stops</span>
+          <span class="row__wall">Wall 6 · The Cave</span>
+          <span class="row__setter">Set by Kofi</span>
+        </li>
+    </ul>
+    <p class="count" id="count">Showing 10 problems set in the last 5 days.</p>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="platform"><b>4</b> Coming up</p>
+      <h2>On the board</h2>
+      <p>Comps for the keen, nights for the nervous. Everything is included with a day pass unless noted.</p>
+    </div>
+    <div class="events">
+      <article class="slip slip--comp">
+        <p class="slip__date"><b>19</b> Dec · Sat</p>
+        <h3>Last Train Open</h3>
+        <p>Our end-of-year competition. Forty fresh problems, four categories, a flash round at 20:00 and pizza on the platform.</p>
+        <p class="slip__time">Qualifying 10:00 – 18:00 · Finals 20:00</p>
+        <a href="#events">Enter · £18</a>
+      </article>
+      <article class="slip">
+        <p class="slip__date"><b>15</b> Dec · Tue</p>
+        <h3>Beginner Night</h3>
+        <p>Coaches on the mats, shoes on us, and a guided session for people who&rsquo;ve never climbed.</p>
+        <p class="slip__time">18:30 – 20:30 · Free with pass</p>
+        <a href="#events">Save a spot</a>
+      </article>
+      <article class="slip">
+        <p class="slip__date"><b>08</b> Jan · Fri</p>
+        <h3>Setters&rsquo; Social</h3>
+        <p>Try the new V3–V5 set with the people who built it, then vote on the best name.</p>
+        <p class="slip__time">19:00 – 22:00 · Free with pass</p>
+        <a href="#events">Add to calendar</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="first-time" class="first">
+  <div class="wrap first__grid">
+    <div>
+      <p class="platform"><b>5</b> First visit</p>
+      <h2 style="margin-top:var(--s3)">Never climbed? Good.</h2>
+      <p class="lead">Most of our regulars started on a Tuesday night in rented shoes. Here&rsquo;s the whole journey.</p>
+      <a class="btn" href="#passes">Book your first visit</a>
+    </div>
+    <ol class="steps">
+      <li><div><strong>Arrive and sign in</strong>Ten minutes at the desk. Bring ID, wear stretchy clothes.</div></li>
+      <li><div><strong>Hire shoes, learn to fall</strong>A coach walks you through falling safely onto the mats before you climb.</div></li>
+      <li><div><strong>Start on the green tape</strong>V0–V2 problems are made for first-timers. Move up when it feels easy.</div></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="#top"><span class="logo__sign" aria-hidden="true">1</span>Crux Yard</a>
+        <p style="margin-top:var(--s3);max-width:32ch">Bouldering in the old rail depot. Under the arches, behind the goods yard.</p>
+      </div>
+      <div>
+        <h3>Find us</h3>
+        <address>Unit 4, Goods Yard Arches<br>Depot Road<br>Platform side entrance<br><a href="mailto:hello@cruxyard.example">hello@cruxyard.example</a></address>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <table><tbody>
+          <tr><td>Mon – Fri</td><td>7:00 – 22:30</td></tr>
+          <tr><td>Sat – Sun</td><td>8:00 – 21:00</td></tr>
+          <tr><td>Bank hols</td><td>9:00 – 18:00</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="legal"><span>&copy; 2026 Crux Yard Ltd.</span><span>Climbing is dangerous. Climb within your limits.</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CAP=120;
+  // Typical weekday occupancy per hour, 7:00 to 22:00 (share of capacity).
+  var typical=[.18,.22,.2,.28,.4,.34,.3,.38,.55,.78,.92,.95,.84,.62,.4,.2];
+  var gauge=document.getElementById('gauge'),bars=document.getElementById('bars'),flaps=[].slice.call(document.querySelectorAll('.flap'));
+  for(var i=0;i<20;i++)gauge.appendChild(document.createElement('i'));
+  typical.forEach(function(v){var b=document.createElement('i');b.style.height=Math.round(v*100)+'%';bars.appendChild(b)});
+
+  // Demo feed. Replace read() with a fetch to the door-counter endpoint.
+  function read(){
+    var d=new Date(),h=d.getHours()+d.getMinutes()/60;
+    if(h<7||h>=22.5)return 0;
+    var idx=Math.min(15,Math.floor(h-7)),base=typical[idx];
+    var jitter=Math.sin(d.getTime()/90000)*.05;
+    return Math.max(2,Math.round((base+jitter)*CAP));
+  }
+  var shown=null;
+  function render(n,first){
+    var str=('00'+n).slice(-3),pct=Math.round(n/CAP*100);
+    flaps.forEach(function(f,i){
+      if(f.textContent!==str[i]){f.textContent=str[i];if(!first){f.classList.remove('flip');void f.offsetWidth;f.classList.add('flip')}}
+    });
+    document.getElementById('flaps').setAttribute('aria-label',n+' climbers in the gym right now');
+    var on=Math.round(pct/5);
+    [].forEach.call(gauge.children,function(c,i){c.className=i<on?'on':''});
+    var s,a;
+    if(n===0){s='Closed';a='Closed now. Next train at 7:00'}
+    else if(pct<40){s='Quiet';a='Quiet. Every wall is free'}
+    else if(pct<70){s='Steady';a='Steady. Plenty of space on Walls 1–4'}
+    else if(pct<90){s='Busy';a='Busy. Expect a queue on the Cave'}
+    else{s='Packed';a='Packed. Try after 20:00'}
+    document.getElementById('status').textContent=s;
+    document.getElementById('advice').innerHTML='<span><b>'+a.split('.')[0]+'</b>'+(a.indexOf('.')>-1?' · '+a.split('. ').slice(1).join('. ').replace(/\.$/,''):'')+'</span><span>'+pct+'% full</span>';
+    var d=new Date(),h=d.getHours(),k=h-7;
+    [].forEach.call(bars.children,function(b,i){b.className=i===k?'now':''});
+    document.getElementById('stamp').textContent='Live · '+('0'+h).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+    shown=n;
+  }
+  render(read(),true);
+  setInterval(function(){var n=read();if(n!==shown)render(n)},30000);
+
+  // Grade filter
+  var tabs=[].slice.call(document.querySelectorAll('.tab')),rows=[].slice.call(document.querySelectorAll('.row')),count=document.getElementById('count');
+  function filter(f){
+    var n=0;
+    rows.forEach(function(r){var show=f==='all'||r.dataset.band===f;r.hidden=!show;if(show)n++});
+    tabs.forEach(function(t){t.setAttribute('aria-selected',t.dataset.f===f)});
+    count.textContent='Showing '+n+' problem'+(n===1?'':'s')+' set in the last 5 days.';
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){filter(t.dataset.f)});
+    t.addEventListener('keydown',function(e){
+      var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+      if(j===null)return;j=(j+tabs.length)%tabs.length;tabs[j].focus();filter(tabs[j].dataset.f);e.preventDefault();
+    });
+  });
+})();
+</script>
+</body>
+</html>
