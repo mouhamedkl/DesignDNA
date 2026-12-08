@@ -1,8 +1,8 @@
-# designdna
+# @medkl/designdna
 
 Give every AI-built product its own visual identity.
 
-`designdna` is the command-line tool of [Design DNA](https://github.com/mouhamedkl/DesignDNA),
+`@medkl/designdna` provides the `designdna` command-line tool of [Design DNA](https://github.com/mouhamedkl/DesignDNA),
 an open-source design intelligence toolkit for AI coding agents (Claude Code, Codex, Cursor,
 Gemini CLI). It installs the Design DNA skill into your project, validates the `design-dna.md`
 your agent writes, turns it into design tokens, and checks the rendered page against it.
@@ -10,13 +10,15 @@ your agent writes, turns it into design tokens, and checks the rendered page aga
 ## Quick start
 
 ```bash
-npx designdna init          # install the skill for Claude Code, Codex, Cursor and Gemini CLI
+npx @medkl/designdna init          # install the skill for Claude Code, Codex, Cursor and Gemini CLI
 ```
 
 Then ask your agent to design or redesign your UI. It will explore three art directions and
 write a `design-dna.md` before writing any UI code.
 
 ## Commands
+
+After `npm i -D @medkl/designdna`, run them as `npx designdna <command>`.
 
 | Command | What it does |
 |---|---|
@@ -36,7 +38,7 @@ npm i -D playwright && npx playwright install chromium
 ## Library
 
 ```ts
-import { validateDesignDna, generateTokens } from "designdna";
+import { validateDesignDna, generateTokens } from "@medkl/designdna";
 
 const { ok, dna, errors, warnings } = validateDesignDna(source);
 if (ok) console.log(generateTokens(dna!, "css"));

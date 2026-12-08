@@ -232,6 +232,14 @@ This repository currently contains the first building blocks:
 
 ### Install the skill into a project
 
+From npm:
+
+```bash
+npx @medkl/designdna init
+```
+
+Or from a clone of this repository:
+
 ```bash
 pnpm install
 pnpm build
