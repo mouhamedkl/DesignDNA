@@ -306,6 +306,14 @@ Opens the page in Chromium at 375px and 1280px (change with `--width`), saves fu
 
 The report ends with a checklist of the DNA's signature moves and avoid list for a human (or the agent) to review against the screenshots. The command exits with 1 when there are errors, or warnings with `--strict`.
 
+Pass several URLs to check a whole product:
+
+```bash
+node packages/designdna/dist/cli.js inspect http://localhost:3000 http://localhost:3000/pricing http://localhost:3000/settings
+```
+
+Each page gets its own report in `designdna-report/page-N/`, and `designdna-report/report.md` compares the pages at each width: H1, H2, H3 and body text styles, page background, the main button style, and how many corner radii buttons use. Differences are warnings, since a landing page can have a deliberately bigger heading.
+
 ### Benchmark
 
 [`benchmark/`](benchmark) holds eight product briefs and a protocol for building each one with an AI agent twice, without and with Design DNA. `designdna bench <runs-dir>` renders every page and scores each condition on visual diversity (fonts, colors, layout) and on how many generic defaults it uses (centered hero, gradient backgrounds, card rows, default fonts, purple-blue palettes). See [benchmark/README.md](benchmark/README.md). First results: [Run 1](benchmark/runs/claude-sonnet-5.5/RESULTS.md).
@@ -350,7 +358,7 @@ pnpm test
 
 - [x] Browser-based inspection.
 - [x] Responsive validation.
-- [ ] Visual consistency checks.
+- [x] Visual consistency checks.
 - [x] Design quality reports.
 - [x] Before-and-after comparisons.
 

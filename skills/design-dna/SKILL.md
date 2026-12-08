@@ -127,7 +127,10 @@ npx @medkl/designdna inspect http://localhost:3000 --dna design-dna.md
 
 It opens the page at 375px and 1280px, saves screenshots and `designdna-report/report.md`,
 and reports DNA fonts that fail to load, fonts and colors outside the DNA, text below WCAG
-AA contrast, sideways scrolling, and text under 12px. Fix every error. Then look at the
+AA contrast, sideways scrolling, and text under 12px. If you built or changed more than one
+page, pass every URL (`inspect http://localhost:3000 http://localhost:3000/pricing`): the
+report then also compares heading, body text, button and background styles across pages.
+Fix every error, and every consistency warning the DNA does not explain. Then look at the
 screenshots yourself, because no script can judge the art direction:
 
 - Would someone recognise this product with the logo removed?

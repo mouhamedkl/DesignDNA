@@ -4,7 +4,7 @@ import { readFileSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
-import { inspectPage } from "./inspect.js";
+import { inspectPage, inspectSite, pageName } from "./inspect.js";
 import { computeSeed } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
 import { isDirectory, runBench } from "./bench.js";
@@ -21,7 +21,8 @@ Usage:
   designdna detect [dir]          Report the project's existing stack, fonts and colors (default: .)
   designdna seed <product name>   Show the seeded starting point for the first art direction
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
-  designdna inspect <url>         Check a rendered page against design-dna.md with Playwright
+  designdna inspect <url...>      Check rendered pages against design-dna.md with Playwright
+                                  (several URLs also compare the pages with each other)
   designdna bench <runs-dir>      Score how diverse and generic benchmark pages are (see benchmark/)
   designdna tokens [file]         Generate design tokens from a Design DNA file (default: design-dna.md)
 
@@ -168,9 +169,9 @@ async function runInspect(
   out: Output,
   err: Output,
 ): Promise<number> {
-  const [url, ...rest] = urls;
-  if (!url || rest.length) {
-    err.write("inspect takes exactly one URL, for example: designdna inspect http://localhost:3000\n");
+  const [url] = urls;
+  if (!url) {
+    err.write("inspect takes one or more URLs, for example: designdna inspect http://localhost:3000 http://localhost:3000/pricing\n");
     return 1;
   }
   const widths = (widthFlags ?? []).flatMap((w) => w.split(",")).map(Number);
@@ -180,6 +181,21 @@ async function runInspect(
   }
   const dna = await loadDna(dnaFile, err);
   if (!dna) return 1;
+
+  if (urls.length > 1) {
+    const site = await inspectSite({ urls, dna, widths, outDir: outDir ?? "designdna-report" });
+    for (const p of site.pages) out.write(`${pageName(p.url)}: ${p.errors} error(s), ${p.warnings} warning(s)\n`);
+    for (const c of site.consistency) {
+      out.write(`\nconsistency ${c.width}px\n`);
+      if (!c.findings.length) out.write("  consistent\n");
+      for (const f of c.findings) {
+        out.write(`  ${f.severity.padEnd(7)} ${f.rule}: ${f.message}\n`);
+        for (const e of f.examples) out.write(`          ${e}\n`);
+      }
+    }
+    out.write(`\n${site.errors} error(s), ${site.warnings} warning(s). Report: ${site.report}\n`);
+    return site.errors || (strict && site.warnings) ? 1 : 0;
+  }
 
   const result = await inspectPage({ url, dna, widths, outDir: outDir ?? "designdna-report" });
   for (const v of result.viewports) {

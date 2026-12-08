@@ -7,7 +7,7 @@ export type Severity = "error" | "warning";
 
 export interface Finding {
   severity: Severity;
-  rule: "missing-font" | "off-dna-font" | "contrast" | "off-palette" | "overflow" | "tiny-text";
+  rule: "missing-font" | "off-dna-font" | "contrast" | "off-palette" | "overflow" | "tiny-text" | `consistency-${string}`;
   message: string;
   examples: string[];
 }

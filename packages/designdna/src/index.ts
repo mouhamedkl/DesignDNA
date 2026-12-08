@@ -42,12 +42,19 @@ export {
 } from "./analyze.js";
 export {
   inspectPage,
+  inspectSite,
   launchBrowser,
+  pageName,
   renderReport,
+  renderSiteReport,
+  type SiteOptions,
+  type SiteResult,
   type InspectOptions,
   type InspectResult,
   type ViewportResult,
 } from "./inspect.js";
+export { compareSnapshots, type NamedSnapshot } from "./consistency.js";
+export type { ControlSample } from "./collect.js";
 export { fingerprintInPage, thumbnailInPage, type StyleFingerprint } from "./fingerprint.js";
 export {
   runBench,
