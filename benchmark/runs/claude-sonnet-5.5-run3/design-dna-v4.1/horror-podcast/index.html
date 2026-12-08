@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Static Between Stations — ghost stories on the late-night dial</title>
+<meta name="description" content="An independent fiction podcast. Ghost stories told as found late-night radio broadcasts. Listen in your browser, meet the voices, order a cassette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Slab:wght@600;700&family=JetBrains+Mono:wght@400;600&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --safelight-red:#b3220e; --oxblood:#6a1207; --ink:#1a0705;
+  --paper-glow:#fff3e8; --dim-glow:#ffd4c2; --dial-amber:#ffc15a;
+  --bg:var(--safelight-red); --surface:var(--oxblood); --text:var(--paper-glow); --muted:var(--dim-glow); --accent:var(--dial-amber);
+  --font-display:"Josefin Slab",Georgia,serif; --font-body:"Spectral",Georgia,serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+  --step0:1.125rem; --step1:1.5rem; --step2:2rem; --step3:2.667rem; --step4:3.556rem;
+}
+*{box-sizing:border-box;margin:0}
+html{background:var(--bg);scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 var(--step0)/1.65 var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper-glow);padding:8px 16px;z-index:50}
+.skip:focus{left:8px}
+.mono{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--font-display);font-weight:700;line-height:1;letter-spacing:-.01em}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:40;opacity:.13;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:flick 1.1s steps(6) infinite}
+@keyframes flick{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-6%,-2%)}80%{transform:translate(5%,4%)}100%{transform:translate(0,0)}}
+
+/* masthead */
+header.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px clamp(20px,5vw,64px);border-bottom:1px solid rgba(255,243,232,.35)}
+header.top .mono{color:var(--muted)}
+header.top nav{display:flex;gap:clamp(14px,3vw,32px);flex-wrap:wrap}
+header.top a{text-decoration:none;color:var(--text);padding:4px 0;border-bottom:2px solid transparent}
+header.top a:hover{border-color:var(--accent)}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live::before{content:"";width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 12px var(--accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* layout: off-centre rail */
+.wrap{padding:0 clamp(20px,5vw,64px)}
+.rail{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3)}
+@media(min-width:900px){.rail{grid-template-columns:200px minmax(0,1fr);gap:var(--s5)}}
+.rail>.label{color:var(--muted);padding-top:12px;border-top:2px solid var(--accent);align-self:start}
+.rail>.label b{display:block;color:var(--text);font-weight:600;margin-bottom:6px}
+
+/* hero */
+.hero{padding:clamp(48px,9vw,120px) clamp(20px,5vw,64px) var(--s6);display:grid;gap:var(--s4)}
+.hero .kicker{color:var(--text)}
+.hero h1{font-size:clamp(3.4rem,13.5vw,11.5rem);line-height:.86;letter-spacing:-.025em;max-width:11ch;margin-left:-.04em}
+.hero h1 span.ln{display:block}
+.hero h1 .ln:nth-child(2){padding-left:clamp(0px,9vw,150px)}
+.hero h1 .ln:nth-child(3){padding-left:clamp(0px,3vw,50px);color:var(--accent)}
+.hero h1 .gl{display:inline-block;transition:opacity .08s}
+.hero h1 .gl.out{opacity:.08}
+.hero-lede{display:grid;gap:var(--s3);max-width:62ch;margin-left:0}
+@media(min-width:900px){.hero-lede{margin-left:calc(200px + var(--s5))}}
+.hero-lede p{font-size:1.35rem;line-height:1.55}
+.cta-row{display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;font:600 .85rem/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;background:var(--accent);color:var(--ink);border:2px solid var(--ink);padding:18px 24px;min-height:48px;cursor:pointer;text-decoration:none;transition:background .2s}
+.btn:hover{background:var(--paper-glow)}
+.btn:focus-visible{outline-color:var(--paper-glow)}
+.btn:disabled{background:var(--surface);color:var(--muted);cursor:not-allowed}
+.link{font-family:var(--font-mono);font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--text)}
+
+/* dial */
+section{position:relative}
+.dark{background:var(--surface);border-block:2px solid var(--ink)}
+.dialsec{padding:var(--s6) 0}
+h2{font-size:clamp(2.4rem,6vw,4.6rem);margin-bottom:var(--s3);max-width:14ch}
+.dial{margin-top:var(--s4);background:var(--ink);padding:var(--s3) var(--s3) var(--s2);border:1px solid rgba(255,193,90,.4);position:relative}
+.scale{position:relative;height:84px;touch-action:pan-y;cursor:ew-resize}
+.scale .ticks{position:absolute;inset:0;bottom:30px;background:repeating-linear-gradient(90deg,var(--dim-glow) 0 1px,transparent 1px 12px);-webkit-mask:linear-gradient(transparent 55%,#000 55%);mask:linear-gradient(transparent 55%,#000 55%);opacity:.55}
+.scale .nums{position:absolute;left:0;right:0;bottom:0;height:24px}
+.mark{position:absolute;bottom:0;top:0;transform:translateX(-50%);width:48px;background:none;border:0;color:var(--muted);font:400 .78rem var(--font-mono);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;cursor:pointer;padding:0}
+.mark i{display:block;width:2px;height:34px;background:var(--text);transition:height .2s,background .2s}
+.mark:hover i{height:50px;background:var(--accent)}
+.mark:hover,.mark[aria-pressed=true]{color:var(--accent)}
+.mark[aria-pressed=true] i{height:50px;background:var(--accent)}
+.needle{position:absolute;top:-8px;bottom:22px;width:3px;background:var(--accent);box-shadow:0 0 14px 2px rgba(255,193,90,.7);transform:translateX(-50%);transition:left .7s cubic-bezier(.3,1.4,.5,1);pointer-events:none}
+.needle::before{content:"";position:absolute;top:-2px;left:-5px;border:6.5px solid transparent;border-top-color:var(--accent)}
+.dial-note{color:var(--muted);margin-top:var(--s1)}
+
+.ep{display:grid;gap:var(--s3);margin-top:var(--s5)}
+@media(min-width:900px){.ep{grid-template-columns:1.25fr 1fr;gap:var(--s5)}}
+.ep h3{font-size:clamp(2.4rem,5vw,3.6rem);margin:8px 0 var(--s2);color:var(--text)}
+.ep .meta{color:var(--accent)}
+.ep p{max-width:56ch;color:var(--text)}
+.player{background:var(--ink);padding:var(--s3);border:1px solid rgba(255,193,90,.4);display:grid;gap:var(--s2);align-content:start}
+.player .row{display:flex;align-items:center;gap:var(--s2)}
+.play{font-family:var(--font-mono);width:64px;height:64px;flex:none;background:var(--accent);color:var(--ink);border:2px solid var(--paper-glow);cursor:pointer;font-size:1.4rem;display:grid;place-items:center;transition:background .2s}
+.play:hover{background:var(--paper-glow)}
+.play:focus-visible{outline-color:var(--paper-glow)}
+.time{font:600 1.5rem var(--font-mono);color:var(--text)}
+.time small{font-weight:400;color:var(--muted);font-size:.9rem}
+.status{color:var(--accent)}
+.scrub{width:100%;appearance:none;-webkit-appearance:none;background:transparent;height:32px;cursor:pointer}
+.scrub::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--accent) var(--p,0%),rgba(255,212,194,.4) var(--p,0%))}
+.scrub::-moz-range-track{height:3px;background:rgba(255,212,194,.4)}
+.scrub::-moz-range-progress{height:3px;background:var(--accent)}
+.scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:22px;background:var(--paper-glow);margin-top:-9.5px;border:0}
+.scrub::-moz-range-thumb{width:14px;height:22px;background:var(--paper-glow);border:0;border-radius:0}
+.scrub:focus-visible{outline-offset:2px}
+.player .fine{color:var(--muted);font-size:.95rem;font-style:italic}
+
+/* log */
+.logsec{padding:var(--s6) clamp(20px,5vw,64px)}
+.log{list-style:none;padding:0;margin-top:var(--s4);font-family:var(--font-mono)}
+.log li{display:grid;grid-template-columns:1fr;gap:2px;padding:16px 0;border-top:1px solid rgba(255,212,194,.55)}
+.log li:last-child{border-bottom:1px solid rgba(255,212,194,.55)}
+@media(min-width:700px){.log li{grid-template-columns:minmax(0,1.3fr) minmax(0,1.6fr) minmax(0,.8fr);align-items:baseline;gap:var(--s3)}}
+.log .role{font:700 1.6rem/1.1 var(--font-display);color:var(--text)}
+.log .who{font-size:.95rem}
+.log .eps{color:var(--muted);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+.log li.head{padding:8px 0;color:var(--text);border-top:0}
+.log li.head span{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase}
+.cast-note{margin-top:var(--s3);color:var(--muted);max-width:60ch;font-style:italic}
+
+/* shop */
+.shop{padding:var(--s6) 0 var(--s6)}
+.shopgrid{display:grid;gap:var(--s5);align-items:center}
+@media(min-width:900px){.shopgrid{grid-template-columns:minmax(0,1fr) 400px;gap:var(--s6)}}
+.shop h2{color:var(--text)}
+.shop p{max-width:52ch;margin-bottom:var(--s2)}
+.jcard{background:var(--paper-glow);color:var(--ink);padding:var(--s3);border:2px solid var(--ink);transform:rotate(2.2deg);transition:transform .4s;box-shadow:12px 14px 0 rgba(26,7,5,.55);display:grid;gap:var(--s2);max-width:420px;justify-self:center;width:100%}
+.jcard:hover,.jcard:focus-within{transform:rotate(0)}
+.jcard .cat{display:flex;justify-content:space-between;font:600 .75rem var(--font-mono);letter-spacing:.14em;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.jcard h3{font-size:2.5rem;line-height:.95}
+.jcard ol{padding-left:0;list-style:none;font:400 .84rem/1.9 var(--font-mono);counter-reset:t}
+.jcard ol li{counter-increment:t;display:flex;gap:12px;border-bottom:1px dotted rgba(26,7,5,.5)}
+.jcard ol li::before{content:"A" counter(t);font-weight:600}
+.jcard ol li:nth-child(n+4)::before{content:"B" counter(t,decimal)}
+.jcard .price{display:flex;justify-content:space-between;align-items:baseline}
+.jcard .price strong{font:700 2.6rem var(--font-display)}
+.jcard .btn{background:var(--ink);color:var(--paper-glow);text-align:center;border-color:var(--ink)}
+.jcard .btn:hover{background:var(--accent);color:var(--ink)}
+.jcard .btn:focus-visible{outline-color:var(--ink)}
+.stock{font:600 .75rem var(--font-mono);letter-spacing:.12em;color:var(--ink)}
+.stock-bar{height:6px;background:rgba(26,7,5,.2)}
+.stock-bar i{display:block;height:100%;width:23%;background:var(--ink)}
+#orderMsg{min-height:1.4em;font-size:.9rem;font-family:var(--font-mono)}
+
+footer{padding:var(--s5) 0 var(--s4);background:var(--ink);color:var(--muted)}
+footer .big{font:700 clamp(2rem,6vw,4rem)/1 var(--font-display);color:var(--paper-glow);margin-bottom:var(--s2)}
+footer .cols{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);margin-top:var(--s3)}
+footer a{color:var(--paper-glow)}
+footer .mono{color:var(--muted)}
+
+@media(max-width:600px){
+  .hero{padding-top:40px}
+  .log li.head{display:none}
+  header.top{padding-block:14px}
+  header.top .live{display:none}
+  .dial{padding:16px 12px 8px}
+  .mark{width:36px}
+  header.top .mono.id{display:none}
+  .jcard{transform:rotate(1.2deg);box-shadow:8px 10px 0 rgba(26,7,5,.55)}
+}
+@media(prefers-reduced-motion:reduce){
+  .grain{animation:none}.live::before{animation:none}.needle{transition:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#episodes">Skip to episodes</a>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <span class="mono id">Static Between Stations</span>
+  <nav aria-label="Primary" class="mono">
+    <a href="#episodes">Episodes</a><a href="#cast">Voices</a><a href="#tapes">Tapes</a>
+  </nav>
+  <span class="mono live">On air 00:00–04:00</span>
+</header>
+
+<main>
+<section class="hero wrap" aria-labelledby="title">
+  <p class="mono kicker">Fiction broadcast &middot; found recordings &middot; no gore</p>
+  <h1 id="title" aria-label="Static Between Stations">
+    <span class="ln" aria-hidden="true">Static</span><span class="ln" aria-hidden="true">Between</span><span class="ln" aria-hidden="true">Stations</span>
+  </h1>
+  <div class="hero-lede">
+    <p>Somebody keeps transmitting after the stations have gone dark. We found the tapes. Each episode is a ghost story, played back the way it was caught: late, a little off the dial, and addressed to you.</p>
+    <div class="cta-row">
+      <a class="btn" href="#episodes">Tune in</a>
+      <a class="link" href="#tapes">Or hold the tapes &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="dark dialsec" id="episodes" aria-labelledby="eps-h">
+  <div class="wrap">
+    <div class="rail">
+      <p class="label mono"><b>01</b>The dial</p>
+      <div>
+        <h2 id="eps-h">Find a station.</h2>
+        <p style="max-width:56ch">Six broadcasts so far. Drag the needle, or use the arrow keys once a mark has focus. Headphones are advised, and a dark room is better.</p>
+
+        <div class="dial">
+          <div class="scale" id="scale" role="group" aria-label="Episode tuning dial">
+            <div class="ticks"></div>
+            <div class="needle" id="needle"></div>
+            <div id="marks"></div>
+          </div>
+          <p class="mono dial-note" id="dialnote">Drag along the scale</p>
+        </div>
+
+        <article class="ep" aria-live="polite">
+          <div>
+            <p class="mono meta" id="epMeta"></p>
+            <h3 id="epTitle"></h3>
+            <p id="epDesc"></p>
+          </div>
+          <div class="player" role="group" aria-label="Episode player">
+            <p class="mono status" id="status">Carrier idle</p>
+            <div class="row">
+              <button class="play" id="play" type="button" aria-label="Play episode">&#9654;</button>
+              <div class="time" id="time">00:00 <small>/ 00:00</small></div>
+            </div>
+            <input class="scrub" id="scrub" type="range" min="0" max="1000" value="0" aria-label="Seek within episode">
+            <p class="fine" id="fine">Plays from the archive. If the tape is missing, you will hear only the carrier.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="logsec wrap" id="cast" aria-labelledby="cast-h">
+  <div class="rail">
+    <p class="label mono"><b>02</b>Station log</p>
+    <div>
+      <h2 id="cast-h">Who was on the air.</h2>
+      <p style="max-width:56ch">Every voice you hear belongs to a working actor, recorded alone in a booth with the lights off, as requested.</p>
+      <ul class="log" aria-label="Voice cast">
+        <li class="head" aria-hidden="true"><span>Role</span><span>Voice</span><span>Heard in</span></li>
+        <li><span class="role">The Night Announcer</span><span class="who">Marguerite Oyelaran</span><span class="eps">Eps 1–6</span></li>
+        <li><span class="role">Dell Harker, engineer</span><span class="who">Tobias Wren-Calloway</span><span class="eps">Eps 1, 3, 5</span></li>
+        <li><span class="role">The Caller</span><span class="who">Ines Valdecasas</span><span class="eps">Eps 2, 6</span></li>
+        <li><span class="role">Mrs. Aldous Pell</span><span class="who">Hanneke Brauer</span><span class="eps">Ep 4</span></li>
+        <li><span class="role">The Lighthouse Keeper</span><span class="who">Rafi Demirtaş</span><span class="eps">Ep 3</span></li>
+        <li><span class="role">Sound &amp; the Voice Under It</span><span class="who">Okonkwo Studio</span><span class="eps">Eps 1–6</span></li>
+      </ul>
+      <p class="cast-note">Written and directed by the station. Credits are as logged; one voice in Episode 6 is not on the sheet and we have stopped asking.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark shop" id="tapes" aria-labelledby="tapes-h">
+  <div class="wrap shopgrid">
+    <div>
+      <p class="mono" style="color:var(--accent);margin-bottom:16px">03 &middot; The tapes</p>
+      <h2 id="tapes-h">Keep it where the radio can't reach.</h2>
+      <p>A run of 120 cassettes, dubbed in real time to chrome tape, with Season One cut across both sides. Each one ships in a hand-numbered case with a printed insert, and a download code so you can still listen in the dark on your phone.</p>
+      <p style="color:var(--muted)">Ships in two weeks. Worldwide, in a padded sleeve. When the run is gone, it is gone.</p>
+    </div>
+    <form class="jcard" id="orderForm" aria-labelledby="jt" novalidate>
+      <div class="cat"><span>CAT. SBS-001</span><span>C-60 &middot; CHROME</span></div>
+      <h3 id="jt">Season One, Side A / Side B</h3>
+      <ol>
+        <li>The Dead Hour</li><li>Number Station Nine</li><li>What the Keeper Logged</li>
+        <li>Mrs. Pell Is Listening</li><li>Dial Drift</li><li>Sign-Off</li>
+      </ol>
+      <div>
+        <div class="stock-bar" aria-hidden="true"><i></i></div>
+        <p class="stock" style="margin-top:6px">28 OF 120 LEFT</p>
+      </div>
+      <div class="price"><span class="mono">Per tape</span><strong>$18</strong></div>
+      <button class="btn" type="submit">Reserve a tape</button>
+      <p id="orderMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Do not adjust your set.</p>
+    <p style="max-width:56ch">Static Between Stations is an independent audio fiction. New broadcast every second Thursday after midnight.</p>
+    <div class="cols mono">
+      <span>Static Between Stations &copy; 2026</span>
+      <a href="#episodes">Back to the dial</a>
+      <a href="mailto:hello@staticbetweenstations.example">hello@staticbetweenstations.example</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var EPS=[
+    {n:1,f:88.1,t:"The Dead Hour",d:"A night announcer reads the weather for a town that was evacuated in 1974. Someone keeps phoning in to correct her.",len:1860,src:"episodes/ep01.mp3"},
+    {n:2,f:91.7,t:"Number Station Nine",d:"A woman recites digits she does not remember learning. They are, it turns out, addressed to her.",len:2210,src:"episodes/ep02.mp3"},
+    {n:3,f:95.3,t:"What the Keeper Logged",d:"The tape ends at dawn. The lighthouse log continues for eleven more days, in the same handwriting.",len:2480,src:"episodes/ep03.mp3"},
+    {n:4,f:99.9,t:"Mrs. Pell Is Listening",d:"A requests show gets only one request, every night, for a song that has never been recorded.",len:1995,src:"episodes/ep04.mp3"},
+    {n:5,f:103.5,t:"Dial Drift",d:"An engineer notices the signal is coming from inside the building, and has been for some time.",len:2330,src:"episodes/ep05.mp3"},
+    {n:6,f:107.7,t:"Sign-Off",d:"The last broadcast. Please stay on the line. It already knows where you are listening from.",len:2700,src:"episodes/ep06.mp3"}
+  ];
+  var MIN=87,MAX=109;
+  var $=function(i){return document.getElementById(i)};
+  var marks=$("marks"),needle=$("needle"),scale=$("scale");
+  var cur=0,audio=null,ctx=null,synth=null,synthT=0,synthTimer=null,playing=false,dragging=false;
+
+  function pct(f){return (f-MIN)/(MAX-MIN)*100}
+  EPS.forEach(function(e,i){
+    var b=document.createElement("button");
+    b.type="button";b.className="mark";b.style.left=pct(e.f)+"%";
+    b.setAttribute("aria-pressed","false");
+    b.setAttribute("aria-label","Episode "+e.n+", "+e.t+", "+e.f.toFixed(1)+" megahertz");
+    b.innerHTML="<i></i><span>"+e.f.toFixed(1)+"</span>";
+    b.addEventListener("click",function(){select(i,true)});
+    b.addEventListener("keydown",function(ev){
+      var k=ev.key,n=null;
+      if(k==="ArrowRight"||k==="ArrowDown")n=Math.min(EPS.length-1,i+1);
+      if(k==="ArrowLeft"||k==="ArrowUp")n=Math.max(0,i-1);
+      if(n!==null){ev.preventDefault();select(n,true);marks.children[n].focus()}
+    });
+    marks.appendChild(b);
+  });
+
+  function fmt(s){s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+  function setStatus(t){$("status").textContent=t}
+  function render(){
+    var e=EPS[cur];
+    needle.style.left=pct(e.f)+"%";
+    [].forEach.call(marks.children,function(m,i){m.setAttribute("aria-pressed",i===cur?"true":"false")});
+    $("epMeta").textContent="Ep "+String(e.n).padStart(2,"0")+" · "+e.f.toFixed(1)+" MHz · "+Math.round(e.len/60)+" min";
+    $("epTitle").textContent=e.t;$("epDesc").textContent=e.d;
+    $("dialnote").textContent="Tuned to "+e.f.toFixed(1)+" — "+e.t;
+    update(0,e.len);
+  }
+  function update(t,len){
+    $("time").innerHTML=fmt(t)+" <small>/ "+fmt(len)+"</small>";
+    var p=len?t/len*1000:0;$("scrub").value=p;$("scrub").style.setProperty("--p",(p/10)+"%");
+  }
+  function stop(){
+    playing=false;$("play").innerHTML="&#9654;";$("play").setAttribute("aria-label","Play episode");
+    if(audio){audio.pause()}
+    stopSynth();
+  }
+  function select(i,go){
+    var wasPlaying=playing;stop();
+    if(audio){audio.removeAttribute("src");audio.load();audio=null}
+    cur=i;render();setStatus("Carrier idle");
+    if(go&&wasPlaying)start();
+  }
+  function start(){
+    var e=EPS[cur];
+    playing=true;$("play").innerHTML="&#10074;&#10074;";$("play").setAttribute("aria-label","Pause episode");
+    setStatus("Searching "+e.f.toFixed(1)+" MHz…");
+    if(!audio){
+      audio=new Audio();audio.preload="none";audio.src=e.src;
+      audio.addEventListener("timeupdate",function(){if(audio&&!synth)update(audio.currentTime,audio.duration||e.len)});
+      audio.addEventListener("ended",function(){stop();setStatus("Sign-off");update(0,e.len)});
+      audio.addEventListener("error",function(){if(playing&&!synth){startSynth()}});
+    }
+    var pr=audio.play();
+    audio.addEventListener("playing",function f(){audio.removeEventListener("playing",f);setStatus("Carrier locked")});
+    if(pr&&pr.catch)pr.catch(function(){if(playing&&!synth)startSynth()});
+  }
+  /* fallback: synthesised carrier so the player always responds */
+  function startSynth(){
+    try{
+      ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+      var len=2*ctx.sampleRate,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+      for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*.5;
+      var src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+      var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=1800;bp.Q.value=.6;
+      var g=ctx.createGain();g.gain.value=.05;
+      var osc=ctx.createOscillator();osc.frequency.value=EPS[cur].f*2;
+      var og=ctx.createGain();og.gain.value=.012;
+      src.connect(bp);bp.connect(g);g.connect(ctx.destination);osc.connect(og);og.connect(ctx.destination);
+      src.start();osc.start();ctx.resume();
+      synth={src:src,osc:osc};
+      setStatus("Signal lost — carrier only");
+      $("fine").textContent="Episode file not found on this server. Carrier tone playing in its place.";
+      var t0=Date.now()-synthT*1000;
+      synthTimer=setInterval(function(){
+        synthT=(Date.now()-t0)/1000;var e=EPS[cur];
+        if(synthT>=e.len){stop();synthT=0;update(0,e.len)}else update(synthT,e.len);
+      },250);
+    }catch(err){setStatus("Signal lost");stop()}
+  }
+  function stopSynth(){
+    if(synth){try{synth.src.stop();synth.osc.stop()}catch(e){}synth=null}
+    clearInterval(synthTimer);
+  }
+  $("play").addEventListener("click",function(){
+    if(playing){stop();setStatus("Paused")}else{synthT=synthT;start()}
+  });
+  $("scrub").addEventListener("input",function(){
+    var e=EPS[cur],t=this.value/1000*e.len;
+    if(audio&&audio.duration&&!synth)audio.currentTime=this.value/1000*audio.duration;
+    synthT=t;update(t,e.len);
+  });
+
+  /* drag the needle */
+  function fromX(x){
+    var r=scale.getBoundingClientRect(),f=MIN+Math.min(1,Math.max(0,(x-r.left)/r.width))*(MAX-MIN),best=0,bd=99;
+    EPS.forEach(function(e,i){var d=Math.abs(e.f-f);if(d<bd){bd=d;best=i}});return best;
+  }
+  scale.addEventListener("pointerdown",function(e){if(e.target.closest(".mark"))return;dragging=true;scale.setPointerCapture(e.pointerId);var i=fromX(e.clientX);if(i!==cur)select(i,true)});
+  scale.addEventListener("pointermove",function(e){if(!dragging)return;var i=fromX(e.clientX);if(i!==cur)select(i,true)});
+  scale.addEventListener("pointerup",function(){dragging=false});
+
+  /* hero static: letters occasionally drop out */
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var lns=document.querySelectorAll(".hero h1 .ln");
+  lns.forEach(function(ln){
+    var txt=ln.textContent;ln.textContent="";
+    txt.split("").forEach(function(c){var s=document.createElement("span");s.className="gl";s.textContent=c;ln.appendChild(s)});
+  });
+  if(!reduce){
+    var gl=document.querySelectorAll(".hero h1 .gl");
+    setInterval(function(){
+      var n=1+Math.floor(Math.random()*2),hit=[];
+      for(var i=0;i<n;i++){var g=gl[Math.floor(Math.random()*gl.length)];g.classList.add("out");hit.push(g)}
+      setTimeout(function(){hit.forEach(function(g){g.classList.remove("out")})},140+Math.random()*260);
+    },2600);
+  }
+
+  /* order */
+  $("orderForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    $("orderMsg").textContent="Reserved. Check your inbox after midnight.";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bin Day – Which bins go out this week</title>
+<meta name="description" content="Enter your street to see which bins go out this week, what goes in each one, and holiday pickup changes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F1E4; --paper:#FFFFFF; --ink:#1B2420; --muted:#4A554F; --line:#CFC6AE;
+  --blue:#1D4E89; --green:#1F6B3A; --black:#262626; --accent:#B4410F; --focus:#7A2E00;
+  --display:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:112.5%;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.55}
+a{color:var(--blue)}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+.wrap{max-width:60rem;margin:0 auto;padding:0 1.1rem}
+.skip{position:absolute;left:-999px;top:0;background:#000;color:#fff;padding:.7rem 1rem;z-index:9}
+.skip:focus{left:0}
+header.top{border-bottom:3px solid var(--ink)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-top:.8rem;padding-bottom:.8rem;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.6rem;text-decoration:none;color:var(--ink)}
+nav a{margin-left:1.1rem;color:var(--ink);font-weight:600}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0}
+h1{font-size:clamp(2.3rem,8vw,4rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,5vw,2.3rem);font-weight:700;margin-bottom:.4rem}
+.hero{padding:2.4rem 0 1.6rem}
+.hero p.lead{font-size:1.2rem;max-width:36rem;margin:.9rem 0 1.4rem}
+section{padding:1.8rem 0}
+label{display:block;font-weight:700;margin-bottom:.35rem}
+.row{display:flex;gap:.7rem;flex-wrap:wrap}
+input[type=search],input[type=text],select{font:inherit;font-size:1.1rem;padding:.8rem .9rem;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);min-height:3.2rem;flex:1 1 14rem;min-width:0}
+button,.btn{font:inherit;font-weight:700;font-size:1.1rem;min-height:3.2rem;padding:.7rem 1.4rem;border-radius:8px;border:2px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink)}
+.hint{color:var(--muted);margin:.4rem 0 0;font-size:.95rem}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:1.2rem}
+.thisweek{margin-top:1.4rem}
+.hidden{display:none!important}
+.next{display:grid;gap:.9rem;margin:1rem 0 0;padding:0;list-style:none}
+.pick{display:grid;grid-template-columns:5.2rem 1fr;gap:1rem;background:var(--paper);border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.pick.first{border-width:4px}
+.date{background:var(--ink);color:#fff;text-align:center;padding:.7rem .3rem;font-family:var(--display)}
+.date b{display:block;font-size:2.1rem;line-height:1}
+.date span{font-size:.9rem;font-family:var(--body);text-transform:uppercase;letter-spacing:.06em}
+.pick .body{padding:.8rem .8rem .8rem 0}
+.pick h3{font-size:1.25rem;margin-bottom:.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{display:inline-flex;align-items:center;gap:.45rem;padding:.35rem .8rem;border-radius:99px;color:#fff;font-weight:700}
+.chip::before{content:"";width:.9rem;height:.9rem;border-radius:3px;background:#fff;opacity:.9}
+.c-blue{background:var(--blue)}.c-green{background:var(--green)}.c-black{background:var(--black)}
+.shift{display:inline-block;margin-top:.5rem;background:#FFE7A8;border:2px solid #7A5A00;border-radius:6px;padding:.15rem .6rem;font-weight:700;font-size:.95rem}
+.summary{font-size:1.25rem;font-weight:600}
+.guide-list{list-style:none;margin:1.1rem 0 0;padding:0;display:grid;gap:.6rem}
+.item{display:flex;justify-content:space-between;align-items:center;gap:.8rem;background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:.7rem .9rem}
+.item strong{font-size:1.05rem}
+.item small{display:block;color:var(--muted);font-size:.9rem}
+.tag{flex:none;padding:.3rem .75rem;border-radius:99px;color:#fff;font-weight:700;font-size:.95rem}
+.t-red{background:#8F1D1D}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+.filters button{min-height:2.7rem;padding:.4rem 1rem;font-size:1rem;background:#fff;color:var(--ink)}
+.filters button[aria-pressed=true]{background:var(--ink);color:#fff}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:2px solid var(--ink)}
+th,td{text-align:left;padding:.7rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff}
+tr.past{opacity:.6}
+.bins{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1rem}
+.bin{border-radius:12px;color:#fff;padding:1.1rem}
+.bin h3{font-size:1.4rem;margin-bottom:.4rem}
+.bin ul{margin:.4rem 0 0;padding-left:1.2rem}
+footer{border-top:3px solid var(--ink);margin-top:2rem;padding:1.5rem 0 2.5rem;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:30rem){html{font-size:106%}.pick{grid-template-columns:4.2rem 1fr}.date b{font-size:1.7rem}nav a{margin-left:.7rem}}
+@media print{header nav,form,.filters{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top">Bin Day</a>
+  <nav aria-label="Main"><a href="#schedule">My pickups</a><a href="#guide">Where does it go?</a><a href="#holidays">Holidays</a></nav>
+</div></header>
+
+<main id="main">
+<div class="wrap" id="top">
+  <div class="hero">
+    <h1>Which bins go out this week?</h1>
+    <p class="lead">Tell us your street once. We will show your next pickups and what goes in each bin.</p>
+    <form id="streetForm" autocomplete="off">
+      <label for="street">Your street</label>
+      <div class="row">
+        <input id="street" list="streets" type="text" inputmode="text" placeholder="Start typing, for example Maple" aria-describedby="streetHint" required>
+        <datalist id="streets"></datalist>
+        <button type="submit">Show my pickups</button>
+      </div>
+      <p class="hint" id="streetHint">Pick your street from the list. We remember it on this device only.</p>
+      <p class="hint" id="streetErr" role="alert" style="color:#8F1D1D;font-weight:700"></p>
+    </form>
+  </div>
+
+  <section id="schedule" aria-labelledby="sch-h" class="hidden">
+    <h2 id="sch-h">Your next pickups</h2>
+    <p class="summary" id="summary" aria-live="polite"></p>
+    <ol class="next" id="next"></ol>
+    <p class="row" style="margin-top:1rem"><button type="button" class="ghost" id="change">Change street</button><button type="button" class="ghost" onclick="window.print()">Print this</button></p>
+  </section>
+
+  <noscript><p class="card">Bin Day needs JavaScript to look up your street. Without it: general pickups are weekly for garbage and food scraps, and every second week for recycling. Call 311 for your day.</p></noscript>
+
+  <section aria-labelledby="bins-h">
+    <h2 id="bins-h">The three bins</h2>
+    <div class="bins">
+      <div class="bin" style="background:var(--blue)"><h3>Blue: Recycling</h3><p style="margin:0">Every second week.</p><ul><li>Paper, cardboard, cartons</li><li>Bottles, cans, tubs (rinsed)</li><li>Rigid plastics #1 to #7</li></ul></div>
+      <div class="bin" style="background:var(--green)"><h3>Green: Food and garden</h3><p style="margin:0">Every week.</p><ul><li>Food scraps, coffee grounds</li><li>Leaves, grass, small branches</li><li>Soiled paper napkins</li></ul></div>
+      <div class="bin" style="background:var(--black)"><h3>Black: Garbage</h3><p style="margin:0">Every week.</p><ul><li>Anything that fits no other bin</li><li>Soft plastics, wrappers</li><li>Pet waste (bagged)</li></ul></div>
+    </div>
+    <p class="hint">Put bins out by 7:00 am on pickup day, handles facing the house, one metre apart.</p>
+  </section>
+
+  <section id="guide" aria-labelledby="g-h">
+    <h2 id="g-h">Where does this go?</h2>
+    <label for="q">Search for an item</label>
+    <input id="q" type="search" placeholder="pizza box, batteries, glass jar…" autocomplete="off" style="width:100%;flex:none">
+    <div class="filters" role="group" aria-label="Filter by bin">
+      <button type="button" aria-pressed="true" data-f="all">All</button>
+      <button type="button" aria-pressed="false" data-f="blue">Recycling</button>
+      <button type="button" aria-pressed="false" data-f="green">Food and garden</button>
+      <button type="button" aria-pressed="false" data-f="black">Garbage</button>
+      <button type="button" aria-pressed="false" data-f="special">Drop-off only</button>
+    </div>
+    <p class="hint" id="count" aria-live="polite"></p>
+    <ul class="guide-list" id="items"></ul>
+  </section>
+
+  <section id="holidays" aria-labelledby="h-h">
+    <h2 id="h-h">Holiday schedule changes</h2>
+    <p>When a holiday falls on a weekday, pickups on and after that day move one day later that week. Friday pickups move to Saturday.</p>
+    <div style="overflow-x:auto"><table>
+      <caption class="sr">Holidays and pickup changes</caption>
+      <thead><tr><th scope="col">Holiday</th><th scope="col">Date</th><th scope="col">What changes</th></tr></thead>
+      <tbody id="hol"></tbody>
+    </table></div>
+  </section>
+
+  <section aria-labelledby="h-help">
+    <h2 id="h-help">Missed a pickup?</h2>
+    <p>Leave the bin out and report it by 6:00 pm the next day. Call <a href="tel:311">311</a>, or <a href="mailto:binday@example.city">binday@example.city</a>. Large print and translated calendars are free on request.</p>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">Bin Day is a city public works service. Sample data shown for demonstration.</div></footer>
+
+<script>
+(function(){
+"use strict";
+var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+var MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
+// day = weekday number, grp = 0/1 recycling week group
+var STREETS={"Maple Street":[1,0],"Oak Avenue":[1,1],"Cedar Lane":[2,0],"Elm Street":[2,1],"Birch Road":[3,0],"Willow Court":[3,1],"Pine Street":[4,0],"Harbour Drive":[4,1],"Main Street":[5,0],"Station Road":[5,1],"Lakeview Crescent":[3,0],"Park Avenue":[2,1]};
+var HOLS=[["Christmas Day","2026-12-25"],["New Year's Day","2027-01-01"],["Family Day","2027-02-15"],["Good Friday","2027-03-26"],["Victoria Day","2027-05-24"],["Canada Day","2027-07-01"]];
+var ITEMS=[
+["Pizza box (clean)","blue","Greasy parts go in Green"],["Pizza box (greasy)","green","Tear off clean lid for Blue"],["Glass jars and bottles","blue","Rinse, lids off"],["Cardboard boxes","blue","Flatten, cut to fit"],["Newspaper and flyers","blue",""],["Milk and juice cartons","blue","Rinse"],["Tin and aluminum cans","blue","Rinse"],["Plastic tubs and bottles","blue","Rinse, lids on"],["Aluminum foil (clean)","blue","Scrunch into a ball"],["Egg cartons","blue","Paper ones only"],
+["Food scraps","green","Meat, bones and dairy are fine"],["Coffee grounds and filters","green",""],["Tea bags","green","Remove staples if plastic"],["Grass and leaves","green","Paper yard bags only"],["Paper towels and napkins","green","If only food-soiled"],["Houseplants and soil","green","Small amounts"],
+["Plastic bags and wrap","black","Not accepted in Blue"],["Chip bags and candy wrappers","black",""],["Styrofoam","black","Not recyclable here"],["Diapers","black","Bagged"],["Pet waste","black","Bagged"],["Broken drinking glass","black","Wrap in paper first"],["Cat litter","black","Bagged"],["Vacuum bag contents","black",""],["Coffee cups (paper)","black","Plastic lining blocks recycling"],
+["Batteries","special","Take to any library or hardware store drop-off"],["Light bulbs (CFL, LED)","special","Take to a depot or hardware store"],["Paint and solvents","special","Eco depot, Wharf Road"],["Electronics","special","Eco depot, Wharf Road"],["Medicines and needles","special","Return to any pharmacy"],["Propane tanks","special","Eco depot only. Never in a bin"],["Large furniture","special","Book bulk pickup on 311"],["Clothing and textiles","special","Donation bins or charity shops"]
+];
+var BIN={blue:["Blue bin","c-blue"],green:["Green bin","c-green"],black:["Black bin","c-black"]};
+var SPECIAL=["Drop-off only","t-red"];
+var $=function(i){return document.getElementById(i)};
+function pad(n){return n<10?"0"+n:""+n}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function mk(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function addDays(d,n){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);return x}
+function mondayOf(d){return addDays(d,-((d.getDay()+6)%7))}
+function weekIdx(d){return Math.round((mondayOf(d)-mk("2026-01-05"))/604800000)}
+var holMap={};HOLS.forEach(function(h){holMap[h[1]]=h[0]});
+
+function pickupFor(d,day){ // date of scheduled pickup for week of d, with holiday shift
+  var mon=mondayOf(d), base=addDays(mon,(day+6)%7), shift=0, why="";
+  for(var i=0;i<7;i++){
+    var x=addDays(mon,i); var h=holMap[iso(x)];
+    if(h && x.getDay()>=1 && x.getDay()<=5 && x<=base){shift=1;why=h}
+  }
+  return {date:addDays(base,shift),shifted:shift,why:why,base:base};
+}
+function compute(name,today){
+  var s=STREETS[name],out=[];
+  for(var w=-1;w<6;w++){
+    var ref=addDays(today,w*7), p=pickupFor(ref,s[0]);
+    if(p.date<today)continue;
+    var bins=["black","green"];
+    if(weekIdx(ref)%2===s[1])bins.unshift("blue");
+    out.push({date:p.date,bins:bins,shifted:p.shifted,why:p.why,base:p.base});
+    if(out.length>=4)break;
+  }
+  return out;
+}
+function dstr(d){return DAYS[d.getDay()]+", "+MON[d.getMonth()]+" "+d.getDate()}
+function chipHtml(b){return '<span class="chip '+BIN[b][1]+'">'+BIN[b][0]+'</span>'}
+function show(name){
+  var today=new Date();today=new Date(today.getFullYear(),today.getMonth(),today.getDate());
+  var list=compute(name,today);
+  var ol=$("next");ol.innerHTML="";
+  list.forEach(function(p,i){
+    var li=document.createElement("li");li.className="pick"+(i===0?" first":"");
+    var diff=Math.round((p.date-today)/864e5);
+    var when=diff===0?"Today":diff===1?"Tomorrow":"In "+diff+" days";
+    li.innerHTML='<div class="date" aria-hidden="true"><span>'+DAYS[p.date.getDay()].slice(0,3)+'</span><b>'+p.date.getDate()+'</b><span>'+MON[p.date.getMonth()].slice(0,3)+'</span></div>'+
+      '<div class="body"><h3>'+dstr(p.date)+' <small style="font:600 .95rem var(--body);color:var(--muted)">('+when+')</small></h3><div class="chips">'+p.bins.map(chipHtml).join("")+'</div>'+
+      (p.shifted?'<span class="shift">Moved one day later because of '+p.why+'</span>':'')+'</div>';
+    ol.appendChild(li);
+  });
+  var f=list[0];
+  $("summary").textContent=name+": next pickup "+dstr(f.date)+". Put out the "+f.bins.map(function(b){return BIN[b][0].toLowerCase()}).join(", ").replace(/, ([^,]*)$/," and $1")+".";
+  $("sch-h").textContent="Your next pickups";
+  $("schedule").classList.remove("hidden");
+  try{localStorage.setItem("binday-street",name)}catch(e){}
+}
+var dl=$("streets");Object.keys(STREETS).sort().forEach(function(n){var o=document.createElement("option");o.value=n;dl.appendChild(o)});
+$("streetForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var v=$("street").value.trim().toLowerCase(),found=null;
+  Object.keys(STREETS).forEach(function(n){if(n.toLowerCase()===v)found=n});
+  if(!found){Object.keys(STREETS).forEach(function(n){if(!found&&v.length>2&&n.toLowerCase().indexOf(v)===0)found=n})}
+  if(!found){$("streetErr").textContent="We could not find that street. Choose one from the list, or call 311.";return}
+  $("streetErr").textContent="";$("street").value=found;show(found);
+  $("schedule").scrollIntoView({behavior:"smooth",block:"start"});
+});
+$("change").addEventListener("click",function(){try{localStorage.removeItem("binday-street")}catch(e){}$("schedule").classList.add("hidden");$("street").value="";$("street").focus()});
+try{var saved=localStorage.getItem("binday-street");if(saved&&STREETS[saved]){$("street").value=saved;show(saved)}}catch(e){}
+
+// holidays
+var hb=$("hol"),now=new Date();now=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+HOLS.forEach(function(h){
+  var d=mk(h[1]),tr=document.createElement("tr");if(d<now)tr.className="past";
+  var wd=d.getDay(),txt=(wd===0||wd===6)?"No change (falls on a weekend)":wd===5?"Friday pickups move to Saturday":"Pickups from "+DAYS[wd]+" onward move one day later";
+  tr.innerHTML="<th scope='row' style='background:none;color:inherit'>"+h[0]+"</th><td>"+DAYS[wd]+", "+MON[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear()+"</td><td>"+txt+"</td>";
+  hb.appendChild(tr);
+});
+
+// guide
+var filter="all",ul=$("items");
+function render(){
+  var q=$("q").value.trim().toLowerCase(),n=0,frag=document.createDocumentFragment();
+  ITEMS.forEach(function(it){
+    if(filter!=="all"&&it[1]!==filter)return;
+    if(q&&(it[0]+" "+it[2]).toLowerCase().indexOf(q)<0)return;
+    n++;var li=document.createElement("li"),sp=it[1]==="special",t=sp?SPECIAL:BIN[it[1]];
+    li.className="item";
+    li.innerHTML="<div><strong>"+it[0]+"</strong>"+(it[2]?"<small>"+it[2]+"</small>":"")+"</div><span class='tag "+(sp?t[1]:t[1])+"'>"+(sp?t[0]:t[0])+"</span>";
+    frag.appendChild(li);
+  });
+  ul.innerHTML="";
+  if(!n){var li=document.createElement("li");li.className="item";li.innerHTML="<div><strong>No match for “"+q.replace(/[<>&]/g,"")+"”</strong><small>Try a simpler word, or call 311. When unsure, use the Black bin rather than contaminating Blue.</small></div>";frag.appendChild(li)}
+  ul.appendChild(frag);
+  $("count").textContent=n?n+" item"+(n>1?"s":"")+" shown":"";
+}
+$("q").addEventListener("input",render);
+Array.prototype.forEach.call(document.querySelectorAll(".filters button"),function(b){
+  b.addEventListener("click",function(){
+    filter=b.getAttribute("data-f");
+    Array.prototype.forEach.call(document.querySelectorAll(".filters button"),function(x){x.setAttribute("aria-pressed",x===b)});
+    render();
+  });
+});
+render();
+})();
+</script>
+</body>
+</html>

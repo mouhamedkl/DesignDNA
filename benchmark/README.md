@@ -74,13 +74,16 @@ structured human evaluation form).
 | [Run 1b](runs/claude-sonnet-5.5/RESULTS.md#run-1b-an-anti-convergence-skill-change-v2-and-why-it-was-reverted) | Same, experimental skill v2 (not merged) | 1.50 → 0.88 | 0.60 → 0.45 |
 | [Run 1c](runs/claude-sonnet-5.5/RESULTS.md#run-1c-seeded-starting-point-skill-v3) | Same, seeded skill v3 | 1.50 → 0.50 | 0.60 → 0.61 |
 | [Run 1d](runs/claude-sonnet-5.5/RESULTS.md#run-1d-seeded-hue-and-type-catalog-visual-self-critique-skill-v4) | Same, skill v4 (seeded hue and faces, self-critique, CLI) | 1.50 → 1.00 | 0.60 → 0.66 |
+| [**3 runs**](runs/THREE-RUNS.md) | Same, skill v4.1, 8 briefs × 3 runs, both conditions | **1.58 → 0.21** (mean) | **0.57 → 0.65** (mean) |
 
 Run 1 shows far fewer generic defaults with Design DNA, but no gain in diversity because the
 DNA pages converged on a warm-paper house style. Run 1b tried to fix that in the skill and
 converged on a dark condensed style instead. Run 1c (current skill) seeds each project's first
 direction from its name, which spread grounds and layouts. Run 1d (current skill) also seeds the
 ground hue and three display faces and adds a visual self-critique: no more cream grounds, eight
-different display faces and the best diversity so far, but more rows of equal cards.
+different display faces and the best diversity so far, but more rows of equal cards. Skill v4.1
+names that pattern in the critique; over three runs per brief it had no card rows at all, and
+it beat the baseline on every metric in every run.
 See the write-up for details.
 
 Numbers measure difference, not quality. To compare quality, rate the pages blind with

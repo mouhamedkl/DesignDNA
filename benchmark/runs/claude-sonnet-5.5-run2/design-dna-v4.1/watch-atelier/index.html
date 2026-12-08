@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Ferrand | Watch repair and restoration, three generations</title>
+<meta name="description" content="Maison Ferrand services mechanical watches, restores vintage pieces and takes appointments from collectors and families who have inherited a watch.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --amber-field:#ec8a2e; --walnut-ink:#1a0e05; --bench-brown:#2b1708; --brass-paper:#f7ebd6; --umber:#4a2508; --oxblood:#7a1f0a;
+  --font-display:"Antonio","Arial Narrow",Impact,sans-serif; --font-body:"Newsreader",Georgia,serif;
+  --bg:var(--amber-field); --surface:var(--brass-paper); --text:var(--walnut-ink); --muted:var(--umber); --accent:var(--oxblood); --inverse:var(--bench-brown);
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:104px;
+  --shadow:8px 6px 0 var(--walnut-ink);
+  --t0:1.125rem; --t1:1.4rem; --t2:1.75rem; --t3:2.2rem; --t4:2.75rem;
+  --pad:clamp(20px,5vw,72px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:var(--t0);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--brass-paper)}
+.skip{position:absolute;left:-999px;top:0;background:var(--walnut-ink);color:var(--brass-paper);padding:12px 16px;z-index:10}
+.skip:focus{left:8px;top:8px}
+h1,h2,h3,.disp{font-family:var(--font-display);text-transform:uppercase;font-weight:700;line-height:.95;letter-spacing:.005em;margin:0}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+.eyebrow{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.16em;font-size:1rem;font-weight:600;color:var(--muted);margin:0 0 var(--s2)}
+
+/* nav */
+header.top{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);padding:20px var(--pad);max-width:1440px;margin:auto}
+.brand{font-family:var(--font-display);font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;color:var(--text);line-height:1}
+.brand span{font-weight:400}
+nav ul{display:flex;gap:var(--s3);list-style:none;margin:0;padding:0}
+nav a{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:1.05rem;font-weight:600;color:var(--text);text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
+nav a:hover{border-bottom-color:var(--text)}
+
+/* buttons */
+.btn{display:inline-block;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:1.25rem;background:var(--walnut-ink);color:var(--brass-paper);border:2px solid var(--walnut-ink);padding:16px 32px;text-decoration:none;box-shadow:6px 6px 0 var(--walnut-ink);cursor:pointer;transition:box-shadow .2s,transform .2s;border-radius:0;line-height:1}
+.btn:hover{box-shadow:10px 10px 0 var(--walnut-ink);transform:translate(-2px,-2px)}
+.btn:focus-visible{outline:3px solid var(--walnut-ink);outline-offset:3px;box-shadow:inset 0 0 0 3px var(--brass-paper),6px 6px 0 var(--walnut-ink)}
+.dark .btn{background:var(--amber-field);color:var(--walnut-ink);border-color:var(--amber-field);box-shadow:6px 6px 0 #000}
+.dark .btn:focus-visible{outline-color:var(--brass-paper);box-shadow:inset 0 0 0 3px var(--walnut-ink),6px 6px 0 #000}
+.link{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-weight:600;color:var(--text)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s4);align-items:center;padding-block:var(--s4) var(--s6)}
+.hero h1{font-size:clamp(4rem,11.5vw,10.5rem);text-shadow:7px 6px 0 rgba(26,14,5,.95);margin-bottom:var(--s3)}
+.hero h1 em{font-style:normal;color:var(--oxblood);text-shadow:7px 6px 0 var(--walnut-ink)}
+.hero .lede{font-size:var(--t1);max-width:34ch;line-height:1.45;margin:0 0 var(--s4)}
+.hero .acts{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap}
+.hero-dial{filter:drop-shadow(16px 12px 0 var(--walnut-ink));margin-right:-8%}
+.hero-dial svg{width:100%;height:auto}
+.sweep{transform-origin:200px 200px;animation:sweep 2.4s cubic-bezier(.3,.1,.1,1) both}
+@keyframes sweep{from{transform:rotate(-205deg)}to{transform:rotate(0)}}
+.hero-meta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4);font-family:var(--font-display);text-transform:uppercase;letter-spacing:.12em;font-size:1rem;font-weight:600;color:var(--muted)}
+.hero-meta span+span::before{content:"/";margin-right:var(--s3)}
+
+/* services */
+.services{padding-block:var(--s5) var(--s6)}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:end;margin-bottom:var(--s4)}
+.sec-head h2{font-size:clamp(3rem,7vw,6.2rem);text-shadow:5px 4px 0 rgba(26,14,5,.9)}
+.sec-head p{margin:0;max-width:44ch;font-size:var(--t1);line-height:1.45}
+.rows{border-top:3px solid var(--walnut-ink)}
+.row{display:grid;grid-template-columns:90px minmax(0,1.2fr) minmax(0,1.4fr) minmax(0,.7fr);gap:var(--s3);padding:var(--s3) var(--s2);border-bottom:2px solid var(--walnut-ink);align-items:baseline;transition:background .2s}
+.row:hover{background:var(--brass-paper)}
+.row .n{font-family:var(--font-display);font-size:1.4rem;font-weight:600;color:var(--muted)}
+.row h3{font-size:clamp(2rem,4vw,3.4rem)}
+.row p{margin:0}
+.row .note a{color:var(--text)}
+.row .note{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-size:1rem;font-weight:600;color:var(--text);line-height:1.3}
+.row.major{padding-block:var(--s4)}
+.row.major h3{font-size:clamp(2.6rem,5.5vw,4.8rem)}
+.row.minor{padding-block:var(--s2)}
+.row.minor h3{font-size:clamp(1.6rem,3vw,2.4rem)}
+
+/* restoration */
+.resto{background:var(--surface);padding-block:var(--s6);border-block:3px solid var(--walnut-ink)}
+.resto-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:var(--s5);align-items:center}
+.stage{--pos:50%;position:relative;aspect-ratio:1;border-radius:50%;filter:drop-shadow(14px 10px 0 var(--walnut-ink));max-width:560px;width:100%;margin-inline:auto 0}
+.stage .clip{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage .after{clip-path:inset(0 0 0 var(--pos))}
+.stage .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--walnut-ink);pointer-events:none}
+.stage .knob{position:absolute;top:50%;left:var(--pos);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--amber-field);border:3px solid var(--walnut-ink);display:grid;place-items:center;pointer-events:none;font-family:var(--font-display);font-size:1.1rem;font-weight:700;transition:transform .15s}
+.stage:hover .knob{transform:scale(1.12)}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0;border-radius:50%}
+.stage:focus-within{outline:3px solid var(--accent);outline-offset:8px}
+.tag-b,.tag-a{position:absolute;bottom:6%;font-family:var(--font-display);text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:1rem;padding:4px 10px;pointer-events:none;background:var(--walnut-ink);color:var(--brass-paper)}
+.tag-b{left:16%}.tag-a{right:16%}
+.resto h2{font-size:clamp(3rem,6vw,5.4rem);margin-bottom:var(--s3);text-shadow:5px 4px 0 rgba(26,14,5,.18)}
+.resto .intro{font-size:var(--t1);line-height:1.45;margin:0 0 var(--s4);max-width:36ch}
+.ba{display:grid;grid-template-columns:110px 1fr 1fr;gap:var(--s2) var(--s3);border-top:3px solid var(--walnut-ink);padding-top:var(--s2);font-size:1rem;line-height:1.45}
+.ba .h{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:1rem}
+.ba .k{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-weight:600;font-size:1.1rem}
+.ba .was{color:var(--muted)}
+.fine{font-size:.95rem;color:var(--muted);margin:var(--s3) 0 0;font-style:italic;max-width:56ch}
+
+/* process */
+.dark{background:var(--inverse);color:var(--brass-paper)}
+.process{padding-block:var(--s6)}
+.process h2{font-size:clamp(3rem,7vw,6.2rem);margin-bottom:var(--s2);color:var(--amber-field)}
+.process .lead{max-width:48ch;font-size:var(--t1);line-height:1.45;margin:0 0 var(--s5)}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s3);align-items:start}
+.slot{border-top:3px solid var(--amber-field);padding-top:var(--s2)}
+.slot:nth-child(2){margin-top:var(--s4)}
+.slot:nth-child(3){margin-top:var(--s5)}
+.slot:nth-child(4){margin-top:var(--s4)}
+.slot:nth-child(5){margin-top:var(--s2)}
+.slot time{display:block;font-family:var(--font-display);font-size:clamp(2.6rem,4.2vw,4rem);font-weight:700;line-height:1;color:var(--brass-paper);margin-bottom:var(--s2)}
+.slot h3{font-size:1.5rem;color:var(--amber-field);margin-bottom:var(--s1);letter-spacing:.04em}
+.slot p{margin:0;font-size:1rem;line-height:1.5}
+
+/* generations */
+.gens{padding-block:var(--s6)}
+.gens-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--s3)}
+.gens h2{grid-column:1/8;font-size:clamp(3rem,7vw,6.2rem);text-shadow:5px 4px 0 rgba(26,14,5,.9)}
+.gen{border-top:3px solid var(--walnut-ink);padding-top:var(--s2)}
+.gen .num{font-family:var(--font-display);font-weight:700;font-size:clamp(4rem,8vw,7rem);line-height:.9;color:var(--walnut-ink)}
+.gen h3{font-size:1.6rem;margin:var(--s2) 0 var(--s1)}
+.gen p{margin:0}
+.gen.g1{grid-column:1/5;margin-top:var(--s4)}
+.gen.g2{grid-column:5/9;margin-top:var(--s5)}
+.gen.g3{grid-column:9/13;margin-top:var(--s2)}
+
+/* for sale */
+.sale{background:var(--surface);border-block:3px solid var(--walnut-ink);padding-block:var(--s5) var(--s6)}
+.sale-head{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s5)}
+.sale h2{font-size:clamp(3rem,6vw,5.4rem)}
+.sale-head p{max-width:40ch;margin:0}
+.tags{display:flex;gap:var(--s4);align-items:flex-start;flex-wrap:wrap}
+.swing{position:relative;background:var(--brass-paper);border:3px solid var(--walnut-ink);box-shadow:var(--shadow);padding:var(--s5) var(--s3) var(--s3);flex:1 1 220px}
+.swing::before{content:"";position:absolute;top:16px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--surface);border:3px solid var(--walnut-ink);box-shadow:inset 2px 2px 0 var(--walnut-ink)}
+.swing.big{flex:2 1 340px;padding-block:calc(var(--s5) + 24px) var(--s4)}
+.swing.small{flex:1 1 200px;margin-top:var(--s4)}
+.swing .ref{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.12em;font-weight:600;color:var(--accent);font-size:1.05rem}
+.swing h3{font-size:2rem;margin:4px 0 var(--s1)}
+.swing.big h3{font-size:3.4rem}
+.swing p{margin:0 0 var(--s2);font-size:1rem;line-height:1.5}
+.swing .price{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.1em;font-weight:700;border-top:2px solid var(--walnut-ink);padding-top:var(--s1);display:block}
+
+/* appointment */
+.book{padding-block:var(--s6)}
+.book-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:var(--s5);align-items:start}
+.book h2{font-size:clamp(3rem,6.5vw,6rem);color:var(--amber-field);margin-bottom:var(--s3)}
+.book .side p{font-size:var(--t1);line-height:1.45;margin:0 0 var(--s3);max-width:30ch}
+.book ul.bring{margin:var(--s3) 0 0;padding:0;list-style:none;border-top:2px solid var(--amber-field)}
+.book ul.bring li{padding:10px 0;border-bottom:1px solid rgba(247,235,214,.35);font-size:1rem}
+form{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+label,legend{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.12em;font-weight:600;font-size:1.05rem;color:var(--brass-paper)}
+.opt{font-weight:400;opacity:.85;letter-spacing:.06em}
+input,select,textarea{font:inherit;font-size:1.05rem;color:var(--walnut-ink);background:var(--brass-paper);border:0;border-bottom:3px solid var(--walnut-ink);border-radius:0;padding:14px 14px;width:100%}
+input::placeholder,textarea::placeholder{color:#6b4a2d}
+textarea{min-height:140px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--amber-field);outline-offset:2px}
+.err{display:none;background:var(--brass-paper);color:var(--walnut-ink);border-left:6px solid var(--oxblood);padding:6px 10px;font-size:.95rem}
+.f.bad .err{display:block}
+.f.bad input,.f.bad select,.f.bad textarea{border-bottom-color:var(--oxblood)}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.status{margin:0;font-size:1rem;max-width:44ch}
+footer{background:var(--walnut-ink);color:var(--brass-paper);padding:var(--s4) var(--pad);display:flex;justify-content:space-between;gap:var(--s3);flex-wrap:wrap;font-size:1rem}
+footer .brand{color:var(--amber-field)}
+footer a{color:var(--brass-paper)}
+
+@media (max-width:980px){
+  nav ul{gap:var(--s2)}
+  .hero{grid-template-columns:1fr;padding-bottom:var(--s5)}
+  .hero-dial{margin:var(--s3) 8% 0 0;max-width:420px}
+  .sec-head,.resto-grid,.book-grid{grid-template-columns:1fr}
+  .row{grid-template-columns:56px 1fr;row-gap:8px}
+  .row .n{grid-row:1/3}
+  .row .note a{color:var(--text)}
+.row .note{grid-column:2}
+  .slots{grid-template-columns:1fr 1fr}
+  .slot:nth-child(n){margin-top:0}
+  .gens h2{grid-column:1/-1}
+  .gen.g1,.gen.g2,.gen.g3{grid-column:1/-1;margin-top:var(--s3)}
+  .stage{margin-inline:auto}
+}
+@media (max-width:640px){
+  header.top{flex-direction:column;align-items:flex-start;gap:8px}
+  nav ul{flex-wrap:wrap;gap:4px 18px}
+  .slots{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  .ba{grid-template-columns:1fr 1fr}
+  .ba .h:first-child,.ba .k{grid-column:1/-1}
+  .hero h1{font-size:4.4rem}
+  .btn{width:100%;text-align:center}
+  .swing.small{margin-top:0}
+  .resto,.process,.gens,.book{padding-block:var(--s5)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sweep{animation:none}
+  .btn,.row,.knob{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#book">Skip to appointment request</a>
+<header class="top">
+  <a class="brand" href="#top" aria-label="Maison Ferrand, home">Maison <span>Ferrand</span></a>
+  <nav aria-label="Primary"><ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#restorations">Restorations</a></li>
+    <li><a href="#for-sale">For sale</a></li>
+    <li><a href="#book">Appointments</a></li>
+  </ul></nav>
+</header>
+
+<main id="top">
+<section class="wrap hero" aria-labelledby="h1">
+  <div>
+    <p class="eyebrow">Watch repair and restoration</p>
+    <h1 id="h1">Time, brought back <em>into the light.</em></h1>
+    <p class="lede">Three generations at one bench. We service mechanical watches, restore vintage pieces, and sit down with families who have just inherited one.</p>
+    <div class="acts">
+      <a class="btn" href="#book">Request an appointment</a>
+      <a class="link" href="#restorations">See a restoration</a>
+    </div>
+    <div class="hero-meta"><span>By appointment</span><span>Written estimate first</span><span>Nothing replaced without asking</span></div>
+  </div>
+  <div class="hero-dial" role="img" aria-label="A restored watch dial whose red seconds hand sweeps once and settles"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+ <radialGradient id="fh" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadcc0"/></radialGradient>
+ <linearGradient id="ch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e5dc"/><stop offset="1" stop-color="#9c978b"/></linearGradient></defs>
+ <circle cx="200" cy="200" r="198" fill="url(#ch)"/><circle cx="200" cy="200" r="178" fill="#2b1708"/>
+ <circle cx="200" cy="200" r="170" fill="url(#fh)"/><line x1="200" y1="64" x2="200" y2="44" stroke="#1a0e05" stroke-width="5"/><line x1="215.2611556370774" y1="54.7998032762321" x2="216.30644026975395" y2="44.85458432254936" stroke="#1a0e05" stroke-width="2"/><line x1="230.35510685939286" y1="57.19045029286437" x2="232.43422376757044" y2="47.40897428552631" stroke="#1a0e05" stroke-width="2"/><line x1="245.11648117874233" y1="61.1457486209076" x2="248.2066511224918" y2="51.63518345795606" stroke="#1a0e05" stroke-width="2"/><line x1="259.38354988906684" y1="66.62236318418027" x2="263.45091631982484" y2="57.48690860775426" stroke="#1a0e05" stroke-width="2"/><line x1="268" y1="82.22054508531633" x2="278" y2="64.90003700962757" stroke="#1a0e05" stroke-width="5"/><line x1="285.8166468347011" y1="81.88351882125767" x2="291.69449935762583" y2="73.7933488775082" stroke="#1a0e05" stroke-width="2"/><line x1="297.69306852839327" y1="91.50085548030044" x2="304.3843745919819" y2="84.0694072255265" stroke="#1a0e05" stroke-width="2"/><line x1="308.49914451969954" y1="102.3069314716067" x2="315.9305927744735" y2="95.61562540801812" stroke="#1a0e05" stroke-width="2"/><line x1="318.11648117874233" y1="114.18335316529893" x2="326.2066511224918" y2="108.30550064237418" stroke="#1a0e05" stroke-width="2"/><line x1="317.77945491468364" y1="132" x2="335.09996299037243" y2="121.99999999999999" stroke="#1a0e05" stroke-width="5"/><line x1="333.37763681581976" y1="140.61645011093316" x2="342.51309139224577" y2="136.54908368017516" stroke="#1a0e05" stroke-width="2"/><line x1="338.8542513790924" y1="154.88351882125767" x2="348.36481654204397" y2="151.7933488775082" stroke="#1a0e05" stroke-width="2"/><line x1="342.8095497071356" y1="169.6448931406071" x2="352.59102571447363" y2="167.56577623242953" stroke="#1a0e05" stroke-width="2"/><line x1="345.20019672376793" y1="184.7388443629226" x2="355.1454156774506" y2="183.69355973024605" stroke="#1a0e05" stroke-width="2"/><line x1="336" y1="200" x2="356" y2="200" stroke="#1a0e05" stroke-width="5"/><line x1="345.20019672376793" y1="215.2611556370774" x2="355.1454156774506" y2="216.30644026975392" stroke="#1a0e05" stroke-width="2"/><line x1="342.8095497071356" y1="230.35510685939283" x2="352.5910257144737" y2="232.43422376757042" stroke="#1a0e05" stroke-width="2"/><line x1="338.85425137909243" y1="245.1164811787423" x2="348.36481654204397" y2="248.2066511224918" stroke="#1a0e05" stroke-width="2"/><line x1="333.37763681581976" y1="259.3835498890668" x2="342.51309139224577" y2="263.45091631982484" stroke="#1a0e05" stroke-width="2"/><line x1="317.7794549146837" y1="268" x2="335.09996299037243" y2="278" stroke="#1a0e05" stroke-width="5"/><line x1="318.11648117874233" y1="285.81664683470103" x2="326.2066511224918" y2="291.6944993576258" stroke="#1a0e05" stroke-width="2"/><line x1="308.49914451969954" y1="297.69306852839327" x2="315.9305927744735" y2="304.3843745919819" stroke="#1a0e05" stroke-width="2"/><line x1="297.6930685283933" y1="308.49914451969954" x2="304.3843745919819" y2="315.9305927744735" stroke="#1a0e05" stroke-width="2"/><line x1="285.8166468347011" y1="318.11648117874233" x2="291.69449935762583" y2="326.2066511224918" stroke="#1a0e05" stroke-width="2"/><line x1="268" y1="317.7794549146837" x2="278" y2="335.09996299037243" stroke="#1a0e05" stroke-width="5"/><line x1="259.38354988906684" y1="333.3776368158197" x2="263.45091631982484" y2="342.5130913922457" stroke="#1a0e05" stroke-width="2"/><line x1="245.11648117874233" y1="338.8542513790924" x2="248.20665112249182" y2="348.36481654204397" stroke="#1a0e05" stroke-width="2"/><line x1="230.35510685939286" y1="342.8095497071356" x2="232.43422376757044" y2="352.5910257144737" stroke="#1a0e05" stroke-width="2"/><line x1="215.26115563707745" y1="345.20019672376793" x2="216.30644026975398" y2="355.1454156774506" stroke="#1a0e05" stroke-width="2"/><line x1="200.00000000000003" y1="336" x2="200.00000000000003" y2="356" stroke="#1a0e05" stroke-width="5"/><line x1="184.73884436292266" y1="345.20019672376793" x2="183.69355973024614" y2="355.1454156774506" stroke="#1a0e05" stroke-width="2"/><line x1="169.64489314060717" y1="342.8095497071356" x2="167.56577623242958" y2="352.5910257144737" stroke="#1a0e05" stroke-width="2"/><line x1="154.88351882125764" y1="338.8542513790924" x2="151.79334887750815" y2="348.36481654204397" stroke="#1a0e05" stroke-width="2"/><line x1="140.61645011093322" y1="333.37763681581976" x2="136.54908368017522" y2="342.51309139224577" stroke="#1a0e05" stroke-width="2"/><line x1="132" y1="317.77945491468364" x2="121.99999999999999" y2="335.09996299037243" stroke="#1a0e05" stroke-width="5"/><line x1="114.18335316529894" y1="318.11648117874233" x2="108.30550064237421" y2="326.2066511224918" stroke="#1a0e05" stroke-width="2"/><line x1="102.3069314716067" y1="308.49914451969954" x2="95.61562540801812" y2="315.9305927744735" stroke="#1a0e05" stroke-width="2"/><line x1="91.50085548030047" y1="297.6930685283933" x2="84.06940722552653" y2="304.3843745919819" stroke="#1a0e05" stroke-width="2"/><line x1="81.8835188212577" y1="285.8166468347011" x2="73.79334887750821" y2="291.69449935762583" stroke="#1a0e05" stroke-width="2"/><line x1="82.22054508531636" y1="268.00000000000006" x2="64.9000370096276" y2="278.00000000000006" stroke="#1a0e05" stroke-width="5"/><line x1="66.62236318418024" y1="259.3835498890668" x2="57.48690860775426" y2="263.45091631982484" stroke="#1a0e05" stroke-width="2"/><line x1="61.1457486209076" y1="245.11648117874233" x2="51.63518345795606" y2="248.20665112249182" stroke="#1a0e05" stroke-width="2"/><line x1="57.1904502928644" y1="230.35510685939292" x2="47.40897428552634" y2="232.43422376757053" stroke="#1a0e05" stroke-width="2"/><line x1="54.7998032762321" y1="215.2611556370774" x2="44.85458432254936" y2="216.30644026975392" stroke="#1a0e05" stroke-width="2"/><line x1="64" y1="200.00000000000003" x2="44" y2="200.00000000000003" stroke="#1a0e05" stroke-width="5"/><line x1="54.7998032762321" y1="184.73884436292266" x2="44.85458432254936" y2="183.69355973024614" stroke="#1a0e05" stroke-width="2"/><line x1="57.19045029286434" y1="169.64489314060725" x2="47.408974285526284" y2="167.56577623242967" stroke="#1a0e05" stroke-width="2"/><line x1="61.14574862090757" y1="154.8835188212577" x2="51.63518345795603" y2="151.79334887750824" stroke="#1a0e05" stroke-width="2"/><line x1="66.6223631841803" y1="140.61645011093313" x2="57.48690860775429" y2="136.5490836801751" stroke="#1a0e05" stroke-width="2"/><line x1="82.22054508531635" y1="132" x2="64.90003700962757" y2="121.99999999999999" stroke="#1a0e05" stroke-width="5"/><line x1="81.88351882125765" y1="114.18335316529895" x2="73.79334887750818" y2="108.30550064237423" stroke="#1a0e05" stroke-width="2"/><line x1="91.50085548030039" y1="102.30693147160676" x2="84.06940722552645" y2="95.61562540801819" stroke="#1a0e05" stroke-width="2"/><line x1="102.30693147160672" y1="91.50085548030044" x2="95.61562540801813" y2="84.0694072255265" stroke="#1a0e05" stroke-width="2"/><line x1="114.18335316529888" y1="81.8835188212577" x2="108.30550064237416" y2="73.79334887750821" stroke="#1a0e05" stroke-width="2"/><line x1="131.99999999999994" y1="82.22054508531639" x2="121.99999999999993" y2="64.90003700962762" stroke="#1a0e05" stroke-width="5"/><line x1="140.6164501109332" y1="66.62236318418024" x2="136.54908368017516" y2="57.48690860775426" stroke="#1a0e05" stroke-width="2"/><line x1="154.88351882125764" y1="61.1457486209076" x2="151.79334887750818" y2="51.63518345795606" stroke="#1a0e05" stroke-width="2"/><line x1="169.64489314060705" y1="57.1904502928644" x2="167.56577623242947" y2="47.40897428552634" stroke="#1a0e05" stroke-width="2"/><line x1="184.7388443629226" y1="54.7998032762321" x2="183.69355973024608" y2="44.85458432254936" stroke="#1a0e05" stroke-width="2"/><text x="200" y="118" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#1a0e05">12</text><text x="300" y="216" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#1a0e05">3</text><text x="200" y="312" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#1a0e05">6</text><text x="100" y="216" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#1a0e05">9</text>
+ <text x="200" y="150" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="13" letter-spacing="4" fill="#1a0e05">FERRAND</text><g transform="rotate(125 200 200)"><path d="M192 214 L196 100 L200 90 L204 100 L208 214Z" fill="#1a0e05"/></g>
+ <g transform="rotate(60 200 200)"><path d="M194 216 L197 54 L203 54 L206 216Z" fill="#1a0e05"/></g>
+ <g class="sweep"><line x1="200" y1="232" x2="200" y2="40" stroke="#7a1f0a" stroke-width="4"/><circle cx="200" cy="40" r="6" fill="#7a1f0a"/></g><circle cx="200" cy="200" r="9" fill="#7a1f0a"/></svg></div>
+</section>
+
+<section class="wrap services" id="services" aria-labelledby="h-services">
+  <div class="sec-head">
+    <h2 id="h-services">What happens at the bench</h2>
+    <p>Most watches that reach us need one of five things. Tell us which sounds closest and we will confirm it once the case is open.</p>
+  </div>
+  <div class="rows">
+    <article class="row major">
+      <span class="n">01</span>
+      <h3>Mechanical service</h3>
+      <p>A full overhaul: the movement is stripped, cleaned, re-oiled, reassembled and regulated, then timed in several positions before it leaves.</p>
+      <span class="note">For watches that run, but not well</span>
+    </article>
+    <article class="row major">
+      <span class="n">02</span>
+      <h3>Vintage restoration</h3>
+      <p>Dials, hands, cases and movements brought back as close to how they left the factory as honesty allows. Where a part no longer exists, we make it by hand and tell you so.</p>
+      <span class="note">For pieces worth keeping original</span>
+    </article>
+    <article class="row">
+      <span class="n">03</span>
+      <h3>An inherited watch</h3>
+      <p>Bring it as it is, drawer dust included. We will tell you what it is, what it needs, and what is best left untouched.</p>
+      <span class="note">A conversation, not a quote</span>
+    </article>
+    <article class="row minor">
+      <span class="n">04</span>
+      <h3>Regulation and checks</h3>
+      <p>Timekeeping adjusted, water resistance and winding checked, strap and crown fitted properly.</p>
+      <span class="note">Small jobs, same care</span>
+    </article>
+    <article class="row minor">
+      <span class="n">05</span>
+      <h3>Restored watches</h3>
+      <p>Now and then a finished piece leaves our bench for a new owner. See what is on the tags below.</p>
+      <span class="note"><a href="#for-sale">Currently available</a></span>
+    </article>
+  </div>
+</section>
+
+<section class="resto" id="restorations" aria-labelledby="h-resto">
+  <div class="wrap resto-grid">
+    <div class="stage" id="stage">
+      <div class="clip">
+        <div class="before"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+ <radialGradient id="fb" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#c9b88f"/><stop offset="1" stop-color="#7d6b45"/></radialGradient>
+ <linearGradient id="cb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f8470"/><stop offset="1" stop-color="#4b4334"/></linearGradient></defs>
+ <circle cx="200" cy="200" r="198" fill="url(#cb)"/><circle cx="200" cy="200" r="178" fill="#241a0e"/>
+ <circle cx="200" cy="200" r="170" fill="url(#fb)"/><line x1="200" y1="64" x2="200" y2="44" stroke="#4a3a22" stroke-width="5"/><line x1="215.2611556370774" y1="54.7998032762321" x2="216.30644026975395" y2="44.85458432254936" stroke="#6b5a3c" stroke-width="2"/><line x1="230.35510685939286" y1="57.19045029286437" x2="232.43422376757044" y2="47.40897428552631" stroke="#6b5a3c" stroke-width="2"/><line x1="245.11648117874233" y1="61.1457486209076" x2="248.2066511224918" y2="51.63518345795606" stroke="#6b5a3c" stroke-width="2"/><line x1="259.38354988906684" y1="66.62236318418027" x2="263.45091631982484" y2="57.48690860775426" stroke="#6b5a3c" stroke-width="2"/><line x1="268" y1="82.22054508531633" x2="278" y2="64.90003700962757" stroke="#4a3a22" stroke-width="5"/><line x1="285.8166468347011" y1="81.88351882125767" x2="291.69449935762583" y2="73.7933488775082" stroke="#6b5a3c" stroke-width="2"/><line x1="297.69306852839327" y1="91.50085548030044" x2="304.3843745919819" y2="84.0694072255265" stroke="#6b5a3c" stroke-width="2"/><line x1="308.49914451969954" y1="102.3069314716067" x2="315.9305927744735" y2="95.61562540801812" stroke="#6b5a3c" stroke-width="2"/><line x1="318.11648117874233" y1="114.18335316529893" x2="326.2066511224918" y2="108.30550064237418" stroke="#6b5a3c" stroke-width="2"/><line x1="317.77945491468364" y1="132" x2="335.09996299037243" y2="121.99999999999999" stroke="#4a3a22" stroke-width="5"/><line x1="333.37763681581976" y1="140.61645011093316" x2="342.51309139224577" y2="136.54908368017516" stroke="#6b5a3c" stroke-width="2"/><line x1="338.8542513790924" y1="154.88351882125767" x2="348.36481654204397" y2="151.7933488775082" stroke="#6b5a3c" stroke-width="2"/><line x1="342.8095497071356" y1="169.6448931406071" x2="352.59102571447363" y2="167.56577623242953" stroke="#6b5a3c" stroke-width="2"/><line x1="345.20019672376793" y1="184.7388443629226" x2="355.1454156774506" y2="183.69355973024605" stroke="#6b5a3c" stroke-width="2"/><line x1="336" y1="200" x2="356" y2="200" stroke="#4a3a22" stroke-width="5"/><line x1="345.20019672376793" y1="215.2611556370774" x2="355.1454156774506" y2="216.30644026975392" stroke="#6b5a3c" stroke-width="2"/><line x1="342.8095497071356" y1="230.35510685939283" x2="352.5910257144737" y2="232.43422376757042" stroke="#6b5a3c" stroke-width="2"/><line x1="338.85425137909243" y1="245.1164811787423" x2="348.36481654204397" y2="248.2066511224918" stroke="#6b5a3c" stroke-width="2"/><line x1="333.37763681581976" y1="259.3835498890668" x2="342.51309139224577" y2="263.45091631982484" stroke="#6b5a3c" stroke-width="2"/><line x1="317.7794549146837" y1="268" x2="335.09996299037243" y2="278" stroke="#4a3a22" stroke-width="5"/><line x1="318.11648117874233" y1="285.81664683470103" x2="326.2066511224918" y2="291.6944993576258" stroke="#6b5a3c" stroke-width="2"/><line x1="308.49914451969954" y1="297.69306852839327" x2="315.9305927744735" y2="304.3843745919819" stroke="#6b5a3c" stroke-width="2"/><line x1="297.6930685283933" y1="308.49914451969954" x2="304.3843745919819" y2="315.9305927744735" stroke="#6b5a3c" stroke-width="2"/><line x1="285.8166468347011" y1="318.11648117874233" x2="291.69449935762583" y2="326.2066511224918" stroke="#6b5a3c" stroke-width="2"/><line x1="268" y1="317.7794549146837" x2="278" y2="335.09996299037243" stroke="#4a3a22" stroke-width="5"/><line x1="259.38354988906684" y1="333.3776368158197" x2="263.45091631982484" y2="342.5130913922457" stroke="#6b5a3c" stroke-width="2"/><line x1="245.11648117874233" y1="338.8542513790924" x2="248.20665112249182" y2="348.36481654204397" stroke="#6b5a3c" stroke-width="2"/><line x1="230.35510685939286" y1="342.8095497071356" x2="232.43422376757044" y2="352.5910257144737" stroke="#6b5a3c" stroke-width="2"/><line x1="215.26115563707745" y1="345.20019672376793" x2="216.30644026975398" y2="355.1454156774506" stroke="#6b5a3c" stroke-width="2"/><line x1="200.00000000000003" y1="336" x2="200.00000000000003" y2="356" stroke="#4a3a22" stroke-width="5"/><line x1="184.73884436292266" y1="345.20019672376793" x2="183.69355973024614" y2="355.1454156774506" stroke="#6b5a3c" stroke-width="2"/><line x1="169.64489314060717" y1="342.8095497071356" x2="167.56577623242958" y2="352.5910257144737" stroke="#6b5a3c" stroke-width="2"/><line x1="154.88351882125764" y1="338.8542513790924" x2="151.79334887750815" y2="348.36481654204397" stroke="#6b5a3c" stroke-width="2"/><line x1="140.61645011093322" y1="333.37763681581976" x2="136.54908368017522" y2="342.51309139224577" stroke="#6b5a3c" stroke-width="2"/><line x1="132" y1="317.77945491468364" x2="121.99999999999999" y2="335.09996299037243" stroke="#4a3a22" stroke-width="5"/><line x1="114.18335316529894" y1="318.11648117874233" x2="108.30550064237421" y2="326.2066511224918" stroke="#6b5a3c" stroke-width="2"/><line x1="102.3069314716067" y1="308.49914451969954" x2="95.61562540801812" y2="315.9305927744735" stroke="#6b5a3c" stroke-width="2"/><line x1="91.50085548030047" y1="297.6930685283933" x2="84.06940722552653" y2="304.3843745919819" stroke="#6b5a3c" stroke-width="2"/><line x1="81.8835188212577" y1="285.8166468347011" x2="73.79334887750821" y2="291.69449935762583" stroke="#6b5a3c" stroke-width="2"/><line x1="82.22054508531636" y1="268.00000000000006" x2="64.9000370096276" y2="278.00000000000006" stroke="#4a3a22" stroke-width="5"/><line x1="66.62236318418024" y1="259.3835498890668" x2="57.48690860775426" y2="263.45091631982484" stroke="#6b5a3c" stroke-width="2"/><line x1="61.1457486209076" y1="245.11648117874233" x2="51.63518345795606" y2="248.20665112249182" stroke="#6b5a3c" stroke-width="2"/><line x1="57.1904502928644" y1="230.35510685939292" x2="47.40897428552634" y2="232.43422376757053" stroke="#6b5a3c" stroke-width="2"/><line x1="54.7998032762321" y1="215.2611556370774" x2="44.85458432254936" y2="216.30644026975392" stroke="#6b5a3c" stroke-width="2"/><line x1="64" y1="200.00000000000003" x2="44" y2="200.00000000000003" stroke="#4a3a22" stroke-width="5"/><line x1="54.7998032762321" y1="184.73884436292266" x2="44.85458432254936" y2="183.69355973024614" stroke="#6b5a3c" stroke-width="2"/><line x1="57.19045029286434" y1="169.64489314060725" x2="47.408974285526284" y2="167.56577623242967" stroke="#6b5a3c" stroke-width="2"/><line x1="61.14574862090757" y1="154.8835188212577" x2="51.63518345795603" y2="151.79334887750824" stroke="#6b5a3c" stroke-width="2"/><line x1="66.6223631841803" y1="140.61645011093313" x2="57.48690860775429" y2="136.5490836801751" stroke="#6b5a3c" stroke-width="2"/><line x1="82.22054508531635" y1="132" x2="64.90003700962757" y2="121.99999999999999" stroke="#4a3a22" stroke-width="5"/><line x1="81.88351882125765" y1="114.18335316529895" x2="73.79334887750818" y2="108.30550064237423" stroke="#6b5a3c" stroke-width="2"/><line x1="91.50085548030039" y1="102.30693147160676" x2="84.06940722552645" y2="95.61562540801819" stroke="#6b5a3c" stroke-width="2"/><line x1="102.30693147160672" y1="91.50085548030044" x2="95.61562540801813" y2="84.0694072255265" stroke="#6b5a3c" stroke-width="2"/><line x1="114.18335316529888" y1="81.8835188212577" x2="108.30550064237416" y2="73.79334887750821" stroke="#6b5a3c" stroke-width="2"/><line x1="131.99999999999994" y1="82.22054508531639" x2="121.99999999999993" y2="64.90003700962762" stroke="#4a3a22" stroke-width="5"/><line x1="140.6164501109332" y1="66.62236318418024" x2="136.54908368017516" y2="57.48690860775426" stroke="#6b5a3c" stroke-width="2"/><line x1="154.88351882125764" y1="61.1457486209076" x2="151.79334887750818" y2="51.63518345795606" stroke="#6b5a3c" stroke-width="2"/><line x1="169.64489314060705" y1="57.1904502928644" x2="167.56577623242947" y2="47.40897428552634" stroke="#6b5a3c" stroke-width="2"/><line x1="184.7388443629226" y1="54.7998032762321" x2="183.69355973024608" y2="44.85458432254936" stroke="#6b5a3c" stroke-width="2"/><text x="200" y="118" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#4a3a22">12</text><text x="300" y="216" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#4a3a22">3</text><text x="200" y="312" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#4a3a22">6</text><text x="100" y="216" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#4a3a22">9</text>
+ <text x="200" y="150" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="13" letter-spacing="4" fill="#6b5a3c">FERRAND</text><g fill="#5a3416" opacity=".55"><circle cx="120" cy="150" r="14"/><circle cx="132" cy="162" r="7"/><circle cx="262" cy="270" r="18"/><circle cx="250" cy="288" r="8"/><circle cx="300" cy="140" r="6"/><circle cx="178" cy="285" r="5"/></g>
+ <path d="M60 250 Q130 210 190 258 T340 232" stroke="#3a2812" stroke-width="2" fill="none" opacity=".5"/>
+ <circle cx="200" cy="200" r="170" fill="#2b1d0b" opacity=".18"/>
+ <g transform="rotate(128 200 200)"><path d="M194 200 L198 92 L202 92 L206 200Z" fill="#3d3322"/></g>
+ <g transform="rotate(41 200 200)"><path d="M193 200 L197 50 L203 50 L207 200Z" fill="#3d3322" transform="rotate(-6 200 200)"/></g>
+ <path d="M300 60 L240 215 L180 340" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none"/><circle cx="200" cy="200" r="9" fill="#3d3322"/></svg></div>
+        <div class="after"><svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
+ <radialGradient id="fa" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#eadcc0"/></radialGradient>
+ <linearGradient id="ca" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e5dc"/><stop offset="1" stop-color="#9c978b"/></linearGradient></defs>
+ <circle cx="200" cy="200" r="198" fill="url(#ca)"/><circle cx="200" cy="200" r="178" fill="#2b1708"/>
+ <circle cx="200" cy="200" r="170" fill="url(#fa)"/><line x1="200" y1="64" x2="200" y2="44" stroke="#1a0e05" stroke-width="5"/><line x1="215.2611556370774" y1="54.7998032762321" x2="216.30644026975395" y2="44.85458432254936" stroke="#1a0e05" stroke-width="2"/><line x1="230.35510685939286" y1="57.19045029286437" x2="232.43422376757044" y2="47.40897428552631" stroke="#1a0e05" stroke-width="2"/><line x1="245.11648117874233" y1="61.1457486209076" x2="248.2066511224918" y2="51.63518345795606" stroke="#1a0e05" stroke-width="2"/><line x1="259.38354988906684" y1="66.62236318418027" x2="263.45091631982484" y2="57.48690860775426" stroke="#1a0e05" stroke-width="2"/><line x1="268" y1="82.22054508531633" x2="278" y2="64.90003700962757" stroke="#1a0e05" stroke-width="5"/><line x1="285.8166468347011" y1="81.88351882125767" x2="291.69449935762583" y2="73.7933488775082" stroke="#1a0e05" stroke-width="2"/><line x1="297.69306852839327" y1="91.50085548030044" x2="304.3843745919819" y2="84.0694072255265" stroke="#1a0e05" stroke-width="2"/><line x1="308.49914451969954" y1="102.3069314716067" x2="315.9305927744735" y2="95.61562540801812" stroke="#1a0e05" stroke-width="2"/><line x1="318.11648117874233" y1="114.18335316529893" x2="326.2066511224918" y2="108.30550064237418" stroke="#1a0e05" stroke-width="2"/><line x1="317.77945491468364" y1="132" x2="335.09996299037243" y2="121.99999999999999" stroke="#1a0e05" stroke-width="5"/><line x1="333.37763681581976" y1="140.61645011093316" x2="342.51309139224577" y2="136.54908368017516" stroke="#1a0e05" stroke-width="2"/><line x1="338.8542513790924" y1="154.88351882125767" x2="348.36481654204397" y2="151.7933488775082" stroke="#1a0e05" stroke-width="2"/><line x1="342.8095497071356" y1="169.6448931406071" x2="352.59102571447363" y2="167.56577623242953" stroke="#1a0e05" stroke-width="2"/><line x1="345.20019672376793" y1="184.7388443629226" x2="355.1454156774506" y2="183.69355973024605" stroke="#1a0e05" stroke-width="2"/><line x1="336" y1="200" x2="356" y2="200" stroke="#1a0e05" stroke-width="5"/><line x1="345.20019672376793" y1="215.2611556370774" x2="355.1454156774506" y2="216.30644026975392" stroke="#1a0e05" stroke-width="2"/><line x1="342.8095497071356" y1="230.35510685939283" x2="352.5910257144737" y2="232.43422376757042" stroke="#1a0e05" stroke-width="2"/><line x1="338.85425137909243" y1="245.1164811787423" x2="348.36481654204397" y2="248.2066511224918" stroke="#1a0e05" stroke-width="2"/><line x1="333.37763681581976" y1="259.3835498890668" x2="342.51309139224577" y2="263.45091631982484" stroke="#1a0e05" stroke-width="2"/><line x1="317.7794549146837" y1="268" x2="335.09996299037243" y2="278" stroke="#1a0e05" stroke-width="5"/><line x1="318.11648117874233" y1="285.81664683470103" x2="326.2066511224918" y2="291.6944993576258" stroke="#1a0e05" stroke-width="2"/><line x1="308.49914451969954" y1="297.69306852839327" x2="315.9305927744735" y2="304.3843745919819" stroke="#1a0e05" stroke-width="2"/><line x1="297.6930685283933" y1="308.49914451969954" x2="304.3843745919819" y2="315.9305927744735" stroke="#1a0e05" stroke-width="2"/><line x1="285.8166468347011" y1="318.11648117874233" x2="291.69449935762583" y2="326.2066511224918" stroke="#1a0e05" stroke-width="2"/><line x1="268" y1="317.7794549146837" x2="278" y2="335.09996299037243" stroke="#1a0e05" stroke-width="5"/><line x1="259.38354988906684" y1="333.3776368158197" x2="263.45091631982484" y2="342.5130913922457" stroke="#1a0e05" stroke-width="2"/><line x1="245.11648117874233" y1="338.8542513790924" x2="248.20665112249182" y2="348.36481654204397" stroke="#1a0e05" stroke-width="2"/><line x1="230.35510685939286" y1="342.8095497071356" x2="232.43422376757044" y2="352.5910257144737" stroke="#1a0e05" stroke-width="2"/><line x1="215.26115563707745" y1="345.20019672376793" x2="216.30644026975398" y2="355.1454156774506" stroke="#1a0e05" stroke-width="2"/><line x1="200.00000000000003" y1="336" x2="200.00000000000003" y2="356" stroke="#1a0e05" stroke-width="5"/><line x1="184.73884436292266" y1="345.20019672376793" x2="183.69355973024614" y2="355.1454156774506" stroke="#1a0e05" stroke-width="2"/><line x1="169.64489314060717" y1="342.8095497071356" x2="167.56577623242958" y2="352.5910257144737" stroke="#1a0e05" stroke-width="2"/><line x1="154.88351882125764" y1="338.8542513790924" x2="151.79334887750815" y2="348.36481654204397" stroke="#1a0e05" stroke-width="2"/><line x1="140.61645011093322" y1="333.37763681581976" x2="136.54908368017522" y2="342.51309139224577" stroke="#1a0e05" stroke-width="2"/><line x1="132" y1="317.77945491468364" x2="121.99999999999999" y2="335.09996299037243" stroke="#1a0e05" stroke-width="5"/><line x1="114.18335316529894" y1="318.11648117874233" x2="108.30550064237421" y2="326.2066511224918" stroke="#1a0e05" stroke-width="2"/><line x1="102.3069314716067" y1="308.49914451969954" x2="95.61562540801812" y2="315.9305927744735" stroke="#1a0e05" stroke-width="2"/><line x1="91.50085548030047" y1="297.6930685283933" x2="84.06940722552653" y2="304.3843745919819" stroke="#1a0e05" stroke-width="2"/><line x1="81.8835188212577" y1="285.8166468347011" x2="73.79334887750821" y2="291.69449935762583" stroke="#1a0e05" stroke-width="2"/><line x1="82.22054508531636" y1="268.00000000000006" x2="64.9000370096276" y2="278.00000000000006" stroke="#1a0e05" stroke-width="5"/><line x1="66.62236318418024" y1="259.3835498890668" x2="57.48690860775426" y2="263.45091631982484" stroke="#1a0e05" stroke-width="2"/><line x1="61.1457486209076" y1="245.11648117874233" x2="51.63518345795606" y2="248.20665112249182" stroke="#1a0e05" stroke-width="2"/><line x1="57.1904502928644" y1="230.35510685939292" x2="47.40897428552634" y2="232.43422376757053" stroke="#1a0e05" stroke-width="2"/><line x1="54.7998032762321" y1="215.2611556370774" x2="44.85458432254936" y2="216.30644026975392" stroke="#1a0e05" stroke-width="2"/><line x1="64" y1="200.00000000000003" x2="44" y2="200.00000000000003" stroke="#1a0e05" stroke-width="5"/><line x1="54.7998032762321" y1="184.73884436292266" x2="44.85458432254936" y2="183.69355973024614" stroke="#1a0e05" stroke-width="2"/><line x1="57.19045029286434" y1="169.64489314060725" x2="47.408974285526284" y2="167.56577623242967" stroke="#1a0e05" stroke-width="2"/><line x1="61.14574862090757" y1="154.8835188212577" x2="51.63518345795603" y2="151.79334887750824" stroke="#1a0e05" stroke-width="2"/><line x1="66.6223631841803" y1="140.61645011093313" x2="57.48690860775429" y2="136.5490836801751" stroke="#1a0e05" stroke-width="2"/><line x1="82.22054508531635" y1="132" x2="64.90003700962757" y2="121.99999999999999" stroke="#1a0e05" stroke-width="5"/><line x1="81.88351882125765" y1="114.18335316529895" x2="73.79334887750818" y2="108.30550064237423" stroke="#1a0e05" stroke-width="2"/><line x1="91.50085548030039" y1="102.30693147160676" x2="84.06940722552645" y2="95.61562540801819" stroke="#1a0e05" stroke-width="2"/><line x1="102.30693147160672" y1="91.50085548030044" x2="95.61562540801813" y2="84.0694072255265" stroke="#1a0e05" stroke-width="2"/><line x1="114.18335316529888" y1="81.8835188212577" x2="108.30550064237416" y2="73.79334887750821" stroke="#1a0e05" stroke-width="2"/><line x1="131.99999999999994" y1="82.22054508531639" x2="121.99999999999993" y2="64.90003700962762" stroke="#1a0e05" stroke-width="5"/><line x1="140.6164501109332" y1="66.62236318418024" x2="136.54908368017516" y2="57.48690860775426" stroke="#1a0e05" stroke-width="2"/><line x1="154.88351882125764" y1="61.1457486209076" x2="151.79334887750818" y2="51.63518345795606" stroke="#1a0e05" stroke-width="2"/><line x1="169.64489314060705" y1="57.1904502928644" x2="167.56577623242947" y2="47.40897428552634" stroke="#1a0e05" stroke-width="2"/><line x1="184.7388443629226" y1="54.7998032762321" x2="183.69355973024608" y2="44.85458432254936" stroke="#1a0e05" stroke-width="2"/><text x="200" y="118" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#1a0e05">12</text><text x="300" y="216" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#1a0e05">3</text><text x="200" y="312" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#1a0e05">6</text><text x="100" y="216" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="44" font-weight="600" fill="#1a0e05">9</text>
+ <text x="200" y="150" text-anchor="middle" font-family="Antonio,Impact,sans-serif" font-size="13" letter-spacing="4" fill="#1a0e05">FERRAND</text><g transform="rotate(125 200 200)"><path d="M192 214 L196 100 L200 90 L204 100 L208 214Z" fill="#1a0e05"/></g>
+ <g transform="rotate(60 200 200)"><path d="M194 216 L197 54 L203 54 L206 216Z" fill="#1a0e05"/></g>
+ <g transform="rotate(205 200 200)"><line x1="200" y1="226" x2="200" y2="48" stroke="#7a1f0a" stroke-width="3"/></g><circle cx="200" cy="200" r="9" fill="#7a1f0a"/></svg></div>
+      </div>
+      <div class="bar"></div><div class="knob" aria-hidden="true">&harr;</div>
+      <span class="tag-b">Before</span><span class="tag-a">After</span>
+      <input type="range" min="0" max="100" value="50" step="1" id="scrub" aria-label="Reveal the restored dial. Move left to see the restored side grow, right to see the original.">
+    </div>
+    <div>
+      <p class="eyebrow">Before and after</p>
+      <h2 id="h-resto">Drag the light across it</h2>
+      <p class="intro">A typical dial restoration, from a watch that had not run in decades. Move the divider to compare.</p>
+      <div class="ba">
+        <span class="h">Part</span><span class="h">When it arrived</span><span class="h">When it left</span>
+        <span class="k">Dial</span><span class="was">Tarnished, spotted, numerals lost under grime</span><span>Cleaned and stabilised, printing kept original</span>
+        <span class="k">Hands</span><span class="was">Bent, tarnished, catching each other</span><span>Straightened and refinished, set true</span>
+        <span class="k">Crystal</span><span class="was">Cracked across the face</span><span>Replaced with a matching profile</span>
+        <span class="k">Movement</span><span class="was">Seized, dried oil</span><span>Overhauled, regulated and timed</span>
+      </div>
+      <p class="fine">This is an illustration of a typical job. Real pieces are photographed at each stage and the photographs are given to their owner.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark process" aria-labelledby="h-process">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--brass-paper)">How a repair goes</p>
+    <h2 id="h-process">One day at the bench</h2>
+    <p class="lead">The real work takes longer than a day, but it follows the same order every time. Nothing is a surprise at the end.</p>
+    <ol class="slots" style="list-style:none;margin:0;padding:0">
+      <li class="slot"><time datetime="09:00">09:00</time><h3>We listen</h3><p>You tell us the watch's story and what you hope for. We look before we touch.</p></li>
+      <li class="slot"><time datetime="10:30">10:30</time><h3>The case opens</h3><p>We inspect the movement and photograph what we find, good and bad.</p></li>
+      <li class="slot"><time datetime="13:00">13:00</time><h3>The estimate</h3><p>You receive it in writing, with options. Nothing starts without your yes.</p></li>
+      <li class="slot"><time datetime="15:00">15:00</time><h3>The bench</h3><p>Cleaning, repair, regulation. Old parts are kept and returned to you.</p></li>
+      <li class="slot"><time datetime="16:10">16:10</time><h3>Handing back</h3><p>We set it, show you what was done, and tell you how to live with it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="wrap gens" aria-labelledby="h-gens">
+  <div class="gens-grid">
+    <h2 id="h-gens">Three generations, one bench</h2>
+    <div class="gen g1"><div class="num">I</div><h3>The founder</h3><p>Began with a loupe, a borrowed bench in the back of a shop, and a rule: never tell a customer a watch is fine when it is not.</p></div>
+    <div class="gen g2"><div class="num">II</div><h3>The restorer</h3><p>Turned repair into restoration. Learned to make the part that cannot be bought, and to leave original wear alone.</p></div>
+    <div class="gen g3"><div class="num">III</div><h3>Today</h3><p>The same bench, the same window, the same rule. Now with a camera over the movement so you can see what we see.</p></div>
+  </div>
+</section>
+
+<section class="sale" id="for-sale" aria-labelledby="h-sale">
+  <div class="wrap">
+    <div class="sale-head">
+      <h2 id="h-sale">Restored, and for sale</h2>
+      <p>We only sell what we have restored ourselves, and every piece comes with a record of the work. The list is short and changes without notice.</p>
+    </div>
+    <div class="tags">
+      <article class="swing big"><span class="ref">Ref. FR-01</span><h3>Hand-wound dress watch</h3><p>Steel case, cream dial, original crown. Movement overhauled; dial left as found, with its small honest marks.</p><span class="price">Price on request</span></article>
+      <article class="swing small"><span class="ref">Ref. FR-02</span><h3>Field chronograph</h3><p>Two registers, new crystal, hands refinished.</p><span class="price">Price on request</span></article>
+      <article class="swing"><span class="ref">Ref. FR-03</span><h3>Ladies' cocktail watch</h3><p>Small gold-filled case, restored bracelet, serviced movement.</p><span class="price">Price on request</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="dark book" id="book" aria-labelledby="h-book">
+  <div class="wrap book-grid">
+    <div class="side">
+      <p class="eyebrow" style="color:var(--brass-paper)">Appointments</p>
+      <h2 id="h-book">Bring it in</h2>
+      <p>Tell us a little and we will write back to arrange a time. There is no obligation, and no one will pressure you to repair anything.</p>
+      <ul class="bring">
+        <li>The watch, and any box, papers or strap</li>
+        <li>Anything you know about its history</li>
+        <li>A sense of what you would like it to do</li>
+      </ul>
+    </div>
+    <form id="req" novalidate>
+      <div class="f"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" required><span class="err" id="e-name">Please tell us your name.</span></div>
+      <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email">Please enter an email address we can reply to.</span></div>
+      <div class="f"><label for="phone">Phone <span class="opt">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="f"><label for="kind">What is it about</label>
+        <select id="kind" name="kind" required>
+          <option value="">Choose one</option>
+          <option>Servicing a watch that runs</option>
+          <option>Restoring a vintage piece</option>
+          <option>An inherited watch</option>
+          <option>Buying a restored watch</option>
+          <option>Something else</option>
+        </select><span class="err" id="e-kind">Please choose what the visit is about.</span></div>
+      <div class="f full"><label for="watch">The watch <span class="opt">(make, age, what is wrong, if you know)</span></label><textarea id="watch" name="watch" placeholder="For example: my grandfather's wristwatch, stopped running some years ago."></textarea></div>
+      <div class="f full"><label for="when">When suits you <span class="opt">(optional)</span></label><input id="when" name="when" placeholder="Weekday mornings, any week in January"></div>
+      <div class="form-foot"><button class="btn" type="submit">Send request</button><p class="status" id="status" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="#top">Maison Ferrand</a>
+  <span>By appointment only. Address given on confirmation.</span>
+  <a href="mailto:atelier@maisonferrand.example">atelier@maisonferrand.example</a>
+</footer>
+
+<script>
+(function(){
+  var s=document.getElementById('stage'),r=document.getElementById('scrub');
+  function set(){s.style.setProperty('--pos',r.value+'%')}
+  r.addEventListener('input',set);set();
+  var f=document.getElementById('req'),st=document.getElementById('status');
+  function chk(id,ok){var w=document.getElementById(id).closest('.f');w.classList.toggle('bad',!ok);return ok}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var d=new FormData(f),em=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.get('email')||'');
+    var ok=[chk('name',!!d.get('name').trim()),chk('email',em),chk('kind',!!d.get('kind'))].every(Boolean);
+    if(!ok){st.textContent='Please check the highlighted fields.';var b=f.querySelector('.bad input,.bad select');if(b)b.focus();return}
+    var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nPhone: '+d.get('phone')+'\nAbout: '+d.get('kind')+'\nWatch: '+d.get('watch')+'\nWhen: '+d.get('when');
+    window.location.href='mailto:atelier@maisonferrand.example?subject='+encodeURIComponent('Appointment request: '+d.get('kind'))+'&body='+encodeURIComponent(body);
+    st.textContent='Thank you. Your email app should open with the request ready to send. If it does not, write to atelier@maisonferrand.example.';
+  });
+})();
+</script>
+</body>
+</html>

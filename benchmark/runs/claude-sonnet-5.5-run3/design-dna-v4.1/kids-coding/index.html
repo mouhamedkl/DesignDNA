@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loop Club - free after-school coding for ages 8 to 12</title>
+<meta name="description" content="Loop Club is a free after-school coding club for children aged 8 to 12, run by volunteers at three neighbourhood community centres. See the weekly times and register.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --color-wall:#fbeef6;--color-paper:#ffffff;--color-ink:#2a1030;--color-ink-soft:#5e4466;
+  --color-magenta:#b0147d;--color-marigold:#ffc83d;--color-pine:#0d5c4d;
+  --color-background:var(--color-wall);--color-surface:var(--color-paper);--color-text:var(--color-ink);
+  --color-muted:var(--color-ink-soft);--color-accent:var(--color-magenta);--color-highlight:var(--color-marigold);--color-success:var(--color-pine);
+  --font-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --font-body:"Atkinson Hyperlegible",system-ui,sans-serif;
+  --text-sm:.9rem;--text-base:1.125rem;--text-lg:1.4063rem;--text-xl:1.7578rem;--text-2xl:2.1973rem;--text-3xl:2.7466rem;--text-4xl:3.4332rem;
+  --space-1:.25rem;--space-2:.5rem;--space-3:1rem;--space-4:1.5rem;--space-5:2.5rem;--space-6:4rem;--space-7:6rem;
+  --radius-base:6px;--duration-base:400ms;
+  --shadow:6px 6px 0 var(--color-ink);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--color-background);color:var(--color-text);font-family:var(--font-body);font-size:var(--text-base);line-height:1.6;overflow-x:hidden}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0 0 var(--space-3);max-width:62ch}
+a{color:var(--color-accent);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--color-ink);outline-offset:3px;box-shadow:0 0 0 7px var(--color-highlight);border-radius:var(--radius-base)}
+.wrap{width:min(1120px,100% - 2rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--color-ink);color:#fff;padding:var(--space-2) var(--space-3);z-index:10}
+.skip:focus{left:var(--space-2);top:var(--space-2)}
+
+/* header */
+header.top{padding:var(--space-3) 0}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3)}
+.logo{font-family:var(--font-display);font-weight:800;font-size:var(--text-lg);color:var(--color-ink);text-decoration:none;display:flex;align-items:center;gap:var(--space-2)}
+.logo svg{width:34px;height:34px}
+.top nav{display:flex;gap:var(--space-4);align-items:center}
+.top nav a{color:var(--color-ink);font-weight:700;text-decoration:none;padding:var(--space-2) 0;border-bottom:3px solid transparent}
+.top nav a:hover{border-bottom-color:var(--color-magenta)}
+.top nav a.pill{background:var(--color-highlight);padding:var(--space-2) var(--space-3);border:2px solid var(--color-ink);border-radius:var(--radius-base)}
+@media(max-width:640px){.top nav a:not(.pill){display:none}}
+
+/* pinned sheets */
+.sheet{position:relative;background:var(--color-surface);border:2px solid var(--color-ink);border-radius:var(--radius-base);box-shadow:var(--shadow);padding:var(--space-5) var(--space-4) var(--space-4);transition:transform var(--duration-base) ease}
+.sheet::before{content:"";position:absolute;top:-14px;left:50%;width:96px;height:28px;margin-left:-48px;background:var(--color-highlight);opacity:.92;transform:rotate(-2deg);border-left:2px dashed rgba(42,16,48,.25);border-right:2px dashed rgba(42,16,48,.25)}
+.tilt-l{transform:rotate(-1.2deg)}.tilt-r{transform:rotate(1deg)}
+.sheet:hover{transform:rotate(0)}
+
+/* hero */
+.hero{padding:var(--space-5) 0 var(--space-6)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:var(--space-6);align-items:center}
+.kicker{display:inline-block;font-weight:700;background:var(--color-success);color:#fff;padding:var(--space-1) var(--space-3);border-radius:var(--radius-base);margin-bottom:var(--space-4);font-size:var(--text-sm);letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.6rem,7.2vw,5.2rem)}
+.hero h1 mark{background:linear-gradient(transparent 58%,var(--color-highlight) 58% 92%,transparent 92%);color:inherit;padding:0 .08em}
+.hero .lede{font-size:var(--text-lg);margin:var(--space-4) 0;max-width:34ch;line-height:1.45}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-3);align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--space-4);font:700 var(--text-base)/1 var(--font-body);background:var(--color-magenta);color:#fff;border:2px solid var(--color-ink);border-radius:var(--radius-base);box-shadow:4px 4px 0 var(--color-ink);text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--color-ink)}
+.btn[disabled]{opacity:.5;box-shadow:none}
+.textlink{font-weight:700;color:var(--color-ink)}
+.hero-note{padding-top:var(--space-5)}
+.code-sheet{font-family:var(--font-body)}
+.code-sheet h2{font-size:var(--text-xl);margin-bottom:var(--space-3)}
+.loop-demo{list-style:none;margin:0;padding:0;counter-reset:s}
+.loop-demo li{counter-increment:s;display:flex;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:2px dashed rgba(42,16,48,.3);align-items:baseline}
+.loop-demo li:last-child{border:0}
+.loop-demo li::before{content:counter(s);font:800 var(--text-lg)/1 var(--font-display);color:var(--color-magenta);min-width:1.2em}
+.repeat{margin-top:var(--space-3);display:inline-block;background:var(--color-highlight);border:2px solid var(--color-ink);border-radius:var(--radius-base);padding:var(--space-1) var(--space-3);font-weight:700}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:var(--space-5)}.hero-note{padding-top:var(--space-3)}}
+
+/* loop string */
+.string{display:block;width:100%;height:96px;margin:0;overflow:visible}
+.string path{fill:none;stroke:var(--color-magenta);stroke-width:4;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.4s ease}
+.string.on path{stroke-dashoffset:0}
+.no-js .string path{stroke-dashoffset:0}
+
+section{padding:var(--space-5) 0}
+.sec-head{margin-bottom:var(--space-5);max-width:40rem}
+.sec-head h2{font-size:clamp(2rem,5vw,var(--text-4xl))}
+.sec-head p{font-size:var(--text-lg);margin-top:var(--space-3);color:var(--color-muted);line-height:1.45}
+
+/* what kids do: staggered path, different sizes */
+.path{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--space-5) var(--space-4)}
+.step h3{font-size:var(--text-2xl);margin-bottom:var(--space-2)}
+.step .n{display:inline-block;font:800 var(--text-sm)/1 var(--font-body);background:var(--color-ink);color:#fff;padding:var(--space-1) var(--space-2);border-radius:var(--radius-base);margin-bottom:var(--space-3);letter-spacing:.06em;text-transform:uppercase}
+.step p{margin:0}
+.s1{grid-column:1/8}.s2{grid-column:8/13;margin-top:var(--space-5)}.s3{grid-column:2/7}.s4{grid-column:7/13;margin-top:var(--space-5)}
+.s1 h3{font-size:var(--text-3xl)}
+.s1 p{font-size:var(--text-lg);line-height:1.45}
+.s2.sheet,.s3.sheet{background:var(--color-surface)}
+@media(max-width:800px){.path{display:block}.step{margin-bottom:var(--space-5)}.s1 h3{font-size:var(--text-2xl)}}
+
+/* departure board */
+.board{border:2px solid var(--color-ink);border-radius:var(--radius-base);background:var(--color-surface);box-shadow:var(--shadow);overflow:hidden}
+.board-head,.board-row{display:grid;grid-template-columns:1.1fr 1.3fr 1.6fr auto;gap:var(--space-3);align-items:center;padding:var(--space-3) var(--space-4)}
+.board-head{background:var(--color-ink);color:#fff;font-size:var(--text-sm);font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.board-row{border-top:2px solid var(--color-ink)}
+.board-row:nth-child(2){border-top:0}
+.day{font:800 var(--text-2xl)/1 var(--font-display)}
+.time{font:800 var(--text-2xl)/1 var(--font-display);color:var(--color-magenta)}
+.time small{display:block;font:400 var(--text-sm)/1.4 var(--font-body);color:var(--color-muted);margin-top:var(--space-1)}
+.place strong{display:block;font:800 var(--text-lg)/1.15 var(--font-display)}
+.place span{color:var(--color-muted);font-size:var(--text-sm)}
+.chip{display:inline-block;font-weight:700;font-size:var(--text-sm);padding:var(--space-1) var(--space-3);border-radius:99px;border:2px solid var(--color-ink);background:var(--color-highlight);white-space:nowrap}
+.chip.full{background:var(--color-paper)}
+.chip.open{background:var(--color-success);color:#fff;border-color:var(--color-success)}
+.board-note{margin:var(--space-4) 0 0;color:var(--color-muted)}
+@media(max-width:760px){
+  .board-head{display:none}
+  .board-row{grid-template-columns:1fr auto;gap:var(--space-2) var(--space-3)}
+  .board-row .when{grid-column:1}.board-row .time{grid-column:2;text-align:right}
+  .board-row .place{grid-column:1/-1}.board-row .seat{grid-column:1/-1}
+  .board-row .when .day{font-size:var(--text-xl)}.time{font-size:var(--text-xl)}
+}
+
+/* parents */
+.parents{display:grid;grid-template-columns:5fr 7fr;gap:var(--space-6);align-items:start}
+.parents h2{font-size:clamp(2rem,5vw,var(--text-4xl))}
+.facts{margin:0}
+.facts div{display:grid;grid-template-columns:minmax(8rem,10rem) 1fr;gap:var(--space-3);padding:var(--space-3) 0;border-bottom:2px solid var(--color-ink)}
+.facts div:first-child{border-top:2px solid var(--color-ink)}
+.facts dt{font:800 var(--text-lg)/1.2 var(--font-display)}
+.facts dd{margin:0}
+@media(max-width:860px){.parents{grid-template-columns:1fr;gap:var(--space-5)}.facts div{grid-template-columns:1fr;gap:var(--space-1)}}
+
+/* register */
+.register .wrap{display:grid;grid-template-columns:5fr 7fr;gap:var(--space-6);align-items:start}
+.register h2{font-size:clamp(2rem,5vw,var(--text-4xl));margin-bottom:var(--space-3)}
+.register .sheet{padding-top:var(--space-5)}
+form{display:block}
+.tab{padding:var(--space-3) 0;border-bottom:2px dashed rgba(42,16,48,.45);position:relative}
+.tab:last-of-type{border-bottom:0}
+label,legend{display:block;font-weight:700;margin-bottom:var(--space-1)}
+.hint{display:block;font-weight:400;font-size:var(--text-sm);color:var(--color-muted)}
+input,select{width:100%;min-height:52px;font:400 var(--text-base) var(--font-body);color:var(--color-ink);background:var(--color-paper);border:2px solid var(--color-ink);border-radius:var(--radius-base);padding:0 var(--space-3)}
+input:focus-visible,select:focus-visible{outline:3px solid var(--color-magenta);outline-offset:2px;box-shadow:0 0 0 7px var(--color-highlight)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+fieldset{border:0;margin:0;padding:0}
+.error{color:var(--color-magenta);font-weight:700;font-size:var(--text-sm);margin:var(--space-1) 0 0;min-height:0}
+input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--color-magenta);border-width:3px}
+.form-done{display:none;background:var(--color-success);color:#fff;padding:var(--space-4);border-radius:var(--radius-base);margin-top:var(--space-3);font-weight:700}
+.form-done.show{display:block}
+@media(max-width:860px){.register .wrap{grid-template-columns:1fr;gap:var(--space-5)}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+
+footer{padding:var(--space-6) 0 var(--space-5);margin-top:var(--space-5);border-top:2px solid var(--color-ink);background:var(--color-marigold)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:var(--space-4) var(--space-6);justify-content:space-between}
+footer p{margin:0 0 var(--space-1)}
+footer a{color:var(--color-ink);font-weight:700}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .string path{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body class="no-js">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Loop Club home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24c0-8 6-14 13-14s11 5 11 11-5 9-9 9-7-3-7-7 3-6 6-6 5 2 5 5" fill="none" stroke="#b0147d" stroke-width="4" stroke-linecap="round"/></svg>
+      Loop Club
+    </a>
+    <nav aria-label="Main">
+      <a href="#what">What kids do</a>
+      <a href="#times">Times</a>
+      <a href="#parents">For parents</a>
+      <a class="pill" href="#register">Register</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div id="top" class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Free. Ages 8 to 12.</span>
+      <h1>Come and <mark>make things</mark> with code.</h1>
+      <p class="lede">After school, once a week, at your neighbourhood community centre. Volunteers help children build games and animations. No computer needed at home.</p>
+      <div class="actions">
+        <a class="btn" href="#register">Register your child</a>
+        <a class="textlink" href="#times">See days and times</a>
+      </div>
+    </div>
+    <aside class="hero-note">
+      <div class="sheet tilt-r code-sheet">
+        <h2>One loop, in plain words</h2>
+        <ol class="loop-demo">
+          <li>Move the cat 10 steps.</li>
+          <li>Say "Hello!"</li>
+          <li>Turn around.</li>
+        </ol>
+        <span class="repeat">Repeat 10 times</span>
+        <p style="margin:var(--space-3) 0 0">A loop tells the computer to do something again and again. This is the first idea we teach.</p>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<svg class="string" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 70 C 150 70, 250 70, 360 60 C 450 52, 470 20, 440 14 C 410 8, 385 36, 420 56 C 470 84, 620 74, 760 66 C 900 58, 1000 30, 1210 52"/></svg>
+
+<section id="what" aria-labelledby="what-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="what-h">What your child does each week</h2>
+      <p>Every session follows the same four steps. Children know what to expect, and they always finish with something they made.</p>
+    </div>
+    <div class="path">
+      <article class="step sheet s1 tilt-l">
+        <span class="n">Step 1</span>
+        <h3>Look at a small problem</h3>
+        <p>A volunteer shows a short idea on the big screen: a game where a ball bounces, or a story that changes when you click.</p>
+      </article>
+      <article class="step sheet s2 tilt-r">
+        <span class="n">Step 2</span>
+        <h3>Build it</h3>
+        <p>Children work on a laptop, alone or in pairs, using blocks of code they drag together.</p>
+      </article>
+      <article class="step sheet s3">
+        <span class="n">Step 3</span>
+        <h3>Fix it</h3>
+        <p>Things go wrong. That is normal. A volunteer sits beside them and asks questions instead of giving the answer.</p>
+      </article>
+      <article class="step sheet s4 tilt-l">
+        <span class="n">Step 4</span>
+        <h3>Show it</h3>
+        <p>In the last ten minutes children share what they made. Nobody has to, but most want to.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<svg class="string" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 30 C 200 30, 300 60, 520 62 C 620 63, 640 30, 610 22 C 580 14, 555 44, 590 62 C 640 86, 800 70, 900 40 C 980 18, 1100 24, 1210 40"/></svg>
+
+<section id="times" aria-labelledby="times-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="times-h">Days, times and places</h2>
+      <p>Pick the centre closest to home. Each session is 90 minutes. Term runs from January to March.</p>
+    </div>
+    <div class="board" role="table" aria-label="Weekly timetable for the three centres">
+      <div class="board-head" role="row">
+        <span role="columnheader">Day</span><span role="columnheader">Time</span><span role="columnheader">Centre</span><span role="columnheader">Places</span>
+      </div>
+      <div class="board-row" role="row">
+        <div class="when" role="cell"><span class="day">Monday</span></div>
+        <div class="time" role="cell">4:00 to 5:30 pm<small>Doors open 3:45</small></div>
+        <div class="place" role="cell"><strong>Eastgate Community Centre</strong><span>Room 2, ground floor</span></div>
+        <div class="seat" role="cell"><span class="chip open">8 places left</span></div>
+      </div>
+      <div class="board-row" role="row">
+        <div class="when" role="cell"><span class="day">Wednesday</span></div>
+        <div class="time" role="cell">3:45 to 5:15 pm<small>Doors open 3:30</small></div>
+        <div class="place" role="cell"><strong>Riverside Hall</strong><span>Library annex</span></div>
+        <div class="seat" role="cell"><span class="chip">3 places left</span></div>
+      </div>
+      <div class="board-row" role="row">
+        <div class="when" role="cell"><span class="day">Thursday</span></div>
+        <div class="time" role="cell">4:15 to 5:45 pm<small>Doors open 4:00</small></div>
+        <div class="place" role="cell"><strong>Maple Street Centre</strong><span>Main hall</span></div>
+        <div class="seat" role="cell"><span class="chip full">Full: waiting list</span></div>
+      </div>
+    </div>
+    <p class="board-note">Places are for children aged 8 to 12. Full sessions keep a waiting list, and we call you if a place opens.</p>
+  </div>
+</section>
+
+<svg class="string" viewBox="0 0 1200 96" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 60 C 180 60, 260 20, 400 30 C 540 40, 700 78, 790 62 C 850 52, 850 22, 815 20 C 780 18, 770 48, 810 60 C 880 80, 1050 60, 1210 36"/></svg>
+
+<section id="parents" aria-labelledby="parents-h">
+  <div class="wrap parents">
+    <div>
+      <h2 id="parents-h">Questions parents ask</h2>
+      <p style="margin-top:var(--space-3)">If your question is not here, write to us. We answer within two days.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Does it cost money?</dt><dd>No. Loop Club is free. We never ask for payment.</dd></div>
+      <div><dt>Do we need a computer?</dt><dd>No. The centre has laptops for every child. Nothing to buy or bring.</dd></div>
+      <div><dt>Does my child need to know coding?</dt><dd>No. Most children start with none. Volunteers help each child at their own speed.</dd></div>
+      <div><dt>Who are the volunteers?</dt><dd>Local adults and older students. Every volunteer has a background check and works in pairs. There is always one adult for every six children.</dd></div>
+      <div><dt>I do not speak English well.</dt><dd>That is fine. You can write to us in your own language, and we will find someone to help. The form below takes two minutes.</dd></div>
+      <div><dt>Who takes my child home?</dt><dd>You or an adult you name on the form. We do not let children leave alone unless you write that on the form.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="register" class="register" aria-labelledby="reg-h">
+  <div class="wrap">
+    <div>
+      <h2 id="reg-h">Register your child</h2>
+      <p>Fill in the tabs, send, and we will email you within two days to confirm a place. Registering does not cost anything and you can cancel at any time.</p>
+      <p><strong>Prefer to talk?</strong> Write to <a href="mailto:hello@loopclub.example">hello@loopclub.example</a>.</p>
+    </div>
+    <div class="sheet tilt-r" style="transform:rotate(.6deg)">
+      <form id="regform" novalidate action="mailto:hello@loopclub.example" method="post" enctype="text/plain">
+        <div class="tab">
+          <label for="parent">Your name</label>
+          <input id="parent" name="parent" autocomplete="name" required aria-describedby="e-parent">
+          <p class="error" id="e-parent" role="alert"></p>
+        </div>
+        <div class="tab">
+          <label for="email">Your email <span class="hint">We only use it to write about Loop Club.</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+          <p class="error" id="e-email" role="alert"></p>
+        </div>
+        <div class="tab two">
+          <div>
+            <label for="child">Child's first name</label>
+            <input id="child" name="child" required aria-describedby="e-child">
+            <p class="error" id="e-child" role="alert"></p>
+          </div>
+          <div>
+            <label for="age">Child's age</label>
+            <select id="age" name="age" required aria-describedby="e-age">
+              <option value="">Choose</option>
+              <option>8</option><option>9</option><option>10</option><option>11</option><option>12</option>
+            </select>
+            <p class="error" id="e-age" role="alert"></p>
+          </div>
+        </div>
+        <div class="tab">
+          <label for="centre">Which centre?</label>
+          <select id="centre" name="centre" required aria-describedby="e-centre">
+            <option value="">Choose</option>
+            <option>Eastgate, Mondays 4:00 pm</option>
+            <option>Riverside Hall, Wednesdays 3:45 pm</option>
+            <option>Maple Street, Thursdays 4:15 pm (waiting list)</option>
+          </select>
+          <p class="error" id="e-centre" role="alert"></p>
+        </div>
+        <div class="tab">
+          <label for="note">Anything we should know? <span class="hint">Optional. For example: allergies, or who will collect your child.</span></label>
+          <input id="note" name="note">
+        </div>
+        <div class="tab" style="padding-bottom:0">
+          <button class="btn" type="submit">Send registration</button>
+        </div>
+        <div class="form-done" id="done" role="status" tabindex="-1">Thank you. Your email app should open with the message ready. Press send there, and we will reply within two days.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p style="font:800 var(--text-xl)/1.1 var(--font-display)">Loop Club</p>
+      <p>Free coding for ages 8 to 12. Run by volunteers.</p>
+    </div>
+    <div>
+      <p><a href="mailto:hello@loopclub.example">hello@loopclub.example</a></p>
+      <p>Eastgate - Riverside Hall - Maple Street</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var strings=document.querySelectorAll('.string');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.body.classList.add('js-anim');
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.3});
+    strings.forEach(function(s){io.observe(s)});
+  }else{strings.forEach(function(s){s.classList.add('on')})}
+
+  var form=document.getElementById('regform');
+  var msgs={parent:'Please write your name.',email:'Please write a correct email, like name@example.com.',child:"Please write your child's first name.",age:"Please choose your child's age.",centre:'Please choose a centre.'};
+  form.addEventListener('submit',function(ev){
+    var bad=null;
+    Object.keys(msgs).forEach(function(k){
+      var f=document.getElementById(k),err=document.getElementById('e-'+k);
+      var ok=f.value.trim()!=='' && f.checkValidity();
+      f.setAttribute('aria-invalid',ok?'false':'true');
+      err.textContent=ok?'':msgs[k];
+      if(!ok&&!bad)bad=f;
+    });
+    if(bad){ev.preventDefault();bad.focus();return}
+    document.getElementById('done').classList.add('show');
+  });
+})();
+</script>
+</body>
+</html>

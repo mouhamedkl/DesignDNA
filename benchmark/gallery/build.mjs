@@ -1,5 +1,6 @@
 // Builds benchmark/gallery/index.html: a before/after page from a benchmark run.
-// Usage: node benchmark/gallery/build.mjs [run-dir] [before-condition] [after-condition]
+// Usage: node benchmark/gallery/build.mjs [run-dir] [before-condition] [after-condition] [more-run-dirs...]
+// Pages come from the first run; the headline numbers average every run given.
 // Needs `pnpm build` first (it reads design-dna.md files with the package's parser).
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, relative } from "node:path";
@@ -10,10 +11,16 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..", "..");
 const runDir = join(root, process.argv[2] ?? "benchmark/runs/claude-sonnet-5.5");
 const before = process.argv[3] ?? "baseline";
-const after = process.argv[4] ?? "design-dna-v4";
+const after = process.argv[4] ?? "design-dna-v4.1";
+const moreRuns = process.argv.length > 5 ? process.argv.slice(5) : ["benchmark/runs/claude-sonnet-5.5-run2", "benchmark/runs/claude-sonnet-5.5-run3"];
 
 const report = JSON.parse(readFileSync(join(runDir, "report", "report.json"), "utf8"));
-const score = (c) => report.scores.find((s) => s.condition === c);
+const reports = [report, ...moreRuns.map((r) => join(root, r, "report", "report.json")).filter(existsSync).map((f) => JSON.parse(readFileSync(f, "utf8")))];
+const score = (c) => {
+  const all = reports.map((r) => r.scores.find((s) => s.condition === c)).filter(Boolean);
+  const mean = (k) => all.reduce((sum, s) => sum + s[k], 0) / all.length;
+  return { runs: all.length, genericPerPage: mean("genericPerPage"), layoutDiversity: mean("layoutDiversity"), diversity: mean("diversity") };
+};
 const page = (c, brief) => report.pages.find((p) => p.condition === c && p.brief === brief);
 const rel = (p) => relative(here, p).split("\\").join("/");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -128,7 +135,7 @@ const html = `<!doctype html>
 <header class="masthead"><div class="wrap">
   <div class="kicker">Design DNA benchmark · ${esc(runDir.split("/").pop())}</div>
   <h1>Same agent. Same briefs.<br><em>Different products.</em></h1>
-  <p class="lede">Eight product briefs, each built twice by the same AI coding agent: once with a plain prompt, once with the Design DNA skill. Screenshots at 1280px. Click any image to open the page.</p>
+  <p class="lede">Eight product briefs, each built twice by the same AI coding agent: once with a plain prompt, once with the Design DNA skill. Screenshots at 1280px. Click any image to open the page.${sa.runs > 1 ? ` Numbers are the mean of ${sa.runs} runs of each brief; the pages shown are from the first.` : ""}</p>
   <div class="stats">
     <div class="stat"><b>${sb.genericPerPage.toFixed(2)} → ${sa.genericPerPage.toFixed(2)}</b><span>generic patterns per page (centered hero, card rows, default fonts…)</span></div>
     <div class="stat"><b>${sb.layoutDiversity.toFixed(2)} → ${sa.layoutDiversity.toFixed(2)}</b><span>layout diversity across the eight pages (0 = identical, 1 = all different)</span></div>

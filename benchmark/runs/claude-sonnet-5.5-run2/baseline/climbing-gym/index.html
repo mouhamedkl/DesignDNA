@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crux Yard — Bouldering in the old rail depot</title>
+<meta name="description" content="Day passes, memberships, live gym capacity, fresh boulder problems by grade and events at Crux Yard, a bouldering gym in a converted rail depot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9E4D8; --bg2:#DDD6C6; --ink:#16130F; --mute:#5B554A; --line:#16130F;
+  --sig:#FF4B1F; --sig-d:#C93310; --dark:#16130F; --chalk:#F7F4EC;
+  --g-green:#2E8B57; --g-blue:#2A62C9; --g-yellow:#E5B200; --g-red:#D8341F; --g-black:#16130F;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:10px 14px;z-index:99}
+.skip:focus{left:8px}
+h1,h2,h3{font-family:var(--display);text-transform:uppercase;line-height:.9;letter-spacing:.005em;font-weight:900}
+h2{font-size:clamp(2.6rem,6vw,4.6rem)}
+.eyebrow{font:700 .78rem/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--sig-d);margin-bottom:14px;display:block}
+.btn{display:inline-block;font:700 .95rem/1 var(--body);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:16px 24px;border:2px solid var(--ink);background:var(--sig);color:var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.ghost{background:transparent}
+.btn.dark{background:var(--ink);color:var(--chalk)}
+/* nav */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--ink)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:900 1.9rem/1 var(--display);text-transform:uppercase;text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--sig)}
+.nav ul{display:flex;gap:28px;list-style:none;padding:0}
+.nav ul a{font:600 .85rem var(--body);text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
+.nav ul a:hover{color:var(--sig-d);text-decoration:underline;text-underline-offset:5px}
+.nav .btn{padding:12px 18px;font-size:.8rem}
+@media(max-width:820px){.nav ul{display:none}}
+/* hero */
+.hero{padding:56px 0 64px;border-bottom:2px solid var(--ink);position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:48px;align-items:end}
+.hero h1{font-size:clamp(4.2rem,12vw,10rem);margin-bottom:24px}
+.hero h1 span{color:var(--sig);display:block}
+.hero p.lead{font-size:1.2rem;max-width:34em;margin-bottom:28px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.live{background:var(--dark);color:var(--chalk);padding:28px;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--sig)}
+.live .row{display:flex;justify-content:space-between;align-items:center;font:700 .75rem var(--body);letter-spacing:.14em;text-transform:uppercase}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--sig);margin-right:8px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.count{font:900 6.5rem/1 var(--display);margin:14px 0 0}
+.count small{font-size:2.2rem;color:#B9B2A2}
+.state{font:800 1.6rem var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--sig)}
+.bar{height:16px;background:#3A352D;margin:18px 0 8px;display:flex;gap:3px}
+.bar i{flex:1;background:#3A352D}
+.bar i.on{background:var(--sig)}
+.live p.note{font-size:.88rem;color:#CFC8B8}
+.fc{display:flex;align-items:flex-end;gap:4px;height:56px;margin-top:18px}
+.fc div{flex:1;background:#4A443A;min-height:4px}
+.fc div.now{background:var(--sig)}
+.fclab{display:flex;justify-content:space-between;font-size:.72rem;color:#B9B2A2;margin-top:6px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+/* marquee strip */
+.strip{background:var(--sig);border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap}
+.strip div{display:inline-block;padding:12px 0;font:800 1.15rem var(--display);text-transform:uppercase;letter-spacing:.08em;animation:slide 40s linear infinite}
+.strip span{margin:0 22px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:88px 0;border-bottom:2px solid var(--ink)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.head p{max-width:30em;color:var(--mute)}
+/* passes */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);background:var(--chalk)}
+.plan{padding:34px 30px;display:flex;flex-direction:column;border-right:2px solid var(--ink)}
+.plan:last-child{border-right:0}
+.plan.feat{background:var(--dark);color:var(--chalk)}
+.plan .tag{font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--sig-d);margin-bottom:10px;min-height:1em}
+.plan.feat .tag{color:var(--sig)}
+.plan h3{font-size:2.6rem;margin-bottom:12px}
+.price{font:900 4.4rem/1 var(--display);margin:6px 0 4px}
+.price sup{font-size:1.8rem;vertical-align:top;position:relative;top:.45rem}
+.price small{font:500 .95rem var(--body);color:var(--mute)}
+.plan.feat .price small{color:#B9B2A2}
+.plan ul{list-style:none;padding:0;margin:20px 0 28px;flex:1}
+.plan li{padding:9px 0 9px 26px;border-top:1px solid rgba(128,120,100,.35);position:relative;font-size:.96rem}
+.plan li::before{content:"";position:absolute;left:2px;top:17px;width:10px;height:10px;background:var(--sig);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.fine{margin-top:18px;font-size:.9rem;color:var(--mute)}
+@media(max-width:900px){.plans{grid-template-columns:1fr}.plan{border-right:0;border-bottom:2px solid var(--ink)}.plan:last-child{border-bottom:0}}
+/* problems */
+#problems{background:var(--bg2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{font:700 .85rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:11px 18px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:9px}
+.chip i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--chalk)}
+.chip[aria-pressed=true] i{border-color:var(--chalk)}
+.probs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.prob{background:var(--chalk);border:2px solid var(--ink);padding:20px;position:relative}
+.prob::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--c)}
+.prob .g{font:900 3rem/1 var(--display);padding-left:10px}
+.prob .gl{font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-left:10px}
+.prob h3{font-size:1.7rem;margin:14px 0 8px 10px}
+.prob p{font-size:.9rem;color:var(--mute);margin-left:10px}
+.prob .meta{display:flex;justify-content:space-between;margin:14px 0 0 10px;font-size:.8rem;font-weight:600}
+.new{background:var(--sig);padding:2px 7px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase}
+.empty{padding:24px;border:2px dashed var(--ink)}
+/* events */
+.events{display:grid;gap:0;border:2px solid var(--ink);background:var(--chalk)}
+.ev{display:grid;grid-template-columns:130px 1fr auto;gap:28px;align-items:center;padding:26px 28px;border-bottom:2px solid var(--ink)}
+.ev:last-child{border-bottom:0}
+.date{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;text-align:center;border-right:2px solid var(--ink);padding-right:26px}
+.date b{display:block;font-size:3.6rem}
+.date span{font-size:1.2rem;letter-spacing:.1em;color:var(--sig-d)}
+.ev h3{font-size:2.1rem;margin-bottom:6px}
+.ev p{color:var(--mute);font-size:.96rem;max-width:42em}
+.ev .kind{font:700 .72rem var(--body);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:8px}
+@media(max-width:760px){.ev{grid-template-columns:1fr;gap:14px}.date{border:0;text-align:left;padding:0;display:flex;gap:10px;align-items:baseline}.date b{font-size:2.6rem}}
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.hours{width:100%;border-collapse:collapse;margin-top:18px}
+.hours td{padding:12px 0;border-bottom:1px solid rgba(22,19,15,.3)}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--sig-d);font-weight:700}
+details{border-top:2px solid var(--ink)}
+details:last-of-type{border-bottom:2px solid var(--ink)}
+summary{cursor:pointer;padding:18px 0;font:700 1.02rem var(--body);list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:1.4rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--mute)}
+@media(max-width:860px){.visit{grid-template-columns:1fr;gap:40px}}
+footer{background:var(--dark);color:var(--chalk);padding:64px 0 34px}
+footer .big{font:900 clamp(3.5rem,13vw,10rem)/.85 var(--display);text-transform:uppercase;color:var(--sig);margin-bottom:36px}
+footer .cols{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:.92rem;color:#CFC8B8}
+footer a{color:var(--chalk)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap nav">
+  <a class="logo" href="#">Crux<b>Yard</b></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#passes">Passes</a></li><li><a href="#problems">New problems</a></li><li><a href="#events">Events</a></li><li><a href="#visit">Visit</a></li>
+  </ul></nav>
+  <a class="btn" href="#passes">Book a day pass</a>
+</div></header>
+
+<main id="main">
+<div class="hero"><div class="wrap hero-grid">
+  <div>
+    <span class="eyebrow">Bouldering &middot; Platform 4, The Old Depot</span>
+    <h1>Climb the <span>rail yard.</span></h1>
+    <p class="lead">Four hundred tonnes of steel-framed walls inside a 1910 locomotive shed. Sixty-odd fresh problems a month, from your first V0 to proper projects. Shoes and chalk hire at the desk.</p>
+    <div class="cta"><a class="btn" href="#passes">Get a day pass</a><a class="btn ghost" href="#problems">See what's new</a></div>
+  </div>
+  <aside class="live" aria-labelledby="live-h">
+    <div class="row"><span id="live-h"><span class="dot"></span>Live now</span><span id="time">--:--</span></div>
+    <div class="count"><span id="n">--</span><small> / 120</small></div>
+    <div class="state" id="state">Checking&hellip;</div>
+    <div class="bar" id="bar" role="img" aria-label="Capacity meter"></div>
+    <p class="note" id="note">Climbers inside right now.</p>
+    <div class="fc" id="fc" aria-hidden="true"></div>
+    <div class="fclab" aria-hidden="true"><span>6am</span><span>12pm</span><span>6pm</span><span>10pm</span></div>
+  </aside>
+</div></div>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>Day pass from £12</span>&#9650;<span>New sets every Tuesday</span>&#9650;<span>Beginner night Wednesdays</span>&#9650;<span>Open till 10pm</span>&#9650;<span>Day pass from £12</span>&#9650;<span>New sets every Tuesday</span>&#9650;<span>Beginner night Wednesdays</span>&#9650;<span>Open till 10pm</span>&#9650;
+</div></div>
+
+<section id="passes"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Get in</span><h2>Passes &amp;<br>memberships</h2></div>
+  <p>No contracts you can't leave. Memberships pause for injuries and holidays, and cancel with 30 days' notice.</p></div>
+  <div class="plans">
+    <article class="plan"><div class="tag">First timers</div><h3>Day pass</h3>
+      <div class="price"><sup>£</sup>14<small> / visit</small></div>
+      <ul><li>Full access, open to close</li><li>Intro briefing on the mats</li><li>Shoe hire £3, chalk free</li><li>Under-18s £10</li></ul>
+      <a class="btn dark" href="#visit">Buy day pass</a></article>
+    <article class="plan feat"><div class="tag">Most popular</div><h3>Monthly</h3>
+      <div class="price"><sup>£</sup>49<small> / month</small></div>
+      <ul><li>Unlimited climbing</li><li>Free shoe hire, always</li><li>2 guest passes a month</li><li>10% off events and cafe</li></ul>
+      <a class="btn" href="#visit">Join Crux Yard</a></article>
+    <article class="plan"><div class="tag">Best value</div><h3>Annual</h3>
+      <div class="price"><sup>£</sup>449<small> / year</small></div>
+      <ul><li>Everything in Monthly</li><li>Two months free</li><li>Free entry to every comp</li><li>Early access to new sets</li></ul>
+      <a class="btn dark" href="#visit">Go annual</a></article>
+  </div>
+  <p class="fine">Students and under-25s get £6 off monthly with valid ID. Ten-visit cards (£110) never expire.</p>
+</div></section>
+
+<section id="problems"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">Fresh off the drill</span><h2>Newly set<br>problems</h2></div>
+  <p>Set this week by our crew. Colour tags the grade band; sort by what you fancy.</p></div>
+  <div class="filters" role="group" aria-label="Filter by grade">
+    <button class="chip" aria-pressed="true" data-f="all">All</button>
+    <button class="chip" aria-pressed="false" data-f="green"><i style="background:var(--g-green)"></i>Green V0–V2</button>
+    <button class="chip" aria-pressed="false" data-f="blue"><i style="background:var(--g-blue)"></i>Blue V3–V4</button>
+    <button class="chip" aria-pressed="false" data-f="yellow"><i style="background:var(--g-yellow)"></i>Yellow V5–V6</button>
+    <button class="chip" aria-pressed="false" data-f="red"><i style="background:var(--g-red)"></i>Red V7–V8</button>
+    <button class="chip" aria-pressed="false" data-f="black"><i style="background:var(--g-black)"></i>Black V9+</button>
+  </div>
+  <div class="probs" id="probs" aria-live="polite"></div>
+</div></section>
+
+<section id="events"><div class="wrap">
+  <div class="head"><div><span class="eyebrow">On the calendar</span><h2>Events</h2></div>
+  <p>Spots are limited. Members book 48 hours early.</p></div>
+  <div class="events">
+    <article class="ev"><div class="date"><b>10</b><span>Dec</span></div><div><span class="kind">Beginner night</span><h3>Learn the ropes (no ropes)</h3><p>Technique, falling safely and your first problems with a coach. Pass and shoes included. Free for members.</p></div><a class="btn dark" href="#visit">Book &middot; £10</a></article>
+    <article class="ev"><div class="date"><b>19</b><span>Dec</span></div><div><span class="kind">Competition</span><h3>Winter Shunt Open</h3><p>Four hours, thirty problems, open to all levels in Novice, Intermediate and Open. Prizes from local brands and a very large trophy.</p></div><a class="btn" href="#visit">Enter &middot; £18</a></article>
+    <article class="ev"><div class="date"><b>07</b><span>Jan</span></div><div><span class="kind">Social</span><h3>New Year reset</h3><p>The whole gym is stripped and reset. Come watch the setters, then be first on everything. Free soup, climbers bring bread.</p></div><a class="btn ghost" href="#visit">Free entry</a></article>
+    <article class="ev"><div class="date"><b>24</b><span>Jan</span></div><div><span class="kind">Youth</span><h3>Under-18s sessions</h3><p>Ages 12–17 coached session, Saturdays 10am. Small groups, qualified instructors.</p></div><a class="btn ghost" href="#visit">Details</a></article>
+  </div>
+</div></section>
+
+<section id="visit"><div class="wrap visit">
+  <div><span class="eyebrow">Find us</span><h2>Visit</h2>
+    <p style="margin-top:20px">Crux Yard, Platform 4, The Old Depot, Goods Lane. Two minutes from the station, bike racks at the gate, showers inside.</p>
+    <table class="hours" id="hours"><caption class="eyebrow" style="text-align:left;margin-top:28px">Opening hours</caption>
+      <tr data-d="1"><td>Monday</td><td>6am – 10pm</td></tr><tr data-d="2"><td>Tuesday</td><td>6am – 10pm</td></tr><tr data-d="3"><td>Wednesday</td><td>6am – 10pm</td></tr><tr data-d="4"><td>Thursday</td><td>6am – 10pm</td></tr><tr data-d="5"><td>Friday</td><td>6am – 9pm</td></tr><tr data-d="6"><td>Saturday</td><td>9am – 8pm</td></tr><tr data-d="0"><td>Sunday</td><td>9am – 8pm</td></tr>
+    </table></div>
+  <div><span class="eyebrow">Before you come</span><h2 style="font-size:2.6rem;margin-bottom:22px">Questions</h2>
+    <details><summary>Do I need experience?</summary><p>No. Bouldering is low, padded and rope-free. Staff give a short intro to every first-timer.</p></details>
+    <details><summary>What should I bring?</summary><p>Clothes you can stretch in. We hire shoes and provide chalk.</p></details>
+    <details><summary>Can I book ahead?</summary><p>Day passes can be booked online, or just turn up. When the gym is at capacity we run a queue.</p></details>
+    <details><summary>Is it accessible?</summary><p>Step-free entry and a ground-floor adaptive wall. Tell us what you need and we'll help.</p></details>
+    <details><summary>Under 16?</summary><p>Under-16s climb with an adult on site. Under-18s need a signed waiver.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="big">Chalk up.</div>
+  <div class="cols"><div>Crux Yard &middot; Platform 4, The Old Depot, Goods Lane<br>hello@cruxyard.example &middot; 01632 960 114</div><div><a href="#passes">Passes</a> &middot; <a href="#problems">Problems</a> &middot; <a href="#events">Events</a><br>&copy; 2026 Crux Yard. Climb at your own risk, look out for each other.</div></div>
+</div></footer>
+
+<script>
+const P=[
+["green","V1","Switchman","Juggy warm-up up the slab, big feet.","Slab","Tue"],
+["green","V2","Signal Box","Compression between two volumes.","Arch","Tue"],
+["green","V0","Ticket Hall","Perfect first send. Hold the rails.","Wall 1","Tue"],
+["blue","V3","Coal Tender","Pinches and a heel hook crux.","Cave","Tue"],
+["blue","V4","Night Mail","Sidepulls leading to a big move right.","Arch","Tue"],
+["yellow","V5","Points Failure","Tension crimps, committing throw.","Cave","Tue"],
+["yellow","V6","Dead Man's Handle","Slopers on the roof, stay low.","Roof","Tue"],
+["red","V7","Express Freight","Powerful start, balancey topout.","Roof","Tue"],
+["red","V8","Wrong Line","Tiny holds, huge span. Setters' pick.","Cave","Tue"],
+["black","V9","Terminus","Our hardest. Bring tape.","Roof","Tue"]];
+const C={green:"var(--g-green)",blue:"var(--g-blue)",yellow:"var(--g-yellow)",red:"var(--g-red)",black:"var(--g-black)"};
+const box=document.getElementById('probs');
+function render(f){
+  const l=P.filter(p=>f==='all'||p[0]===f);
+  box.innerHTML=l.length?l.map(p=>`<article class="prob" style="--c:${C[p[0]]}"><div class="g">${p[1]}</div><div class="gl">${p[0]} band</div><h3>${p[2]}</h3><p>${p[3]}</p><div class="meta"><span>${p[4]}</span><span class="new">New</span></div></article>`).join(''):'<div class="empty">Nothing set in this band this week.</div>';
+}
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  render(b.dataset.f)});
+render('all');
+
+// Simulated occupancy curve (demo until wired to door counter feed)
+const CAP=120;
+function load(h,d){
+  const wk=d===0||d===6;
+  const peaks=wk?[[11,.7],[15,.6]]:[[7.5,.35],[18.5,1],[20,.8]];
+  let v=.04;peaks.forEach(([m,a])=>v+=a*Math.exp(-Math.pow(h-m,2)/(2*1.6)));
+  return Math.min(1,v);
+}
+function openNow(h,d){const o=(d===0||d===6)?9:6,c=d===6||d===0?20:(d===5?21:22);return h>=o&&h<c}
+function update(){
+  const t=new Date(),h=t.getHours()+t.getMinutes()/60,d=t.getDay();
+  document.getElementById('time').textContent=t.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+  const open=openNow(h,d);
+  const pct=open?load(h,d):0, n=Math.round(pct*CAP*(0.96+Math.sin(t.getMinutes())*0.04));
+  document.getElementById('n').textContent=open?n:0;
+  const s=document.getElementById('state'),note=document.getElementById('note');
+  let st,msg;
+  if(!open){st='Closed';msg='We are closed. Doors open at '+((d===0||d===6)?'9am':'6am')+'.'}
+  else if(pct<.35){st='Quiet';msg='Plenty of wall. Great time to project.'}
+  else if(pct<.7){st='Steady';msg='Good vibes, short waits on the classics.'}
+  else if(pct<.9){st='Busy';msg='Expect queues on popular problems.'}
+  else{st='Packed';msg='Near capacity. Consider coming later.'}
+  s.textContent=st;note.textContent=msg;
+  const bar=document.getElementById('bar');
+  bar.setAttribute('aria-label',`${Math.round(pct*100)} percent full`);
+  bar.innerHTML=Array.from({length:20},(_,i)=>`<i class="${i<Math.round(pct*20)?'on':''}"></i>`).join('');
+  document.getElementById('fc').innerHTML=Array.from({length:16},(_,i)=>{const hh=6+i;return `<div class="${Math.floor(h)===hh?'now':''}" style="height:${Math.max(6,openNow(hh,d)?load(hh,d)*100:0)}%"></div>`}).join('');
+}
+update();setInterval(update,30000);
+const td=document.querySelector(`#hours tr[data-d="${new Date().getDay()}"]`);if(td)td.classList.add('today');
+</script>
+</body>
+</html>

@@ -181,4 +181,6 @@ explain what the agent saw, but they are not a quality measure; human ratings ar
 **Applied after this run (not yet measured):** the seed hue skips the violet band (250° to 289°
 moves on by 60°), and the restraint question now names rows of equal cards.
 
-**Next:** run each brief three times; collect blind human ratings.
+**Next:** run each brief three times; collect blind human ratings. Done for the first:
+see [THREE-RUNS.md](../THREE-RUNS.md) (skill v4.1, generic patterns 0.21 per page on average,
+no card rows).
