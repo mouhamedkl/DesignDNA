@@ -55,6 +55,7 @@ export {
   pageName,
   renderReport,
   renderSiteReport,
+  renderSummary,
   type SiteOptions,
   type SiteResult,
   type InspectOptions,

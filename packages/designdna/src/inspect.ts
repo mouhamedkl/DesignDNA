@@ -100,6 +100,7 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
     result.report = join(options.outDir, "report.md");
     await writeFile(result.report, renderReport(options.dna, result));
     await writeFile(join(options.outDir, "report.json"), `${JSON.stringify(result, withoutSnapshots, 2)}\n`);
+    await writeFile(join(options.outDir, "summary.md"), renderSummary(options.dna, result));
   }
   return result;
 }
@@ -165,6 +166,7 @@ export async function inspectSite(options: SiteOptions): Promise<SiteResult> {
     result.report = join(options.outDir, "report.md");
     await writeFile(result.report, renderSiteReport(options.dna, result));
     await writeFile(join(options.outDir, "report.json"), `${JSON.stringify(result, withoutSnapshots, 2)}\n`);
+    await writeFile(join(options.outDir, "summary.md"), renderSummary(options.dna, result));
   }
   return result;
 }
@@ -225,5 +227,48 @@ export function renderReport(dna: DesignDna, result: InspectResult): string {
   for (const s of dna.signatures) lines.push(`- [ ] ${s}`);
   lines.push("", "Patterns that should not appear:", "");
   for (const a of dna.avoid) lines.push(`- [ ] Not present: ${a}`);
+  return `${lines.join("\n")}\n`;
+}
+
+/**
+ * A short Markdown summary without images, for pull request comments and CI job summaries.
+ * Pass one page result, or a site result for several pages.
+ */
+export function renderSummary(dna: DesignDna, result: InspectResult | SiteResult): string {
+  const pages = "pages" in result ? result.pages : [result];
+  const consistency = "consistency" in result ? result.consistency : [];
+  const status = result.errors ? "❌" : result.warnings ? "⚠️" : "✅";
+  const lines = [
+    `### ${status} Design DNA check: ${dna.product.name}`,
+    "",
+    `Direction **${dna.direction.name}**. ${pages.length} page(s), **${result.errors} error(s)**, ${result.warnings} warning(s).`,
+    "",
+    "| Page | Width | Errors | Warnings |",
+    "|---|---|---|---|",
+  ];
+  for (const p of pages) {
+    for (const v of p.viewports) {
+      const e = v.findings.filter((f) => f.severity === "error").length;
+      lines.push(`| ${pageName(p.url)} | ${v.width}px | ${e} | ${v.findings.length - e} |`);
+    }
+  }
+  const findings = pages.flatMap((p) =>
+    p.viewports.flatMap((v) => v.findings.map((f) => ({ page: pageName(p.url), width: v.width, f }))),
+  );
+  if (findings.length) {
+    lines.push("", "<details><summary>Findings</summary>", "");
+    for (const { page, width, f } of findings.slice(0, 40)) {
+      lines.push(`- **${f.severity}** \`${f.rule}\` (${page}, ${width}px): ${f.message}`);
+    }
+    if (findings.length > 40) lines.push(`- ...and ${findings.length - 40} more in the full report`);
+    lines.push("", "</details>");
+  }
+  const drift = consistency.flatMap((c) => c.findings.map((f) => ({ width: c.width, f })));
+  if (drift.length) {
+    lines.push("", "<details><summary>Consistency across pages</summary>", "");
+    for (const { width, f } of drift) lines.push(`- \`${f.rule}\` (${width}px): ${f.message}: ${f.examples.join("; ")}`);
+    lines.push("", "</details>");
+  }
+  lines.push("", "Screenshots and the full report are in the workflow run's `designdna-report` artifact.");
   return `${lines.join("\n")}\n`;
 }

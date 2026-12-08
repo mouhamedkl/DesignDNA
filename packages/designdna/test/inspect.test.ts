@@ -23,6 +23,11 @@ describe("inspectPage (real browser)", () => {
     const report = readFileSync(join(outDir, "report.md"), "utf8");
     expect(report).toContain("## 375px");
     expect(report).toContain("Not present: Purple-to-blue gradients.");
+    const summary = readFileSync(join(outDir, "summary.md"), "utf8");
+    expect(summary).toContain("### ❌ Design DNA check: Crumb & Hearth");
+    expect(summary).toContain("| off-dna.html | 375px |");
+    expect(summary).toContain("`contrast` (off-dna.html, 375px)");
+    expect(summary).not.toContain("![");
   }, 60_000);
 
   it("finds no layout, contrast or palette issues on a page that follows the DNA", async () => {
