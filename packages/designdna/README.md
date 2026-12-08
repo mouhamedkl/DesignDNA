@@ -28,7 +28,9 @@ After `npm i -D @medkl/designdna`, run them as `npx designdna <command>`.
 | `designdna validate [files]` | Check `design-dna.md` (errors, WCAG contrast and rationale warnings, `--strict`) |
 | `designdna tokens [file]` | Generate tokens: `--format css` (default), `tailwind` (v4 `@theme`), `shadcn` (shadcn/ui variables) or `json` (DTCG), `-o` to write a file |
 | `designdna components [file]` | Write component guidelines (colors, tokens, contrast, states, do/avoid) from the DNA, `-o` to write a file |
-| `designdna inspect <url...>` | Render pages with Playwright at 375px and 1280px and check fonts, palette, contrast, overflow, text size, visual hierarchy, composition and tap targets (`--viewports mobile,tablet,laptop,desktop,wide`). Several URLs also compare headings, body text, buttons and backgrounds across pages |
+| `designdna inspect <url...>` | Render pages with Playwright at 375px and 1280px and check fonts, palette, contrast, overflow, text size, visual hierarchy, composition and tap targets (`--viewports mobile,tablet,laptop,desktop,wide`). Several URLs also compare headings, body text, buttons and backgrounds across pages. `--baseline <dir>` compares the screenshots with earlier ones |
+| `designdna critique <url...>` | Inspect, then write an art-director critique packet (six criteria scored 1 to 5); `--ai` asks Claude for the scores (needs `@anthropic-ai/sdk`) |
+| `designdna compare <a.png> <b.png>` | Compare two screenshots: share of changed pixels, changed regions and a diff image |
 | `designdna mcp` | Run an MCP server (stdio) exposing detect, seed, validate, tokens, components and inspect as agent tools, e.g. `claude mcp add designdna -- npx -y @medkl/designdna mcp` |
 | `designdna bench <runs-dir>` | Score a set of pages for visual diversity and generic patterns |
 

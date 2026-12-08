@@ -5,6 +5,8 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
 import { renderComponentGuide } from "./components.js";
+import { compareFiles, describeDiff } from "./compare.js";
+import { aiCritique, critiqueImages, renderCritique, renderCritiquePacket, writeCritique } from "./critique.js";
 import { inspectPage, inspectSite, isViewportPreset, pageName, viewportPresets } from "./inspect.js";
 import { computeSeed, hueName } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
@@ -24,6 +26,9 @@ Usage:
   designdna validate [files...]   Check Design DNA files (default: design-dna.md)
   designdna inspect <url...>      Check rendered pages against design-dna.md with Playwright
                                   (several URLs also compare the pages with each other)
+  designdna critique <url...>     Inspect, then score the screenshots as an art director would:
+                                  writes a critique packet for the agent, or asks Claude with --ai
+  designdna compare <a.png> <b.png> Compare two screenshots and write a diff image
   designdna mcp                   Run an MCP server (stdio) exposing these commands as agent tools
   designdna bench <runs-dir>      Score how diverse and generic benchmark pages are (see benchmark/)
   designdna tokens [file]         Generate design tokens from a Design DNA file (default: design-dna.md)
@@ -41,6 +46,14 @@ Options:
   --width <px>    inspect: viewport width (repeatable, default: 375 and 1280)
   --viewports <l> inspect: named viewports, comma-separated: mobile (375), tablet (768),
                   laptop (1280), desktop (1440), wide (1920), or all
+  --baseline <d>  inspect: compare screenshots with an earlier report folder; missing ones
+                  are copied there, so the first run creates the baseline
+  --max-diff <p>  inspect: percent of changed pixels that counts as a change (default 0.1)
+  --threshold <t> compare: colour difference treated as equal, 0 to 1 (default 0.1)
+  --ai            critique: ask Claude for the scores (needs @anthropic-ai/sdk and an
+                  Anthropic credential: ant auth login, or ANTHROPIC_API_KEY)
+  --model <id>    critique: model for --ai (default claude-opus-5-5)
+  --min-score <n> critique: exit with 1 when a score is below n (with --ai)
   -h, --help    Show this help
   -v, --version Show the version
 `;
@@ -67,6 +80,12 @@ export async function run(
       dna: { type: "string", default: "design-dna.md" },
       width: { type: "string", multiple: true },
       viewports: { type: "string", multiple: true },
+      baseline: { type: "string" },
+      "max-diff": { type: "string" },
+      threshold: { type: "string" },
+      ai: { type: "boolean", default: false },
+      model: { type: "string" },
+      "min-score": { type: "string" },
       help: { type: "boolean", short: "h", default: false },
       version: { type: "boolean", short: "v", default: false },
     },
@@ -123,7 +142,23 @@ export async function run(
     out.write(`\nReport: ${result.report}\n`);
     return 0;
   }
-  if (command === "inspect") {
+  if (command === "compare") {
+    if (files.length !== 2) {
+      err.write("compare takes two PNG files, for example: designdna compare before.png after.png -o diff.png\n");
+      return 1;
+    }
+    const threshold = values.threshold === undefined ? undefined : Number(values.threshold);
+    if (threshold !== undefined && !(threshold >= 0 && threshold <= 1)) {
+      err.write("--threshold must be between 0 and 1\n");
+      return 1;
+    }
+    const diff = await compareFiles(files[0]!, files[1]!, values.out ?? "diff.png", { threshold });
+    out.write(`${describeDiff(diff)}\n`);
+    for (const r of diff.regions) out.write(`  region x${r.x} y${r.y} ${r.w}×${r.h} (${r.pixels} px)\n`);
+    if (diff.changedPixels) out.write(`Diff image: ${values.out ?? "diff.png"}\n`);
+    return 0;
+  }
+  if (command === "inspect" || command === "critique") {
     const names = (values.viewports ?? []).flatMap((v) => v.split(",")).map((v) => v.trim().toLowerCase()).filter(Boolean);
     const expanded = names.flatMap((n) => (n === "all" ? Object.keys(viewportPresets) : [n]));
     const unknown = expanded.filter((n) => !isViewportPreset(n));
@@ -133,7 +168,18 @@ export async function run(
     }
     const presetWidths = expanded.filter(isViewportPreset).map((n) => String(viewportPresets[n].width));
     const widthFlags = [...(values.width ?? []), ...presetWidths];
-    return runInspect(files, values.dna, widthFlags.length ? widthFlags : undefined, values.out, values.strict, out, err);
+    const maxDiff = values["max-diff"] === undefined ? undefined : Number(values["max-diff"]);
+    if (maxDiff !== undefined && !(maxDiff >= 0 && maxDiff <= 100)) {
+      err.write("--max-diff is a percentage between 0 and 100\n");
+      return 1;
+    }
+    if (command === "critique") {
+      return runCritique(files, values.dna, widthFlags, values.out ?? "designdna-report", values.ai, values.model, values["min-score"], out, err);
+    }
+    return runInspect(files, values.dna, widthFlags.length ? widthFlags : undefined, values.out, values.strict, out, err, {
+      baseline: values.baseline,
+      maxDiff: maxDiff === undefined ? undefined : maxDiff / 100,
+    });
   }
   if (command === "components") {
     if (files.length > 1) {
@@ -206,6 +252,7 @@ async function runInspect(
   strict: boolean,
   out: Output,
   err: Output,
+  extra: { baseline?: string; maxDiff?: number } = {},
 ): Promise<number> {
   const [url] = urls;
   if (!url) {
@@ -221,7 +268,7 @@ async function runInspect(
   if (!dna) return 1;
 
   if (urls.length > 1) {
-    const site = await inspectSite({ urls, dna, widths, outDir: outDir ?? "designdna-report" });
+    const site = await inspectSite({ urls, dna, widths, outDir: outDir ?? "designdna-report", ...extra });
     for (const p of site.pages) out.write(`${pageName(p.url)}: ${p.errors} error(s), ${p.warnings} warning(s)\n`);
     for (const c of site.consistency) {
       out.write(`\nconsistency ${c.width}px\n`);
@@ -235,14 +282,67 @@ async function runInspect(
     return site.errors || (strict && site.warnings) ? 1 : 0;
   }
 
-  const result = await inspectPage({ url, dna, widths, outDir: outDir ?? "designdna-report" });
+  const result = await inspectPage({ url, dna, widths, outDir: outDir ?? "designdna-report", ...extra });
   for (const v of result.viewports) {
     out.write(`${v.width}px\n`);
     if (!v.findings.length) out.write("  no issues\n");
     for (const f of v.findings) out.write(`  ${f.severity.padEnd(7)} ${f.rule}: ${f.message}\n`);
+    if (v.regression?.status === "created") out.write("  baseline created\n");
+    if (v.regression?.status === "unchanged") out.write(`  baseline unchanged (${v.regression.summary})\n`);
   }
   out.write(`\n${result.errors} error(s), ${result.warnings} warning(s). Report: ${result.report}\n`);
   return result.errors || (strict && result.warnings) ? 1 : 0;
+}
+
+async function runCritique(
+  urls: string[],
+  dnaFile: string,
+  widthFlags: string[],
+  outDir: string,
+  ai: boolean,
+  model: string | undefined,
+  minScoreFlag: string | undefined,
+  out: Output,
+  err: Output,
+): Promise<number> {
+  if (!urls.length) {
+    err.write("critique takes one or more URLs, for example: designdna critique http://localhost:3000 --ai\n");
+    return 1;
+  }
+  const minScore = minScoreFlag === undefined ? undefined : Number(minScoreFlag);
+  if (minScore !== undefined && !(minScore >= 1 && minScore <= 5)) {
+    err.write("--min-score must be between 1 and 5\n");
+    return 1;
+  }
+  const widths = [...new Set(widthFlags.flatMap((w) => w.split(",")).map(Number))].sort((a, b) => a - b);
+  if (widths.some((w) => !Number.isInteger(w) || w < 200 || w > 4000)) {
+    err.write("--width must be a whole number of pixels between 200 and 4000\n");
+    return 1;
+  }
+  const dna = await loadDna(dnaFile, err);
+  if (!dna) return 1;
+  const options = { dna, widths, outDir, firstScreens: true };
+  const result = urls.length > 1 ? await inspectSite({ ...options, urls }) : await inspectPage({ ...options, url: urls[0]! });
+  out.write(`Automated checks: ${result.errors} error(s), ${result.warnings} warning(s). Report: ${result.report}\n`);
+  const images = critiqueImages(result, outDir);
+  const packet = renderCritiquePacket(dna, result, images, outDir);
+  if (!ai) {
+    const file = await writeCritique(outDir, packet);
+    out.write(`\nCritique packet: ${file}\nOpen the screenshots it lists, score the six criteria, and fill in its table.\nOr run again with --ai to ask Claude.\n`);
+    return 0;
+  }
+  let scored;
+  try {
+    scored = await aiCritique(dna, result, images, { model });
+  } catch (e) {
+    err.write(`✗ ${(e as Error).message}\n`);
+    await writeCritique(outDir, packet);
+    return 1;
+  }
+  const file = await writeCritique(outDir, packet, scored);
+  out.write(`\n${renderCritique(scored.critique, scored.model)}\nCritique: ${file}\n`);
+  const low = scored.critique.scores.filter((s) => minScore !== undefined && s.score < minScore);
+  return low.length ? 1 : 0;
 }
 
 async function runTokens(

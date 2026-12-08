@@ -54,16 +54,21 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
     "@types/node": "^22.0.0",
+    "playwright": "1.63.0",
     "typescript": "^5.9.0",
-    "vitest": "^4.1.0",
-    "playwright": "1.63.0"
+    "vitest": "^4.1.0"
   },
   "peerDependencies": {
-    "playwright": ">=1.40.0"
+    "playwright": ">=1.40.0",
+    "@anthropic-ai/sdk": ">=1.0.0"
   },
   "peerDependenciesMeta": {
     "playwright": {
+      "optional": true
+    },
+    "@anthropic-ai/sdk": {
       "optional": true
     }
   },

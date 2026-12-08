@@ -5,6 +5,7 @@ import { join, resolve } from "node:path";
 import { validateDesignDna } from "./validate.js";
 import { renderComponentGuide } from "./components.js";
 import { inspectSite, pageName } from "./inspect.js";
+import { critiqueInstructions } from "./critique.js";
 import { computeSeed, hueName } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
@@ -197,8 +198,16 @@ export const tools: Tool[] = [
       }
       lines.push(
         "",
-        `Now look at the screenshots: would someone recognise "${dna.product.name}" with the logo removed, and are these signature moves visible?`,
+        `Now critique the screenshots below for "${dna.product.name}" (direction: ${dna.direction.name}).`,
+        critiqueInstructions(),
+        "",
+        "Signature moves that should be visible:",
         ...dna.signatures.map((s) => `- ${s}`),
+        "",
+        "Patterns that must not appear:",
+        ...dna.avoid.map((a) => `- ${a}`),
+        "",
+        "Fix every criterion under 4, then call this tool again.",
       );
       const content: Content[] = [{ type: "text", text: lines.join("\n") }];
       if (args.screenshots !== false) {

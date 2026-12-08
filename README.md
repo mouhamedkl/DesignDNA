@@ -167,6 +167,29 @@ Each viewport in the report also gets a table of measurements: the focal point, 
 
 The report ends with a checklist of the DNA's signature moves and avoid list to review against the screenshots.
 
+### Catch visual changes
+
+```bash
+npx @medkl/designdna inspect http://localhost:3000 --baseline .designdna/baseline
+```
+
+The first run saves the screenshots as the baseline. Later runs compare each screenshot with it, write `diff-<width>.png` (changed pixels in red, changed areas boxed) and add a `visual-change` warning when more than 0.1% of the pixels changed (`--max-diff <percent>`). To accept a change, copy the new screenshots over the baseline. Two arbitrary screenshots compare with:
+
+```bash
+npx @medkl/designdna compare before.png after.png -o diff.png
+```
+
+The comparison runs inside Chromium, so it needs nothing beyond Playwright.
+
+### Ask an art director
+
+```bash
+npx @medkl/designdna critique http://localhost:3000            # packet for your agent
+npm i -D @anthropic-ai/sdk && npx @medkl/designdna critique http://localhost:3000 --ai
+```
+
+`critique` runs `inspect`, saves each first screen, and writes `critique.md`: six criteria (identity, signatures, hierarchy, craft, restraint, mobile) scored 1 to 5, the DNA's direction, signatures and avoid list, what the automated checks already found, and the screenshots to look at. An agent fills it in itself. With `--ai`, Claude (`claude-opus-5-5` by default, `--model` to change) scores the screenshots and the result goes to `critique.md` and `critique.json`; `--min-score 4` makes the command fail when a criterion scores lower. It needs an Anthropic credential: `ant auth login`, or `ANTHROPIC_API_KEY`. Each run is billed to that account.
+
 ## Check every pull request
 
 ```yaml
@@ -190,7 +213,7 @@ jobs:
           urls: http://localhost:3000 http://localhost:3000/pricing
 ```
 
-Inputs: `urls` (required), `dna` (default `design-dna.md`), `start`, `wait-timeout` (seconds, default 120), `widths` (default `375,1280`), `fail-on` (`error`, `warning` or `never`), `comment` (default `true`) and `version`. Outputs: `errors` and `warnings`.
+Inputs: `urls` (required), `dna` (default `design-dna.md`), `start`, `wait-timeout` (seconds, default 120), `widths` (default `375,1280`), `fail-on` (`error`, `warning` or `never`), `comment` (default `true`), `version`, `baseline` (a folder of baseline screenshots in the repository), `max-diff` (percent, default 0.1), `anthropic-api-key` (adds the AI critique scores to the comment; pass it from a secret) and `critic-model`. Outputs: `errors` and `warnings`.
 
 ## Use it as an MCP server
 

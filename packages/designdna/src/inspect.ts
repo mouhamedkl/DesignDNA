@@ -1,4 +1,5 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
 import type { DesignDna } from "./schema.js";
@@ -7,6 +8,7 @@ import { compareSnapshots, type NamedSnapshot } from "./consistency.js";
 import { analyzeSnapshot, dnaFamilies, type AnalyzeOptions, type Finding } from "./analyze.js";
 import { collectLayoutInPage } from "./layout.js";
 import { analyzeLayout, type LayoutMetrics, type LayoutOptions } from "./quality.js";
+import { compareImages, describeDiff, type Region } from "./compare.js";
 
 /** Named viewports for `--viewports`. Heights are typical first screens for each class of device. */
 export const viewportPresets = {
@@ -35,14 +37,38 @@ export interface InspectOptions extends AnalyzeOptions, LayoutOptions {
   limit?: number;
   /** Reuse an open browser (it is left open). By default one is launched and closed. */
   browser?: Browserish;
+  /**
+   * Folder of earlier screenshots (an earlier report folder) to compare against. Missing
+   * screenshots are copied there, so the first run creates the baseline. Needs `outDir`.
+   */
+  baseline?: string;
+  /** Share of changed pixels (0 to 1) above which a viewport counts as changed. Default 0.001 (0.1%). */
+  maxDiff?: number;
+  /** Also save the first screen alone as first-<width>.png (used by the visual critic). */
+  firstScreens?: boolean;
+}
+
+/** How a viewport's screenshot compares with the baseline. */
+export interface Regression {
+  status: "created" | "unchanged" | "changed";
+  /** Share of pixels that changed (0 to 1). */
+  ratio?: number;
+  regions?: Region[];
+  /** Diff image file, next to the screenshot. */
+  diff?: string;
+  summary?: string;
 }
 
 export interface ViewportResult {
   width: number;
   screenshot?: string;
+  /** First screen only, when `firstScreens` is set. */
+  firstScreen?: string;
   findings: Finding[];
   /** Hierarchy and composition measurements. */
   metrics?: LayoutMetrics;
+  /** Comparison with the baseline screenshot, when a baseline was given. */
+  regression?: Regression;
   /** Raw data, kept for cross-page checks; not written to report.json. */
   snapshot?: PageSnapshot;
 }
@@ -59,7 +85,7 @@ export interface Browserish {
   newPage(opts: { viewport: { width: number; height: number } }): Promise<{
     goto(url: string, opts: { waitUntil: "networkidle" }): Promise<unknown>;
     evaluate<R, A>(fn: (arg: A) => R | Promise<R>, arg: A): Promise<R>;
-    screenshot(opts: { path?: string; fullPage: boolean }): Promise<Uint8Array>;
+    screenshot(opts: { path?: string; fullPage: boolean; animations?: "disabled" | "allow" }): Promise<Uint8Array>;
     close(): Promise<void>;
   }>;
   close(): Promise<void>;
@@ -86,6 +112,7 @@ export async function launchBrowser(): Promise<Browserish> {
 export async function inspectPage(options: InspectOptions): Promise<InspectResult> {
   const widths = options.widths?.length ? options.widths : [375, 1280];
   const families = dnaFamilies(options.dna);
+  if (options.baseline && !options.outDir) throw new Error("A baseline comparison needs a report folder (outDir).");
   if (options.outDir) await mkdir(options.outDir, { recursive: true });
 
   const browser = options.browser ?? (await launchBrowser());
@@ -99,18 +126,36 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
         const data = await page.evaluate(collectInPage, { families, limit: options.limit ?? 1500 });
         const snapshot: PageSnapshot = { url: options.url, width, ...data };
         let screenshot: string | undefined;
+        let firstScreen: string | undefined;
+        if (options.outDir && options.firstScreens) {
+          firstScreen = `first-${width}.png`;
+          await page.screenshot({ path: join(options.outDir, firstScreen), fullPage: false, animations: "disabled" });
+        }
         if (options.outDir) {
           screenshot = `screenshot-${width}.png`;
-          await page.screenshot({ path: join(options.outDir, screenshot), fullPage: true });
+          await page.screenshot({ path: join(options.outDir, screenshot), fullPage: true, animations: "disabled" });
         }
         const layout = analyzeLayout(await page.evaluate(collectLayoutInPage, { limit: options.limit ?? 1500 }), options);
         viewports.push({
           width,
           screenshot,
+          firstScreen,
           findings: [...analyzeSnapshot(options.dna, snapshot, options), ...layout.findings],
           metrics: layout.metrics,
           snapshot,
         });
+        if (options.baseline && options.outDir && screenshot) {
+          const v = viewports[viewports.length - 1]!;
+          v.regression = await compareWithBaseline(browser, options.outDir, options.baseline, screenshot, options.maxDiff ?? 0.001);
+          if (v.regression.status === "changed") {
+            v.findings.push({
+              severity: "warning",
+              rule: "visual-change",
+              message: `The screenshot differs from the baseline: ${v.regression.summary}. Check ${v.regression.diff}; if the change is intended, update the baseline.`,
+              examples: [],
+            });
+          }
+        }
       } finally {
         await page.close();
       }
@@ -131,6 +176,30 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
     await writeFile(result.report, renderReport(options.dna, result));
     await writeFile(join(options.outDir, "report.json"), `${JSON.stringify(result, withoutSnapshots, 2)}\n`);
     await writeFile(join(options.outDir, "summary.md"), renderSummary(options.dna, result));
+  }
+  return result;
+}
+
+async function compareWithBaseline(
+  browser: Browserish,
+  outDir: string,
+  baselineDir: string,
+  screenshot: string,
+  maxDiff: number,
+): Promise<Regression> {
+  const current = join(outDir, screenshot);
+  const previous = join(baselineDir, screenshot);
+  if (!existsSync(previous)) {
+    await mkdir(baselineDir, { recursive: true });
+    await copyFile(current, previous);
+    return { status: "created" };
+  }
+  const d = await compareImages(await readFile(previous), await readFile(current), { browser });
+  const changed = d.ratio > maxDiff || d.before.height !== d.after.height || d.before.width !== d.after.width;
+  const result: Regression = { status: changed ? "changed" : "unchanged", ratio: d.ratio, regions: d.regions, summary: describeDiff(d) };
+  if (d.changedPixels && d.diffPng) {
+    result.diff = screenshot.replace(/^screenshot-/, "diff-");
+    await writeFile(join(outDir, result.diff), d.diffPng);
   }
   return result;
 }
@@ -171,7 +240,8 @@ export async function inspectSite(options: SiteOptions): Promise<SiteResult> {
   try {
     for (const [i, url] of options.urls.entries()) {
       const outDir = options.outDir ? join(options.outDir, `page-${i + 1}`) : undefined;
-      pages.push(await inspectPage({ ...options, url, outDir, browser }));
+      const baseline = options.baseline ? join(options.baseline, `page-${i + 1}`) : undefined;
+      pages.push(await inspectPage({ ...options, url, outDir, browser, baseline }));
     }
   } finally {
     if (!options.browser) await browser.close();
@@ -246,6 +316,7 @@ export function renderReport(dna: DesignDna, result: InspectResult): string {
   for (const v of result.viewports) {
     lines.push(`## ${v.width}px`, "");
     if (v.screenshot) lines.push(`![${v.width}px](${v.screenshot})`, "");
+    if (v.regression) lines.push(...renderRegression(v.regression), "");
     if (v.metrics) lines.push(...renderMetrics(v.metrics), "");
     if (!v.findings.length) lines.push("No issues found.", "");
     for (const f of v.findings) {
@@ -259,6 +330,12 @@ export function renderReport(dna: DesignDna, result: InspectResult): string {
   lines.push("", "Patterns that should not appear:", "");
   for (const a of dna.avoid) lines.push(`- [ ] Not present: ${a}`);
   return `${lines.join("\n")}\n`;
+}
+
+function renderRegression(r: Regression): string[] {
+  if (r.status === "created") return ["Baseline: none yet, this screenshot is now the baseline."];
+  if (r.status === "unchanged") return [`Baseline: unchanged (${r.summary}).`];
+  return [`Baseline: **changed**, ${r.summary}.`, "", `![changes](${r.diff})`];
 }
 
 /** Hierarchy and composition numbers as a small Markdown table. */
@@ -315,6 +392,10 @@ export function renderSummary(dna: DesignDna, result: InspectResult | SiteResult
     if (findings.length > 40) lines.push(`- ...and ${findings.length - 40} more in the full report`);
     lines.push("", "</details>");
   }
+  const changes = pages.flatMap((p) =>
+    p.viewports.filter((v) => v.regression?.status === "changed").map((v) => `- ${pageName(p.url)}, ${v.width}px: ${v.regression!.summary}`),
+  );
+  if (changes.length) lines.push("", "**Visual changes against the baseline:**", "", ...changes);
   const drift = consistency.flatMap((c) => c.findings.map((f) => ({ width: c.width, f })));
   if (drift.length) {
     lines.push("", "<details><summary>Consistency across pages</summary>", "");
