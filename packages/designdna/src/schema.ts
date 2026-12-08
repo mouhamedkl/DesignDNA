@@ -70,6 +70,20 @@ export const designDnaSchema = z
         .min(1, "Record at least one alternative direction you explored and why it lost")
         .optional(),
     }),
+    research: z
+      .object({
+        references: z
+          .array(
+            z.object({
+              url: z.string().url("Give the reference's full URL"),
+              takeaway: nonEmpty,
+              outside: z.boolean().optional(),
+            }),
+          )
+          .min(1, "List at least one reference you studied"),
+        conventions: z.array(nonEmpty).optional(),
+      })
+      .optional(),
     typography: z.object({
       display: fontSchema,
       body: fontSchema,

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from "node:fs/promises";
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { validateDesignDna } from "./validate.js";
@@ -13,6 +13,7 @@ import { detectProject, renderDetection } from "./detect.js";
 import { isDirectory, runBench } from "./bench.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
 import { agents, initSkill, isAgent, type Agent } from "./init.js";
+import { profileReferences, renderRefsSummary } from "./refs.js";
 
 const VERSION = (
   JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }
@@ -28,6 +29,9 @@ Usage:
                                   (several URLs also compare the pages with each other)
   designdna critique <url...>     Inspect, then score the screenshots as an art director would:
                                   writes a critique packet for the agent, or asks Claude with --ai
+  designdna refs [url...]         Measure real reference sites, find the conventions they share
+                                  and, with a design-dna.md, check the DNA copies none of them
+                                  (no URLs: the ones in the DNA's research.references)
   designdna compare <a.png> <b.png> Compare two screenshots and write a diff image
   designdna mcp                   Run an MCP server (stdio) exposing these commands as agent tools
   designdna bench <runs-dir>      Score how diverse and generic benchmark pages are (see benchmark/)
@@ -39,10 +43,12 @@ Options:
   --force         init: overwrite an existing skill folder
   --strict        validate: treat warnings as errors
   --format <f>    tokens: css, tailwind, json or shadcn (default: css)
-  --json          detect: print JSON instead of Markdown
+  --json          detect, refs: print JSON instead of text
   -o, --out <p>   tokens, components: write to a file instead of stdout
-                  inspect, bench: report folder (default: designdna-report, bench-report)
+                  inspect, bench, refs: report folder (default: designdna-report,
+                  bench-report, designdna-refs)
   --dna <file>    inspect: Design DNA file (default: design-dna.md)
+                  refs: compare with this Design DNA (used when the file exists)
   --width <px>    inspect: viewport width (repeatable, default: 375 and 1280)
   --viewports <l> inspect: named viewports, comma-separated: mobile (375), tablet (768),
                   laptop (1280), desktop (1440), wide (1920), or all
@@ -141,6 +147,9 @@ export async function run(
     }
     out.write(`\nReport: ${result.report}\n`);
     return 0;
+  }
+  if (command === "refs") {
+    return runRefs(files, values.dna, values.out, values.json, out, err);
   }
   if (command === "compare") {
     if (files.length !== 2) {
@@ -242,6 +251,35 @@ async function loadDna(file: string, err: Output) {
     return undefined;
   }
   return result.dna;
+}
+
+async function runRefs(
+  urls: string[],
+  dnaFile: string,
+  outDir: string | undefined,
+  json: boolean,
+  out: Output,
+  err: Output,
+): Promise<number> {
+  let dna;
+  if (existsSync(dnaFile)) {
+    dna = await loadDna(dnaFile, err);
+    if (!dna) return 1;
+  }
+  if (!urls.length && dna?.research) urls = dna.research.references.map((r) => r.url);
+  if (!urls.length) {
+    err.write("refs takes one or more reference URLs, for example: designdna refs https://a.example https://b.example\n");
+    return 1;
+  }
+  const bad = urls.find((u) => !/^(https?|file|data):/i.test(u));
+  if (bad) {
+    err.write(`"${bad}" is not a URL (start it with https://)\n`);
+    return 1;
+  }
+  const result = await profileReferences({ urls, dna, outDir: outDir ?? "designdna-refs" });
+  out.write(json ? `${JSON.stringify(result, null, 2)}\n` : `${renderRefsSummary(result)}\n\nReport: ${result.report}\n`);
+  const loaded = result.profiles.filter((p) => !p.error).length;
+  return loaded === 0 || result.dna?.matches.some((m) => m.tooClose) ? 1 : 0;
 }
 
 async function runInspect(

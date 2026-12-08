@@ -21,7 +21,7 @@ Read before you ask. Look for:
 - Existing visual decisions: fonts already loaded, CSS variables, theme files, logo, brand colors.
 
 If the `designdna_*` MCP tools are available, use them instead of the CLI commands below
-(`designdna_detect`, `designdna_validate`, `designdna_tokens`, `designdna_components`,
+(`designdna_detect`, `designdna_refs`, `designdna_validate`, `designdna_tokens`, `designdna_components`,
 `designdna_inspect`). Otherwise, if the `designdna` CLI is available, run `npx @medkl/designdna detect` first: it lists the
 framework, styling, component and icon libraries, loaded fonts, named colors and RTL/dark-mode
 support it finds in the repo. Check its findings against the code; it is a starting point.
@@ -38,7 +38,28 @@ in one short message:
 2. Who uses it, and in what situation (on a phone at night, at a desk all day, once a year)?
 3. What should they feel? Pick 2 to 5 personality traits that are specific
    ("unhurried", "forensic", "mischievous"), not generic ("modern", "clean", "professional").
-4. What do competitors in this space usually look like? That is the default to move away from.
+4. What do competitors in this space usually look like? Do not answer from memory: study
+   them in Step 2b.
+
+## Step 2b: Study real references
+
+Your memory of "what sites in this category look like" is the average you are trying to
+escape, and it is out of date. Look at the real thing. Follow
+[references/research.md](references/research.md):
+
+1. Use web search to find 4 to 6 live products in the same category and for the same
+   audience, plus 1 or 2 excellent sites from outside it that solve a similar problem
+   (a dense schedule, a calm checkout, a long read).
+2. Measure them: `npx @medkl/designdna refs <url> <url> ...` (or the `designdna_refs` MCP
+   tool). It records type, colors, composition, navigation, density and corners for each,
+   saves first-screen screenshots, and lists the **conventions** most of them share.
+3. Open the screenshots. For each reference write one **principle** worth borrowing: how it
+   orders information, paces the page, makes the main action obvious, handles density.
+   A principle never names a color, a font or a layout to copy.
+4. Write down the conventions you will move away from and the principles you will use.
+
+If you cannot search the web or load the pages, say so to the user, name the references you
+would have studied, and mark the conventions as "from memory".
 
 ## Step 3: Explore three art directions
 
@@ -76,8 +97,9 @@ get a result you prefer.
 - **Directions 2 and 3** are free, but each must differ from direction 1 in ground, concept
   source and composition, and from each other in at least one of the three.
 
-All three must also differ on at least three axes from the art-direction reference. For each
-direction give:
+All three must also differ on at least three axes from the art-direction reference, and each
+must break at least two of the conventions from Step 2b. Build on the principles you found;
+never on one reference's look. For each direction give:
 
 - A short evocative name and a one-paragraph concept rooted in the product's world
   (its materials, rituals, history, or users), not in other websites.
@@ -108,7 +130,11 @@ Rules:
 
 - `signatures` are concrete, buildable moves ("order summary styled as a torn receipt"),
   not adjectives.
-- `avoid` names the specific generic patterns this product will not use.
+- `avoid` names the specific generic patterns this product will not use, starting with the
+  category conventions from Step 2b.
+- `research.references` lists each site you studied with its principle as `takeaway`
+  (`outside: true` for the ones from another category), and `research.conventions` the
+  conventions you moved away from.
 - Body text must reach 4.5:1 contrast against background and surface.
 - `layout.composition` names the chosen composition; the Rationale says how the primary
   object fills it.
@@ -117,7 +143,10 @@ Rules:
   words (`order-slip`, not `card-2`), and give every interactive one a `focus` state.
 
 If the `designdna` CLI is available, run `npx @medkl/designdna validate design-dna.md` and fix
-every error. Treat warnings as things to fix unless you can say why they do not apply.
+every error. Then run `npx @medkl/designdna refs` again: with no URLs it re-measures the
+references in `research.references` and checks the DNA against them. If it reports the DNA
+**too close** to a reference (same faces, colors and composition), change at least two of
+them. Treat warnings as things to fix unless you can say why they do not apply.
 
 ## Step 6: Implement from the DNA
 

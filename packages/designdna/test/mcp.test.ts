@@ -41,6 +41,7 @@ describe("MCP server", () => {
       "designdna_validate",
       "designdna_tokens",
       "designdna_components",
+      "designdna_refs",
       "designdna_inspect",
     ]);
     expect(res.result.tools.every((t) => "type" in t.inputSchema)).toBe(true);
