@@ -5,8 +5,28 @@ import type { DesignDna } from "./schema.js";
 import { collectInPage, type PageSnapshot } from "./collect.js";
 import { compareSnapshots, type NamedSnapshot } from "./consistency.js";
 import { analyzeSnapshot, dnaFamilies, type AnalyzeOptions, type Finding } from "./analyze.js";
+import { collectLayoutInPage } from "./layout.js";
+import { analyzeLayout, type LayoutMetrics, type LayoutOptions } from "./quality.js";
 
-export interface InspectOptions extends AnalyzeOptions {
+/** Named viewports for `--viewports`. Heights are typical first screens for each class of device. */
+export const viewportPresets = {
+  mobile: { width: 375, height: 812 },
+  tablet: { width: 768, height: 1024 },
+  laptop: { width: 1280, height: 800 },
+  desktop: { width: 1440, height: 900 },
+  wide: { width: 1920, height: 1080 },
+} as const;
+export type ViewportPreset = keyof typeof viewportPresets;
+export const isViewportPreset = (name: string): name is ViewportPreset => name in viewportPresets;
+
+/** The first-screen height used for a width: the preset's when it matches one, else a typical one. */
+export function viewportHeight(width: number): number {
+  const preset = Object.values(viewportPresets).find((p) => p.width === width);
+  if (preset) return preset.height;
+  return width <= 600 ? 812 : width <= 1024 ? 1024 : 900;
+}
+
+export interface InspectOptions extends AnalyzeOptions, LayoutOptions {
   url: string;
   dna: DesignDna;
   widths?: number[];
@@ -21,6 +41,8 @@ export interface ViewportResult {
   width: number;
   screenshot?: string;
   findings: Finding[];
+  /** Hierarchy and composition measurements. */
+  metrics?: LayoutMetrics;
   /** Raw data, kept for cross-page checks; not written to report.json. */
   snapshot?: PageSnapshot;
 }
@@ -70,7 +92,8 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
   const viewports: ViewportResult[] = [];
   try {
     for (const width of widths) {
-      const page = await browser.newPage({ viewport: { width, height: 900 } });
+      const height = viewportHeight(width);
+      const page = await browser.newPage({ viewport: { width, height } });
       try {
         await page.goto(options.url, { waitUntil: "networkidle" });
         const data = await page.evaluate(collectInPage, { families, limit: options.limit ?? 1500 });
@@ -80,7 +103,14 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
           screenshot = `screenshot-${width}.png`;
           await page.screenshot({ path: join(options.outDir, screenshot), fullPage: true });
         }
-        viewports.push({ width, screenshot, findings: analyzeSnapshot(options.dna, snapshot, options), snapshot });
+        const layout = analyzeLayout(await page.evaluate(collectLayoutInPage, { limit: options.limit ?? 1500 }), options);
+        viewports.push({
+          width,
+          screenshot,
+          findings: [...analyzeSnapshot(options.dna, snapshot, options), ...layout.findings],
+          metrics: layout.metrics,
+          snapshot,
+        });
       } finally {
         await page.close();
       }
@@ -208,14 +238,15 @@ export function renderReport(dna: DesignDna, result: InspectResult): string {
     "",
     `**${result.errors} error(s), ${result.warnings} warning(s)**`,
     "",
-    "Automated checks cover fonts, palette, contrast, overflow and text size. They cannot judge",
-    `whether the page feels like "${dna.direction.name}": compare the screenshots against the`,
-    "signature moves and the avoid list below.",
+    "Automated checks cover fonts, palette, contrast, overflow, text size, visual hierarchy,",
+    `composition and tap targets. They cannot judge whether the page feels like "${dna.direction.name}":`,
+    "compare the screenshots against the signature moves and the avoid list below.",
     "",
   ];
   for (const v of result.viewports) {
     lines.push(`## ${v.width}px`, "");
     if (v.screenshot) lines.push(`![${v.width}px](${v.screenshot})`, "");
+    if (v.metrics) lines.push(...renderMetrics(v.metrics), "");
     if (!v.findings.length) lines.push("No issues found.", "");
     for (const f of v.findings) {
       lines.push(`- **${f.severity}** \`${f.rule}\`: ${f.message}`);
@@ -228,6 +259,27 @@ export function renderReport(dna: DesignDna, result: InspectResult): string {
   lines.push("", "Patterns that should not appear:", "");
   for (const a of dna.avoid) lines.push(`- [ ] Not present: ${a}`);
   return `${lines.join("\n")}\n`;
+}
+
+/** Hierarchy and composition numbers as a small Markdown table. */
+export function renderMetrics(m: LayoutMetrics): string[] {
+  const h = m.hierarchy;
+  const c = m.composition;
+  const side = (v: number, neg: string, pos: string) => (Math.abs(v) < 0.15 ? "centre" : v < 0 ? neg : pos);
+  const levels = h.headings.map((s, i) => (s ? `h${i + 1} ${s}px` : "")).filter(Boolean).join(", ");
+  return [
+    "| Measure | Value |",
+    "|---|---|",
+    `| Focal point (largest text, first screen) | ${h.focal ? `${h.focal.tag} ${h.focal.fontSize}px "${h.focal.text}"` : "none"} |`,
+    `| H1 / body scale | ${h.scale !== undefined ? `${h.scale}× (${h.h1Size}px / ${h.bodySize}px)` : "n/a"} |`,
+    `| Heading sizes | ${levels || "no headings"} |`,
+    `| Main action in first screen | ${h.primaryAction ? `"${h.primaryAction}"` : "none"} |`,
+    `| First-screen coverage | ${Math.round(c.coverage * 100)}% |`,
+    `| Visual weight | ${side(c.balance.x, "left", "right")} (${c.balance.x}), ${side(c.balance.y, "top", "bottom")} (${c.balance.y}) |`,
+    `| Left alignment lines, first screen | ${c.alignmentAxes} |`,
+    `| Bands / longest identical run | ${c.sections} / ${c.repeatedRun} |`,
+    `| Page length | ${c.screens} screens |`,
+  ];
 }
 
 /**

@@ -50,3 +50,19 @@ describe("designdna CLI", () => {
     expect(await run(["build"], out.stream, out.stream)).toBe(1);
   });
 });
+
+describe("designdna inspect --viewports", () => {
+  it("rejects an unknown viewport name", async () => {
+    const out = capture();
+    expect(await run(["inspect", "http://localhost:1", "--viewports", "mobile,phablet"], out.stream, out.stream)).toBe(1);
+    expect(out.text()).toContain('Unknown viewport "phablet"');
+  });
+
+  it("runs named viewports", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "dna-vp-"));
+    const page = new URL("./fixtures/on-dna.html", import.meta.url).href;
+    const out = capture();
+    await run(["inspect", page, "--dna", example, "--viewports", "tablet", "--width", "375", "--out", dir], out.stream, out.stream);
+    expect(out.text()).toMatch(/^375px[\s\S]*\n768px/);
+  }, 60_000);
+});

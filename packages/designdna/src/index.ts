@@ -56,12 +56,19 @@ export {
   renderReport,
   renderSiteReport,
   renderSummary,
+  renderMetrics,
+  viewportPresets,
+  viewportHeight,
+  isViewportPreset,
+  type ViewportPreset,
   type SiteOptions,
   type SiteResult,
   type InspectOptions,
   type InspectResult,
   type ViewportResult,
 } from "./inspect.js";
+export { collectLayoutInPage, type LayoutSnapshot, type TextBlock, type ControlBox, type SectionBox, type Box } from "./layout.js";
+export { analyzeLayout, type LayoutMetrics, type LayoutOptions } from "./quality.js";
 export { compareSnapshots, type NamedSnapshot } from "./consistency.js";
 export type { ControlSample } from "./collect.js";
 export { fingerprintInPage, thumbnailInPage, type StyleFingerprint } from "./fingerprint.js";
