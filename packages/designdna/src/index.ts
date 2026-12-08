@@ -61,6 +61,7 @@ export {
   viewportHeight,
   isViewportPreset,
   type ViewportPreset,
+  type Regression,
   type SiteOptions,
   type SiteResult,
   type InspectOptions,
@@ -69,6 +70,23 @@ export {
 } from "./inspect.js";
 export { collectLayoutInPage, type LayoutSnapshot, type TextBlock, type ControlBox, type SectionBox, type Box } from "./layout.js";
 export { analyzeLayout, type LayoutMetrics, type LayoutOptions } from "./quality.js";
+export { compareImages, compareFiles, describeDiff, type ImageDiff, type Region, type CompareOptions } from "./compare.js";
+export {
+  aiCritique,
+  criteria,
+  critiqueSchema,
+  critiqueImages,
+  critiqueBrief,
+  critiqueInstructions,
+  renderCritiquePacket,
+  renderCritique,
+  writeCritique,
+  DEFAULT_CRITIC_MODEL,
+  type Critique,
+  type CritiqueImage,
+  type CriterionId,
+  type AiCritiqueOptions,
+} from "./critique.js";
 export { compareSnapshots, type NamedSnapshot } from "./consistency.js";
 export type { ControlSample } from "./collect.js";
 export { fingerprintInPage, thumbnailInPage, type StyleFingerprint } from "./fingerprint.js";

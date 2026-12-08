@@ -63,7 +63,8 @@ describe("MCP server", () => {
     const url = pathToFileURL(fileURLToPath(new URL("./fixtures/on-dna.html", import.meta.url))).href;
     const result = await call("designdna_inspect", { urls: [url], widths: [800] }, dir);
     expect(result.content[0]!.text).toContain("## on-dna.html");
-    expect(result.content[0]!.text).toContain("signature moves");
+    expect(result.content[0]!.text).toContain("Signature moves that should be visible");
+    expect(result.content[0]!.text).toContain("| identity |");
     expect(result.content[1]).toMatchObject({ type: "image" });
     expect(result.content[1]!.data!.length).toBeGreaterThan(1000);
   }, 60_000);

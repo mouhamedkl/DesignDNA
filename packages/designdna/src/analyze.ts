@@ -15,6 +15,7 @@ export interface Finding {
     | "overflow"
     | "tiny-text"
     | "tap-target"
+    | "visual-change"
     | `consistency-${string}`
     | `hierarchy-${string}`
     | `composition-${string}`;

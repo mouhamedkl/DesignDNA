@@ -1,5 +1,5 @@
 name: Design DNA inspect
-description: Render your pages in Chromium and check them against design-dna.md (fonts, palette, contrast, overflow, consistency across pages). Comments the result on pull requests.
+description: Render your pages in Chromium and check them against design-dna.md (fonts, palette, contrast, hierarchy, composition, visual changes, optional AI critique). Comments the result on pull requests.
 author: Design DNA contributors
 branding:
   icon: eye
@@ -21,6 +21,18 @@ inputs:
   widths:
     description: Viewport widths, comma-separated.
     default: "375,1280"
+  baseline:
+    description: Optional folder of baseline screenshots in the repository (an earlier designdna-report). Screenshots are compared with it and changes are reported; missing ones are created in the report artifact, ready to commit.
+    default: ""
+  max-diff:
+    description: Percent of changed pixels that counts as a visual change.
+    default: "0.1"
+  anthropic-api-key:
+    description: Optional Anthropic API key. When set, Claude scores the screenshots as an art director (designdna critique --ai) and the scores go into the comment. Billed to that key.
+    default: ""
+  critic-model:
+    description: Model for the AI critique.
+    default: claude-opus-5-5
   fail-on:
     description: "error (default), warning, or never."
     default: error
@@ -56,6 +68,7 @@ runs:
       env:
         DNA_VERSION: ${{ inputs.version }}
         DNA_CLI: ${{ inputs.cli }}
+        WITH_CRITIC: ${{ inputs.anthropic-api-key != '' }}
       run: |
         set -euo pipefail
         if [ -n "$DNA_CLI" ]; then
@@ -64,7 +77,9 @@ runs:
           (cd "$dir" && npx --no-install playwright install --with-deps chromium)
         else
           prefix="$RUNNER_TEMP/designdna"
-          npm install --no-audit --no-fund --prefix "$prefix" "@medkl/designdna@$DNA_VERSION" playwright
+          extra=""
+          if [ "$WITH_CRITIC" = "true" ]; then extra="@anthropic-ai/sdk"; fi
+          npm install --no-audit --no-fund --prefix "$prefix" "@medkl/designdna@$DNA_VERSION" playwright $extra
           echo "DESIGNDNA=$prefix/node_modules/.bin/designdna" >> "$GITHUB_ENV"
           (cd "$prefix" && npx --no-install playwright install --with-deps chromium)
         fi
@@ -93,16 +108,45 @@ runs:
         URLS: ${{ inputs.urls }}
         DNA: ${{ inputs.dna }}
         WIDTHS: ${{ inputs.widths }}
+        BASELINE: ${{ inputs.baseline }}
+        MAX_DIFF: ${{ inputs.max-diff }}
       run: |
         set -uo pipefail
+        args=()
+        if [ -n "$BASELINE" ]; then
+          # Work on a copy so new baseline screenshots land in the report artifact, not the checkout.
+          mkdir -p designdna-report
+          if [ -d "$BASELINE" ]; then cp -r "$BASELINE" designdna-report/baseline; fi
+          args=(--baseline designdna-report/baseline --max-diff "$MAX_DIFF")
+        fi
         # inspect exits 1 when it finds errors; the last step decides whether that fails the job.
-        $DESIGNDNA inspect $URLS --dna "$DNA" --width "$WIDTHS" --out designdna-report || echo "inspect exited with $?"
+        $DESIGNDNA inspect $URLS --dna "$DNA" --width "$WIDTHS" --out designdna-report "${args[@]}" || echo "inspect exited with $?"
         node -e '
           const r = require(process.cwd() + "/designdna-report/report.json");
           const fs = require("fs");
           fs.appendFileSync(process.env.GITHUB_OUTPUT, `errors=${r.errors}\nwarnings=${r.warnings}\n`);
         '
         cat designdna-report/summary.md >> "$GITHUB_STEP_SUMMARY"
+
+    - name: AI critique
+      if: inputs.anthropic-api-key != ''
+      shell: bash
+      env:
+        URLS: ${{ inputs.urls }}
+        DNA: ${{ inputs.dna }}
+        WIDTHS: ${{ inputs.widths }}
+        MODEL: ${{ inputs.critic-model }}
+        ANTHROPIC_API_KEY: ${{ inputs.anthropic-api-key }}
+      run: |
+        set -uo pipefail
+        if $DESIGNDNA critique $URLS --dna "$DNA" --width "$WIDTHS" --out designdna-report/critique --ai --model "$MODEL"; then
+          # The scores are the part of critique.md before the first horizontal rule.
+          { echo; awk '/^---$/{exit} {print}' designdna-report/critique/critique.md; } > designdna-report/critique-scores.md
+          cat designdna-report/critique-scores.md >> designdna-report/summary.md
+          cat designdna-report/critique-scores.md >> "$GITHUB_STEP_SUMMARY"
+        else
+          echo "::warning::The AI critique did not run; see the log above."
+        fi
 
     - name: Upload report
       if: always()

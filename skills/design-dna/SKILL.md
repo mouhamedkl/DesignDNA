@@ -177,6 +177,10 @@ art director would. Write one sentence of evidence per score, pointing at someth
 | 5 | Restraint: no `avoid` pattern, no decoration the concept does not explain, no row of equal cards. | Every element earns its place, and repeated items vary in size or form. |
 | 6 | Mobile: does the 375px screenshot keep the concept, not just stack it? | It feels designed for the phone. |
 
+`npx @medkl/designdna critique <url>` saves the first screens and writes this table, the
+brief and the screenshot list to `designdna-report/critique.md`; fill it in there. When the
+user has set up an Anthropic credential, `critique --ai` asks Claude for a second opinion.
+
 Fix every line under 4, then inspect and score again. Stop after two rounds and report the
 final scores to the user, with what is still below 4 and why. Update `design-dna.md` if a
 deliberate decision changed.
