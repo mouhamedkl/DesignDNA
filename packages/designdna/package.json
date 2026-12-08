@@ -1,6 +1,6 @@
 {
   "name": "designdna",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design DNA format, schema and CLI for AI coding agents.",
   "keywords": [
     "design",
@@ -71,7 +71,6 @@
     "node": ">=20"
   },
   "publishConfig": {
-    "access": "public",
-    "provenance": true
+    "access": "public"
   }
 }

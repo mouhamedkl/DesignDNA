@@ -28,6 +28,7 @@ jobs:
       - run: pnpm build
       - run: pnpm --filter designdna exec playwright install --with-deps chromium
       - run: pnpm test
-      - run: pnpm --filter designdna publish --no-git-checks
+      # npm only accepts provenance from public repositories, so add it only when the repo is public.
+      - run: pnpm --filter designdna publish --no-git-checks ${{ github.event.repository.private == false && '--provenance' || '' }}
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
