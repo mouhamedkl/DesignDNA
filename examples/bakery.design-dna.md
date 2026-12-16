@@ -48,12 +48,25 @@ color:
     muted: ash
     accent: ember
 layout:
-  grid: Single narrow column (max 40rem) with a ruled left margin, like a notebook page.
+  grid:
+    columns: 6
+    gutter: 20
+    margin: 32
+    maxWidth: 640
+    mobile: { columns: 2, gutter: 12, margin: 20 }
+    notes: One narrow column with a ruled left margin, like a notebook page; prices hang in the margin.
   density: airy
   radius: 2px
   spacing:
     base: 4
     scale: [4, 8, 12, 20, 32, 52, 84]
+    section: [52, 84]
+  navigation:
+    pattern: index
+    mobile: menu
+    items: [Today's bakes, Order, Visit]
+    sticky: false
+    notes: The day's bake list is the navigation; a small menu holds the rest on phones.
 motion:
   style: Almost none; a slow fade when today's batch count changes.
   durationMs: 400

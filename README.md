@@ -176,6 +176,9 @@ Opens each page in Chromium at 375px and 1280px (or `--viewports mobile,tablet,l
 | Composition: text drawn over other text, text cut off without an ellipsis, content hidden past the right edge | warning |
 | Composition: four or more bands in a row with the same structure and height | warning |
 | Tap targets under 24×24px at mobile widths (WCAG 2.5.8, with its spacing exception) | warning |
+| Layout: the navigation pattern differs from `layout.navigation` at that width (bottom tabs, sidebar, top bar, menu) | warning |
+| Layout: text runs into the page margin of `layout.grid` | warning |
+| Layout: more than 30% of margins, paddings and gaps are off `layout.spacing` | warning |
 
 Each viewport in the report also gets a table of measurements: the focal point, H1/body scale, heading sizes, main action, first-screen coverage, where the visual weight sits, alignment lines, and page length in screens.
 

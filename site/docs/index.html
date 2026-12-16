@@ -142,7 +142,7 @@ Drivers look at Voltline in the dark...</code></pre>
         <tr><td><code>direction</code></td><td>Name and concept, optional references, the <code>seed</code>, the <code>style</code> it blends from named vocabularies, and <code>explored</code> directions with why they lost.</td></tr>
         <tr><td><code>typography</code></td><td><code>display</code>, <code>body</code>, optional <code>mono</code>, and a modular <code>scale</code> (base px and ratio).</td></tr>
         <tr><td><code>color</code></td><td><code>mode</code>, a named <code>palette</code> of hex values, and <code>roles</code> (background, surface, text, muted, accent, plus your own) that point at palette names.</td></tr>
-        <tr><td><code>layout</code></td><td>Grid idea, density, corner radius, spacing scale.</td></tr>
+        <tr><td><code>layout</code></td><td>Composition, grid as numbers (columns, gutter, margin, mobile grid), density, corner radius, spacing scale and section gaps, navigation pattern.</td></tr>
         <tr><td><code>motion</code></td><td>Optional style and base duration.</td></tr>
         <tr><td><code>components</code></td><td>Optional: the 3 to 6 components the product leans on, named in the product's words, with look, colors, states, do and avoid.</td></tr>
         <tr><td><code>signatures</code></td><td>Concrete, buildable moves nobody else in the category would make.</td></tr>
@@ -209,6 +209,7 @@ styles: Ma (logic) + Ornamental (moves)</code></pre>
         <tr><td>Text in a font outside the DNA</td><td>warning</td></tr>
         <tr><td>Text or background colors outside the palette</td><td>warning</td></tr>
         <tr><td>Text smaller than 12px</td><td>warning</td></tr>
+        <tr><td>Navigation pattern, page margin or spacing scale different from the DNA's layout</td><td>warning</td></tr>
       </tbody>
     </table>
     <p>Options: <code>--dna &lt;file&gt;</code>, <code>--width &lt;px&gt;</code> (repeatable, default 375 and 1280), <code>-o</code> for the report folder, <code>--strict</code>. With several URLs, the report also compares heading, body, button and background styles across pages. Exit code 1 on errors.</p>

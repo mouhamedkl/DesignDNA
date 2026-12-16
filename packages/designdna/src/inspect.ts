@@ -8,6 +8,7 @@ import { compareSnapshots, type NamedSnapshot } from "./consistency.js";
 import { analyzeSnapshot, dnaFamilies, type AnalyzeOptions, type Finding } from "./analyze.js";
 import { collectLayoutInPage } from "./layout.js";
 import { analyzeLayout, type LayoutMetrics, type LayoutOptions } from "./quality.js";
+import { analyzeStructure } from "./structure.js";
 import { compareImages, describeDiff, type Region } from "./compare.js";
 
 /** Named viewports for `--viewports`. Heights are typical first screens for each class of device. */
@@ -135,12 +136,17 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
           screenshot = `screenshot-${width}.png`;
           await page.screenshot({ path: join(options.outDir, screenshot), fullPage: true, animations: "disabled" });
         }
-        const layout = analyzeLayout(await page.evaluate(collectLayoutInPage, { limit: options.limit ?? 1500 }), options);
+        const geometry = await page.evaluate(collectLayoutInPage, { limit: options.limit ?? 1500 });
+        const layout = analyzeLayout(geometry, options);
         viewports.push({
           width,
           screenshot,
           firstScreen,
-          findings: [...analyzeSnapshot(options.dna, snapshot, options), ...layout.findings],
+          findings: [
+            ...analyzeSnapshot(options.dna, snapshot, options),
+            ...layout.findings,
+            ...analyzeStructure(options.dna, geometry, options),
+          ],
           metrics: layout.metrics,
           snapshot,
         });

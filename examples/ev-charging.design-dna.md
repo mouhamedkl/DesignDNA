@@ -27,6 +27,9 @@ pages:
     journeys: [find-a-free-plug]
     show: [Free chargers around me, Real kW and distance of the best one, Navigate button]
     action: Navigate
+    sections:
+      - { name: Live map, density: compact, width: full }
+      - { name: Best charger panel, density: balanced, width: narrow, space: 24 }
   - name: Route planner
     goal: The fleet manager trusts every charging stop on tomorrow's routes.
     primary: Route with its charging stops
@@ -91,12 +94,23 @@ color:
     accent: current
     warning: surge
 layout:
-  grid: Full-bleed map with a single docked panel (bottom sheet on phones, left rail on desktop).
+  grid:
+    columns: 12
+    gutter: 16
+    margin: 24
+    mobile: { columns: 4, gutter: 12, margin: 12 }
+    notes: Full-bleed map with a single docked panel (bottom sheet on phones, left rail on desktop).
   density: compact
   radius: 6px
   spacing:
     base: 4
     scale: [4, 8, 12, 16, 24, 40, 64]
+    section: [24, 64]
+  navigation:
+    pattern: icon-rail
+    mobile: bottom-tabs
+    items: [Map, Route planner, Saved]
+    sticky: true
 motion:
   style: Current lines pulse slowly along routes; numbers tick, never bounce.
   durationMs: 240

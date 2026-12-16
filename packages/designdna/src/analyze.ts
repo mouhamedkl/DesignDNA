@@ -18,7 +18,8 @@ export interface Finding {
     | "visual-change"
     | `consistency-${string}`
     | `hierarchy-${string}`
-    | `composition-${string}`;
+    | `composition-${string}`
+    | `structure-${string}`;
   message: string;
   examples: string[];
 }

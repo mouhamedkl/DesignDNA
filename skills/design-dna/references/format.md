@@ -24,6 +24,8 @@ pages:                            # optional: the pages or screens this design c
     journeys: [string]            # optional: journey names that pass through it
     show: [string]                # optional: visible without scrolling, most important first
     action: string                # optional: the one main action
+    sections:                     # optional: top to bottom
+      - { name: string, density: compact | balanced | airy, width?: full | wide | text | narrow | offset, space?: px }
 direction:
   name: string
   concept: string
@@ -60,10 +62,25 @@ color:
     # extra roles allowed
 layout:
   composition: string             # optional: from references/layout.md, e.g. "Index"
-  grid: string
+  grid:                           # numbers (a sentence is accepted, with a warning)
+    columns: int                  # 1 to 24
+    gutter: px
+    margin: px                    # screen edge to content
+    maxWidth: px                  # optional
+    baseline: px                  # optional
+    mobile: { columns: int, gutter?: px, margin?: px }   # recommended
+    notes: string                 # optional
   density: compact | balanced | airy
   radius: string                  # optional, e.g. "0" or "6px"
-  spacing: { base: number, scale: [number] }   # optional
+  spacing:                        # recommended
+    base: px
+    scale: [px]                   # every spacing value, smallest first
+    section: [px]                 # gaps between page sections, from the scale; 2 or more
+  navigation:                     # recommended (references/layout.md, Navigation)
+    pattern: top-bar | sidebar | icon-rail | bottom-tabs | menu | index | command | corners | none
+    mobile: (same values)         # needed for sidebar and icon-rail
+    items: [string]               # top-level destinations; at most 7 (5 for bottom-tabs)
+    sticky: boolean               # optional
 motion: { style: string, durationMs?: number } # optional
 components:                       # optional; kebab-case names
   name:
@@ -103,6 +120,10 @@ Warnings (fail only with `--strict`):
 - No `direction.explored` entries.
 - A `direction.style` named after a vocabulary, with only one vocabulary in its `blend`, taking
   more than 4 things from one vocabulary, or with no `rules` of its own.
+- A free-text `layout.grid`; a grid gutter or margin, or a section gap, off the spacing scale;
+  a scale out of order or off its base; a single section gap; a wide grid with no mobile grid.
+- No `layout.navigation`; a sidebar or icon rail with no phone pattern; too many items.
+- Two sections in a row on a page with the same density and width, or one density for all.
 - No `## Rationale` section.
 
 Full examples: [`examples/bakery.design-dna.md`](../../../examples/bakery.design-dna.md) (warm, printed)

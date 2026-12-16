@@ -7,9 +7,14 @@
   .slip { background: #fffaf1; padding: 12px; }
   .cta { color: #b4441c; font-size: 24px; }
   p { max-width: 40rem; }
+  main, header { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+  header { display: flex; justify-content: space-between; padding-top: 12px; }
+  header button { font: inherit; color: #2b2118; background: #fffaf1; border: 0; padding: 8px 12px; min-height: 32px; }
+  @media (min-width: 600px) { main, header { padding: 0 32px; } header button { display: none; } }
 </style>
 </head>
 <body>
+  <header><span>Crumb &amp; Hearth</span><button aria-expanded="false" aria-controls="menu">Menu</button></header>
   <main>
     <h1>Today's batch</h1>
     <div class="slip"><p>Two loaves of country sourdough.</p></div>

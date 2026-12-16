@@ -46,6 +46,19 @@ export interface LayoutSnapshot {
   clipped: Array<{ selector: string; text: string }>;
   /** Elements that reach past the right edge of the viewport. */
   offscreen: Array<{ selector: string; right: number }>;
+  /** Navigation landmarks and headers, for the navigation pattern check. */
+  navs?: NavBox[];
+  /** Non-zero margins, paddings and gaps of block elements, in px, for the spacing scale check. */
+  spacings?: number[];
+}
+
+export interface NavBox extends Box {
+  /** Visible links and buttons inside it. */
+  links: number;
+  /** position: fixed or sticky. */
+  fixed: boolean;
+  /** Holds a menu button (aria-expanded, aria-controls or a menu/burger class). */
+  toggle: boolean;
 }
 
 /**
@@ -196,8 +209,61 @@ export function collectLayoutInPage(args: { limit: number }): LayoutSnapshot {
       .join(" "),
   }));
 
+  const vh = window.innerHeight;
+  const navs: NavBox[] = [];
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>("nav, header, [role=navigation], [role=banner]")).slice(0, 20)) {
+    if (!visible(el)) continue;
+    // Report where it sits on screen now (fixed bars), not in the document.
+    const r = el.getBoundingClientRect();
+    const links = Array.from(el.querySelectorAll("a[href], button")).filter((a) => visible(a)).length;
+    let fixed = false;
+    for (let node: HTMLElement | null = el; node && node !== document.body; node = node.parentElement) {
+      const pos = getComputedStyle(node).position;
+      if (pos === "fixed" || pos === "sticky") fixed = true;
+    }
+    const toggle = Array.from(el.querySelectorAll<HTMLElement>("button, [role=button], summary")).some(
+      (b) => visible(b) && (b.hasAttribute("aria-expanded") || b.hasAttribute("aria-controls") || /menu|burger|toggle/i.test(`${b.className} ${b.getAttribute("aria-label") ?? ""}`)),
+    );
+    navs.push({ x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), links, fixed, toggle });
+  }
+  if (!navs.length) {
+    // No landmark: a fixed bar at the bottom of the screen with several links is still a tab bar.
+    for (const el of Array.from(document.querySelectorAll<HTMLElement>("body *")).slice(0, 2000)) {
+      const st = getComputedStyle(el);
+      if (st.position !== "fixed" || !visible(el)) continue;
+      const r = el.getBoundingClientRect();
+      const links = el.querySelectorAll("a[href], button").length;
+      if (links >= 2 && r.bottom >= vh - 2 && r.width >= vw * 0.6) {
+        navs.push({ x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height), links, fixed: true, toggle: false });
+        break;
+      }
+    }
+  }
+
+  const uaMargins: Record<string, number> = {
+    P: 1, UL: 1, OL: 1, DL: 1, BLOCKQUOTE: 1, PRE: 1, FIGURE: 1, H1: 0.67, H2: 0.83, H3: 1, H4: 1.33, H5: 1.67, H6: 2.33,
+  };
+  const spacings: number[] = [];
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>("body *")).slice(0, 1500)) {
+    if (["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE", "BR", "svg"].includes(el.tagName) || el.closest("svg")) continue;
+    const st = getComputedStyle(el);
+    if (st.display === "inline" || st.display === "none") continue;
+    const values = [st.paddingTop, st.paddingRight, st.paddingBottom, st.paddingLeft];
+    if (/flex|grid/.test(st.display)) values.push(st.rowGap, st.columnGap);
+    // Browser default margins (1em on a paragraph, 0.67em on an h1...) were not chosen by anyone: skip them.
+    const uaMargin = uaMargins[el.tagName];
+    const fontSize = parseFloat(st.fontSize);
+    for (const m of [st.marginTop, st.marginBottom]) {
+      if (uaMargin === undefined || Math.abs(parseFloat(m) - uaMargin * fontSize) >= 1) values.push(m);
+    }
+    for (const v of values) {
+      const px = Math.round(parseFloat(v));
+      if (px >= 2) spacings.push(px);
+    }
+  }
+
   return {
-    viewport: { width: vw, height: window.innerHeight },
+    viewport: { width: vw, height: vh },
     pageHeight: document.documentElement.scrollHeight,
     texts,
     media,
@@ -206,5 +272,7 @@ export function collectLayoutInPage(args: { limit: number }): LayoutSnapshot {
     sections,
     clipped: clipped.slice(0, 20),
     offscreen: offscreen.slice(0, 20),
+    navs,
+    spacings: spacings.slice(0, 4000),
   };
 }

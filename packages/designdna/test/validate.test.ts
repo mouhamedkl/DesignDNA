@@ -100,7 +100,7 @@ describe("product intelligence", () => {
     const heavy = validateDesignDna(ev.replace("frequency: weekly", "frequency: all-day").replace("expertise: mixed", "expertise: expert").replace(/density: compact\n    journeys: \[find/, "density: airy\n    journeys: [find"));
     expect(heavy.warnings.map((w) => w.path)).toContain("pages.0.density");
     const light = validateDesignDna(ev.replace("frequency: weekly", "frequency: once").replace("expertise: mixed", "expertise: newcomer"));
-    expect(light.warnings.map((w) => w.path)).toEqual(["pages.0.density", "pages.1.density"]);
+    expect(light.warnings.map((w) => w.path)).toEqual(expect.arrayContaining(["pages.0.density", "pages.1.density"]));
   });
 
   it("checks that a style blends vocabularies instead of naming a preset", () => {

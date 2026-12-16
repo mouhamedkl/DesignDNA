@@ -2,6 +2,7 @@ import { designDnaSchema, type DesignDna } from "./schema.js";
 import { parseFrontmatter } from "./parse.js";
 import { contrastRatio } from "./contrast.js";
 import { styleVocabularies } from "./seed.js";
+import { checkLayoutSpec } from "./structure.js";
 
 export interface Issue {
   path: string;
@@ -160,6 +161,8 @@ export function validateDesignDna(source: string): ValidationResult {
   if (dna.pages && !dna.product.journeys) {
     warnings.push({ path: "product.journeys", message: "Pages are listed but no user journeys: name the 2 to 5 things users come to do" });
   }
+
+  warnings.push(...checkLayoutSpec(dna));
 
   // A missing study is not flagged (older files, offline work); a thin one is.
   if (dna.research) {

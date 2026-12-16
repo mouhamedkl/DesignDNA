@@ -129,8 +129,9 @@ never on one reference's look. For each direction give:
   brutalist one", it is not finished.
 - Typography pairing, a 4 to 6 color palette with hex values, and one signature move nobody
   else in the category would make.
-- Layout: the composition, and how the primary object (step 1 of
-  [references/layout.md](references/layout.md)) fills its dominant area.
+- Layout: the composition, how the primary object (step 1 of
+  [references/layout.md](references/layout.md)) fills its dominant area, and the navigation
+  pattern, on desktop and on phones.
 - Why it fits the product, and its main risk.
 
 At least one direction should feel slightly uncomfortable to you. Safe is the failure mode.
@@ -167,6 +168,11 @@ Rules:
 - Body text must reach 4.5:1 contrast against background and surface.
 - `layout.composition` names the chosen composition; the Rationale says how the primary
   object fills it.
+- `layout.grid` is numbers (columns, gutter, margin, max width, and a mobile grid),
+  `layout.spacing` the scale and at least two section gaps, and `layout.navigation` the
+  pattern, its phone version and its items, following sections 4 to 6 of
+  [references/layout.md](references/layout.md). Give each page its `sections`, top to
+  bottom, with a density and a width; two in a row should not share both.
 - `components` covers the 3 to 6 components this product leans on most (its main action,
   the object it shows most, its main input), not a generic kit. Name them in the product's
   words (`order-slip`, not `card-2`), and give every interactive one a `focus` state.
@@ -197,6 +203,10 @@ them. Treat warnings as things to fix unless you can say why they do not apply.
 - Build the first screen in `layout.composition`, with the primary object in its dominant
   area, then follow "Page rhythm" in [references/layout.md](references/layout.md): sections
   vary in width, alignment and density, and only repeated content repeats a structure.
+  Build each page's `sections` with their density and width, and space them with the
+  section gaps.
+- Build the grid and every margin, padding and gap from the grid and spacing tokens, and the
+  navigation in its `layout.navigation` pattern at each width.
 - Before reaching for a pattern listed in `avoid`, stop and find the product-specific
   alternative.
 - Keep it accessible: semantic HTML, visible focus states, readable sizes, reduced-motion
@@ -217,6 +227,9 @@ AA contrast, sideways scrolling, and text under 12px. It also checks the hierarc
 H1, heading sizes in order, a clear focal point, one main action in the first screen) and
 the composition (text over text, clipped text, content hidden past the edge, identical
 bands in a row, small tap targets on mobile), with a table of measurements per viewport.
+Against the DNA's layout, it reports a navigation pattern that differs from
+`layout.navigation`, text that runs into the grid's margin, and margins, paddings and gaps
+off the spacing scale.
 Add `--viewports mobile,tablet,laptop` when the layout changes at tablet width. If you built or changed more than one
 page, pass every URL (`inspect http://localhost:3000 http://localhost:3000/pricing`): the
 report then also compares heading, body text, button and background styles across pages.
