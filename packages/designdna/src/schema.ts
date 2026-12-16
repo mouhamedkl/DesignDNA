@@ -38,6 +38,45 @@ export const colorRoleNames = [
   "accent",
 ] as const;
 
+export const densities = ["compact", "balanced", "airy"] as const;
+
+/** Navigation patterns, in the same order as "Navigation" in references/layout.md. */
+export const navPatterns = [
+  "top-bar",
+  "sidebar",
+  "icon-rail",
+  "bottom-tabs",
+  "menu",
+  "index",
+  "command",
+  "corners",
+  "none",
+] as const;
+
+/** How wide a section runs, from edge to edge down to a reading column. */
+export const sectionWidths = ["full", "wide", "text", "narrow", "offset"] as const;
+
+/** A structured column grid. Sizes are in px. */
+export const gridSpec = z.object({
+  columns: z.number().int().min(1).max(24),
+  gutter: z.number().nonnegative(),
+  /** Space between the viewport edge and the content. */
+  margin: z.number().nonnegative(),
+  /** Widest the content gets; beyond it the margins grow. */
+  maxWidth: z.number().positive().optional(),
+  /** Baseline grid unit for vertical rhythm, if any. */
+  baseline: z.number().positive().optional(),
+  /** The grid on phones (up to 600px). */
+  mobile: z
+    .object({
+      columns: z.number().int().min(1).max(12),
+      gutter: z.number().nonnegative().optional(),
+      margin: z.number().nonnegative().optional(),
+    })
+    .optional(),
+  notes: z.string().optional(),
+});
+
 export const frequencies = ["once", "occasional", "weekly", "daily", "all-day"] as const;
 export const expertiseLevels = ["newcomer", "mixed", "expert"] as const;
 
@@ -79,13 +118,26 @@ export const designDnaSchema = z
           goal: nonEmpty,
           /** The one thing on this page users came for (see references/layout.md). */
           primary: nonEmpty,
-          density: z.enum(["compact", "balanced", "airy"]),
+          density: z.enum(densities),
           /** Journeys (by name) that pass through this page. */
           journeys: z.array(nonEmpty).optional(),
           /** What must be visible without scrolling, most important first. */
           show: z.array(nonEmpty).optional(),
           /** The one main action, if any. */
           action: nonEmpty.optional(),
+          /** The page's sections, top to bottom, each with its own density and width. */
+          sections: z
+            .array(
+              z.object({
+                name: nonEmpty,
+                density: z.enum(densities),
+                width: z.enum(sectionWidths).optional(),
+                /** Space above the section, in px; ideally from layout.spacing.section. */
+                space: z.number().nonnegative().optional(),
+              }),
+            )
+            .min(1)
+            .optional(),
         }),
       )
       .min(1)
@@ -173,13 +225,29 @@ export const designDnaSchema = z
     layout: z.object({
       /** First-screen and page composition, e.g. "Index" (see the skill's references/layout.md). */
       composition: z.string().optional(),
-      grid: nonEmpty,
-      density: z.enum(["compact", "balanced", "airy"]),
+      /** A structured grid (columns, gutter, margin...), or a sentence in older files. */
+      grid: z.union([nonEmpty, gridSpec]),
+      density: z.enum(densities),
       radius: z.string().optional(),
       spacing: z
         .object({
           base: z.number().positive(),
+          /** Every spacing value the product uses, smallest first, in px. */
           scale: z.array(z.number().nonnegative()).min(3),
+          /** The gaps between page sections, in px, from the scale: at least two, for rhythm. */
+          section: z.array(z.number().nonnegative()).min(1).optional(),
+        })
+        .optional(),
+      navigation: z
+        .object({
+          pattern: z.enum(navPatterns),
+          /** The pattern on phones, when it differs. */
+          mobile: z.enum(navPatterns).optional(),
+          /** The top-level destinations, in order. */
+          items: z.array(nonEmpty).optional(),
+          /** Whether it stays in view while scrolling. */
+          sticky: z.boolean().optional(),
+          notes: z.string().optional(),
         })
         .optional(),
     }),
@@ -234,4 +302,6 @@ export const designDnaSchema = z
   });
 
 export type DesignDna = z.infer<typeof designDnaSchema>;
+export type GridSpec = z.infer<typeof gridSpec>;
+export type NavPattern = (typeof navPatterns)[number];
 export type ComponentGuideline = z.infer<typeof componentSchema>;

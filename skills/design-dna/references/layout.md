@@ -76,7 +76,61 @@ The first screen is not the whole layout. For the rest of the page:
   poster's statement still dominates, the rail becomes a sticky bar, bands stay bands. Do not
   just stack everything in one centered column.
 
-## 4. Record it
+## 4. Navigation
 
-In `design-dna.md`, put the composition name in `layout.composition`, the grid in
-`layout.grid`, and say in the Rationale how the primary object's shape fills it.
+Navigation is part of the composition, not a bar added on top of it. Choose it from how
+people move through the product (the journeys and pages from Step 2), then check it at 360px.
+
+- **top-bar**: a few destinations in a row at the top. For sites people visit, with 3 to 7
+  places to go.
+- **sidebar**: a labeled column of destinations. For tools people live in, with many
+  sections they switch between all day. Needs a phone pattern of its own.
+- **icon-rail**: a narrow column of icons (with labels or tooltips) beside the work. For
+  tools where the work needs the width. Needs a phone pattern of its own.
+- **bottom-tabs**: 3 to 5 destinations fixed to the bottom of a phone screen. For apps used
+  with one hand; each tab is a place, not an action.
+- **menu**: everything behind one button. For phones, and for sites with one main path where
+  navigation is rarely needed. Hides choices, so never for a tool used all day.
+- **index**: the content is the navigation: the list of episodes, days or products links to
+  everything. Pairs with the Index composition.
+- **command**: a search or command field first, for experts who know what they want.
+- **corners**: a few small links pinned to the corners, leaving the page to one statement.
+  Pairs with the Poster composition.
+- **none**: a single page or a guided flow (a checkout, an onboarding) where leaving is the
+  only other way out.
+
+Rules: name the top-level items in the product's words, at most 7 (5 for bottom tabs); a
+sidebar or icon rail always needs a `mobile` pattern; and the navigation should never be the
+loudest thing on the first screen unless it is the content (index).
+
+## 5. Grid, spacing and whitespace
+
+Write the grid as numbers an implementer can build and `inspect` can check:
+
+- **Columns, gutter and margin** (the space between the screen edge and the content), and a
+  **max width** beyond which the margins grow. Give a **mobile** grid too (usually 4 columns
+  or fewer, with a smaller margin).
+- **A spacing scale**: every margin, padding and gap the product uses, smallest first, built
+  on one base (4 or 8 px are common; half-steps are fine). Gutter and margin come from it.
+  Fewer values make a calmer page; nothing outside the scale.
+- **Section gaps**: the space between page sections, taken from the scale. Give at least two:
+  tight between sections that belong together, wide before a change of subject. One gap for
+  every section is the "every section the same padding" default again.
+
+Whitespace is a material, not leftover space: an airy section uses the larger steps and fewer
+elements; a compact one the smaller steps, not just smaller type.
+
+## 6. Density per section
+
+A page is rarely one density. List each page's sections top to bottom with a density
+(`compact`, `balanced`, `airy`) and a width (`full`, `wide`, `text`, `narrow`, `offset`).
+Two sections in a row should not share both. A dense table followed by an airy statement,
+then a balanced form, reads as a designed page; three balanced, wide sections read as a
+template.
+
+## 7. Record it
+
+In `design-dna.md`, put the composition name in `layout.composition`, the grid as numbers in
+`layout.grid`, the scale and section gaps in `layout.spacing`, the navigation in
+`layout.navigation`, and each page's sections in `pages[].sections`. Say in the Rationale how
+the primary object's shape fills the composition, and why the navigation fits the journeys.

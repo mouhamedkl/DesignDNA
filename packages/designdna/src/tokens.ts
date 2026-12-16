@@ -31,6 +31,10 @@ export interface TokenSet {
   text: Array<[name: string, size: string]>;
   spacing: Array<[name: string, size: string]>;
   spacingBase?: string;
+  /** Gaps between page sections. */
+  sections: Array<[name: string, size: string]>;
+  /** Grid columns (plain numbers) and sizes, when the grid is structured. */
+  grid: Array<[name: string, value: string]>;
   radius?: string;
   duration?: string;
 }
@@ -51,9 +55,28 @@ export function buildTokens(dna: DesignDna): TokenSet {
     text: typeSteps.map(([name, step]) => [name, rem(t.scale.base * t.scale.ratio ** step)]),
     spacing: (layout.spacing?.scale ?? []).map((px, i) => [String(i + 1), rem(px)]),
     spacingBase: layout.spacing ? rem(layout.spacing.base) : undefined,
+    sections: (layout.spacing?.section ?? []).map((px, i) => [`section-${i + 1}`, rem(px)]),
+    grid: gridTokens(layout.grid),
     radius: layout.radius,
     duration: motion?.durationMs !== undefined ? `${motion.durationMs}ms` : undefined,
   };
+}
+
+function gridTokens(grid: DesignDna["layout"]["grid"]): TokenSet["grid"] {
+  if (typeof grid === "string") return [];
+  const out: TokenSet["grid"] = [
+    ["columns", String(grid.columns)],
+    ["gutter", rem(grid.gutter)],
+    ["margin", rem(grid.margin)],
+  ];
+  if (grid.maxWidth) out.push(["max-width", rem(grid.maxWidth)]);
+  if (grid.baseline) out.push(["baseline", rem(grid.baseline)]);
+  if (grid.mobile) {
+    out.push(["mobile-columns", String(grid.mobile.columns)]);
+    if (grid.mobile.gutter !== undefined) out.push(["mobile-gutter", rem(grid.mobile.gutter)]);
+    if (grid.mobile.margin !== undefined) out.push(["mobile-margin", rem(grid.mobile.margin)]);
+  }
+  return out;
 }
 
 function header(dna: DesignDna): string {
@@ -68,6 +91,8 @@ function cssVariables(tokens: TokenSet): string[] {
   for (const [name, size] of tokens.text) lines.push(`--text-${name}: ${size};`);
   if (tokens.spacingBase) lines.push(`--spacing: ${tokens.spacingBase};`);
   for (const [name, size] of tokens.spacing) lines.push(`--space-${name}: ${size};`);
+  for (const [name, size] of tokens.sections) lines.push(`--space-${name}: ${size};`);
+  for (const [name, value] of tokens.grid) lines.push(`--grid-${name}: ${value};`);
   if (tokens.radius) lines.push(`--radius-base: ${tokens.radius};`);
   if (tokens.duration) lines.push(`--duration-base: ${tokens.duration};`);
   return lines;
@@ -109,7 +134,12 @@ export function toJson(dna: DesignDna): string {
     font: group(tokens.fonts, "fontFamily"),
     text: group(tokens.text, "dimension"),
   };
-  if (tokens.spacing.length) out.space = group(tokens.spacing, "dimension");
+  if (tokens.spacing.length || tokens.sections.length) out.space = group([...tokens.spacing, ...tokens.sections], "dimension");
+  if (tokens.grid.length) {
+    out.grid = Object.fromEntries(
+      tokens.grid.map(([k, v]) => [k, /columns/.test(k) ? { $type: "number", $value: Number(v) } : { $type: "dimension", $value: v }]),
+    );
+  }
   if (tokens.radius) out.radius = { base: { $type: "dimension", $value: tokens.radius } };
   if (tokens.duration) out.duration = { base: { $type: "duration", $value: tokens.duration } };
   return `${JSON.stringify(out, null, 2)}\n`;

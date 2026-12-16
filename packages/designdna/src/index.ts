@@ -5,9 +5,16 @@ export {
   colorRoleNames,
   frequencies,
   expertiseLevels,
+  densities,
+  navPatterns,
+  sectionWidths,
+  gridSpec,
   type DesignDna,
+  type GridSpec,
+  type NavPattern,
   type ComponentGuideline,
 } from "./schema.js";
+export { checkLayoutSpec, analyzeStructure, classifyNav, type NavMeasure } from "./structure.js";
 export { renderComponentGuide, defaultComponents } from "./components.js";
 export { parseFrontmatter, type Frontmatter } from "./parse.js";
 export { contrastRatio, relativeLuminance, hexToRgb } from "./contrast.js";
