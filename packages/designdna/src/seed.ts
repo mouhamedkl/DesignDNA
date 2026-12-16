@@ -18,6 +18,23 @@ export const compositions = [
   "Uneven modules",
   "Overlap",
 ] as const;
+/** Style vocabularies, in the same order as references/styles.md. Blended, never used as presets. */
+export const styleVocabularies = [
+  "Brutalist",
+  "Swiss",
+  "Editorial",
+  "Constructivist",
+  "Bauhaus",
+  "Memphis",
+  "Art Deco",
+  "Ma",
+  "Op art",
+  "Technical drawing",
+  "Early web",
+  "Zine",
+  "Vernacular",
+  "Ornamental",
+] as const;
 export const grounds = ["Light", "Dark", "Color field"] as const;
 export const typeCategories = [
   "Serif",
@@ -66,6 +83,19 @@ export interface Seed {
   fonts: string[];
   /** Composition for the first direction, from references/layout.md. */
   composition: (typeof compositions)[number];
+  /** Two style vocabularies to blend: the first lends its logic, the second its moves. */
+  vocabularies: [(typeof styleVocabularies)[number], (typeof styleVocabularies)[number]];
+}
+
+/**
+ * Logic = S mod 14; moves = (logic + 1 + ((S ÷ 14, rounded down) mod 13)) mod 14.
+ * Never the same vocabulary twice, and every ordered pair appears once in 182 consecutive totals.
+ */
+export function seedVocabularies(total: number): Seed["vocabularies"] {
+  const n = styleVocabularies.length;
+  const logic = total % n;
+  const moves = (logic + 1 + (Math.floor(total / n) % (n - 1))) % n;
+  return [styleVocabularies[logic]!, styleVocabularies[moves]!];
 }
 
 /** (S × 37) mod 360, moved 60° on when it lands in the violet band AI interfaces overuse. */
@@ -98,5 +128,6 @@ export function computeSeed(name: string): Seed {
     hue: seedHue(total),
     fonts: [0, 1, 2].map((i) => catalog[(start + i * 5) % catalog.length]!),
     composition: compositions[Math.floor(total / 7) % compositions.length]!,
+    vocabularies: seedVocabularies(total),
   };
 }

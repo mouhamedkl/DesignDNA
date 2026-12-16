@@ -92,7 +92,7 @@ npx @medkl/designdna inspect http://localhost:3000</code></pre>
       <tbody>
         <tr><td>1. Discover</td><td>Reads the repo, runs <code>detect</code>, and notes which decisions are fixed (an existing brand color, a component library) and which are open.</td></tr>
         <tr><td>2. Understand</td><td>What the product does, who uses it and in what situation, 2 to 5 specific personality traits, and what competitors look like.</td></tr>
-        <tr><td>3. Seed and explore</td><td>Computes the seed, then proposes three contrasting directions: one from the seed, two free. Each has a concept rooted in the product's world, type pairing, palette, layout and one signature move.</td></tr>
+        <tr><td>3. Seed and explore</td><td>Computes the seed, then proposes three contrasting directions: one from the seed, two free. Each has a concept rooted in the product's world, a new style blended from two named style vocabularies (never a preset), type pairing, palette, layout and one signature move.</td></tr>
         <tr><td>4. Choose</td><td>Presents the three and recommends the seeded one unless it would hurt the product. You decide.</td></tr>
         <tr><td>5. Write the DNA</td><td>Writes <code>design-dna.md</code> and runs <code>validate</code>.</td></tr>
         <tr><td>6. Implement</td><td>Generates tokens, builds components from them, restyles an existing component library through its theme.</td></tr>
@@ -139,7 +139,7 @@ Drivers look at Voltline in the dark...</code></pre>
       <thead><tr><th>Field</th><th>What goes in it</th></tr></thead>
       <tbody>
         <tr><td><code>product</code></td><td>Name, one-sentence summary, audience, 2 to 5 personality traits.</td></tr>
-        <tr><td><code>direction</code></td><td>Name and concept, optional references, the <code>seed</code>, and <code>explored</code> directions with why they lost.</td></tr>
+        <tr><td><code>direction</code></td><td>Name and concept, optional references, the <code>seed</code>, the <code>style</code> it blends from named vocabularies, and <code>explored</code> directions with why they lost.</td></tr>
         <tr><td><code>typography</code></td><td><code>display</code>, <code>body</code>, optional <code>mono</code>, and a modular <code>scale</code> (base px and ratio).</td></tr>
         <tr><td><code>color</code></td><td><code>mode</code>, a named <code>palette</code> of hex values, and <code>roles</code> (background, surface, text, muted, accent, plus your own) that point at palette names.</td></tr>
         <tr><td><code>layout</code></td><td>Grid idea, density, corner radius, spacing scale.</td></tr>
@@ -168,18 +168,20 @@ Drivers look at Voltline in the dark...</code></pre>
     <p>Lists what the project already decided: framework, styling (Tailwind v3 or v4, CSS modules, CSS-in-JS), component and icon libraries, fonts, named colors, the most used hex colors, dark mode and RTL. <code>--json</code> prints machine-readable output.</p>
 
     <h3 id="cli-seed">seed &lt;product name&gt;</h3>
-    <p>Prints the seeded starting point for the first art direction: concept source, ground, hue and type category, plus three display-font candidates.</p>
+    <p>Prints the seeded starting point for the first art direction: concept source, ground, hue and type category, three display-font candidates, the page composition and two style vocabularies to blend.</p>
 <pre><code>$ npx @medkl/designdna seed "Design DNA"
 total:  77
 source: Materials
 ground: Color field
 hue:    329 (pink)
 type:   Condensed or compressed display sans
-fonts:  Antonio, Fjalla One, Barlow Condensed</code></pre>
+fonts:  Antonio, Fjalla One, Barlow Condensed
+layout: Rail
+styles: Ma (logic) + Ornamental (moves)</code></pre>
     <p>That is the seed this website was built from.</p>
 
     <h3 id="cli-validate">validate [files...]</h3>
-    <p>Checks Design DNA files (default: <code>design-dna.md</code>). Errors: missing fields, bad hex values, roles or component colors that name no palette entry. Warnings: text below 4.5:1 contrast, muted or accent below 3:1, interactive components without a focus state, no explored directions, no rationale. <code>--strict</code> turns warnings into errors.</p>
+    <p>Checks Design DNA files (default: <code>design-dna.md</code>). Errors: missing fields, bad hex values, roles or component colors that name no palette entry. Warnings: text below 4.5:1 contrast, muted or accent below 3:1, interactive components without a focus state, no explored directions, a style that is one named vocabulary instead of a blend, no rationale. <code>--strict</code> turns warnings into errors.</p>
 
     <h3 id="cli-tokens">tokens [file]</h3>
     <p>Generates design tokens. <code>-o</code> writes to a file.</p>

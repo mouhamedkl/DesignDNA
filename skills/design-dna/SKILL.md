@@ -108,10 +108,13 @@ get a result you prefer.
 ### 3b. Three directions
 
 - **Direction 1 (seeded)** must use the seeded concept source, ground, hue, type category,
-  composition and one of the three seeded display faces.
+  composition and one of the three seeded display faces, and invent its style by blending
+  the seeded vocabularies.
   Make it as good and as specific to this product as you can, not a token effort.
 - **Directions 2 and 3** are free, but each must differ from direction 1 in ground, concept
-  source and composition, and from each other in at least one of the three.
+  source and composition, and from each other in at least one of the three. Each blends its
+  own pair of vocabularies, not direction 1's pair, and at least one of them blends in a
+  vocabulary you invent from the product's world.
 
 All three must also differ on at least three axes from the art-direction reference, and each
 must break at least two of the conventions from Step 2b. Build on the principles you found;
@@ -119,6 +122,11 @@ never on one reference's look. For each direction give:
 
 - A short evocative name and a one-paragraph concept rooted in the product's world
   (its materials, rituals, history, or users), not in other websites.
+- **Style:** the new style's name and how it was made, following "How to blend" in
+  [references/styles.md](references/styles.md): the logic from one vocabulary, 2 or 3 moves
+  from the other, each translated into the product's world, plus at least one rule of its
+  own. Named styles are vocabularies, not presets: if the direction could be called "the
+  brutalist one", it is not finished.
 - Typography pairing, a 4 to 6 color palette with hex values, and one signature move nobody
   else in the category would make.
 - Layout: the composition, and how the primary object (step 1 of
@@ -147,6 +155,8 @@ Rules:
 - `product.type`, `frequency`, `expertise` and `journeys`, and `pages`, come from Step 2.
   Each page's `density` follows from who uses it; if it goes against the guidance in
   [references/product.md](references/product.md), say why in the Rationale.
+- `direction.style` records the chosen direction's style: its name, the `blend` (each
+  vocabulary and what it `takes`) and its own `rules`.
 - `signatures` are concrete, buildable moves ("order summary styled as a torn receipt"),
   not adjectives.
 - `avoid` names the specific generic patterns this product will not use, starting with the

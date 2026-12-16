@@ -1,7 +1,9 @@
 # Art direction axes
 
 Use these axes to make sure the three directions in Step 3 are genuinely different.
-Two directions that share most positions are the same direction.
+Two directions that share most positions are the same direction. Named styles (brutalist,
+Swiss, editorial...) are not axes or presets: see [styles.md](styles.md) for how to blend
+them into a new style.
 
 | Axis | One end | Other end |
 |---|---|---|

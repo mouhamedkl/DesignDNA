@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { computeSeed, typeCatalog } from "../src/index.js";
+import { computeSeed, seedVocabularies, styleVocabularies, typeCatalog } from "../src/index.js";
 import { run } from "../src/cli.js";
 
 describe("computeSeed", () => {
@@ -12,6 +12,7 @@ describe("computeSeed", () => {
       hue: 318,
       fonts: ["Shrikhand", "Quicksand", "Righteous"],
       composition: "Object first",
+      vocabularies: ["Editorial", "Zine"],
     });
   });
 
@@ -35,6 +36,7 @@ describe("computeSeed", () => {
     expect(text).toContain("hue:    318 (magenta)");
     expect(text).toContain("fonts:  Shrikhand, Quicksand, Righteous");
     expect(text).toContain("layout: Object first");
+    expect(text).toContain("styles: Editorial (logic) + Zine (moves)");
   });
 });
 
@@ -45,6 +47,27 @@ describe("layout reference", () => {
     const { compositions } = await import("../src/index.js");
     const names = [...md.matchAll(/^(\d)\. \*\*(.+?)\.\*\*/gm)].map((m) => m[2]);
     expect(names.map((n) => n!.toLowerCase())).toEqual(compositions.map((c) => c.toLowerCase()));
+  });
+});
+
+describe("style vocabularies", () => {
+  it("always seeds two different vocabularies", () => {
+    for (let total = 0; total < 400; total++) {
+      const [a, b] = seedVocabularies(total);
+      expect(a).not.toBe(b);
+    }
+  });
+
+  it("spreads the pairs instead of repeating a few", () => {
+    const pairs = new Set(Array.from({ length: 182 }, (_, t) => seedVocabularies(t + 30).join("+")));
+    expect(pairs.size).toBe(182);
+  });
+
+  it("matches references/styles.md, in order", async () => {
+    const { readFileSync } = await import("node:fs");
+    const md = readFileSync(new URL("../../../skills/design-dna/references/styles.md", import.meta.url), "utf8");
+    const names = [...md.matchAll(/^### (\d+)\. (.+)$/gm)].map((m) => m[2]);
+    expect(names).toEqual([...styleVocabularies]);
   });
 });
 

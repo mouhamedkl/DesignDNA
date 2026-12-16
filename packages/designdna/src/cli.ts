@@ -130,7 +130,7 @@ export async function run(
     }
     const seed = computeSeed(files.join(" "));
     out.write(
-      `total:  ${seed.total}\nsource: ${seed.source}\nground: ${seed.ground}\nhue:    ${seed.hue} (${hueName(seed.hue)})\ntype:   ${seed.type}\nfonts:  ${seed.fonts.join(", ")}\nlayout: ${seed.composition}\n`,
+      `total:  ${seed.total}\nsource: ${seed.source}\nground: ${seed.ground}\nhue:    ${seed.hue} (${hueName(seed.hue)})\ntype:   ${seed.type}\nfonts:  ${seed.fonts.join(", ")}\nlayout: ${seed.composition}\nstyles: ${seed.vocabularies[0]} (logic) + ${seed.vocabularies[1]} (moves)\n`,
     );
     return 0;
   }

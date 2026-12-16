@@ -103,6 +103,28 @@ export const designDnaSchema = z
           type: nonEmpty,
           font: z.string().optional(),
           composition: z.string().optional(),
+          /** The two style vocabularies the seed gives to blend: [logic, moves]. */
+          vocabularies: z.array(nonEmpty).length(2).optional(),
+        })
+        .optional(),
+      /** The new style this direction invents by blending vocabularies (references/styles.md). */
+      style: z
+        .object({
+          /** The new style's own name, in the product's words; never a vocabulary's name. */
+          name: nonEmpty,
+          blend: z
+            .array(
+              z.object({
+                /** A vocabulary from references/styles.md, or one invented from the product's world. */
+                vocabulary: nonEmpty,
+                /** What was borrowed: its logic, or specific moves, as translated for this product. */
+                takes: z.array(nonEmpty).min(1, "Say what this direction takes from the vocabulary"),
+                invented: z.boolean().optional(),
+              }),
+            )
+            .min(1),
+          /** Rules this style adds that none of its vocabularies has. */
+          rules: z.array(nonEmpty).optional(),
         })
         .optional(),
       explored: z
