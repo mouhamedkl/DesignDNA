@@ -29,7 +29,13 @@ direction:
   concept: string
   references: [string]            # optional, non-website inspiration
   seed:                           # recommended: the Step 3a seed
-    { total: int, source: string, ground: string, hue?: int, type: string, font?: string, composition?: string }
+    { total: int, source: string, ground: string, hue?: int, type: string, font?: string, composition?: string,
+      vocabularies?: [logic, moves] }
+  style:                          # recommended: the style this direction invents (references/styles.md)
+    name: string                  # in the product's words, never a vocabulary's own name
+    blend:                        # ideally 2 vocabularies; named or invented
+      - { vocabulary: string, takes: [string], invented?: boolean }   # 2 or 3 takes, translated
+    rules: [string]               # the style's own rules, from the product's world
   explored:                       # recommended: the directions that lost
     - { name: string, reason: string }
 research:                         # recommended: Step 2b reference study
@@ -95,6 +101,8 @@ Warnings (fail only with `--strict`):
 - A component's `text` on its `fill` below 4.5:1 contrast.
 - An interactive component (button, link, input, tab, nav...) with no `focus` state.
 - No `direction.explored` entries.
+- A `direction.style` named after a vocabulary, with only one vocabulary in its `blend`, taking
+  more than 4 things from one vocabulary, or with no `rules` of its own.
 - No `## Rationale` section.
 
 Full examples: [`examples/bakery.design-dna.md`](../../../examples/bakery.design-dna.md) (warm, printed)

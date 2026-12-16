@@ -44,6 +44,14 @@ direction:
     - Dashboard instrument clusters
     - Night-time aerial photos of city lights
     - Substation warning signage
+  style:
+    name: Grid-at-night instrumentation
+    blend:
+      - vocabulary: Technical drawing
+        takes: ["Logic: every value is measured and labeled", Callouts that point from a charger to its real kW]
+      - vocabulary: Op art
+        takes: [Line density that shows load, Figure-ground flip between free and busy plugs]
+    rules: [Only live data may glow; anything static stays dim]
   explored:
     - name: Road Sign
       reason: Strong and legible, but motorway signage felt bureaucratic for a product about speed.

@@ -1,6 +1,7 @@
 import { designDnaSchema, type DesignDna } from "./schema.js";
 import { parseFrontmatter } from "./parse.js";
 import { contrastRatio } from "./contrast.js";
+import { styleVocabularies } from "./seed.js";
 
 export interface Issue {
   path: string;
@@ -95,6 +96,39 @@ export function validateDesignDna(source: string): ValidationResult {
       path: "direction.explored",
       message: "No alternative directions recorded; Design DNA expects you to compare at least two",
     });
+  }
+
+  // Art direction: named styles are vocabularies to blend, never presets.
+  const style = dna.direction.style;
+  if (style) {
+    const words = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").trim();
+    const named = new Set([...styleVocabularies, ...style.blend.map((b) => b.vocabulary)].map(words));
+    if (named.has(words(style.name))) {
+      warnings.push({
+        path: "direction.style.name",
+        message: `"${style.name}" is a vocabulary's name, not a new style: name the blend in the product's words`,
+      });
+    }
+    if (style.blend.length < 2) {
+      warnings.push({
+        path: "direction.style.blend",
+        message: "Only one vocabulary: a single named style becomes a preset; blend at least two (references/styles.md)",
+      });
+    }
+    for (const [i, b] of style.blend.entries()) {
+      if (b.takes.length > 4) {
+        warnings.push({
+          path: `direction.style.blend.${i}.takes`,
+          message: `Takes ${b.takes.length} things from "${b.vocabulary}": borrowing that much reproduces it; keep 2 or 3 and translate them`,
+        });
+      }
+    }
+    if (!style.rules?.length) {
+      warnings.push({
+        path: "direction.style.rules",
+        message: "Add at least one rule of the style's own, from the product's world, that none of its vocabularies has",
+      });
+    }
   }
 
   // Product intelligence: who comes back how often decides how much a screen should hold.

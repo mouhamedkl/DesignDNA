@@ -62,8 +62,8 @@ The Agent Skill walks the agent through seven steps:
 
 1. **Read the project.** Detect what already exists: framework, styling, component library, fonts, colors.
 2. **Understand the product and study real references.** Its type, users, how often and how expertly they use it, their 2 to 5 journeys, and each page's goal, primary object and density. Then live sites in the category are measured with `designdna refs` to find the conventions to move away from and the principles worth borrowing.
-3. **Seed the direction.** A seed computed from the product name picks a concept, a ground, a hue, three typefaces and a page composition to start from, so two products never begin from the same place.
-4. **Explore three art directions.** Contrasting directions, each with a reason, before choosing one.
+3. **Seed the direction.** A seed computed from the product name picks a concept, a ground, a hue, three typefaces, a page composition and two style vocabularies to start from, so two products never begin from the same place.
+4. **Explore three art directions.** Contrasting directions, each with a reason, before choosing one. Named styles (brutalist, Swiss, editorial, Bauhaus...) are vocabularies the agent blends into a new style of its own, never presets to copy.
 5. **Write the Design DNA.** Typography, color roles, spacing, layout, motion, signature moves, an avoid list and component rules, saved as `design-dna.md`.
 6. **Implement.** Generate tokens (CSS, Tailwind, shadcn/ui or JSON) and component guidelines, and restyle what exists instead of replacing it.
 7. **Check the real page.** Inspect the rendered page in a browser, then score it with a visual self-critique and fix it, for up to two rounds.
@@ -81,7 +81,7 @@ The Agent Skill walks the agent through seven steps:
 
 | Part | What it does |
 |---|---|
-| [Agent Skill](skills/design-dna/SKILL.md) | The seven-step design process, with references for art direction, typefaces and the `design-dna.md` format |
+| [Agent Skill](skills/design-dna/SKILL.md) | The seven-step design process, with references for art direction, style vocabularies, typefaces and the `design-dna.md` format |
 | [`@medkl/designdna` CLI](packages/designdna) | `init`, `detect`, `seed`, `refs`, `validate`, `tokens`, `components`, `inspect`, `critique`, `compare`, `bench` and `mcp` |
 | MCP server | The same tools for agents that call MCP servers, including an `inspect` tool that returns screenshots so the agent can look at its own page |
 | GitHub Action | Checks every pull request against `design-dna.md` and keeps one comment on the PR up to date |

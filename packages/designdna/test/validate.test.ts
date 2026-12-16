@@ -103,6 +103,23 @@ describe("product intelligence", () => {
     expect(light.warnings.map((w) => w.path)).toEqual(["pages.0.density", "pages.1.density"]);
   });
 
+  it("checks that a style blends vocabularies instead of naming a preset", () => {
+    expect(validateDesignDna(ev).dna?.direction.style?.blend).toHaveLength(2);
+    const preset = validateDesignDna(
+      ev
+        .replace("name: Grid-at-night instrumentation", "name: Technical drawing")
+        .replace(/      - vocabulary: Op art\n.*\n/, "")
+        .replace("    rules: [Only live data may glow; anything static stays dim]\n", ""),
+    );
+    expect(preset.warnings.map((w) => w.path)).toEqual([
+      "direction.style.name",
+      "direction.style.blend",
+      "direction.style.rules",
+    ]);
+    const heavy = validateDesignDna(ev.replace("takes: [Line density", "takes: [a, b, c, d, Line density"));
+    expect(heavy.warnings.map((w) => w.path)).toEqual(["direction.style.blend.1.takes"]);
+  });
+
   it("warns about a journey no page serves", () => {
     const result = validateDesignDna(ev.replace("journeys: [plan-a-route]", "journeys: [find-a-free-plug]"));
     expect(result.warnings.map((w) => w.message)).toContain('Journey "plan-a-route" passes through none of the pages');
