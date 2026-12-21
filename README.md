@@ -179,10 +179,12 @@ Opens each page in Chromium at 375px and 1280px (or `--viewports mobile,tablet,l
 | Layout: the navigation pattern differs from `layout.navigation` at that width (bottom tabs, sidebar, top bar, menu) | warning |
 | Layout: text runs into the page margin of `layout.grid` | warning |
 | Layout: more than 30% of margins, paddings and gaps are off `layout.spacing` | warning |
+| Avoid list: an item that names a purple-to-blue gradient, or a gradient in no particular color, and the page has one | error |
+| Avoid list: an item that names a card grid or row of cards, and the page has three or more equal boxes in a row | warning |
 
 Each viewport in the report also gets a table of measurements: the focal point, H1/body scale, heading sizes, main action, first-screen coverage, where the visual weight sits, alignment lines, and page length in screens.
 
-The report ends with a checklist of the DNA's signature moves and avoid list to review against the screenshots.
+The report ends with a checklist of the DNA's signature moves and avoid list to review against the screenshots. Avoid items the browser checked are marked found or not found; the rest stay as boxes to tick.
 
 ### Catch visual changes
 

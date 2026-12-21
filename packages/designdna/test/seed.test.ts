@@ -32,7 +32,7 @@ describe("computeSeed", () => {
     let text = "";
     const out = { write: (s: string) => (text += s) };
     expect(await run(["seed", "Crux", "Yard"], out, out)).toBe(0);
-    expect(text).toContain("total:  114");
+    expect(text).toContain('total:  114  (letters of "Crux Yard" by alphabet position, a=1 to z=26, added up; each line below is picked from this number)');
     expect(text).toContain("hue:    318 (magenta)");
     expect(text).toContain("fonts:  Shrikhand, Quicksand, Righteous");
     expect(text).toContain("layout: Object first");

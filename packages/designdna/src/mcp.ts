@@ -6,7 +6,7 @@ import { validateDesignDna } from "./validate.js";
 import { renderComponentGuide } from "./components.js";
 import { inspectSite, pageName } from "./inspect.js";
 import { critiqueInstructions } from "./critique.js";
-import { computeSeed, hueName } from "./seed.js";
+import { computeSeed, explainTotal, hueName } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
 import { profileReferences, renderRefsSummary } from "./refs.js";
@@ -90,7 +90,7 @@ export const tools: Tool[] = [
       if (typeof args.name !== "string" || !args.name.trim()) return text("name is required", true);
       const s = computeSeed(args.name);
       return text(
-        `total: ${s.total}\nsource: ${s.source}\nground: ${s.ground}\nhue: ${s.hue} (${hueName(s.hue)})\ntype: ${s.type}\nfonts: ${s.fonts.join(", ")}\nlayout: ${s.composition}\nstyles: ${s.vocabularies[0]} (logic) + ${s.vocabularies[1]} (moves)`,
+        `total: ${explainTotal(args.name, s.total)}\nsource: ${s.source}\nground: ${s.ground}\nhue: ${s.hue} (${hueName(s.hue)})\ntype: ${s.type}\nfonts: ${s.fonts.join(", ")}\nlayout: ${s.composition}\nstyles: ${s.vocabularies[0]} (logic) + ${s.vocabularies[1]} (moves)`,
       );
     },
   },

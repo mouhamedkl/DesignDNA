@@ -100,6 +100,16 @@ export { compareSnapshots, type NamedSnapshot } from "./consistency.js";
 export type { ControlSample } from "./collect.js";
 export { fingerprintInPage, thumbnailInPage, type StyleFingerprint } from "./fingerprint.js";
 export {
+  avoidCheckFor,
+  checkAvoidList,
+  mergeAvoidChecks,
+  purpleBlueGradients,
+  isPurple,
+  isBlue,
+  type AvoidCheck,
+  type AvoidCheckName,
+} from "./avoid.js";
+export {
   runBench,
   scoreCondition,
   detectPatterns,
@@ -114,7 +124,7 @@ export {
   type BenchOptions,
   type BenchResult,
 } from "./bench.js";
-export { computeSeed, compositions, conceptSources, grounds, styleVocabularies, seedVocabularies, typeCategories, typeCatalog, hueName, seedHue, type Seed } from "./seed.js";
+export { computeSeed, compositions, conceptSources, grounds, styleVocabularies, seedVocabularies, typeCategories, typeCatalog, hueName, explainTotal, seedHue, type Seed } from "./seed.js";
 export { detectProject, renderDetection, type ProjectDesign } from "./detect.js";
 export { handleMessage as handleMcpMessage, tools as mcpTools, serveStdio, supportedProtocolVersions } from "./mcp.js";
 export {
@@ -129,6 +139,7 @@ export {
   accentHue,
   renderRefsReport,
   renderRefsSummary,
+  referenceNames,
   type PageMeasures,
   type ReferenceProfile,
   type Convention,

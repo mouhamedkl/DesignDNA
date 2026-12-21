@@ -113,6 +113,11 @@ export function hueName(hue: number): string {
   return names.find(([max]) => hue < max)?.[1] ?? "red";
 }
 
+/** One line that says what the seed total is and how it was reached. */
+export function explainTotal(name: string, total: number): string {
+  return `${total}  (letters of "${name}" by alphabet position, a=1 to z=26, added up; each line below is picked from this number)`;
+}
+
 /** The Design DNA seed: alphabet positions of the name's letters, summed (accents folded). */
 export function computeSeed(name: string): Seed {
   const letters = name.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");

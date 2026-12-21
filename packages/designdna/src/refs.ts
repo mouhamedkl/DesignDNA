@@ -511,8 +511,45 @@ const host = (url: string) => {
   }
 };
 
+const pathOf = (url: string) => {
+  try {
+    const u = new URL(url);
+    if (u.protocol === "data:") return "";
+    if (u.protocol === "file:") return u.pathname;
+    return `${u.pathname}${u.search}`;
+  } catch {
+    return "";
+  }
+};
+
+/**
+ * Readable names for references: the domain, and when several references share it, the path
+ * (localhost/about.html), and when that is still ambiguous, the page title as well.
+ */
+export function referenceNames(profiles: Array<Pick<ReferenceProfile, "url" | "measures">>): Map<string, string> {
+  const count = (names: string[], name: string) => names.filter((n) => n === name).length;
+  const hosts = profiles.map((p) => host(p.url));
+  const withPath = profiles.map((p, i) => {
+    if (count(hosts, hosts[i]!) < 2) return hosts[i]!;
+    const path = pathOf(p.url);
+    if (!path) return hosts[i]!;
+    const u = new URL(p.url);
+    return u.protocol === "file:" ? path : `${hosts[i]}${path}`;
+  });
+  const names = new Map<string, string>();
+  for (const [i, p] of profiles.entries()) {
+    let name = withPath[i]!;
+    const title = p.measures?.title;
+    if (count(withPath, name) > 1 && title) name = `${name} "${title}"`;
+    names.set(p.url, name);
+  }
+  return names;
+}
+
 export function renderRefsReport(r: RefsResult): string {
   const ok = r.profiles.filter((p) => !p.error);
+  const names = referenceNames(r.profiles);
+  const name = (url: string) => names.get(url) ?? host(url);
   const lines = ["# Reference study", ""];
   lines.push(
     `${ok.length} of ${r.profiles.length} reference(s) measured at 1280px (first screens also at 375px).`,
@@ -524,13 +561,13 @@ export function renderRefsReport(r: RefsResult): string {
   lines.push("|---|---|---|---|---|---|---|---|---|---|");
   for (const p of r.profiles) {
     if (p.error || !p.measures) {
-      lines.push(`| ${host(p.url)} | could not load: ${p.error ?? "unknown"} | | | | | | | | |`);
+      lines.push(`| ${name(p.url)} | could not load: ${p.error ?? "unknown"} | | | | | | | | |`);
       continue;
     }
     const m = p.measures;
     const comp = p.fingerprint?.layout?.composition ?? "?";
     lines.push(
-      `| [${host(p.url)}](${p.url}) | ${m.display?.family ?? "?"} / ${m.body?.family ?? "?"} | ${m.h1Size ?? "?"} / ${m.bodySize ?? "?"} | ${rgbToHex(m.ground)} ${groundTone(m.ground)} | ${m.accent ? `${rgbToHex(m.accent)} ${accentHue(m.accent)}` : "none"} | ${comp} | ${m.nav.kind}, ${m.nav.links} links${m.nav.sticky ? ", sticky" : ""} | ${m.hero.words} words, ${m.hero.actions} action(s), ${Math.round(m.hero.media * 100)}% media | ${m.radius ?? "?"}px | ${m.screens} screens |`,
+      `| [${name(p.url)}](${p.url}) | ${m.display?.family ?? "?"} / ${m.body?.family ?? "?"} | ${m.h1Size ?? "?"} / ${m.bodySize ?? "?"} | ${rgbToHex(m.ground)} ${groundTone(m.ground)} | ${m.accent ? `${rgbToHex(m.accent)} ${accentHue(m.accent)}` : "none"} | ${comp} | ${m.nav.kind}, ${m.nav.links} links${m.nav.sticky ? ", sticky" : ""} | ${m.hero.words} words, ${m.hero.actions} action(s), ${Math.round(m.hero.media * 100)}% media | ${m.radius ?? "?"}px | ${m.screens} screens |`,
     );
   }
   lines.push("", "## Conventions of the category", "");
@@ -551,20 +588,22 @@ export function renderRefsReport(r: RefsResult): string {
     }
     for (const m of r.dna.matches) {
       const label = m.tooClose ? "**too close**" : m.shared.length ? "shares" : "distinct";
-      lines.push(`- ${host(m.url)}: ${label}${m.shared.length ? `: ${m.shared.join("; ")}` : ""}`);
+      lines.push(`- ${name(m.url)}: ${label}${m.shared.length ? `: ${m.shared.join("; ")}` : ""}`);
     }
     if (r.dna.matches.some((m) => m.tooClose)) {
       lines.push("", "A DNA that shares three or more of face, colors and composition with one reference is a copy of it. Change at least two of them.");
     }
   }
   lines.push("", "## Screenshots", "");
-  for (const p of r.profiles) for (const s of p.screenshots) lines.push(`- ${host(p.url)}: [${s}](${s})`);
+  for (const p of r.profiles) for (const s of p.screenshots) lines.push(`- ${name(p.url)}: [${s}](${s})`);
   lines.push("");
   return lines.join("\n");
 }
 
 export function renderRefsSummary(r: RefsResult): string {
   const ok = r.profiles.filter((p) => !p.error);
+  const names = referenceNames(r.profiles);
+  const name = (url: string) => names.get(url) ?? host(url);
   const lines = [`${ok.length} of ${r.profiles.length} reference(s) measured.`];
   for (const p of r.profiles) if (p.error) lines.push(`  could not load ${p.url}: ${p.error}`);
   lines.push("", "Conventions:");
@@ -574,7 +613,7 @@ export function renderRefsSummary(r: RefsResult): string {
     lines.push("", "Design DNA:");
     lines.push(`  follows ${r.dna.followed.length} convention(s)${r.dna.followed.length ? `: ${r.dna.followed.map((c) => c.trait).join("; ")}` : ""}`);
     for (const m of r.dna.matches) {
-      if (m.shared.length) lines.push(`  ${m.tooClose ? "too close to" : "shares with"} ${host(m.url)}: ${m.shared.join("; ")}`);
+      if (m.shared.length) lines.push(`  ${m.tooClose ? "too close to" : "shares with"} ${name(m.url)}: ${m.shared.join("; ")}`);
     }
   }
   return lines.join("\n");

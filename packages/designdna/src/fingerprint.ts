@@ -28,6 +28,11 @@ export interface StyleFingerprint {
     gradientBackground: boolean;
     cardRow: boolean;
   };
+  /**
+   * Gradient backgrounds (including gradient text) that cover at least 1% of the first screen,
+   * largest first, with their opaque color stops.
+   */
+  gradients?: Array<{ selector: string; stops: Array<[number, number, number]>; share: number }>;
   layout?: {
     composition: Composition;
     /** Top-level sections found down the page. */
@@ -54,6 +59,7 @@ export function fingerprintInPage(): StyleFingerprint {
 
   let hero: { size: number; el: HTMLElement } | undefined;
   let gradientBackground = false;
+  const gradients: NonNullable<StyleFingerprint["gradients"]> = [];
   const all = Array.from(document.body.querySelectorAll<HTMLElement>("*"));
   const rootBg = getComputedStyle(document.body).backgroundColor;
   addColor(/rgba?\(0,\s*0,\s*0,\s*0\)/.test(rootBg) ? "rgb(255,255,255)" : rootBg, vw * vh * 0.5);
@@ -70,6 +76,18 @@ export function fingerprintInPage(): StyleFingerprint {
       if (area > vw * vh * 0.1) gradientBackground = true;
       const stops = style.backgroundImage.match(/rgba?\([^)]*\)/g) ?? [];
       for (const stop of stops) addColor(stop, area / stops.length);
+      if (area >= vw * vh * 0.01) {
+        const rgbs: Array<[number, number, number]> = [];
+        for (const stop of stops) {
+          const m = /rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:[\s,/]+([\d.]+%?))?/.exec(stop);
+          if (!m) continue;
+          const a = m[4] === undefined ? 1 : m[4].endsWith("%") ? parseFloat(m[4]) / 100 : parseFloat(m[4]);
+          if (a >= 0.5) rgbs.push([Math.round(Number(m[1])), Math.round(Number(m[2])), Math.round(Number(m[3]))]);
+        }
+        const cls = Array.from(el.classList).slice(0, 2);
+        const selector = el.id ? `#${el.id}` : `${el.tagName.toLowerCase()}${cls.length ? `.${cls.join(".")}` : ""}`;
+        gradients.push({ selector, stops: rgbs, share: Math.round((area / (vw * vh)) * 100) / 100 });
+      }
     }
 
     const text = Array.from(el.childNodes)
@@ -216,6 +234,7 @@ export function fingerprintInPage(): StyleFingerprint {
       weight: w / colorTotal,
     })),
     patterns: { centeredHero, gradientBackground, cardRow },
+    gradients: gradients.sort((a, b) => b.share - a.share).slice(0, 10),
     layout: { composition, sections: sections.length, uniformSections },
   };
 }

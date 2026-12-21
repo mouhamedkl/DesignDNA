@@ -10,6 +10,8 @@ import { collectLayoutInPage } from "./layout.js";
 import { analyzeLayout, type LayoutMetrics, type LayoutOptions } from "./quality.js";
 import { analyzeStructure } from "./structure.js";
 import { compareImages, describeDiff, type Region } from "./compare.js";
+import { fingerprintInPage } from "./fingerprint.js";
+import { checkAvoidList, mergeAvoidChecks, type AvoidCheck } from "./avoid.js";
 
 /** Named viewports for `--viewports`. Heights are typical first screens for each class of device. */
 export const viewportPresets = {
@@ -70,6 +72,8 @@ export interface ViewportResult {
   metrics?: LayoutMetrics;
   /** Comparison with the baseline screenshot, when a baseline was given. */
   regression?: Regression;
+  /** The DNA's avoid list, checked automatically where possible. */
+  avoid?: AvoidCheck[];
   /** Raw data, kept for cross-page checks; not written to report.json. */
   snapshot?: PageSnapshot;
 }
@@ -77,6 +81,8 @@ export interface ViewportResult {
 export interface InspectResult {
   url: string;
   viewports: ViewportResult[];
+  /** The DNA's avoid list across all viewports: an item is found if any viewport shows it. */
+  avoid?: AvoidCheck[];
   errors: number;
   warnings: number;
   report?: string;
@@ -138,6 +144,7 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
         }
         const geometry = await page.evaluate(collectLayoutInPage, { limit: options.limit ?? 1500 });
         const layout = analyzeLayout(geometry, options);
+        const avoid = checkAvoidList(options.dna, await page.evaluate(fingerprintInPage, undefined));
         viewports.push({
           width,
           screenshot,
@@ -146,8 +153,10 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
             ...analyzeSnapshot(options.dna, snapshot, options),
             ...layout.findings,
             ...analyzeStructure(options.dna, geometry, options),
+            ...avoid.findings,
           ],
           metrics: layout.metrics,
+          avoid: avoid.checks,
           snapshot,
         });
         if (options.baseline && options.outDir && screenshot) {
@@ -174,6 +183,7 @@ export async function inspectPage(options: InspectOptions): Promise<InspectResul
   const result: InspectResult = {
     url: options.url,
     viewports,
+    avoid: mergeAvoidChecks(viewports.map((v) => v.avoid ?? [])),
     errors: all.filter((f) => f.severity === "error").length,
     warnings: all.filter((f) => f.severity === "warning").length,
   };
@@ -315,8 +325,9 @@ export function renderReport(dna: DesignDna, result: InspectResult): string {
     `**${result.errors} error(s), ${result.warnings} warning(s)**`,
     "",
     "Automated checks cover fonts, palette, contrast, overflow, text size, visual hierarchy,",
-    `composition and tap targets. They cannot judge whether the page feels like "${dna.direction.name}":`,
-    "compare the screenshots against the signature moves and the avoid list below.",
+    "composition, tap targets and the avoid items a browser can recognise (gradients, rows of equal cards).",
+    `They cannot judge whether the page feels like "${dna.direction.name}":`,
+    "compare the screenshots against the signature moves and the rest of the avoid list below.",
     "",
   ];
   for (const v of result.viewports) {
@@ -334,7 +345,12 @@ export function renderReport(dna: DesignDna, result: InspectResult): string {
   lines.push("## Manual review", "", "Signature moves that should be visible:", "");
   for (const s of dna.signatures) lines.push(`- [ ] ${s}`);
   lines.push("", "Patterns that should not appear:", "");
-  for (const a of dna.avoid) lines.push(`- [ ] Not present: ${a}`);
+  const checks = result.avoid?.length ? result.avoid : dna.avoid.map((item): AvoidCheck => ({ item, found: false, where: [] }));
+  for (const c of checks) {
+    if (!c.check) lines.push(`- [ ] Not present: ${c.item}`);
+    else if (c.found) lines.push(`- ❌ **Found automatically:** ${c.item} (\`avoid-${c.check}\`: ${c.where.join(", ")})`);
+    else lines.push(`- ✅ Checked automatically, not found: ${c.item}`);
+  }
   return `${lines.join("\n")}\n`;
 }
 
