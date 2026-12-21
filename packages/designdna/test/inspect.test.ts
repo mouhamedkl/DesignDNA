@@ -16,17 +16,28 @@ describe("inspectPage (real browser)", () => {
     const result = await inspectPage({ url: fixture("off-dna.html"), dna, widths: [375], outDir });
     const rules = result.viewports[0]!.findings.map((f) => f.rule);
     expect(rules).toEqual(
-      expect.arrayContaining(["overflow", "contrast", "off-dna-font", "off-palette", "tiny-text"]),
+      expect.arrayContaining(["overflow", "contrast", "off-dna-font", "off-palette", "tiny-text", "avoid-purple-blue-gradient"]),
     );
+    const gradient = result.viewports[0]!.findings.find((f) => f.rule === "avoid-purple-blue-gradient")!;
+    expect(gradient.severity).toBe("error");
+    expect(gradient.examples[0]).toContain("section.hero");
+    expect(result.avoid?.find((a) => a.item === "Purple-to-blue gradients.")).toMatchObject({
+      check: "purple-blue-gradient",
+      found: true,
+    });
     expect(result.errors).toBeGreaterThan(0);
     expect(existsSync(join(outDir, "screenshot-375.png"))).toBe(true);
     const report = readFileSync(join(outDir, "report.md"), "utf8");
     expect(report).toContain("## 375px");
-    expect(report).toContain("Not present: Purple-to-blue gradients.");
+    expect(report).toContain("**Found automatically:** Purple-to-blue gradients.");
+    expect(report).not.toContain("[ ] Not present: Purple-to-blue gradients.");
+    // Items no browser check covers stay in the manual list.
+    expect(report).toContain("[ ] Not present: Full-bleed stock photo hero with centered headline.");
     const summary = readFileSync(join(outDir, "summary.md"), "utf8");
     expect(summary).toContain("### ❌ Design DNA check: Crumb & Hearth");
     expect(summary).toContain("| off-dna.html | 375px |");
     expect(summary).toContain("`contrast` (off-dna.html, 375px)");
+    expect(summary).toContain("`avoid-purple-blue-gradient` (off-dna.html, 375px)");
     expect(summary).not.toContain("![");
   }, 60_000);
 
@@ -36,5 +47,6 @@ describe("inspectPage (real browser)", () => {
       // Fraunces is not installed on test machines, so only missing-font may appear.
       expect(v.findings.filter((f) => f.rule !== "missing-font")).toEqual([]);
     }
+    expect(result.avoid?.filter((a) => a.check).every((a) => !a.found)).toBe(true);
   }, 60_000);
 });

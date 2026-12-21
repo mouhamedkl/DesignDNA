@@ -19,7 +19,8 @@ export interface Finding {
     | `consistency-${string}`
     | `hierarchy-${string}`
     | `composition-${string}`
-    | `structure-${string}`;
+    | `structure-${string}`
+    | `avoid-${string}`;
   message: string;
   examples: string[];
 }

@@ -8,7 +8,7 @@ import { renderComponentGuide } from "./components.js";
 import { compareFiles, describeDiff } from "./compare.js";
 import { aiCritique, critiqueImages, renderCritique, renderCritiquePacket, writeCritique } from "./critique.js";
 import { inspectPage, inspectSite, isViewportPreset, pageName, viewportPresets } from "./inspect.js";
-import { computeSeed, hueName } from "./seed.js";
+import { computeSeed, explainTotal, hueName } from "./seed.js";
 import { detectProject, renderDetection } from "./detect.js";
 import { isDirectory, runBench } from "./bench.js";
 import { generateTokens, tokenFormats, type TokenFormat } from "./tokens.js";
@@ -130,7 +130,7 @@ export async function run(
     }
     const seed = computeSeed(files.join(" "));
     out.write(
-      `total:  ${seed.total}\nsource: ${seed.source}\nground: ${seed.ground}\nhue:    ${seed.hue} (${hueName(seed.hue)})\ntype:   ${seed.type}\nfonts:  ${seed.fonts.join(", ")}\nlayout: ${seed.composition}\nstyles: ${seed.vocabularies[0]} (logic) + ${seed.vocabularies[1]} (moves)\n`,
+      `total:  ${explainTotal(files.join(" "), seed.total)}\nsource: ${seed.source}\nground: ${seed.ground}\nhue:    ${seed.hue} (${hueName(seed.hue)})\ntype:   ${seed.type}\nfonts:  ${seed.fonts.join(", ")}\nlayout: ${seed.composition}\nstyles: ${seed.vocabularies[0]} (logic) + ${seed.vocabularies[1]} (moves)\n`,
     );
     return 0;
   }

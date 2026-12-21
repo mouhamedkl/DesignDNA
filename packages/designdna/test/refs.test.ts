@@ -10,6 +10,7 @@ import {
   groundTone,
   launchBrowser,
   profileReferences,
+  referenceNames,
   validateDesignDna,
   type ReferenceProfile,
 } from "../src/index.js";
@@ -38,6 +39,28 @@ const odd = `data:text/html,${encodeURIComponent(`<!doctype html><html><head><ti
 body{margin:0;font:18px Georgia,serif;background:#1d1a14;color:#f2e8d0}
 h1{font:700 200px/0.9 Georgia,serif;margin:40px}
 </style></head><body><h1>Odd one</h1><p style="margin:40px;max-width:40ch">${"Words. ".repeat(60)}</p></body></html>`)}`;
+
+describe("reference names", () => {
+  it("adds the path, then the title, only when references share a domain", () => {
+    const p = (url: string, title = "") => ({ url, measures: title ? ({ title } as ReferenceProfile["measures"]) : undefined });
+    const names = referenceNames([
+      p("http://localhost:4000/home.html"),
+      p("http://localhost:4000/about.html"),
+      p("http://localhost:4000/"),
+      p("https://www.example.com/pricing"),
+      p("https://shop.test/a?x=1", "Shop A"),
+      p("https://shop.test/a?x=1#top", "Shop B"),
+    ]);
+    expect([...names.values()]).toEqual([
+      "localhost/home.html",
+      "localhost/about.html",
+      "localhost/",
+      "example.com",
+      'shop.test/a?x=1 "Shop A"',
+      'shop.test/a?x=1 "Shop B"',
+    ]);
+  });
+});
 
 describe("reference traits", () => {
   it("names grounds by lightness and tint", () => {
@@ -120,6 +143,9 @@ describe("profileReferences (real browser)", () => {
     const report = readFileSync(result.report!, "utf8");
     expect(report).toContain("## Conventions of the category");
     expect(report).toContain("## Your Design DNA against the references");
+    // Four inline pages: told apart by their titles, not all called "inline page".
+    expect(report).toContain('inline page "Acme"');
+    expect(report).toContain('inline page "Odd"');
     expect(result.profiles[0]!.screenshots).toEqual(["ref-1-1280.png", "ref-1-375.png"]);
   }, 60_000);
 });
